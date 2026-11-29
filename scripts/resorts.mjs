@@ -308,9 +308,17 @@ const SAMPLE_CONTEXT = {
 // Every page, for the build or the check; seen collects the strings used, by language, as translate.mjs does.
 export function writeResortPages(out, dir, { sample: made = false, seen = {} } = {}) {
   const context = made ? SAMPLE_CONTEXT : readContext(dir);
+  // A resort whose file can't be read (missing, broken) goes without a page, rather than stopping the deploy.
   const resorts = made
     ? SAMPLE
-    : context.index.map((r) => JSON.parse(readFileSync(join(dir, "json", r.country, `${r.id}.json`), "utf8")));
+    : context.index.flatMap((r) => {
+        try {
+          return [JSON.parse(readFileSync(join(dir, "json", r.country, `${r.id}.json`), "utf8"))];
+        } catch (error) {
+          console.warn(`No page for ${r.country}/${r.id}: ${error.message}`);
+          return [];
+        }
+      });
   let written = 0;
   for (const { language, strings } of [{ language: "en", strings: {} }, ...languages()]) {
     for (const r of resorts) {

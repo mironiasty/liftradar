@@ -121,8 +121,9 @@ optional("The 3D engine", () => node("engine.mjs", out));
 node("translate.mjs", out);
 // Each country's page in each language, from the data's index (DEVELOPMENT.md "Country pages").
 node("countries.mjs", out);
-// Each resort's page in each language, at /resort/<country>/<id> (DEVELOPMENT.md "Resort pages").
-node("resorts.mjs", out);
+// Each resort's page in each language, at /resort/<country>/<id> (DEVELOPMENT.md "Resort pages"). Nothing links to
+// them yet, so the site goes out without them rather than not at all.
+optional("The resort pages", () => node("resorts.mjs", out));
 // After the translated pages, the country pages and the ski tiles: it lists them (DEVELOPMENT.md "Sitemap").
 node("sitemap.mjs", out);
 
