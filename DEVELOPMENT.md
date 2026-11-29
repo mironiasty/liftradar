@@ -40,7 +40,8 @@ and the short way to run it, is in the [README](README.md).
     (`st-anton-am-arlberg`, `lech-zuers`, `warth-schroecken`) are gone.
 - **Website** (branch `main`, this): `index.html` (table), `map.html` (map),
   `resort.html?r=<country>/<resort>` (one resort: all its data, its area on the map and
-  its history, as graphs and as a timeline of what changed), `area.html?g=<group>` (a linked ski area or a pass from `json/groups.json`: its totals, its
+  its history, as graphs and as a timeline of what changed; the same at `/resort/<country>/<resort>`, built for each
+  resort, see [Resort pages](#resort-pages)), `area.html?g=<group>` (a linked ski area or a pass from `json/groups.json`: its totals, its
   resorts ranked and on the map, its lifts and slopes, and its season so far, summed from the members' files),
   each country's page (`/austria`, `/de/oesterreich`…, a country at a glance; see [Country pages](#country-pages)),
   `3d.html?r=<country>/<resort>` (the resort in 3D, as a diorama), `api.html` (the JSON files, for developers, with `openapi.json`: the same in OpenAPI 3.1, referring to the JSON Schemas by URL, so keep its paths and descriptions in step with `api.html`), `sources.html` (data sources, incl. every website in the
@@ -88,7 +89,8 @@ with `noindex` (still partly in English) are left out. `robots.txt` points to it
 
 Each page's `<head>` has a `description` and Open Graph tags, for the card a link shows on social media and in
 chats; the translations get theirs from `i18n/<language>.json`, and `og:url` follows the canonical. Crawlers don't
-run scripts, so the resort, area and country pages show the site's card, not the resort's. The image,
+run scripts, so `area?g=…` and `resort?r=…` show the site's card, not the resort's; the country pages and the
+resorts' and areas' own pages ([Resort pages](#resort-pages)) have their own texts, with the site's image. The image,
 `assets/og.png` (1200×630, also the README's header), is drawn in `scripts/og-image.svg`; after changing it:
 
 ```bash
@@ -216,17 +218,57 @@ them and the scripts read: a new country needs its line there). `scripts/countri
 the translations, from `scripts/country.html` (the template, translated as the other pages) and `json/index.json`:
 each with its title and description (the country's name, how many resorts, how many open), its canonical address,
 language alternates and `x-default` (before `lang.js`, which sends a visitor to their language's version by them), its
-breadcrumbs as JSON-LD, the header's Table, Map and Stats links filtered to the country, and, for search engines, the
-heading, that sentence, the records and numbers (with the ski tiles' elevations when the build has them), every resort
-by region as plain links, and the other countries' pages. `assets/country.js` then draws the page:
+breadcrumbs as JSON-LD, the header's Table, Map and Stats links filtered to the country, the other countries' pages,
+and the page itself, drawn by `assets/country.js` at build time as the resort pages are (see [Resort pages](#resort-pages)):
 how much is open, a resort of the day (one of the open resorts, else of all, picked by a hash of the day in Vienna
-and the country), the records (the biggest ski area, the most lifts, the highest lift and the biggest vertical drop,
-the last two from the ski tiles' `elevations.json`), the country in numbers (totals and medians of the resorts we
-follow), the regions with their resorts, the linked areas and passes from
-`json/groups.json`, a map and the season so far from `json/stats.json`. `npm run dev` builds a page as it's asked for;
+and the country: the build's day, until the next build), the records (the biggest ski area, the most lifts, the
+highest lift and the biggest vertical drop, the last two from the ski tiles' `elevations.json`, left out when the
+build has no ski tiles), the country in numbers (totals and medians of the resorts we follow), the regions with their
+resorts, and the linked areas and passes from
+`json/groups.json`. `<main data-built>` tells `country.js` in the browser that it's drawn: it draws only the map (from
+`json/index.json`) and the season so far (from `json/stats.json`). `npm run dev` builds a page as it's asked for;
 `npm run check` builds them from made-up resorts, to validate them and count their strings. The sitemap lists them,
 and the table, the resort and area pages and the home page's list of countries link to them. A link to
 `/<English slug>` in a page goes to the country's page in the page's language once translated (`translate.mjs`).
+
+## Resort pages
+
+Each resort has a page of its own in each language, at `/resort/<country>/<id>` (`/pl/resort/at/soelden`; the
+word `resort` isn't translated): `scripts/resorts.mjs` builds them on deploy, after the country pages, as files
+`resort/<country>/<id>.html`, from `web/resort.html` (translated as the other pages) and the resort's files in
+`json/`. Each has its own head: the title and description (the resort, its region and country, its status and
+today's numbers, when it was checked), its canonical address, language alternates and `x-default`, a `<base>` (the
+page's relative links as from its language's folder), the language menu's links to the resort in each language, and
+JSON-LD (`SkiResort` and breadcrumbs).
+
+The page itself is drawn by its own scripts (`assets/resort*.js`, `common.js`), run in Node on a DOM of the page
+([linkedom](https://github.com/WebReflection/linkedom), only in the build: the pages load no npm package), with
+`window.PRERENDER` set and `fetch` reading the data's files. Everything but the map and the charts is in the HTML
+(the lifts and slopes by type, their full lists from the details file, the forecast, the stations, the avalanche
+bulletin, the change history, the groups and the resorts nearby, which only these pages have), so the page shows at
+once, before its scripts run and without fetching the data, and link previews have it too. The page carries the files it was drawn from (the resort, its
+details and forecast, `<script type="application/json" id="resort-data">`): in the browser `resort.js` draws it again
+from them, the same, rather than reading them again, with what only works there (the map, the charts, the
+favourite's star, the back link's filters, the buttons, the forecast for the hour), and keeps the cards that needed
+more files (the groups, the resorts nearby, the change history until the history is in). `resort?r=…` is drawn in the
+browser as before. What runs at build time can't wait for a click or a map: `mapItemsReady(null)`, listeners are
+dropped, and `render()` resolves once everything else is drawn. The drawn HTML has inline styles (`--c` and the
+like), as the scripts make it: `npm run check` validates the sample pages (and the translated ones, whose English is
+validated as it is) with `scripts/drawn.htmlvalidate.json`, which allows them. About 40 s for the 4,660 pages; `npm run dev` builds a page as it's asked for.
+
+Each linked ski area and pass (`json/groups.json`) has one too, at `/area/<id>` (`/pl/area/sella-ronda`):
+`scripts/areas.mjs` builds them the same way from `web/area.html`, drawn by `assets/area.js`, with their head (the
+title, a description with the kind, the resorts and what's open, breadcrumbs). They carry only what the map and the
+charts need (the group, its resorts from the index, the index's time: `id="area-data"`), and `area.js` keeps the page
+as it is and draws those two; `area?g=…` is drawn in the browser as before. The country pages are drawn the same way
+(see [Country pages](#country-pages)). The shared part, running a page's scripts on a DOM, is
+`scripts/prerender.mjs`, with the made-up data `npm run check` draws the sample pages from.
+
+For now a trial, to check them on a preview before the site moves to them (`INDEXED` in `resorts.mjs` and `areas.mjs`): they say
+`noindex`, the sitemap leaves them out, and the site, the app links and the apps still use `resort?r=…` and
+`area?g=…`, which stay as they are. A preview: run "Deploy site" (`pages.yml`) by hand on the branch, with "preview": the version is
+uploaded to Cloudflare without being deployed, at <https://preview-liftradar.liftradar.workers.dev> and an address
+of its own (both in the run's summary), while liftradar.eu keeps serving the deployed one.
 
 ## MCP
 

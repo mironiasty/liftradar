@@ -23,7 +23,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 // Imported by it too: it only uses this module's functions once both are loaded.
+import { writeAreaPages } from "./areas.mjs";
 import { writeCountryPages } from "./countries.mjs";
+import { writeResortPages } from "./resorts.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const web = join(root, "web");
@@ -209,14 +211,17 @@ function namedProblems(strings, english) {
   return { outdated, unmarked };
 }
 
-// Translates every page and the country pages' template into each language, collecting what --check reports.
-function collect(all) {
+// Translates every page, the country pages' template and the resort pages into each language, collecting what --check reports.
+async function collect(all) {
   const seen = Object.fromEntries(all.map(({ language }) => [language, newSeen()]));
   for (const { language, strings } of all) {
     for (const page of PAGES) translatePage(page, language, strings, seen[language]);
   }
   // The country pages' strings too, from their template and made-up resorts (countries.mjs).
-  writeCountryPages(null, null, { sample: true, seen });
+  await writeCountryPages(null, null, { sample: true, seen });
+  // And the resort and area pages' (resorts.mjs, areas.mjs).
+  await writeResortPages(null, null, { sample: true, seen });
+  await writeAreaPages(null, null, { sample: true, seen });
   return seen;
 }
 
@@ -231,7 +236,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
   if (command === "--check") {
     let failed = false;
-    const seen = collect(all);
+    const seen = await collect(all);
     // The English pages are the same for every language: their long blocks without a name are listed once.
     const unnamed = seen[all[0].language].unnamed;
     for (const block of unnamed) console.error(`over ${NAMED_OVER} characters, give it a data-i18n name: ${block}`);
@@ -258,7 +263,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
   if (command === "--accept") {
     // The translations of these blocks still fit their English (a typo fixed, say): their fingerprints follow it.
-    const seen = collect(all);
+    const seen = await collect(all);
     for (const { language, strings } of all) {
       for (const key of keys) {
         const english = seen[language].english.get(key);

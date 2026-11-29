@@ -8,6 +8,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      preview:
+        description: "Only a preview: upload a version with its own address on workers.dev, liftradar.eu stays as it is"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -68,4 +73,18 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        if: ${{ !inputs.preview }}
         run: site/node_modules/.bin/wrangler deploy --config site/wrangler.jsonc --assets _site
+
+      # Run by hand with "preview" (on any branch, "Use workflow from"): the version is uploaded but not deployed, at
+      # https://preview-liftradar.liftradar.workers.dev (the latest preview) and an address of its own, both in this
+      # step's log and the run's summary. Its pages' canonical addresses stay on liftradar.eu.
+      - name: Upload a preview to Cloudflare
+        if: ${{ inputs.preview }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          site/node_modules/.bin/wrangler versions upload --config site/wrangler.jsonc --assets _site \
+            --preview-alias preview --message "Preview of ${GITHUB_REF_NAME} (${GITHUB_SHA::7})" | tee upload.log
+          grep -o 'https://[^ ]*workers\.dev[^ ]*' upload.log | sed 's/^/Preview: /' >> "$GITHUB_STEP_SUMMARY" || true

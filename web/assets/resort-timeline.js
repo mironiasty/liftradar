@@ -35,6 +35,9 @@ const TIMELINE_ROWS = 8;
 const timelineOpenness = (d) =>
   (d.status === "open" ? 1e8 : 0) + ((d.lifts_open ?? -1) + 1) * 1e4 + ((d.slopes_open ?? -1) + 1);
 
+// A time's day in Vienna, as YYYY-MM-DD (one formatter for every run: making one each time is slow).
+const VIENNA_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Vienna" });
+
 /** @param {ResortHistory["runs"]} runs @returns {TimelineDay[]} */
 function timelineDays(runs) {
   /** @type {Map<string, TimelineDay>} */
@@ -42,7 +45,7 @@ function timelineDays(runs) {
   /** @type {Map<string, number>} */
   const fresh = new Map();
   runs.time.forEach((time, i) => {
-    const day = new Date(time).toLocaleDateString("en-CA", { timeZone: "Europe/Vienna" });
+    const day = VIENNA_DAY.format(new Date(time));
     fresh.set(day, Math.max(fresh.get(day) ?? 0, runs.fresh_cm[i] ?? 0));
     const status = runs.status[i];
     if (status !== "open" && status !== "closed") return;
@@ -227,11 +230,9 @@ function timelineEvents(days) {
 
 /** @param {string} day YYYY-MM-DD */
 const timelineDate = (day) =>
-  new Date(`${day}T12:00:00Z`).toLocaleDateString(LANG === "en" ? "en-GB" : DATE_LOCALE, {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
+  dateFormat(LANG === "en" ? "en-GB" : DATE_LOCALE, { day: "numeric", month: "short", timeZone: "UTC" }).format(
+    new Date(`${day}T12:00:00Z`),
+  );
 
 // Small icons in the text's colour: a gondola (as in "Lifts by type"), a slope with its flag, a snowflake.
 const TIMELINE_ICONS = {

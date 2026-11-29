@@ -13,7 +13,11 @@ function fail(message) {
 }
 
 // The page's country, which scripts/countries.mjs puts on its <main> (DEVELOPMENT.md "Country pages").
-const requested = () => document.querySelector("main").dataset.country ?? null;
+const requested = () => document.querySelector("main")?.dataset.country ?? null;
+
+// Drawn at build time (scripts/countries.mjs): the page as it is, without the map and the charts, which the browser
+// draws; the page then says so on its <main> (data-built).
+const PRERENDERING = Boolean(window.PRERENDER);
 
 const isOpen = (/** @type {IndexResort} */ r) => statusKey(r) === "open";
 
@@ -459,9 +463,10 @@ async function seasonCharts(code, container) {
   );
 }
 
-async function show() {
-  const code = requested();
-  if (!code) return fail(t("We don't cover that country."));
+// The page for the country code, but for the map and the charts: their boxes. Null when it has no resorts (the page
+// then says so).
+/** @param {string} code */
+async function draw(code) {
   page.replaceChildren(liftLoader());
   // Without the groups, only their card is missing (as on the home page).
   const [index, groups, elevations] = await Promise.all([
@@ -470,8 +475,10 @@ async function show() {
     loadElevations(),
   ]);
   const resorts = index.resorts.filter((r) => r.country === code);
-  if (!resorts.length) return fail(t("We don't cover that country."));
-
+  if (!resorts.length) {
+    fail(t("We don't cover that country."));
+    return null;
+  }
   const mapBox = el("div", {
     id: "map",
     role: "region",
@@ -512,6 +519,12 @@ async function show() {
       ),
     ),
   );
+  return { resorts, mapBox, chartsBox };
+}
+
+// The map and the charts, in their boxes on the page.
+/** @param {string} code @param {IndexResort[]} resorts @param {HTMLElement} mapBox @param {HTMLElement} chartsBox */
+function drawLive(code, resorts, mapBox, chartsBox) {
   countryMap(resorts, mapBox).catch(() => {
     mapBox.classList.remove("loading");
     mapBox.replaceChildren(el("p", { class: "empty" }, t("The map could not load.")));
@@ -521,4 +534,37 @@ async function show() {
   );
 }
 
-show().catch((error) => fail(t("Could not load the country ({message}).", error)));
+// The page drawn in Node (scripts/countries.mjs), as HTML, or null.
+/** @param {string} code */
+// biome-ignore lint/correctness/noUnusedVariables: scripts/countries.mjs calls it
+async function prerender(code) {
+  return (await draw(code)) ? page.innerHTML : null;
+}
+
+async function show() {
+  const code = requested();
+  if (!code) return fail(t("We don't cover that country."));
+  if (document.querySelector("main")?.dataset.built !== undefined) {
+    // Drawn already: what the page does in the browser, and the map (from the index, as the map page) and the charts.
+    page.querySelector(".pill.back")?.replaceWith(backLink());
+    const menu = page.querySelector(".updated-menu");
+    if (menu) closeOnOutside(/** @type {HTMLDetailsElement} */ (menu));
+    const mapBox = /** @type {HTMLElement} */ (page.querySelector("#map"));
+    const chartsBox = /** @type {HTMLElement} */ (page.querySelector(".charts"));
+    // Not failing the page drawn: only the map says it couldn't.
+    return loadIndex()
+      .then((index) =>
+        drawLive(
+          code,
+          index.resorts.filter((r) => r.country === code),
+          mapBox,
+          chartsBox,
+        ),
+      )
+      .catch(() => mapBox.replaceChildren(el("p", { class: "empty" }, t("The map could not load."))));
+  }
+  const drawn = await draw(code);
+  if (drawn) drawLive(code, drawn.resorts, drawn.mapBox, drawn.chartsBox);
+}
+
+if (!PRERENDERING) show().catch((error) => fail(t("Could not load the country ({message}).", error)));

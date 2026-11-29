@@ -341,17 +341,23 @@ function colourCount(slopes) {
   };
 }
 
+// What breakdown() draws once its details are in, given to it: resort.js's render() waits for it (the page built for the
+// resort, scripts/resorts.mjs, has the lists).
+/** @type {Promise<unknown>[]} */
+const listsDrawn = [];
+
 // The lifts by type and slopes by difficulty, then, for a resort with a `details` file, a card for each list that
 // its "Details" button opens. The file is read once for both, on the first click (or for the very easy slopes, below);
-// without it, the counts stand, and a failed read is tried again on the next click.
-/** @param {Resort} r @returns {HTMLElement[]} */
+// without it, the counts stand, and a failed read is tried again on the next click. Given the file (the page built
+// for the resort has it), the lists are drawn at once, still closed.
+/** @param {Resort} r @param {ResortDetails | null} [given] @returns {HTMLElement[]} */
 // biome-ignore lint/correctness/noUnusedVariables: resort.js uses it
-function breakdown(r) {
+function breakdown(r, given = null) {
   const parts = [];
   /** @type {HTMLElement[]} */
   const panels = [];
   /** @type {Promise<ResortDetails> | undefined} */
-  let details;
+  let details = given ? Promise.resolve(given) : undefined;
   const load = () =>
     (details ??= fetch(`/${r.details}`, { cache: "no-cache" })
       .then((response) => {
@@ -380,6 +386,10 @@ function breakdown(r) {
     panels.push(panel);
     buttons.push(button);
     let filled = false;
+    if (given) {
+      filled = true;
+      listsDrawn.push(Promise.resolve(list(given)).then((node) => panel.append(node)));
+    }
     button.addEventListener("click", () => {
       const open = panel.hidden;
       for (const [i, other] of panels.entries()) {
@@ -439,7 +449,7 @@ function breakdown(r) {
     // ones split into green and blue, counted from the details file: only when its counts match the resort's.
     const easy = r.slopes_by_difficulty.easy;
     if (easy && byDifficulty.easy && r.details) {
-      load()
+      const split = load()
         .then((d) => {
           const listed = (d.slopes ?? []).filter((s) => s.difficulty === "easy" && s.status !== "unknown");
           const green = listed.filter((s) => s.colour === "green");
@@ -454,6 +464,7 @@ function breakdown(r) {
           for (const e of others) e.remove();
         })
         .catch(() => {});
+      if (given) listsDrawn.push(split);
     }
     parts.push(
       el(

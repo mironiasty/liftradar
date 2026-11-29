@@ -6,7 +6,7 @@
 // --data: where json/, history/, schema/ and ski/ are (the data branch); web/ when left out, where DEVELOPMENT.md
 //         "Running locally" links them.
 // Each request reads the files again, so an edit shows on reload. /de/, /fr/, /it/ and /pl/ are translated as they're
-// asked for, from i18n/, and the country pages built (scripts/countries.mjs). As on Cloudflare, /about serves about.html, and a missing file 404.html. Only this computer
+// asked for, from i18n/, the country pages and the resorts' own pages built (scripts/countries.mjs, resorts.mjs). As on Cloudflare, /about serves about.html, and a missing file 404.html. Only this computer
 // can reach it. The 3D engine is unpacked first when it isn't here yet.
 
 import { execFileSync } from "node:child_process";
@@ -15,7 +15,9 @@ import { createServer } from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { countryPageFor, countryPaths, readElevations } from "./countries.mjs";
+import { areaPageFor } from "./areas.mjs";
+import { countryPageFor, countryPaths } from "./countries.mjs";
+import { resortPageFor } from "./resorts.mjs";
 import { languages, PAGES, translatePage } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -61,7 +63,7 @@ function file(base, path) {
 }
 
 // The body and type for an address, or null.
-function find(path) {
+async function find(path) {
   const top = path.split("/")[1];
   if (DATA_PARTS.includes(top)) {
     const found = file(data, path);
@@ -69,8 +71,17 @@ function find(path) {
   }
   // A country's page (/austria, /de/oesterreich), built from the data's index as the build does.
   if (countryPaths().some((p) => p.path === path.replace(/\.html$/, ""))) {
-    const index = JSON.parse(readFileSync(join(data, "json", "index.json"), "utf8"));
-    const html = countryPageFor(path, index, readElevations(data));
+    const html = await countryPageFor(path, data);
+    return html && { body: html, type: TYPES[".html"] };
+  }
+  // A resort's own page (/resort/at/soelden, /pl/resort/at/soelden), built from its data as the build does.
+  if (/^\/([a-z]{2}\/)?resort\//.test(path)) {
+    const html = await resortPageFor(path, data);
+    return html && { body: html, type: TYPES[".html"] };
+  }
+  // A ski area's own page (/area/sella-ronda, /pl/area/sella-ronda), as the build does.
+  if (/^\/([a-z]{2}\/)?area\/./.test(path)) {
+    const html = await areaPageFor(path, data);
     return html && { body: html, type: TYPES[".html"] };
   }
   const language = languages().find((l) => l.language === top);
@@ -86,16 +97,16 @@ function find(path) {
   return found && { body: readFileSync(found), type: TYPES[extname(found)] ?? "application/octet-stream" };
 }
 
-createServer((request, response) => {
+createServer(async (request, response) => {
   const path = decodeURIComponent(new URL(request.url ?? "/", "http://localhost").pathname);
   let status = 200;
   let found;
   try {
-    found = find(path);
+    found = await find(path);
     if (!found) {
       status = 404;
       const language = path.split("/")[1];
-      found = find(languages().some((l) => l.language === language) ? `/${language}/404.html` : "/404.html");
+      found = await find(languages().some((l) => l.language === language) ? `/${language}/404.html` : "/404.html");
     }
   } catch (error) {
     status = 500;

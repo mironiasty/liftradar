@@ -65,6 +65,8 @@ function countryPagePath(code) {
 // of each other. Those are the addresses Cloudflare serves, without .html.
 /** @param {string} query */
 function setPageAddress(query) {
+  // A page built with its own address (a resort's, scripts/resorts.mjs) has them already.
+  if (document.querySelector('link[rel="canonical"]')) return;
   const links = /** @type {NodeListOf<HTMLLinkElement>} */ (
     document.querySelectorAll('link[rel="alternate"][hreflang]')
   );
@@ -193,9 +195,26 @@ const STATUS_COLORS = { open: "var(--open)", closed: "var(--closed)", no_report:
 /** @param {IndexResort | Resort} r */
 const statusKey = (r) => (STATUS_LABELS[r.status] ? r.status : "no_report");
 
+// An Intl.DateTimeFormat by locale and options, made once: making one for each date is slow, and the resort page
+// has hundreds (its lists, forecast and change history). Without a date or time in the options it gives the date,
+// as toLocaleDateString.
+/** @type {Map<string, Intl.DateTimeFormat>} */
+const DATE_FORMATS = new Map();
+/** @param {string} locale @param {Intl.DateTimeFormatOptions} options */
+function dateFormat(locale, options) {
+  const key = `${locale} ${JSON.stringify(options)}`;
+  let format = DATE_FORMATS.get(key);
+  if (!format) {
+    format = new Intl.DateTimeFormat(locale, options);
+    DATE_FORMATS.set(key, format);
+  }
+  return format;
+}
+
+// Every caller gives a date or a time (or both), so this is toLocaleString's.
 /** @param {string} iso @param {Intl.DateTimeFormatOptions} [options] */
 const viennaTime = (iso, options = { dateStyle: "medium", timeStyle: "short" }) =>
-  new Date(iso).toLocaleString(DATE_LOCALE, { timeZone: "Europe/Vienna", ...options });
+  dateFormat(DATE_LOCALE, { timeZone: "Europe/Vienna", ...options }).format(new Date(iso));
 
 // When we last read the resort's report (status_from when the latest run couldn't) and when the
 // resort last changed it. Stale: an open resort whose report the latest run couldn't read, or that
@@ -578,9 +597,10 @@ function chart(title, unit, colour, points) {
 
 /** @param {number | null | undefined} open @param {number | null | undefined} total */
 function meter(open, total) {
-  if (!present(open) || !total) return el("div", { class: "meter", "aria-hidden": "true" });
+  // A span, so that it can go where only text may, as in a <summary>: a block by its style.
+  if (!present(open) || !total) return el("span", { class: "meter", "aria-hidden": "true" });
   return el(
-    "div",
+    "span",
     { class: "meter", "aria-hidden": "true" },
     el("span", { style: `width:${Math.min(100, (100 * open) / total)}%` }),
   );
