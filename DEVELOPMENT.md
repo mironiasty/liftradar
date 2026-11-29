@@ -64,7 +64,7 @@ and the short way to run it, is in the [README](README.md).
 also at <https://liftradar.liftradar.workers.dev>. `_headers` lets any origin read `json/`,
 `history/`, `schema/` and `openapi.json`, and `404.html` is served for missing files. Cloudflare redirects `about.html` to `/about` (and so on), keeping the query string: the deploy rewrites
 the links to the pages without `.html`, so search engines don't reach them through a redirect. Every page but
-`404.html` has a canonical address on liftradar.eu (the resort and area pages have theirs from the build, the 3D page sets its own, with `?r=`, in `setPageAddress()`), so the copy on
+`404.html` has a canonical address on liftradar.eu (the resort and area pages have theirs from the build; the 3D page's is its resort's page, set by `canonicalTo()`, so it isn't indexed as a page of its own), so the copy on
 workers.dev and the addresses with filters aren't taken for duplicates.
 
 ## App links
@@ -83,7 +83,7 @@ is installed or updated, and then opens those links in the app without asking. A
 ## Sitemap
 
 `scripts/sitemap.mjs` writes `sitemap.xml` on deploy, from the site as it goes out: every page in every language,
-each resort's own page (`/resort/<country>/<id>`), and its 3D map when the ski tiles have its area, and each group's
+each resort's own page (`/resort/<country>/<id>`; not its 3D map, whose canonical address is the resort's page), and each group's
 own page (`/area/<id>`), at the addresses without `.html`, the resort and area pages only where the build wrote them.
 Translations with `noindex` (still partly in English) are left out, and so are the resort and area pages built from them. `robots.txt` points to it; Cloudflare adds its own lines to it.
 

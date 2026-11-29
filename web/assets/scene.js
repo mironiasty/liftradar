@@ -1370,7 +1370,7 @@ async function show() {
   document.getElementById("updated").textContent = updatedText(index);
   document.getElementById("title").textContent = r.name;
   document.title = `${r.name} – ${t("3D map")} – LiftRadar`;
-  setPageAddress(`r=${resortKey(r)}`);
+  canonicalTo(resortPage(r));
   const status = statusKey(r);
   const summary = () =>
     el(

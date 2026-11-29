@@ -4,8 +4,8 @@
 //   node scripts/sitemap.mjs _site
 //
 // Every page in every language, at the address Cloudflare serves (without .html): the pages themselves,
-// each resort's own page (/resort/at/soelden, resorts.mjs), and its 3D map when the ski tiles have its area (as the
-// pages link to it), each ski area's own page (/area/sella-ronda, areas.mjs, for the groups of json/groups.json) and
+// each resort's own page (/resort/at/soelden, resorts.mjs; not its 3D map, whose canonical address is that page),
+// each ski area's own page (/area/sella-ronda, areas.mjs, for the groups of json/groups.json) and
 // each country's page; the resort and area pages only where the build wrote them. A page version with noindex (a translation still partly in English) is left out. robots.txt points here.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -15,7 +15,7 @@ import { countryPaths } from "./countries.mjs";
 
 const SITE = "https://liftradar.eu";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-// index.html is the home page, "/"; the resort and 3D pages are listed per resort, the area page per group, the
+// index.html is the home page, "/"; the resort page is listed per resort, the area page per group, the
 // country page per country.
 const PAGES = ["index", "map", "stats", "about", "api", "sources", "privacy"];
 
@@ -34,13 +34,6 @@ const keys = index.resorts.map((r) => `${r.country}/${r.id}`);
 const countries = [...new Set(index.resorts.map((r) => r.country))];
 // Each linked ski area's and pass's page (area.html).
 const groups = Object.keys(readJson("json", "groups.json").groups);
-// The ski tiles may be missing (the build goes on without them): then there are no 3D maps to list.
-let areas = new Set();
-if (existsSync(join(out, "ski", "v1", "meta.json"))) {
-  const meta = readJson("ski", "v1", "meta.json");
-  areas = new Set(readJson("ski", "v1", meta.resorts).features.map((f) => f.properties.id));
-}
-
 const urls = [];
 for (const language of languages) {
   for (const page of PAGES) {
@@ -60,7 +53,6 @@ for (const language of languages) {
   const built = (...path) => indexed[path[0]] && existsSync(join(out, prefix(language), ...path));
   for (const key of keys.filter((k) => built("resort", `${k}.html`)))
     urls.push(`${SITE}${prefix(language)}/resort/${key}`);
-  for (const key of keys.filter((k) => areas.has(k))) urls.push(`${SITE}${prefix(language)}/3d?r=${key}`);
   for (const id of groups.filter((g) => built("area", `${g}.html`))) urls.push(`${SITE}${prefix(language)}/area/${id}`);
 }
 
@@ -72,4 +64,4 @@ writeFileSync(
   join(out, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`,
 );
-console.log(`sitemap.xml: ${urls.length} addresses (${areas.size ? "with" : "without"} 3D maps)`);
+console.log(`sitemap.xml: ${urls.length} addresses`);

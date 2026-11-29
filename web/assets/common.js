@@ -70,20 +70,15 @@ function countryPagePath(code) {
   if (!slug) return `./?${new URLSearchParams({ country: code })}`;
   return `${LANG === "en" ? "" : `/${LANG}`}/${slug}`;
 }
-// The 3D page is the same HTML for every resort until its script runs: once it knows which (query: "r=at/soelden"),
-// this gives the page its own address for search engines
-// (its canonical, and its translations' in the page's <link rel="alternate">), so they aren't taken for duplicates
-// of each other. Those are the addresses Cloudflare serves, without .html.
-/** @param {string} query */
-function setPageAddress(query) {
-  // A page built with its own address (a resort's, scripts/resorts.mjs) has them already.
-  if (document.querySelector('link[rel="canonical"]')) return;
-  const links = /** @type {NodeListOf<HTMLLinkElement>} */ (
-    document.querySelectorAll('link[rel="alternate"][hreflang]')
-  );
-  for (const link of links) link.href += `?${query}`;
-  const own = [...links].find((link) => link.hreflang === document.documentElement.lang);
-  if (own) document.head.append(el("link", { rel: "canonical", href: own.href }));
+// The 3D page is the same HTML for every resort until its script runs: once it knows which, its canonical address is
+// the resort's own page (path: resortPage()), in the page's language, so search engines take it as a view of that
+// page rather than a page of its own; its language alternates (of the bare /3d) go.
+/** @param {string} path */
+function canonicalTo(path) {
+  for (const link of document.querySelectorAll('link[rel="alternate"][hreflang]')) link.remove();
+  document.querySelector('link[rel="canonical"]')?.remove();
+  const href = `https://liftradar.eu${LANG === "en" ? "" : `/${LANG}`}/${path}`;
+  document.head.append(el("link", { rel: "canonical", href }));
 }
 // sessionStorage key of the resort list's last filters and order (its query string), set by table.js.
 const LIST_KEY = "resort-list";
