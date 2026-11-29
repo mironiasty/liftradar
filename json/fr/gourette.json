@@ -10,7 +10,7 @@
   },
   "website": "https://www.gourette.com",
   "status": "no_report",
-  "fetched_at": "2026-11-28T13:40:36.522593+01:00",
+  "fetched_at": "2026-11-29T08:40:44.405224+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -76,16 +76,34 @@
     "danger": "moderate",
     "ratings": [
       {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 2000,
+        "period": "earlier"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2000,
+        "upper_bound": null,
+        "period": "later"
+      },
+      {
         "level": "moderate",
         "lower_bound": null,
+        "upper_bound": 2000,
+        "period": "later"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2000,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-11-27T17:00:00+01:00",
-    "valid_from": "2026-11-27T17:00:00+01:00",
-    "valid_until": "2026-11-28T18:00:00+01:00"
+    "published_at": "2026-11-28T16:00:00+01:00",
+    "valid_from": "2026-11-28T16:00:00+01:00",
+    "valid_until": "2026-11-29T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",

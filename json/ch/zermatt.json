@@ -11,11 +11,11 @@
   "website": "https://www.matterhornparadise.ch",
   "linked_area": "matterhorn-ski-paradise",
   "status": "open",
-  "fetched_at": "2026-11-28T13:40:36.519576+01:00",
+  "fetched_at": "2026-11-29T08:40:44.394877+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 58,
-    "valley_cm": null,
+    "mountain_cm": 54,
+    "valley_cm": 5,
     "fresh_cm": 0,
     "last_snowfall": null,
     "condition": null,
@@ -23,7 +23,15 @@
       {
         "name": "Triftchumme (SLF)",
         "elevation_m": 2752,
-        "depth_cm": 58,
+        "depth_cm": 54,
+        "fresh_cm": 0,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Zermatt (SLF)",
+        "elevation_m": 1600,
+        "depth_cm": 5,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -35,7 +43,7 @@
     "total": 36
   },
   "slopes": {
-    "open": 13,
+    "open": 12,
     "total": 84,
     "open_km": null,
     "total_km": 200
@@ -68,7 +76,7 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 3,
+      "open": 2,
       "total": 12,
       "open_km": null,
       "total_km": null
@@ -92,16 +100,16 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-11-28T13:40:00+01:00",
+  "lifts_updated_at": "2026-11-29T08:40:00+01:00",
   "details": "json/ch/zermatt.details.json",
   "avalanche": {
     "region_id": "CH-4222",
     "region": "Zermatt",
-    "danger_level": 3,
-    "danger": "considerable",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "considerable",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
@@ -111,9 +119,9 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-11-27T17:00:00+01:00",
-    "valid_from": "2026-11-27T17:00:00+01:00",
-    "valid_until": "2026-11-28T17:00:00+01:00"
+    "published_at": "2026-11-28T17:00:00+01:00",
+    "valid_from": "2026-11-28T17:00:00+01:00",
+    "valid_until": "2026-11-29T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",

@@ -2,11 +2,87 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "lommedalen",
   "country": "no",
-  "fetched_at": "2026-11-28T13:40:36.525940+01:00",
-  "updated_at": null,
-  "source": null,
-  "lifts": null,
-  "slopes": null,
+  "fetched_at": "2026-11-29T08:40:44.416611+01:00",
+  "updated_at": "2026-11-28T17:44:54+01:00",
+  "source": "https://fnugg.no/lommedalen/",
+  "lifts": [
+    {
+      "id": "lift-fantaski",
+      "ref": null,
+      "name": "Fantaski",
+      "type": "other",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null
+    },
+    {
+      "id": "lift-krydsby",
+      "ref": null,
+      "name": "Krydsby",
+      "type": "other",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null
+    }
+  ],
+  "slopes": [
+    {
+      "id": "slope-fantaskibakken",
+      "ref": null,
+      "name": "Fantaskibakken",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-krydsbylypa",
+      "ref": null,
+      "name": "Krydsbyløypa",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-publikums-trase",
+      "ref": null,
+      "name": "Publikums trasé",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-park-cross",
+      "ref": null,
+      "name": "Park/cross",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-bigjump",
+      "ref": null,
+      "name": "bigjump",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null
+    }
+  ],
   "bottom": {
     "lat": 59.95481,
     "lon": 10.48113,

@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-weather.schema.json",
   "id": "malyovitsa",
   "country": "bg",
-  "fetched_at": "2026-11-28T08:42:55+01:00",
+  "fetched_at": "2026-11-29T08:42:46+01:00",
   "source": "https://open-meteo.com/",
   "attribution": "Weather data by Open-Meteo.com (CC BY 4.0)",
   "points": [
@@ -12,47 +12,37 @@
       "lon": 23.3882,
       "elevation_m": 1705,
       "now": {
-        "time": "2026-11-28T09:45:00+02:00",
-        "temperature_c": 1.7,
-        "weather_code": 61,
-        "wind_kmh": 6.4
+        "time": "2026-11-29T09:30:00+02:00",
+        "temperature_c": -5.5,
+        "weather_code": 71,
+        "wind_kmh": 12.8
       },
       "days": [
         {
-          "date": "2026-11-28",
-          "weather_code": 73,
-          "temperature_max_c": 2.6,
-          "temperature_min_c": -2.6,
-          "snowfall_cm": 6.3,
-          "precipitation_mm": 20.4,
-          "wind_gusts_max_kmh": 46.1,
-          "sunshine_h": 0.0
-        },
-        {
           "date": "2026-11-29",
           "weather_code": 71,
-          "temperature_max_c": -2.6,
-          "temperature_min_c": -5.8,
-          "snowfall_cm": 3.3,
-          "precipitation_mm": 4.7,
-          "wind_gusts_max_kmh": 47.5,
+          "temperature_max_c": -3.2,
+          "temperature_min_c": -7.3,
+          "snowfall_cm": 3.4,
+          "precipitation_mm": 4.8,
+          "wind_gusts_max_kmh": 55.1,
           "sunshine_h": 0.0
         },
         {
           "date": "2026-11-30",
-          "weather_code": 77,
-          "temperature_max_c": -5.0,
-          "temperature_min_c": -10.9,
-          "snowfall_cm": 0.6,
-          "precipitation_mm": 0.8,
-          "wind_gusts_max_kmh": 34.6,
-          "sunshine_h": 0.3
+          "weather_code": 3,
+          "temperature_max_c": -5.6,
+          "temperature_min_c": -12.0,
+          "snowfall_cm": 0.0,
+          "precipitation_mm": 0.0,
+          "wind_gusts_max_kmh": 35.6,
+          "sunshine_h": 1.0
         },
         {
           "date": "2026-12-01",
           "weather_code": 0,
-          "temperature_max_c": -6.1,
-          "temperature_min_c": -12.6,
+          "temperature_max_c": -5.6,
+          "temperature_min_c": -12.9,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
           "wind_gusts_max_kmh": 47.9,
@@ -60,33 +50,43 @@
         },
         {
           "date": "2026-12-02",
-          "weather_code": 2,
-          "temperature_max_c": -2.9,
-          "temperature_min_c": -9.6,
+          "weather_code": 3,
+          "temperature_max_c": -3.7,
+          "temperature_min_c": -9.9,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
-          "wind_gusts_max_kmh": 60.8,
-          "sunshine_h": 8.8
+          "wind_gusts_max_kmh": 59.4,
+          "sunshine_h": 8.9
         },
         {
           "date": "2026-12-03",
-          "weather_code": 2,
+          "weather_code": 3,
           "temperature_max_c": -1.2,
-          "temperature_min_c": -5.4,
+          "temperature_min_c": -7.6,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
-          "wind_gusts_max_kmh": 65.1,
+          "wind_gusts_max_kmh": 56.2,
           "sunshine_h": 8.8
         },
         {
           "date": "2026-12-04",
           "weather_code": 3,
-          "temperature_max_c": 0.2,
-          "temperature_min_c": -4.5,
+          "temperature_max_c": -0.8,
+          "temperature_min_c": -3.6,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
-          "wind_gusts_max_kmh": 49.0,
-          "sunshine_h": 7.9
+          "wind_gusts_max_kmh": 44.1,
+          "sunshine_h": 7.4
+        },
+        {
+          "date": "2026-12-05",
+          "weather_code": 3,
+          "temperature_max_c": -1.0,
+          "temperature_min_c": -3.7,
+          "snowfall_cm": 0.0,
+          "precipitation_mm": 0.0,
+          "wind_gusts_max_kmh": 27.0,
+          "sunshine_h": 8.8
         }
       ]
     }
