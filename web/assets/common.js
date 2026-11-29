@@ -597,9 +597,10 @@ function chart(title, unit, colour, points) {
 
 /** @param {number | null | undefined} open @param {number | null | undefined} total */
 function meter(open, total) {
-  if (!present(open) || !total) return el("div", { class: "meter", "aria-hidden": "true" });
+  // A span, so that it can go where only text may, as in a <summary>: a block by its style.
+  if (!present(open) || !total) return el("span", { class: "meter", "aria-hidden": "true" });
   return el(
-    "div",
+    "span",
     { class: "meter", "aria-hidden": "true" },
     el("span", { style: `width:${Math.min(100, (100 * open) / total)}%` }),
   );

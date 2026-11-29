@@ -29,9 +29,14 @@ function fail(message) {
   page.replaceChildren(el("p", {}, message, " ", el("a", { href: "./" }, t("See all resorts"))));
 }
 
-// ?g=sella-ronda; anything else isn't a group's id.
+// Drawn at build time (scripts/areas.mjs, DEVELOPMENT.md "Area pages"): the page as it is, without the map and the
+// charts, which the browser draws.
+const PRERENDERING = Boolean(window.PRERENDER);
+
+// /area/sella-ronda (the page built for it) or area.html?g=sella-ronda; anything else isn't a group's id.
 function requested() {
-  const id = new URLSearchParams(location.search).get("g") ?? "";
+  const path = location.pathname.match(/\/area\/([^/.]+)(?:\.html|\/)?$/)?.[1];
+  const id = path ?? new URLSearchParams(location.search).get("g") ?? "";
   return /^[a-z0-9][a-z0-9-]*$/.test(id) ? id : null;
 }
 
@@ -467,15 +472,25 @@ function sourcesCard(members) {
   return parts.length ? el("section", { class: "card data" }, el("h2", {}, t("Sources")), ...parts) : null;
 }
 
-async function show() {
-  const id = requested();
-  if (!id) return fail(t("No ski area given."));
+// What a page built at build time carries for the browser: the group, its resorts from the index, and the time of
+// the index, for the map and the charts; or null on area.html?g=…, which draws it all.
+/** @returns {{ id: string, group: Groups["groups"][string], members: IndexResort[], generated_at: string } | null} */
+function builtWith() {
+  const data = document.getElementById("area-data");
+  return data ? JSON.parse(data.textContent ?? "null") : null;
+}
+
+// The page for the group id, but for the map and the charts: their boxes, and what they're drawn from. Null when
+// there's no such group (the page then says so).
+/** @param {string} id */
+async function draw(id) {
   page.replaceChildren(liftLoader());
   const [groups, index] = await Promise.all([loadGroups(), loadIndex()]);
   const group = groups[id];
-  if (!group) return fail(t("There's no such ski area."));
-  document.title = `${group.name} – LiftRadar`;
-  setPageAddress(`g=${id}`);
+  if (!group) {
+    fail(t("There's no such ski area."));
+    return null;
+  }
   /** @type {Map<string, IndexResort>} */
   const resorts = new Map(
     index.resorts.filter((r) => group.members.includes(resortKey(r))).map((r) => [resortKey(r), r]),
@@ -535,13 +550,52 @@ async function show() {
       ),
     ),
   );
+  return { id, group, members, generated_at: index.generated_at, mapBox, chartsBox };
+}
+
+// The map and the charts, in their boxes on the page.
+/**
+ * @param {{ group: Groups["groups"][string], members: IndexResort[], generated_at: string }} data
+ * @param {HTMLElement} mapBox @param {HTMLElement} chartsBox
+ */
+function drawLive({ group, members, generated_at }, mapBox, chartsBox) {
   areaMap(members, mapBox).catch(() => {
     mapBox.classList.remove("loading");
     mapBox.replaceChildren(el("p", { class: "empty" }, t("The map could not load.")));
   });
-  seasonCharts(group, chartsBox, index.generated_at).catch((error) =>
+  seasonCharts(group, chartsBox, generated_at).catch((error) =>
     chartsBox.replaceChildren(el("p", { class: "empty" }, t("No history ({message}).", error))),
   );
 }
 
-show().catch((error) => fail(t("Could not load the ski area ({message}).", error)));
+// The page drawn in Node (scripts/areas.mjs), as HTML, and what the browser needs of the data, or null.
+/** @param {string} id */
+// biome-ignore lint/correctness/noUnusedVariables: scripts/areas.mjs calls it
+async function prerender(id) {
+  const drawn = await draw(id);
+  if (!drawn) return null;
+  const { group, members, generated_at } = drawn;
+  return { html: page.innerHTML, data: { id, group, members, generated_at } };
+}
+
+async function show() {
+  const built = builtWith();
+  if (built) {
+    // Drawn already: what the page does in the browser, and the map and the charts.
+    page.querySelector(".pill.back")?.replaceWith(backLink());
+    const menu = page.querySelector(".updated-menu");
+    if (menu) closeOnOutside(/** @type {HTMLDetailsElement} */ (menu));
+    const mapBox = /** @type {HTMLElement} */ (page.querySelector("#map"));
+    const chartsBox = /** @type {HTMLElement} */ (page.querySelector(".charts"));
+    return drawLive(built, mapBox, chartsBox);
+  }
+  const id = requested();
+  if (!id) return fail(t("No ski area given."));
+  const drawn = await draw(id);
+  if (!drawn) return;
+  document.title = `${drawn.group.name} – LiftRadar`;
+  setPageAddress(`g=${id}`);
+  drawLive(drawn, drawn.mapBox, drawn.chartsBox);
+}
+
+if (!PRERENDERING) show().catch((error) => fail(t("Could not load the ski area ({message}).", error)));

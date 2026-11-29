@@ -17,13 +17,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createContext, runInContext } from "node:vm";
-import { parseHTML } from "linkedom";
 import { countryPaths, escaped, prefix, translator } from "./countries.mjs";
+import { drawer, embedded, reader, SITE, sampleReader } from "./prerender.mjs";
 import { languages, translatePage } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://liftradar.eu";
 const PAGE = "resort.html";
 // Whether search engines may index the pages: false until the site links to them (and the sitemap lists them).
 const INDEXED = false;
@@ -46,7 +44,7 @@ const ADDRESS = /^\/(?:([a-z]{2})\/)?resort\/([a-z]{2})\/([a-z0-9][a-z0-9-]*)(?:
  * The page in the language for the resort r (its file, json/<country>/<id>.json), with its details and forecast
  * files (or null), drawn by draw (drawer()).
  * @param {any} r @param {string} language @param {Record<string, any>} strings
- * @param {{ draw: Draw, details?: any, weather?: any, seen?: any }} options
+ * @param {{ draw: import("./prerender.mjs").Draw, details?: any, weather?: any, seen?: any }} options
  */
 export async function resortPage(r, language, strings, { draw, details = null, weather = null, seen = null }) {
   const t = translator(language, strings, seen);
@@ -139,8 +137,8 @@ export async function resortPage(r, language, strings, { draw, details = null, w
   ].join("\n");
 
   // The page as its scripts draw it, and the files they drew it from, for resort.js to draw it again from them.
-  const drawn = await draw(r, details, weather, resortPagePath(language, r));
-  const files = JSON.stringify({ resort: r, details, weather }).replaceAll("<", "\\u003c");
+  const drawn = await draw(resortPagePath(language, r), r, details, weather);
+  const files = embedded({ resort: r, details, weather });
 
   let html = readFileSync(join(root, "web", PAGE), "utf8");
   if (language !== "en") html = translatePage(PAGE, language, strings, seen ?? undefined, html);
@@ -166,73 +164,6 @@ export async function resortPage(r, language, strings, { draw, details = null, w
 
 // As present() in common.js: a value that was reported.
 const present = (v) => v !== null && v !== undefined;
-
-/** @typedef {(r: any, details: any, weather: any, path: string) => Promise<string>} Draw */
-
-// The page's own scripts, in the page's order, but for lang.js (which sends visitors to their language) and those
-// from a CDN (MapLibre: there's no map at build time).
-const scripts = (html) => [...html.matchAll(/<script src="\/assets\/([a-z0-9-]+\.js)"/g)].map((m) => m[1]);
-
-/**
- * Draws resort pages in a language: the page's scripts, run once on a DOM of its HTML (html, translated), each
- * page then drawn by resort.js's prerender(). read(path) gives a data file ("json/index.json") as parsed JSON, or
- * null when there's none, for what the scripts fetch: the index, the groups, the history.
- * @param {string} html @param {(path: string) => any} read @returns {Draw}
- */
-function drawer(html, read) {
-  const { document } = parseHTML(html);
-  // Nothing is clicked here: listeners would only pile up, page after page (closeOnOutside's on the document).
-  let target = Object.getPrototypeOf(document);
-  while (target && !Object.hasOwn(target, "addEventListener")) target = Object.getPrototypeOf(target);
-  if (target) target.addEventListener = () => {};
-  const strings = html.match(/<script>window\.STRINGS = (.*);<\/script>/)?.[1];
-  // Nothing kept in this browser: no favourites, no list filters to go back to.
-  const storage = { getItem: () => null, setItem() {}, removeItem() {} };
-  const context = createContext({
-    document,
-    console,
-    URL,
-    URLSearchParams,
-    setTimeout,
-    clearTimeout,
-    navigator: { languages: [document.documentElement.getAttribute("lang")], userAgent: "", maxTouchPoints: 0 },
-    localStorage: storage,
-    sessionStorage: storage,
-    matchMedia: () => ({ matches: false }),
-    // Nothing happens here after the page is drawn: no clicks, no other tabs.
-    addEventListener() {},
-    location: new URL(`${SITE}/`),
-    PRERENDER: true,
-    STRINGS: strings ? JSON.parse(strings) : {},
-    fetch: async (/** @type {string} */ url) => {
-      const value = read(new URL(url, SITE).pathname.slice(1));
-      return { ok: value !== null, status: value === null ? 404 : 200, json: async () => value };
-    },
-  });
-  context.window = context;
-  for (const script of scripts(html).filter((name) => name !== "lang.js")) {
-    runInContext(readFileSync(join(root, "web", "assets", script), "utf8"), context, { filename: script });
-  }
-  return async (r, details, weather, path) => {
-    context.location = new URL(`${SITE}${path}`);
-    return context.prerender(r, details, weather);
-  };
-}
-
-// The data's files under dir as read(path) for drawer(): those every page reads (the index, the groups) parsed once.
-function reader(dir) {
-  /** @type {Map<string, any>} */
-  const shared = new Map();
-  return (/** @type {string} */ path) => {
-    if (shared.has(path)) return shared.get(path);
-    let value = null;
-    try {
-      value = JSON.parse(readFileSync(join(dir, path), "utf8"));
-    } catch {}
-    if (path === "json/index.json" || path === "json/groups.json") shared.set(path, value);
-    return value;
-  };
-}
 
 // The page, translated, as the drawer and the pages start from it.
 function template(language, strings, seen) {
@@ -266,40 +197,9 @@ export async function resortPageFor(path, dir) {
   return resortPage(files.r, language, strings, { draw, details: files.details, weather: files.weather });
 }
 
-// Made-up resorts, for npm run check: the pages' HTML and their strings, without the data.
-const sampleResort = (id, name, open) => ({
-  $schema: "https://liftradar.eu/schema/resort.schema.json",
-  id,
-  country: "at",
-  name,
-  region: open ? "Region" : null,
-  location: open ? { lat: 47, lon: 11 } : { lat: 47.1, lon: 11.1 },
-  website: open ? "https://example.com" : null,
-  linked_area: open ? "sample-area" : null,
-  ski_region: open ? null : "sample-area",
-  status: open ? "open" : "closed",
-  fetched_at: "2026-11-29T08:40:00+01:00",
-  status_from: null,
-  snow: { mountain_cm: open ? 80 : null, valley_cm: null, fresh_cm: open ? 5 : null, stations: [] },
-  lifts: { open: open ? 10 : 0, total: 20 },
-  slopes: { open: open ? 10 : 0, total: 30, open_km: open ? 40 : null, total_km: 90 },
-  lifts_by_type: { chairlift: { open: open ? 4 : 0, total: 8 } },
-  slopes_by_difficulty: { easy: { open: open ? 3 : 0, total: 10, open_km: null, total_km: null } },
-  avalanche: null,
-  source_details: { conditions: [{ url: "https://example.com/", attribution_required: null }], resort_info: [] },
-});
-const SAMPLE = [sampleResort("sample", "Sample", true), sampleResort("other", "Other", false)];
-const SAMPLE_FILES = {
-  "json/index.json": { generated_at: "2026-11-29T08:40:00+01:00", resorts: SAMPLE },
-  "json/groups.json": {
-    groups: { "sample-area": { name: "Sample area", kind: "linked", members: ["at/sample", "at/other"] } },
-  },
-  ...Object.fromEntries(SAMPLE.map((r) => [`json/at/${r.id}.json`, r])),
-};
-
 // Every page, for the build or the check; seen collects the strings used, by language, as translate.mjs does.
 export async function writeResortPages(out, dir, { sample: made = false, seen = {} } = {}) {
-  const read = made ? (/** @type {string} */ path) => SAMPLE_FILES[path] ?? null : reader(dir);
+  const read = made ? sampleReader() : reader(dir);
   const index = read("json/index.json")?.resorts ?? [];
   const all = [{ language: "en", strings: {} }, ...languages()].map(({ language, strings }) => ({
     language,

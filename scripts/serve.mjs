@@ -15,7 +15,8 @@ import { createServer } from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { countryPageFor, countryPaths, readElevations } from "./countries.mjs";
+import { areaPageFor } from "./areas.mjs";
+import { countryPageFor, countryPaths } from "./countries.mjs";
 import { resortPageFor } from "./resorts.mjs";
 import { languages, PAGES, translatePage } from "./translate.mjs";
 
@@ -70,13 +71,17 @@ async function find(path) {
   }
   // A country's page (/austria, /de/oesterreich), built from the data's index as the build does.
   if (countryPaths().some((p) => p.path === path.replace(/\.html$/, ""))) {
-    const index = JSON.parse(readFileSync(join(data, "json", "index.json"), "utf8"));
-    const html = countryPageFor(path, index, readElevations(data));
+    const html = await countryPageFor(path, data);
     return html && { body: html, type: TYPES[".html"] };
   }
   // A resort's own page (/resort/at/soelden, /pl/resort/at/soelden), built from its data as the build does.
   if (/^\/([a-z]{2}\/)?resort\//.test(path)) {
     const html = await resortPageFor(path, data);
+    return html && { body: html, type: TYPES[".html"] };
+  }
+  // A ski area's own page (/area/sella-ronda, /pl/area/sella-ronda), as the build does.
+  if (/^\/([a-z]{2}\/)?area\/./.test(path)) {
+    const html = await areaPageFor(path, data);
     return html && { body: html, type: TYPES[".html"] };
   }
   const language = languages().find((l) => l.language === top);

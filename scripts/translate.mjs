@@ -23,6 +23,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 // Imported by it too: it only uses this module's functions once both are loaded.
+import { writeAreaPages } from "./areas.mjs";
 import { writeCountryPages } from "./countries.mjs";
 import { writeResortPages } from "./resorts.mjs";
 
@@ -217,9 +218,10 @@ async function collect(all) {
     for (const page of PAGES) translatePage(page, language, strings, seen[language]);
   }
   // The country pages' strings too, from their template and made-up resorts (countries.mjs).
-  writeCountryPages(null, null, { sample: true, seen });
-  // And the resort pages' (resorts.mjs).
+  await writeCountryPages(null, null, { sample: true, seen });
+  // And the resort and area pages' (resorts.mjs, areas.mjs).
   await writeResortPages(null, null, { sample: true, seen });
+  await writeAreaPages(null, null, { sample: true, seen });
   return seen;
 }
 

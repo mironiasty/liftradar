@@ -53,11 +53,13 @@ const htmlUnder = (dir) =>
   files(dir, () => true).flatMap((path) =>
     statSync(path).isDirectory() ? htmlUnder(path) : path.endsWith(".html") ? [path] : [],
   );
-// The resort pages (resorts.mjs) are two folders further down: resort/<country>/<id>.html, in each language.
+// The resort pages (resorts.mjs) are two folders further down: resort/<country>/<id>.html, in each language; the
+// area pages (areas.mjs) area/<id>.html.
 const html = () => [
   ...files(out, (f) => f.endsWith(".html")),
   ...files(out, (f) => statSync(join(out, f)).isDirectory()).flatMap((dir) => files(dir, (f) => f.endsWith(".html"))),
   ...[out, ...files(out, (f) => /^[a-z]{2}$/.test(f))].flatMap((dir) => htmlUnder(join(dir, "resort"))),
+  ...files(out, (f) => /^[a-z]{2}$/.test(f)).flatMap((dir) => htmlUnder(join(dir, "area"))),
 ];
 const rewrite = (paths, change) => {
   for (const path of paths) writeFileSync(path, change(readFileSync(path, "utf8")));
@@ -124,6 +126,8 @@ node("countries.mjs", out);
 // Each resort's page in each language, at /resort/<country>/<id> (DEVELOPMENT.md "Resort pages"). Nothing links to
 // them yet, so the site goes out without them rather than not at all.
 optional("The resort pages", () => node("resorts.mjs", out));
+// Each ski area's page in each language, at /area/<id> (DEVELOPMENT.md "Area pages"): the same.
+optional("The area pages", () => node("areas.mjs", out));
 // After the translated pages, the country pages and the ski tiles: it lists them (DEVELOPMENT.md "Sitemap").
 node("sitemap.mjs", out);
 
