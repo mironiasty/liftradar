@@ -65,6 +65,8 @@ function countryPagePath(code) {
 // of each other. Those are the addresses Cloudflare serves, without .html.
 /** @param {string} query */
 function setPageAddress(query) {
+  // A page built with its own address (a resort's, scripts/resorts.mjs) has them already.
+  if (document.querySelector('link[rel="canonical"]')) return;
   const links = /** @type {NodeListOf<HTMLLinkElement>} */ (
     document.querySelectorAll('link[rel="alternate"][hreflang]')
   );

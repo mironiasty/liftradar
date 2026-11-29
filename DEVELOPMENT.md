@@ -40,7 +40,8 @@ and the short way to run it, is in the [README](README.md).
     (`st-anton-am-arlberg`, `lech-zuers`, `warth-schroecken`) are gone.
 - **Website** (branch `main`, this): `index.html` (table), `map.html` (map),
   `resort.html?r=<country>/<resort>` (one resort: all its data, its area on the map and
-  its history, as graphs and as a timeline of what changed), `area.html?g=<group>` (a linked ski area or a pass from `json/groups.json`: its totals, its
+  its history, as graphs and as a timeline of what changed; the same at `/resort/<country>/<resort>`, built for each
+  resort, see [Resort pages](#resort-pages)), `area.html?g=<group>` (a linked ski area or a pass from `json/groups.json`: its totals, its
   resorts ranked and on the map, its lifts and slopes, and its season so far, summed from the members' files),
   each country's page (`/austria`, `/de/oesterreich`…, a country at a glance; see [Country pages](#country-pages)),
   `3d.html?r=<country>/<resort>` (the resort in 3D, as a diorama), `api.html` (the JSON files, for developers, with `openapi.json`: the same in OpenAPI 3.1, referring to the JSON Schemas by URL, so keep its paths and descriptions in step with `api.html`), `sources.html` (data sources, incl. every website in the
@@ -88,7 +89,8 @@ with `noindex` (still partly in English) are left out. `robots.txt` points to it
 
 Each page's `<head>` has a `description` and Open Graph tags, for the card a link shows on social media and in
 chats; the translations get theirs from `i18n/<language>.json`, and `og:url` follows the canonical. Crawlers don't
-run scripts, so the resort, area and country pages show the site's card, not the resort's. The image,
+run scripts, so the area page and `resort?r=…` show the site's card, not the resort's; the country pages and the
+resorts' own pages ([Resort pages](#resort-pages)) have their own texts, with the site's image. The image,
 `assets/og.png` (1200×630, also the README's header), is drawn in `scripts/og-image.svg`; after changing it:
 
 ```bash
@@ -227,6 +229,26 @@ follow), the regions with their resorts, the linked areas and passes from
 `npm run check` builds them from made-up resorts, to validate them and count their strings. The sitemap lists them,
 and the table, the resort and area pages and the home page's list of countries link to them. A link to
 `/<English slug>` in a page goes to the country's page in the page's language once translated (`translate.mjs`).
+
+## Resort pages
+
+Each resort has a page of its own in each language, at `/resort/<country>/<id>` (`/pl/resort/at/soelden`; the
+word `resort` isn't translated): `scripts/resorts.mjs` builds them on deploy, after the country pages, from
+`web/resort.html` (translated as the other pages) and the resort's file in `json/`, as files
+`resort/<country>/<id>.html`. Each comes with its title and description (the resort, its region and country, its
+status and today's numbers, when it was checked), its canonical address, language alternates and `x-default`, a
+`<base>` (the page's relative links as from its language's folder), the language menu's links to the resort in
+each language, JSON-LD (`SkiResort` and breadcrumbs), and, for search engines and link previews, the heading, that
+sentence, the numbers, the elevations from the ski tiles, its country, groups and website, and the closest resorts
+as links. `assets/resort.js` then draws the page as at `resort?r=…`: it reads the resort from the address's path
+first, and `setPageAddress()` leaves a page that has its canonical alone. `npm run dev` builds a page as it's asked
+for; `npm run check` builds them from made-up resorts, to validate them and count their strings.
+
+For now a trial, to check them on a preview before the site moves to them (`INDEXED` in `resorts.mjs`): they say
+`noindex`, the sitemap leaves them out, and the site, the app links and the apps still use `resort?r=…`, which
+stays as it is. A preview: run "Deploy site" (`pages.yml`) by hand on the branch, with "preview": the version is
+uploaded to Cloudflare without being deployed, at <https://preview-liftradar.liftradar.workers.dev> and an address
+of its own (both in the run's summary), while liftradar.eu keeps serving the deployed one.
 
 ## MCP
 

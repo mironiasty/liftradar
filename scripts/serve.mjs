@@ -6,7 +6,7 @@
 // --data: where json/, history/, schema/ and ski/ are (the data branch); web/ when left out, where DEVELOPMENT.md
 //         "Running locally" links them.
 // Each request reads the files again, so an edit shows on reload. /de/, /fr/, /it/ and /pl/ are translated as they're
-// asked for, from i18n/, and the country pages built (scripts/countries.mjs). As on Cloudflare, /about serves about.html, and a missing file 404.html. Only this computer
+// asked for, from i18n/, the country pages and the resorts' own pages built (scripts/countries.mjs, resorts.mjs). As on Cloudflare, /about serves about.html, and a missing file 404.html. Only this computer
 // can reach it. The 3D engine is unpacked first when it isn't here yet.
 
 import { execFileSync } from "node:child_process";
@@ -16,6 +16,7 @@ import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { countryPageFor, countryPaths, readElevations } from "./countries.mjs";
+import { resortPageFor } from "./resorts.mjs";
 import { languages, PAGES, translatePage } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -71,6 +72,11 @@ function find(path) {
   if (countryPaths().some((p) => p.path === path.replace(/\.html$/, ""))) {
     const index = JSON.parse(readFileSync(join(data, "json", "index.json"), "utf8"));
     const html = countryPageFor(path, index, readElevations(data));
+    return html && { body: html, type: TYPES[".html"] };
+  }
+  // A resort's own page (/resort/at/soelden, /pl/resort/at/soelden), built from its data as the build does.
+  if (/^\/([a-z]{2}\/)?resort\//.test(path)) {
+    const html = resortPageFor(path, data);
     return html && { body: html, type: TYPES[".html"] };
   }
   const language = languages().find((l) => l.language === top);

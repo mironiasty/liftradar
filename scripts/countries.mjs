@@ -18,14 +18,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://liftradar.eu";
 const TEMPLATE = "scripts/country.html";
 
-const escaped = (text) =>
+export const escaped = (text) =>
   String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 // A number kept on the line of what follows it ("293 km"), as country.js does.
-const glued = (text) => String(text).replace(/(\d) /g, "$1\u00a0");
-const prefix = (language) => (language === "en" ? "" : `/${language}`);
+export const glued = (text) => String(text).replace(/(\d) /g, "$1\u00a0");
+export const prefix = (language) => (language === "en" ? "" : `/${language}`);
 
 // As t() in web/assets/common.js: the translation, its plural form chosen by {n}, with its {names} filled in.
-function translator(language, strings, seen) {
+export function translator(language, strings, seen) {
   return (text, values = {}) => {
     seen?.used.add(text);
     if (language !== "en" && !(text in strings)) seen?.missing.add(text);

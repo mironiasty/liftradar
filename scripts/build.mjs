@@ -48,9 +48,16 @@ const files = (dir, test) =>
         .filter(test)
         .map((file) => join(dir, file))
     : [];
+// Every .html under dir, however deep.
+const htmlUnder = (dir) =>
+  files(dir, () => true).flatMap((path) =>
+    statSync(path).isDirectory() ? htmlUnder(path) : path.endsWith(".html") ? [path] : [],
+  );
+// The resort pages (resorts.mjs) are two folders further down: resort/<country>/<id>.html, in each language.
 const html = () => [
   ...files(out, (f) => f.endsWith(".html")),
   ...files(out, (f) => statSync(join(out, f)).isDirectory()).flatMap((dir) => files(dir, (f) => f.endsWith(".html"))),
+  ...[out, ...files(out, (f) => /^[a-z]{2}$/.test(f))].flatMap((dir) => htmlUnder(join(dir, "resort"))),
 ];
 const rewrite = (paths, change) => {
   for (const path of paths) writeFileSync(path, change(readFileSync(path, "utf8")));
@@ -114,6 +121,8 @@ optional("The 3D engine", () => node("engine.mjs", out));
 node("translate.mjs", out);
 // Each country's page in each language, from the data's index (DEVELOPMENT.md "Country pages").
 node("countries.mjs", out);
+// Each resort's page in each language, at /resort/<country>/<id> (DEVELOPMENT.md "Resort pages").
+node("resorts.mjs", out);
 // After the translated pages, the country pages and the ski tiles: it lists them (DEVELOPMENT.md "Sitemap").
 node("sitemap.mjs", out);
 

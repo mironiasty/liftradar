@@ -24,8 +24,11 @@ function fail(message) {
   page.replaceChildren(el("p", {}, message, " ", el("a", { href: "./" }, t("See all resorts"))));
 }
 
-// ?r=at/soelden; anything else isn't a resort path.
+// The resort's own page, /resort/at/soelden (/pl/resort/at/soelden; built by scripts/resorts.mjs), or
+// resort?r=at/soelden; anything else isn't a resort path.
 function requested() {
+  const own = location.pathname.match(/^\/(?:[a-z]{2}\/)?resort\/([a-z]{2})\/([a-z0-9][a-z0-9-]*)(?:\.html|\/)?$/);
+  if (own) return { country: own[1], id: own[2] };
   const path = new URLSearchParams(location.search).get("r") ?? "";
   const match = path.match(/^([a-z]{2})\/([a-z0-9][a-z0-9-]*)$/);
   return match ? { country: match[1], id: match[2] } : null;
