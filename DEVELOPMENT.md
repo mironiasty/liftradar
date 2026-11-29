@@ -233,16 +233,27 @@ and the table, the resort and area pages and the home page's list of countries l
 ## Resort pages
 
 Each resort has a page of its own in each language, at `/resort/<country>/<id>` (`/pl/resort/at/soelden`; the
-word `resort` isn't translated): `scripts/resorts.mjs` builds them on deploy, after the country pages, from
-`web/resort.html` (translated as the other pages) and the resort's file in `json/`, as files
-`resort/<country>/<id>.html`. Each comes with its title and description (the resort, its region and country, its
-status and today's numbers, when it was checked), its canonical address, language alternates and `x-default`, a
-`<base>` (the page's relative links as from its language's folder), the language menu's links to the resort in
-each language, JSON-LD (`SkiResort` and breadcrumbs), and, for search engines and link previews, the heading, that
-sentence, the numbers, the elevations from the ski tiles, its country, groups and website, and the closest resorts
-as links. `assets/resort.js` then draws the page as at `resort?r=…`: it reads the resort from the address's path
-first, and `setPageAddress()` leaves a page that has its canonical alone. `npm run dev` builds a page as it's asked
-for; `npm run check` builds them from made-up resorts, to validate them and count their strings.
+word `resort` isn't translated): `scripts/resorts.mjs` builds them on deploy, after the country pages, as files
+`resort/<country>/<id>.html`, from `web/resort.html` (translated as the other pages) and the resort's files in
+`json/`. Each has its own head: the title and description (the resort, its region and country, its status and
+today's numbers, when it was checked), its canonical address, language alternates and `x-default`, a `<base>` (the
+page's relative links as from its language's folder), the language menu's links to the resort in each language, and
+JSON-LD (`SkiResort` and breadcrumbs).
+
+The page itself is drawn by its own scripts (`assets/resort*.js`, `common.js`), run in Node on a DOM of the page
+([linkedom](https://github.com/WebReflection/linkedom), only in the build: the pages load no npm package), with
+`window.PRERENDER` set and `fetch` reading the data's files: everything but the map and the charts is in the HTML,
+for search engines, link previews and a page that shows before its scripts run (the lifts and slopes by type, their
+full lists from the details file, the forecast, the stations, the avalanche bulletin, the change history, the groups
+and the resorts nearby, which only these pages have). The page carries the files it was drawn from (the resort, its
+details and forecast, `<script type="application/json" id="resort-data">`): in the browser `resort.js` draws it again
+from them, the same, rather than reading them again, with what only works there (the map, the charts, the
+favourite's star, the back link's filters, the buttons, the forecast for the hour), and keeps the cards that needed
+more files (the groups, the resorts nearby, the change history until the history is in). `resort?r=…` is drawn in the
+browser as before. What runs at build time can't wait for a click or a map: `mapItemsReady(null)`, listeners are
+dropped, and `render()` resolves once everything else is drawn. The drawn HTML has inline styles (`--c` and the
+like), as the scripts make it: `npm run check` validates the sample pages with `scripts/drawn.htmlvalidate.json`,
+which allows them. About 40 s for the 4,660 pages; `npm run dev` builds a page as it's asked for.
 
 For now a trial, to check them on a preview before the site moves to them (`INDEXED` in `resorts.mjs`): they say
 `noindex`, the sitemap leaves them out, and the site, the app links and the apps still use `resort?r=…`, which

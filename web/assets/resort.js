@@ -396,32 +396,88 @@ function historyChart(runs, container, collected) {
   );
 }
 
-async function show() {
-  const wanted = requested();
-  if (!wanted) return fail(t("No resort given."));
-  page.replaceChildren(liftLoader());
-  const response = await fetch(resortPath(wanted), { cache: "no-cache" });
-  if (response.status === 404) return fail(t("There's no such resort."));
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  /** @type {Resort} */
-  const r = await response.json();
-  document.title = `${r.name} – LiftRadar`;
-  setPageAddress(`r=${resortKey(r)}`);
+// Whether these scripts run at build time, in scripts/resorts.mjs, to write the resort's own page (DEVELOPMENT.md
+// "Resort pages"): then there's no map and no charts, and render() is awaited for everything else.
+const PRERENDERING = Boolean(window.PRERENDER);
+// No map then: what waits for one (the lists' "on the map" buttons) is let go at once, not kept page after page.
+if (PRERENDERING) mapItemsReady(null);
 
+// What a page built by scripts/resorts.mjs was drawn from (the resort, its details and its forecast), so that the
+// page is drawn again from them rather than read again; null on resort?r=….
+/** @returns {{ resort: Resort, details: ResortDetails | null, weather: ResortWeather | null } | null} */
+function builtWith() {
+  const data = document.getElementById("resort-data");
+  return data ? JSON.parse(data.textContent ?? "null") : null;
+}
+
+// The resorts closest to r, each to its page: only on the resort's own page, from the index at build time.
+/** @param {Resort} r @param {HTMLElement} container */
+async function nearbyCard(r, container) {
+  const index = await loadIndex();
+  const { location: here } = r;
+  if (!here) return container.remove();
+  const rad = Math.PI / 180;
+  /** @param {{ lat: number, lon: number }} there */
+  const km = (there) => {
+    const x = (there.lon - here.lon) * Math.cos(((here.lat + there.lat) / 2) * rad);
+    return Math.hypot(x, there.lat - here.lat) * rad * 6371;
+  };
+  const closest = index.resorts
+    .filter((x) => x.location && resortKey(x) !== resortKey(r))
+    .map((x) => ({ x, d: km(/** @type {{ lat: number, lon: number }} */ (x.location)) }))
+    .sort((a, b) => a.d - b.d)
+    .slice(0, NEARBY);
+  if (!closest.length) return container.remove();
+  container.replaceChildren(
+    el("h2", {}, t("Nearby resorts")),
+    el(
+      "ul",
+      { class: "members" },
+      ...closest.map(({ x }) =>
+        el(
+          "li",
+          {},
+          el("span", { class: "dot", style: `--c:${STATUS_COLORS[statusKey(x)]}` }),
+          el("div", {}, el("div", { class: "name" }, el("a", { href: resortPage(x) }, x.name)), memberSummary(x)),
+        ),
+      ),
+    ),
+  );
+  container.hidden = false;
+}
+const NEARBY = 8;
+
+/**
+ * Draws the resort into the page. details and weather: the files the page was built with, rather than read; built:
+ * the page has been drawn already, at build time (resorts.mjs), and its cards that need more files than those (the
+ * groups', the nearby resorts', the change history until the history is in) are kept. Resolves once everything
+ * but the map and the charts is drawn.
+ * @param {Resort} r
+ * @param {{ details?: ResortDetails | null, weather?: ResortWeather | null, built?: boolean }} [from]
+ */
+async function render(r, { details = null, weather = null, built = false } = {}) {
+  const kept = built
+    ? {
+        side: [...page.querySelectorAll(".side > .card.group, .side > [data-part='nearby']")],
+        timeline: /** @type {HTMLElement | null} */ (page.querySelector("[data-part='timeline']")),
+      }
+    : null;
   const mapBox = el("div", { id: "map", role: "region", "aria-label": t("Map of {name}", { name: r.name }) });
   const historyBox = el("div", { class: "charts" }, liftLoader({ small: true }));
   const collected = el("p", { class: "meta", style: "margin:10px 0 0", hidden: "" });
   // Replaced by the cards of the resort's groups once json/groups.json is in; nothing without groups.
   const groupsBox = el("div", { hidden: "" });
+  // Filled with the closest resorts, on the resort's own page.
+  const nearbyBox = el("section", { class: "card group", "data-part": "nearby", hidden: "" });
   // Filled by weatherCard once the forecast is in.
   const weatherBox = el("section", { class: "card weather", hidden: "" });
   // Filled by timelineCard once the history is in.
-  const timelineBox = el("section", { class: "card", hidden: "" });
+  const timelineBox = kept?.timeline ?? el("section", { class: "card", "data-part": "timeline", hidden: "" });
   const main = el(
     "div",
     { class: "stack" },
     tiles(r),
-    ...breakdown(r),
+    ...breakdown(r, details),
     weatherBox,
     ...[stations(r.snow.stations), avalanche(r.avalanche)].filter(Boolean),
     el("section", { class: "card" }, el("h2", {}, t("Last {n} days", { n: HISTORY_DAYS })), historyBox, collected),
@@ -442,7 +498,7 @@ async function show() {
           mapBox,
           el("a", { class: "map-link", href: resortOnMap(r) }, t("Map of all resorts →")),
         ),
-        groupsBox,
+        ...(kept ? kept.side : [groupsBox, ...(PRERENDERING ? [nearbyBox] : [])]),
         ...(r.website
           ? [
               el(
@@ -458,22 +514,54 @@ async function show() {
       ),
     ),
   );
-  resortMap(r, mapBox).catch(() => {
-    mapItemsReady(null);
-    mapBox.classList.remove("loading");
-    mapBox.replaceChildren(el("p", { class: "empty" }, t("The map could not load.")));
-  });
-  groupCards(r, groupsBox).catch(() => groupsBox.remove());
-  weatherCard(r, weatherBox).catch(() => weatherBox.remove());
-  loadHistory(r)
-    .then((runs) => {
-      historyChart(runs, historyBox, collected);
-      timelineCard(runs, timelineBox);
-    })
-    .catch((error) => {
-      timelineBox.remove();
-      historyBox.replaceChildren(el("p", { class: "empty" }, t("No history ({message}).", error)));
+  if (!PRERENDERING) {
+    resortMap(r, mapBox).catch(() => {
+      mapItemsReady(null);
+      mapBox.classList.remove("loading");
+      mapBox.replaceChildren(el("p", { class: "empty" }, t("The map could not load.")));
     });
+  }
+  const tasks = [
+    weatherCard(r, weatherBox, weather).catch(() => weatherBox.remove()),
+    loadHistory(r)
+      .then((runs) => {
+        if (!PRERENDERING) historyChart(runs, historyBox, collected);
+        timelineCard(runs, timelineBox);
+      })
+      .catch((error) => {
+        timelineBox.remove();
+        historyBox.replaceChildren(el("p", { class: "empty" }, t("No history ({message}).", error)));
+      }),
+    ...listsDrawn.splice(0),
+  ];
+  if (!kept) tasks.push(groupCards(r, groupsBox).catch(() => groupsBox.remove()));
+  if (PRERENDERING) tasks.push(nearbyCard(r, nearbyBox).catch(() => nearbyBox.remove()));
+  await Promise.all(tasks);
 }
 
-show().catch((error) => fail(t("Could not load the resort ({message}).", error)));
+// The resort's page at build time (scripts/resorts.mjs): the page's HTML, drawn from the resort's files.
+/** @param {Resort} r @param {ResortDetails | null} details @param {ResortWeather | null} weather */
+// biome-ignore lint/correctness/noUnusedVariables: scripts/resorts.mjs calls it
+async function prerender(r, details, weather) {
+  await render(r, { details, weather });
+  return page.innerHTML;
+}
+
+async function show() {
+  // Drawn at build time: drawn again from the same files, the same, with what only works in a browser.
+  const built = builtWith();
+  if (built) return render(built.resort, { details: built.details, weather: built.weather, built: true });
+  const wanted = requested();
+  if (!wanted) return fail(t("No resort given."));
+  page.replaceChildren(liftLoader());
+  const response = await fetch(resortPath(wanted), { cache: "no-cache" });
+  if (response.status === 404) return fail(t("There's no such resort."));
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  /** @type {Resort} */
+  const r = await response.json();
+  document.title = `${r.name} – LiftRadar`;
+  setPageAddress(`r=${resortKey(r)}`);
+  return render(r);
+}
+
+if (!PRERENDERING) show().catch((error) => fail(t("Could not load the resort ({message}).", error)));

@@ -48,10 +48,9 @@ const degrees = (v) => (present(v) ? `${Math.round(v)}°` : "–");
 // A day of the forecast by its own date: noon UTC, so no time zone moves it to the day before.
 /** @param {string} date @param {Intl.DateTimeFormatOptions} options */
 const forecastDate = (date, options) =>
-  new Date(`${date}T12:00:00Z`).toLocaleDateString(LANG === "en" ? "en-GB" : DATE_LOCALE, {
-    timeZone: "UTC",
-    ...options,
-  });
+  dateFormat(LANG === "en" ? "en-GB" : DATE_LOCALE, { timeZone: "UTC", ...options }).format(
+    new Date(`${date}T12:00:00Z`),
+  );
 const POINT_NAMES = { top: () => t("Top"), bottom: () => t("Bottom"), resort: () => t("Resort") };
 
 /** @param {WeatherPoint} point */
@@ -139,14 +138,19 @@ function forecastNow(point) {
   );
 }
 
-// The card, filled once the file is in; removed when the resort has none (no location, or no forecast for a day).
-/** @param {Resort} r @param {HTMLElement} card */
+// The card, filled once the file is in (or from the file given: the page built for the resort has it); removed when
+// the resort has none (no location, or no forecast for a day).
+/** @param {Resort} r @param {HTMLElement} card @param {ResortWeather | null} [given] */
 // biome-ignore lint/correctness/noUnusedVariables: resort.js uses it
-async function weatherCard(r, card) {
-  const response = await fetch(weatherPath(r), { cache: "no-cache" });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+async function weatherCard(r, card, given = null) {
   /** @type {ResortWeather} */
-  const w = await response.json();
+  let w;
+  if (given) w = given;
+  else {
+    const response = await fetch(weatherPath(r), { cache: "no-cache" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    w = await response.json();
+  }
   // The top first: that's where the skiing is.
   const points = [...w.points].sort((a, b) => b.elevation_m - a.elevation_m);
   const body = el("div", { class: "forecast" });

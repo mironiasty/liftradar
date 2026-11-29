@@ -8,6 +8,8 @@ declare const mlcontour: any;
 interface Window {
   // The page's translations, put in by scripts/translate.mjs; none in English.
   STRINGS?: Record<string, string | Record<string, string>>;
+  // Set by scripts/resorts.mjs, which runs the resort page's scripts at build time to write each resort's page.
+  PRERENDER?: boolean;
 }
 
 // json/index.json and one resort in it.

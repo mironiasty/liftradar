@@ -211,7 +211,7 @@ function namedProblems(strings, english) {
 }
 
 // Translates every page, the country pages' template and the resort pages into each language, collecting what --check reports.
-function collect(all) {
+async function collect(all) {
   const seen = Object.fromEntries(all.map(({ language }) => [language, newSeen()]));
   for (const { language, strings } of all) {
     for (const page of PAGES) translatePage(page, language, strings, seen[language]);
@@ -219,7 +219,7 @@ function collect(all) {
   // The country pages' strings too, from their template and made-up resorts (countries.mjs).
   writeCountryPages(null, null, { sample: true, seen });
   // And the resort pages' (resorts.mjs).
-  writeResortPages(null, null, { sample: true, seen });
+  await writeResortPages(null, null, { sample: true, seen });
   return seen;
 }
 
@@ -234,7 +234,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
   if (command === "--check") {
     let failed = false;
-    const seen = collect(all);
+    const seen = await collect(all);
     // The English pages are the same for every language: their long blocks without a name are listed once.
     const unnamed = seen[all[0].language].unnamed;
     for (const block of unnamed) console.error(`over ${NAMED_OVER} characters, give it a data-i18n name: ${block}`);
@@ -261,7 +261,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
   if (command === "--accept") {
     // The translations of these blocks still fit their English (a typo fixed, say): their fingerprints follow it.
-    const seen = collect(all);
+    const seen = await collect(all);
     for (const { language, strings } of all) {
       for (const key of keys) {
         const english = seen[language].english.get(key);

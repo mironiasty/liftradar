@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Builds each resort's page at an address of its own in each language (DEVELOPMENT.md "Resort pages"):
 // /resort/at/soelden, /de/resort/at/soelden… (files resort/at/soelden.html), from web/resort.html, translated as the
-// other pages, and the resort's data: its title, description, canonical address, language alternates, JSON-LD and
-// what search engines and link previews read without running scripts. web/assets/resort.js then draws the page, as
-// at resort?r=at/soelden, which stays as it is.
+// other pages, and the resort's files: its title, description, canonical address, language alternates and JSON-LD,
+// and the page itself, drawn by its own scripts (web/assets/resort*.js) run here on a DOM (linkedom), with what they
+// read taken from the data's files. In the browser resort.js then draws it again from the files the page carries,
+// the same, with the map, the charts and what needs a click; resort?r=at/soelden stays as it is.
 //
 //   node scripts/resorts.mjs <site directory>            from <dir>/json/, in the build (build.mjs)
 //   node scripts/resorts.mjs <directory> --sample        from made-up resorts, for npm run check (English in en/)
@@ -16,7 +17,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { countryPaths, escaped, glued, prefix, readElevations, translator } from "./countries.mjs";
+import { createContext, runInContext } from "node:vm";
+import { parseHTML } from "linkedom";
+import { countryPaths, escaped, prefix, translator } from "./countries.mjs";
 import { languages, translatePage } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -24,8 +27,14 @@ const SITE = "https://liftradar.eu";
 const PAGE = "resort.html";
 // Whether search engines may index the pages: false until the site links to them (and the sitemap lists them).
 const INDEXED = false;
-// How many of the closest resorts the page links to.
-const NEARBY = 8;
+
+// The site's languages and the country pages' addresses, read once (the i18n files, countries.js), not per page.
+/** @type {string[] | undefined} */
+let allLanguages;
+const ALL = () => (allLanguages ??= ["en", ...languages().map((l) => l.language)]);
+/** @type {ReturnType<typeof countryPaths> | undefined} */
+let paths;
+const COUNTRY_PATHS = () => (paths ??= countryPaths());
 
 // The address of a resort's page in a language, without the site: /resort/at/soelden, /pl/resort/at/soelden.
 /** @param {string} language @param {{ country: string, id: string }} r */
@@ -33,23 +42,14 @@ export const resortPagePath = (language, r) => `${prefix(language)}/resort/${r.c
 // Such an address, with or without .html or a / at the end, as [language, country, id], or null.
 const ADDRESS = /^\/(?:([a-z]{2})\/)?resort\/([a-z]{2})\/([a-z0-9][a-z0-9-]*)(?:\.html|\/)?$/;
 
-// Kilometres between two points, near enough for ordering neighbours.
-function distance(a, b) {
-  const rad = Math.PI / 180;
-  const x = (b.lon - a.lon) * rad * Math.cos(((a.lat + b.lat) / 2) * rad);
-  const y = (b.lat - a.lat) * rad;
-  return Math.hypot(x, y) * 6371;
-}
-
 /**
- * The page in the language for the resort r (its file, json/<country>/<id>.json). index: json/index.json's resorts,
- * for the resorts nearby; groups: json/groups.json's groups; elevations: the ski tiles' elevations.json resorts.
+ * The page in the language for the resort r (its file, json/<country>/<id>.json), with its details and forecast
+ * files (or null), drawn by draw (drawer()).
  * @param {any} r @param {string} language @param {Record<string, any>} strings
- * @param {{ seen?: any, index?: any[], groups?: Record<string, any>, elevations?: Record<string, any> }} [context]
+ * @param {{ draw: Draw, details?: any, weather?: any, seen?: any }} options
  */
-export function resortPage(r, language, strings, { seen = null, index = [], groups = {}, elevations = {} } = {}) {
+export async function resortPage(r, language, strings, { draw, details = null, weather = null, seen = null }) {
   const t = translator(language, strings, seen);
-  const all = ["en", ...languages().map((l) => l.language)];
   const url = (l) => `${SITE}${resortPagePath(l, r)}`;
   const country = new Intl.DisplayNames([language], { type: "region" }).of(r.country.toUpperCase());
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 0 });
@@ -62,7 +62,7 @@ export function resortPage(r, language, strings, { seen = null, index = [], grou
   const statusLabels = { open: t("open"), closed: t("closed"), no_report: t("no report") };
   const status = statusLabels[r.status] ?? statusLabels.no_report;
   const open = r.status === "open";
-  const { lifts, slopes, snow, avalanche } = r;
+  const { lifts, slopes, snow } = r;
   const km = (v) => number.format(v);
   // The slopes as the resort reports them: open of all in km, else in slopes, when it's open; else their length.
   const slopesText = () => {
@@ -93,7 +93,7 @@ export function resortPage(r, language, strings, { seen = null, index = [], grou
   const title = `${t("{name}: open lifts, slopes and snow", { name: r.name })} – LiftRadar`;
 
   // The country's page in this language, when it has one.
-  const countryPath = countryPaths().find((p) => p.code === r.country && p.language === language)?.path;
+  const countryPath = COUNTRY_PATHS().find((p) => p.code === r.country && p.language === language)?.path;
   const structured = {
     "@context": "https://schema.org",
     "@graph": [
@@ -133,83 +133,14 @@ export function resortPage(r, language, strings, { seen = null, index = [], grou
     `<meta property="og:url" content="${url(language)}">`,
     `<link rel="canonical" href="${url(language)}">`,
     // Before lang.js, which sends a visitor to their language's version by them.
-    ...all.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`),
+    ...ALL().map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`),
     `<link rel="alternate" hreflang="x-default" href="${url("en")}">`,
     `<script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script>`,
   ].join("\n");
 
-  // What the page shows before its script has drawn it, and what search engines read without running it.
-  const link = (other) => `<a href="${resortPagePath(language, other)}">${escaped(other.name)}</a>`;
-  const heights = elevations[`${r.country}/${r.id}`];
-  const [bottom, top] = [heights?.bottom?.[2], heights?.top?.[2]];
-  const danger = avalanche?.danger_level
-    ? `${avalanche.danger_level}${avalanche.danger ? ` (${t(avalanche.danger.replaceAll("_", " "))})` : ""}`
-    : null;
-  const rows = [
-    [t("Lifts"), lifts?.total ? (open ? `${lifts.open ?? "–"}/${lifts.total}` : String(lifts.total)) : null],
-    [t("Slopes"), slopesText()],
-    [t("Mountain"), open && present(snow?.mountain_cm) ? `${snow.mountain_cm} cm` : null],
-    [t("Valley"), open && present(snow?.valley_cm) ? `${snow.valley_cm} cm` : null],
-    [t("Fresh snow"), open && snow?.fresh_cm ? `+${snow.fresh_cm} cm` : null],
-    [t("Avalanche danger"), danger],
-    [
-      t("Elevation"),
-      bottom !== undefined && top !== undefined ? `${number.format(bottom)}–${number.format(top)} m` : null,
-    ],
-  ].filter(([, value]) => value);
-  const memberOf = [r.linked_area, r.ski_region]
-    .filter((id, i, ids) => id && groups[id] && ids.indexOf(id) === i)
-    .map((id) => ({ id, ...groups[id] }));
-  const nearby = r.location
-    ? index
-        .filter((o) => o.location && !(o.country === r.country && o.id === r.id))
-        .map((o) => ({ o, d: distance(r.location, o.location) }))
-        .sort((a, b) => a.d - b.d)
-        .slice(0, NEARBY)
-        .map(({ o }) => o)
-    : [];
-  const content = [
-    '<header class="resort-head">',
-    `  <h1>${escaped(r.name)}</h1>`,
-    `  <p class="intro">${escaped(glued(description))}</p>`,
-    "</header>",
-    ...(rows.length
-      ? [
-          '<section class="card records">',
-          "  <ul>",
-          ...rows.map(
-            ([label, value]) =>
-              `    <li><span class="label">${escaped(label)}</span> <span class="value">${escaped(glued(value))}</span></li>`,
-          ),
-          "  </ul>",
-          "</section>",
-        ]
-      : []),
-    '<section class="card">',
-    "  <ul>",
-    ...(countryPath ? [`    <li><a href="${countryPath}">${escaped(country)}</a></li>`] : []),
-    ...memberOf.map(
-      (g) =>
-        `    <li>${escaped(g.kind === "linked" ? t("Linked ski area") : t("Ski region"))}: <a href="${prefix(language)}/area?g=${g.id}">${escaped(g.name)}</a></li>`,
-    ),
-    ...(r.website
-      ? [
-          `    <li>${escaped(t("Official website"))}: <a class="external" href="${escaped(r.website)}" rel="noopener">${escaped(r.website)}</a></li>`,
-        ]
-      : []),
-    "  </ul>",
-    "</section>",
-    ...(nearby.length
-      ? [
-          '<section class="card regions">',
-          `  <h2>${escaped(t("Nearby resorts"))}</h2>`,
-          '  <ul class="members">',
-          ...nearby.map((o) => `    <li>${link(o)}</li>`),
-          "  </ul>",
-          "</section>",
-        ]
-      : []),
-  ].join("\n");
+  // The page as its scripts draw it, and the files they drew it from, for resort.js to draw it again from them.
+  const drawn = await draw(r, details, weather, resortPagePath(language, r));
+  const files = JSON.stringify({ resort: r, details, weather }).replaceAll("<", "\\u003c");
 
   let html = readFileSync(join(root, "web", PAGE), "utf8");
   if (language !== "en") html = translatePage(PAGE, language, strings, seen ?? undefined, html);
@@ -221,114 +152,176 @@ export function resortPage(r, language, strings, { seen = null, index = [], grou
     .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n/g, "")
     .replace('<script src="/assets/lang.js">', `${head}\n<script src="/assets/lang.js">`);
   // The language menu goes to this resort's page in each language.
-  for (const l of all) {
+  for (const l of ALL()) {
     html = html.replace(
       new RegExp(`href="${prefix(l)}/resort\\.html"( hreflang="${l}")`),
       `href="${resortPagePath(l, r)}"$1`,
     );
   }
-  return html.replace(/<div id="page">[\s\S]*?<\/div>/, `<div id="page">${content}</div>`);
+  return html.replace(
+    /<div id="page">[\s\S]*?<\/div>/,
+    `<div id="page">${drawn}</div>\n  <script type="application/json" id="resort-data">${files}</script>`,
+  );
 }
 
 // As present() in common.js: a value that was reported.
 const present = (v) => v !== null && v !== undefined;
 
-// What a data folder holds for the pages (json/index.json, json/groups.json, the ski tiles' elevations).
-function readContext(dir) {
-  const read = (...path) => JSON.parse(readFileSync(join(dir, ...path), "utf8"));
-  let groups = {};
-  try {
-    groups = read("json", "groups.json").groups;
-  } catch {}
-  return { index: read("json", "index.json").resorts, groups, elevations: readElevations(dir) };
+/** @typedef {(r: any, details: any, weather: any, path: string) => Promise<string>} Draw */
+
+// The page's own scripts, in the page's order, but for lang.js (which sends visitors to their language) and those
+// from a CDN (MapLibre: there's no map at build time).
+const scripts = (html) => [...html.matchAll(/<script src="\/assets\/([a-z0-9-]+\.js)"/g)].map((m) => m[1]);
+
+/**
+ * Draws resort pages in a language: the page's scripts, run once on a DOM of its HTML (html, translated), each
+ * page then drawn by resort.js's prerender(). read(path) gives a data file ("json/index.json") as parsed JSON, or
+ * null when there's none, for what the scripts fetch: the index, the groups, the history.
+ * @param {string} html @param {(path: string) => any} read @returns {Draw}
+ */
+function drawer(html, read) {
+  const { document } = parseHTML(html);
+  // Nothing is clicked here: listeners would only pile up, page after page (closeOnOutside's on the document).
+  let target = Object.getPrototypeOf(document);
+  while (target && !Object.hasOwn(target, "addEventListener")) target = Object.getPrototypeOf(target);
+  if (target) target.addEventListener = () => {};
+  const strings = html.match(/<script>window\.STRINGS = (.*);<\/script>/)?.[1];
+  // Nothing kept in this browser: no favourites, no list filters to go back to.
+  const storage = { getItem: () => null, setItem() {}, removeItem() {} };
+  const context = createContext({
+    document,
+    console,
+    URL,
+    URLSearchParams,
+    setTimeout,
+    clearTimeout,
+    navigator: { languages: [document.documentElement.getAttribute("lang")], userAgent: "", maxTouchPoints: 0 },
+    localStorage: storage,
+    sessionStorage: storage,
+    matchMedia: () => ({ matches: false }),
+    // Nothing happens here after the page is drawn: no clicks, no other tabs.
+    addEventListener() {},
+    location: new URL(`${SITE}/`),
+    PRERENDER: true,
+    STRINGS: strings ? JSON.parse(strings) : {},
+    fetch: async (/** @type {string} */ url) => {
+      const value = read(new URL(url, SITE).pathname.slice(1));
+      return { ok: value !== null, status: value === null ? 404 : 200, json: async () => value };
+    },
+  });
+  context.window = context;
+  for (const script of scripts(html).filter((name) => name !== "lang.js")) {
+    runInContext(readFileSync(join(root, "web", "assets", script), "utf8"), context, { filename: script });
+  }
+  return async (r, details, weather, path) => {
+    context.location = new URL(`${SITE}${path}`);
+    return context.prerender(r, details, weather);
+  };
+}
+
+// The data's files under dir as read(path) for drawer(): those every page reads (the index, the groups) parsed once.
+function reader(dir) {
+  /** @type {Map<string, any>} */
+  const shared = new Map();
+  return (/** @type {string} */ path) => {
+    if (shared.has(path)) return shared.get(path);
+    let value = null;
+    try {
+      value = JSON.parse(readFileSync(join(dir, path), "utf8"));
+    } catch {}
+    if (path === "json/index.json" || path === "json/groups.json") shared.set(path, value);
+    return value;
+  };
+}
+
+// The page, translated, as the drawer and the pages start from it.
+function template(language, strings, seen) {
+  const html = readFileSync(join(root, "web", PAGE), "utf8");
+  return language === "en" ? html : translatePage(PAGE, language, strings, seen ?? undefined, html);
+}
+
+// A resort's files: its report, and its details and forecast when it has them.
+function filesOf(read, country, id) {
+  const r = read(`json/${country}/${id}.json`);
+  if (!r) return null;
+  return {
+    r,
+    details: r.details ? read(r.details) : null,
+    weather: read(`json/${country}/${id}.weather.json`),
+  };
 }
 
 // The page at an address (/resort/at/soelden, /pl/resort/at/soelden.html) from the data in dir, or null.
 /** @param {string} path @param {string} dir */
-export function resortPageFor(path, dir) {
+export async function resortPageFor(path, dir) {
   const match = path.match(ADDRESS);
-  if (!match) return null;
+  if (!match || match[1] === "en") return null;
   const [, language = "en", country, id] = match;
-  if (match[1] === "en") return null;
   const strings = language === "en" ? {} : languages().find((l) => l.language === language)?.strings;
   if (!strings) return null;
-  let r;
-  try {
-    r = JSON.parse(readFileSync(join(dir, "json", country, `${id}.json`), "utf8"));
-  } catch {
-    return null;
-  }
-  return resortPage(r, language, strings, readContext(dir));
+  const read = reader(dir);
+  const files = filesOf(read, country, id);
+  if (!files) return null;
+  const draw = drawer(template(language, strings), read);
+  return resortPage(files.r, language, strings, { draw, details: files.details, weather: files.weather });
 }
 
 // Made-up resorts, for npm run check: the pages' HTML and their strings, without the data.
-const SAMPLE = [
-  {
-    country: "at",
-    id: "sample",
-    name: "Sample",
-    region: "Region",
-    location: { lat: 47, lon: 11 },
-    website: "https://example.com",
-    linked_area: "sample-area",
-    ski_region: null,
-    status: "open",
-    fetched_at: "2026-11-29T08:40:00+01:00",
-    snow: { mountain_cm: 80, valley_cm: 20, fresh_cm: 5 },
-    lifts: { open: 10, total: 20 },
-    slopes: { open: 10, total: 30, open_km: 40, total_km: 90 },
-    avalanche: { danger_level: 2, danger: "moderate" },
+const sampleResort = (id, name, open) => ({
+  $schema: "https://liftradar.eu/schema/resort.schema.json",
+  id,
+  country: "at",
+  name,
+  region: open ? "Region" : null,
+  location: open ? { lat: 47, lon: 11 } : { lat: 47.1, lon: 11.1 },
+  website: open ? "https://example.com" : null,
+  linked_area: open ? "sample-area" : null,
+  ski_region: open ? null : "sample-area",
+  status: open ? "open" : "closed",
+  fetched_at: "2026-11-29T08:40:00+01:00",
+  status_from: null,
+  snow: { mountain_cm: open ? 80 : null, valley_cm: null, fresh_cm: open ? 5 : null, stations: [] },
+  lifts: { open: open ? 10 : 0, total: 20 },
+  slopes: { open: open ? 10 : 0, total: 30, open_km: open ? 40 : null, total_km: 90 },
+  lifts_by_type: { chairlift: { open: open ? 4 : 0, total: 8 } },
+  slopes_by_difficulty: { easy: { open: open ? 3 : 0, total: 10, open_km: null, total_km: null } },
+  avalanche: null,
+  source_details: { conditions: [{ url: "https://example.com/", attribution_required: null }], resort_info: [] },
+});
+const SAMPLE = [sampleResort("sample", "Sample", true), sampleResort("other", "Other", false)];
+const SAMPLE_FILES = {
+  "json/index.json": { generated_at: "2026-11-29T08:40:00+01:00", resorts: SAMPLE },
+  "json/groups.json": {
+    groups: { "sample-area": { name: "Sample area", kind: "linked", members: ["at/sample", "at/other"] } },
   },
-  {
-    country: "at",
-    id: "other",
-    name: "Other",
-    region: null,
-    location: { lat: 47.1, lon: 11.1 },
-    website: null,
-    linked_area: null,
-    ski_region: "sample-region",
-    status: "closed",
-    fetched_at: "2026-11-29T08:40:00+01:00",
-    snow: { mountain_cm: null, valley_cm: null, fresh_cm: null },
-    lifts: { open: 0, total: 5 },
-    slopes: { open: 0, total: 8, open_km: null, total_km: 20 },
-    avalanche: null,
-  },
-];
-const SAMPLE_CONTEXT = {
-  index: SAMPLE,
-  groups: {
-    "sample-area": { name: "Sample area", kind: "linked" },
-    "sample-region": { name: "Sample region", kind: "region" },
-  },
-  elevations: { "at/sample": { bottom: [0, 0, 1000], top: [0, 0, 2100] } },
+  ...Object.fromEntries(SAMPLE.map((r) => [`json/at/${r.id}.json`, r])),
 };
 
 // Every page, for the build or the check; seen collects the strings used, by language, as translate.mjs does.
-export function writeResortPages(out, dir, { sample: made = false, seen = {} } = {}) {
-  const context = made ? SAMPLE_CONTEXT : readContext(dir);
-  // A resort whose file can't be read (missing, broken) goes without a page, rather than stopping the deploy.
-  const resorts = made
-    ? SAMPLE
-    : context.index.flatMap((r) => {
-        try {
-          return [JSON.parse(readFileSync(join(dir, "json", r.country, `${r.id}.json`), "utf8"))];
-        } catch (error) {
-          console.warn(`No page for ${r.country}/${r.id}: ${error.message}`);
-          return [];
-        }
-      });
+export async function writeResortPages(out, dir, { sample: made = false, seen = {} } = {}) {
+  const read = made ? (/** @type {string} */ path) => SAMPLE_FILES[path] ?? null : reader(dir);
+  const index = read("json/index.json")?.resorts ?? [];
+  const all = [{ language: "en", strings: {} }, ...languages()].map(({ language, strings }) => ({
+    language,
+    strings,
+    draw: drawer(template(language, strings, seen[language]), read),
+  }));
   let written = 0;
-  for (const { language, strings } of [{ language: "en", strings: {} }, ...languages()]) {
-    for (const r of resorts) {
-      const html = resortPage(r, language, strings, { ...context, seen: seen[language] });
+  for (const { country, id } of index) {
+    // A resort whose file can't be read (missing, broken) goes without a page, rather than stopping the deploy.
+    const files = filesOf(read, country, id);
+    if (!files) {
+      console.warn(`No page for ${country}/${id}: its file can't be read`);
+      continue;
+    }
+    for (const { language, strings, draw } of all) {
+      const options = { draw, details: files.details, weather: files.weather, seen: seen[language] };
+      const html = await resortPage(files.r, language, strings, options);
       if (!out) continue;
       // The check validates pages one folder down: English goes in en/.
       const base = language === "en" ? (made ? join(out, "en") : out) : join(out, language);
-      const dir = join(base, "resort", r.country);
-      mkdirSync(dir, { recursive: true });
-      writeFileSync(join(dir, `${r.id}.html`), html);
+      mkdirSync(join(base, "resort", country), { recursive: true });
+      writeFileSync(join(base, "resort", country, `${id}.html`), html);
       written++;
     }
   }
@@ -342,5 +335,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error("Usage: resorts.mjs <site directory> [--sample]");
     process.exit(2);
   }
-  console.log(`Resort pages: ${writeResortPages(out, out, { sample: made })}`);
+  console.log(`Resort pages: ${await writeResortPages(out, out, { sample: made })}`);
 }

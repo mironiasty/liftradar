@@ -62,7 +62,7 @@ function file(base, path) {
 }
 
 // The body and type for an address, or null.
-function find(path) {
+async function find(path) {
   const top = path.split("/")[1];
   if (DATA_PARTS.includes(top)) {
     const found = file(data, path);
@@ -76,7 +76,7 @@ function find(path) {
   }
   // A resort's own page (/resort/at/soelden, /pl/resort/at/soelden), built from its data as the build does.
   if (/^\/([a-z]{2}\/)?resort\//.test(path)) {
-    const html = resortPageFor(path, data);
+    const html = await resortPageFor(path, data);
     return html && { body: html, type: TYPES[".html"] };
   }
   const language = languages().find((l) => l.language === top);
@@ -92,16 +92,16 @@ function find(path) {
   return found && { body: readFileSync(found), type: TYPES[extname(found)] ?? "application/octet-stream" };
 }
 
-createServer((request, response) => {
+createServer(async (request, response) => {
   const path = decodeURIComponent(new URL(request.url ?? "/", "http://localhost").pathname);
   let status = 200;
   let found;
   try {
-    found = find(path);
+    found = await find(path);
     if (!found) {
       status = 404;
       const language = path.split("/")[1];
-      found = find(languages().some((l) => l.language === language) ? `/${language}/404.html` : "/404.html");
+      found = await find(languages().some((l) => l.language === language) ? `/${language}/404.html` : "/404.html");
     }
   } catch (error) {
     status = 500;
