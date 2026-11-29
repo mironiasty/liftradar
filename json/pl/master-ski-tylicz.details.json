@@ -2,11 +2,205 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "master-ski-tylicz",
   "country": "pl",
-  "fetched_at": "2026-11-29T08:40:44.402766+01:00",
-  "updated_at": null,
-  "source": null,
-  "lifts": null,
-  "slopes": null,
+  "fetched_at": "2026-11-29T13:40:44.111329+01:00",
+  "updated_at": "2026-11-28T14:56:37+01:00",
+  "source": "https://master-ski.pl/",
+  "lifts": [
+    {
+      "id": "lift-w1-kolej-krzesekowa-4-os",
+      "ref": null,
+      "name": "W1 Kolej krzesełkowa 4-os.",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null
+    },
+    {
+      "id": "lift-w2-wyciag-talerzykowy-600-m",
+      "ref": null,
+      "name": "W2 Wyciąg talerzykowy (600 m)",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null
+    },
+    {
+      "id": "lift-w3-wyciag-talerzykowy-500-m",
+      "ref": null,
+      "name": "W3 Wyciąg talerzykowy (500 m)",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null
+    },
+    {
+      "id": "lift-w4-wyciag-tasmowy",
+      "ref": null,
+      "name": "W4 Wyciąg taśmowy",
+      "type": "carpet",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null
+    },
+    {
+      "id": "lift-w5-baby-ski",
+      "ref": null,
+      "name": "W5 Baby-Ski",
+      "type": "carpet",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null
+    },
+    {
+      "id": "lift-w6-kolej-krzesekowa-6-os",
+      "ref": null,
+      "name": "W6 Kolej krzesełkowa 6-os.",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null
+    }
+  ],
+  "slopes": [
+    {
+      "id": "slope-trasa-1",
+      "ref": null,
+      "name": "Trasa 1",
+      "difficulty": "other",
+      "colour": null,
+      "status": "open",
+      "length_m": 700,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-trasa-2",
+      "ref": null,
+      "name": "Trasa 2",
+      "difficulty": "other",
+      "colour": null,
+      "status": "open",
+      "length_m": 650,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-trasa-3",
+      "ref": null,
+      "name": "Trasa 3",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": 500,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-trasa-4",
+      "ref": null,
+      "name": "Trasa 4",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": 700,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-trasa-5",
+      "ref": null,
+      "name": "Trasa 5",
+      "difficulty": "other",
+      "colour": null,
+      "status": "open",
+      "length_m": 150,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-trasa-6",
+      "ref": null,
+      "name": "Trasa 6",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": 900,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-trasa-7",
+      "ref": null,
+      "name": "Trasa 7",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1350,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-trasa-8",
+      "ref": null,
+      "name": "Trasa 8",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1200,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-trasa-9",
+      "ref": null,
+      "name": "Trasa 9",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1000,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-trasa-10",
+      "ref": null,
+      "name": "Trasa 10",
+      "difficulty": "other",
+      "colour": null,
+      "status": "open",
+      "length_m": 1000,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-trasa-11",
+      "ref": null,
+      "name": "Trasa 11",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1200,
+      "map_length_m": null
+    },
+    {
+      "id": "slope-trasa-12",
+      "ref": null,
+      "name": "Trasa 12",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": 120,
+      "map_length_m": null
+    }
+  ],
   "bottom": {
     "lat": 49.39308,
     "lon": 21.01862,
