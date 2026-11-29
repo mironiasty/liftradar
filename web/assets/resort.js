@@ -559,8 +559,9 @@ async function show() {
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   /** @type {Resort} */
   const r = await response.json();
+  // resort?r=…: the resort's own page instead (its id from the file: a village merged into an area has the area's).
+  if (!location.pathname.includes("/resort/")) return moveTo(resortPage(r));
   document.title = `${r.name} – LiftRadar`;
-  setPageAddress(`r=${resortKey(r)}`);
   return render(r);
 }
 

@@ -4,8 +4,9 @@
 //   node scripts/sitemap.mjs _site
 //
 // Every page in every language, at the address Cloudflare serves (without .html): the pages themselves,
-// each resort's page, and its 3D map when the ski tiles have its area (as the pages link to it), each ski
-// area's page (json/groups.json) and each country's page. A page version with noindex (a translation still partly in English) is left out. robots.txt points here.
+// each resort's own page (/resort/at/soelden, resorts.mjs), and its 3D map when the ski tiles have its area (as the
+// pages link to it), each ski area's own page (/area/sella-ronda, areas.mjs, for the groups of json/groups.json) and
+// each country's page; the resort and area pages only where the build wrote them. A page version with noindex (a translation still partly in English) is left out. robots.txt points here.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -47,9 +48,20 @@ for (const language of languages) {
     if (html.includes('<meta name="robots" content="noindex">')) continue;
     urls.push(`${SITE}${prefix(language)}/${page === "index" ? "" : page}`);
   }
-  for (const key of keys) urls.push(`${SITE}${prefix(language)}/resort?r=${key}`);
+  // As the page they're built from: not with noindex (its translation still partly in English).
+  const indexed = Object.fromEntries(
+    ["resort", "area"].map((page) => [
+      page,
+      !readFileSync(join(out, prefix(language), `${page}.html`), "utf8").includes(
+        '<meta name="robots" content="noindex">',
+      ),
+    ]),
+  );
+  const built = (...path) => indexed[path[0]] && existsSync(join(out, prefix(language), ...path));
+  for (const key of keys.filter((k) => built("resort", `${k}.html`)))
+    urls.push(`${SITE}${prefix(language)}/resort/${key}`);
   for (const key of keys.filter((k) => areas.has(k))) urls.push(`${SITE}${prefix(language)}/3d?r=${key}`);
-  for (const id of groups) urls.push(`${SITE}${prefix(language)}/area?g=${id}`);
+  for (const id of groups.filter((g) => built("area", `${g}.html`))) urls.push(`${SITE}${prefix(language)}/area/${id}`);
 }
 
 // The country pages built (countries.mjs): those of the countries with resorts.

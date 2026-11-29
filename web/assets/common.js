@@ -45,12 +45,23 @@ const resortPath = (r) => `/json/${r.country}/${r.id}.json`;
 const historyPath = (r) => `/history/${r.country}/${r.id}.json`;
 // Experimental: Open-Meteo's forecast for the resort, a file of its own (no file: no forecast).
 const weatherPath = (r) => `/json/${r.country}/${r.id}.weather.json`;
-// The resort's page (resort.html), e.g. resort.html?r=at/soelden.
+// The resort's own page (scripts/resorts.mjs), e.g. resort/at/soelden, from the language's folder.
 /** @param {{ country: string, id: string }} r */
-const resortPage = (r) => `resort.html?r=${r.country}/${r.id}`;
-// A group's page (area.html): a linked ski area or a pass and its members, e.g. area.html?g=sella-ronda.
+const resortPage = (r) => `resort/${r.country}/${r.id}`;
+// A group's own page (scripts/areas.mjs): a linked ski area or a pass and its members, e.g. area/sella-ronda.
 /** @param {string} id the group's key in json/groups.json */
-const areaPage = (id) => `area.html?g=${id}`;
+const areaPage = (id) => `area/${id}`;
+// The old addresses, resort?r=at/soelden and area?g=sella-ronda, go on working: they send the visitor to the page's
+// own address (path: resortPage() or areaPage()), in the page's language, with the rest of the query (?tab=…) and the
+// hash.
+/** @param {string} path */
+function moveTo(path) {
+  const params = new URLSearchParams(location.search);
+  params.delete("r");
+  params.delete("g");
+  const rest = params.toString();
+  location.replace(`${LANG === "en" ? "" : `/${LANG}`}/${path}${rest ? `?${rest}` : ""}${location.hash}`);
+}
 // A country's page in the page's language (countries.js), e.g. /austria or /de/oesterreich; the table filtered to
 // the country for one without a page.
 /** @param {string} code */
@@ -59,8 +70,8 @@ function countryPagePath(code) {
   if (!slug) return `./?${new URLSearchParams({ country: code })}`;
   return `${LANG === "en" ? "" : `/${LANG}`}/${slug}`;
 }
-// The resort, 3D and ski area pages are the same HTML for every resort or area until their script runs: once it
-// knows which (query: "r=at/soelden", "g=les-3-vallees"), this gives the page its own address for search engines
+// The 3D page is the same HTML for every resort until its script runs: once it knows which (query: "r=at/soelden"),
+// this gives the page its own address for search engines
 // (its canonical, and its translations' in the page's <link rel="alternate">), so they aren't taken for duplicates
 // of each other. Those are the addresses Cloudflare serves, without .html.
 /** @param {string} query */
