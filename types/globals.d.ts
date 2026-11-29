@@ -31,6 +31,9 @@ type DetailsSlope = import("./resort-details").DetailsSlope;
 type ResortWeather = import("./resort-weather").ExperimentalTheWeatherForecastForOneResort;
 type WeatherPoint = import("./resort-weather").WeatherPoint;
 type WeatherDay = import("./resort-weather").WeatherDay;
+// json/sources.json: the sources, described for the sources page.
+type DescribedSources = import("./sources").TheSourcesTheDataIsBuiltFromDescribed;
+type DescribedSource = import("./sources").DescribedSource;
 // json/groups.json.
 type Groups = import("./groups").GroupsOfResortsListedSeparately;
 // history/<country>/<id>.json.

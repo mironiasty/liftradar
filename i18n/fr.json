@@ -28,27 +28,16 @@
     "en": "834d326b"
   },
   "Ski areas spanning several villages (e.g. SkiWelt, Zillertal Arena, KitzSki, Snow Space Salzburg) are listed once; their snow depths are from the village that reported last.": "Les domaines s'étendant sur plusieurs villages (p. ex. SkiWelt, Zillertal Arena, KitzSki, Snow Space Salzburg) n'apparaissent qu'une fois ; leurs hauteurs de neige sont celles du village ayant signalé en dernier.",
-  "index-closed": {
-    "text": "Les stations fermées n'affichent rien d'ouvert ni aucune hauteur de neige : leurs bulletins contiennent souvent encore les valeurs de la saison passée. « Pas de bulletin » signifie que la station n'a rien signalé depuis 14 jours ou que nous n'avons pas pu lire son bulletin depuis plus de 2 jours (jusque-là, une station dont le bulletin est illisible conserve son dernier état et ses chiffres) ; avant le premier jour de sa saison, une station dont le dernier bulletin n'a rien d'ouvert est fermée, et les stations norvégiennes ne sont pas ouvertes avant le jour inscrit dans fnugg. Les bulletins du Trentin, de Dolomiti Superski, Livigno, Ski Arlberg, PKL, Zieleniec, TMR, de France (Lumiplan, ATEN), de Tchéquie et de Finlande n'ont pas d'heure de bulletin : leur état ouvert ou fermé est donc toujours considéré comme actuel (les stations espagnoles et slovènes sont ouvertes si une piste l'est, et Formigal-Panticosa seulement si une remontée fonctionne aussi ; la plupart des sources slovènes n'ont pas non plus d'heure de bulletin ; les stations norvégiennes sont ouvertes si une piste l'est, ou si fnugg les indique ouvertes, ou si leur bulletin a moins de 14 jours et qu'une remontée fonctionne) ; (les stations finlandaises sans état en direct propre utilisent le bloc qu'elles remplissent sur ski.fi, daté au jour près) ; la vue d'ensemble du Sauerland (Wintersport-Arena) n'a pas non plus d'heure de bulletin ; les stations françaises comptent comme ouvertes les remontées et pistes prévues pour ouvrir plus tard dans la journée, et affichent « Pas de bulletin » tant que leurs pistes sont hors saison. Certains domaines polonais et slovaques, deux petits domaines autrichiens, trois domaines espagnols (Puerto de Navacerrada, La Covatilla, Tavascán), quatre domaines slovènes (Rogla, Kope ...), cinq domaines norvégiens (Vierli, Grefsenkollen ...) et la plupart des domaines bulgares (Pamporovo, Mechi Chal ...) ne sont pour l'instant indiqués qu'avec leur taille, et la plupart des domaines allemands hors du Sauerland même pas.",
-    "en": "54a1b19d"
+  "index-reports": {
+    "text": "Les stations fermées n'affichent rien d'ouvert ni aucune hauteur de neige : leurs bulletins contiennent souvent encore les valeurs de la saison passée. « Pas de bulletin » signifie que la station n'a rien publié depuis 14 jours, ou que nous n'avons pas pu lire son bulletin depuis plus de 2 jours. Certaines sources ne donnent pas l'heure du bulletin, et certaines stations ne sont pour l'instant listées qu'avec leur taille : chaque source et ce qui lui manque figurent dans <a href=\"sources.html\">Sources des données</a>.",
+    "en": "70d6e844"
   },
-  "index-slope-km": {
-    "text": "Le total des km de pistes est la taille du domaine : celle annoncée par la station, sinon celle d'OnTheSnow ou de skiresort.com, et pour les secteurs d'un domaine relié (p. ex. St. Anton, Verbier) la somme des longueurs de pistes de l'exploitant. Pour une vingtaine de stations qui n'en ont pas, et les stations allemandes, c'est la somme des longueurs de pistes signalées, qui peut être trop basse.",
-    "en": "eee81018"
-  },
-  "index-open-km": {
-    "text": "Les km ouverts sont la somme des longueurs de pistes (d'après le plan des pistes de la station ou infosnow, ou OpenStreetMap pour le Kitzsteinhorn et le Kaunertal, ce qui donne une valeur basse) ; les nombres de remontées et de pistes tirés des plans incluent les téléskis d'apprentissage et les tapis.",
-    "en": "23424c8e"
-  },
-  "index-swiss-snow": {
-    "text": "La plupart des stations suisses ne signalent pas de hauteurs de neige : elles sont mesurées aux stations SLF les plus proches (terrain ouvert, pas les pistes) et peuvent donc différer de ce que la station indiquerait. En Finlande, la hauteur en vallée est la neige naturelle à la station météo FMI la plus proche, pas la hauteur sur les pistes.",
-    "en": "0e1211ab"
-  },
-  "index-area-counts": {
-    "text": "Les nombres de pistes des stations de SalzburgerLand et du Trentin sont la taille du domaine, pas des valeurs signalées ; Livigno n'affiche que les remontées. La plupart des stations du Vorarlberg, de Styrie, de Haute-Autriche et de Basse-Autriche n'ont que leur plan des pistes : remontées et pistes, sans hauteur de neige.",
-    "en": "a5bf6d39"
+  "index-values": {
+    "text": "Les km de pistes au total sont la taille du domaine, le plus souvent telle que la station l'annonce ; les km ouverts sont la somme des longueurs des pistes. Quand une station ne donne pas de hauteur de neige, elle peut venir de la station de mesure la plus proche, en terrain ouvert et non sur les pistes. Comment chaque valeur est calculée : <a href=\"about.html\">À propos des données</a>.",
+    "en": "be46f10e"
   },
   "Data sources": "Sources des données",
+  "Where the data comes from: the resorts' own reports and the services that publish them, each with what it gives and what it lacks.": "D'où viennent les données : des bulletins des stations elles-mêmes et des services qui les publient ; pour chaque source, ce qu'elle donne et ce qui lui manque.",
   "Contact: miron [at] liftradar.eu": "Contact : miron [at] liftradar.eu",
   "GitHub": "GitHub",
   "Main": "Principale",
@@ -313,8 +302,8 @@
   },
   "Each resort is one point, which marks the area, not a lift station. Its region is the one that point lies in, so an area spanning a border is listed under one side.": "Chaque station est un point, qui marque le domaine et non une gare de remontée. Sa région est celle où se trouve ce point : un domaine à cheval sur une frontière est donc classé d'un seul côté.",
   "about-map-outlines": {
-    "text": "Sur la carte, le contour et le repère d’une station viennent de ses remontées et pistes dans OpenSkiData, reconstruits chaque semaine : le repère est au point de la station s’il se trouve dans son domaine, sinon à la gare de départ la plus proche. 921 des 933 stations ont un contour ; les autres n’ont qu’un repère. Quand des stations voisines partagent un domaine relié, la répartition entre elles est approximative. En zoomant, la carte montre les pistes et les remontées.",
-    "en": "2bd684f0"
+    "text": "Sur la carte, le contour et le repère d’une station viennent de ses remontées et pistes dans OpenSkiData, reconstruits chaque semaine : le repère est au point de la station s’il se trouve dans son domaine, sinon à la gare de départ la plus proche. Presque toutes les stations ont un contour ; les rares autres n’ont qu’un repère. Quand des stations voisines partagent un domaine relié, la répartition entre elles est approximative. En zoomant, la carte montre les pistes et les remontées.",
+    "en": "209e0145"
   },
   "Data has been collected since 24 October 2026, and nothing earlier exists. Resort pages show the key numbers of the last 365 days.": "Les données sont collectées depuis le 24 octobre 2026 et rien n'existe avant cette date. Les pages des stations affichent les chiffres clés des 365 derniers jours.",
   "<code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>: it's <code>open</code>, <code>closed</code> or <code>no_report</code>.": "<code>null</code> signifie que la source ne publie pas la valeur. <code>status</code> n'est jamais <code>null</code> : c'est <code>open</code>, <code>closed</code> ou <code>no_report</code>.",
@@ -411,6 +400,7 @@
     "text": "Les groupes de stations que nous listons séparément, par id : domaines reliés par remontées et pistes (<code>linked</code>, p. ex. Les 3 Vallées) et forfaits ou régions dont les domaines ne sont pas reliés (<code>region</code>, p. ex. Dolomiti Superski), chacun avec son nom, son site et ses membres sous la forme <code>&lt;country&gt;/&lt;id&gt;</code> (<a href=\"/schema/groups.schema.json\">schéma</a>).",
     "en": "fdaf689d"
   },
+  "Every source the data comes from: its name, links, what it gives and what it lacks, in English (<a href=\"/schema/sources.schema.json\">schema</a>).": "Chaque source des données : son nom, ses liens, ce qu’elle donne et ce qui lui manque, en anglais (<a href=\"/schema/sources.schema.json\">schéma</a>).",
   "api-ski-map": {
     "text": "Les remontées, pistes et domaines skiables d’OpenSkiData en tuiles cartographiques (XYZ, zoom 10), chacun avec sa station ici quand il en a une (<a href=\"/ski/v1/tile.schema.json\">schéma</a>), et le contour et le point de chaque station sur la carte. La version et les décomptes sont dans <code>meta.json</code>. Reconstruits chaque semaine, sous <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL</a> : données d’OpenSkiData, © contributeurs d’OpenStreetMap.",
     "en": "1d22b59b"
