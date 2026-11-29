@@ -155,7 +155,8 @@ https://www.steinplatte.tirol/SkigebieteManager/Micado.SkigebieteManager.Plugin.
 Hochfügen's [interactive map page](https://www.hochfuegenski.com/entdecken-erleben/das-skigebiet/interaktiver-pistenplan/)
 embeds `https://zillertal.intermaps.com/hochfuegen`. The map covers the whole linked Ski Optimal area:
 38 lifts, 50 slopes, 1 webcam. We publish two resorts (Hochzillertal 25 lifts, Hochfügen 13), so
-splitting needs a fixed name list per resort, or the two merge. Hochfügen's own
+splitting needs a fixed name list per resort, or the two merge. They merged on 19 November 2026
+(`hochzillertal-hochfuegen`), and the fetcher reads this map for it since 29 November 2026 (37 lifts, 50 slopes). Hochfügen's own
 [status page](https://www.hochfuegenski.com/live-aktuelles/geoeffnete-lifte-pisten/) shows only counts
 ("Letzter Stand laut SRM", from the same Intermaps system); Hochzillertal's site has no status list.
 
