@@ -60,3 +60,49 @@ pre code {
   font-size: 0.9rem;
   margin: 0 0 16px;
 }
+/* The 404 page: the lost skier (inline SVG), the resorts the address may have meant, and the search. */
+.lost svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.lost-search {
+  margin: 20px 0 8px;
+}
+.lost-search label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.lost-search input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.lost-results {
+  padding: 0;
+  list-style: none;
+}
+.lost-results li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.lost-results .status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
