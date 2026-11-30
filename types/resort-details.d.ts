@@ -45,6 +45,14 @@ export type BottomM = (number | null)
  */
 export type TopM = (number | null)
 /**
+ * Its lowest point (m) of its lines on the map: OpenSkiData's elevations (© OpenStreetMap contributors, ODbL), from liftradar's weekly ski tiles, where they're matched to it
+ */
+export type MapBottomM = (number | null)
+/**
+ * Its highest point (m) of its lines on the map: OpenSkiData's elevations (© OpenStreetMap contributors, ODbL), from liftradar's weekly ski tiles, where they're matched to it
+ */
+export type MapTopM = (number | null)
+/**
  * Null as `lifts`
  */
 export type Slopes = (DetailsSlope[] | null)
@@ -68,6 +76,14 @@ export type LengthM1 = (number | null)
  * Its length on the map: its OpenStreetMap lines (OpenSkiData, © OpenStreetMap contributors, ODbL), measured along the slope by liftradar's weekly ski tiles, where they're matched to it; a slope's covers only its segments drawn as lines. Resorts often give longer slope lengths than their map
  */
 export type MapLengthM1 = (number | null)
+/**
+ * Its lowest point (m) of its lines on the map: OpenSkiData's elevations (© OpenStreetMap contributors, ODbL), from liftradar's weekly ski tiles, where they're matched to it
+ */
+export type MapBottomM1 = (number | null)
+/**
+ * Its highest point (m) of its lines on the map: OpenSkiData's elevations (© OpenStreetMap contributors, ODbL), from liftradar's weekly ski tiles, where they're matched to it
+ */
+export type MapTopM1 = (number | null)
 export type Lat = number
 export type Lon = number
 export type ElevationM = number
@@ -110,6 +126,8 @@ map_length_m: MapLengthM
 capacity_per_hour: CapacityPerHour
 bottom_m: BottomM
 top_m: TopM
+map_bottom_m: MapBottomM
+map_top_m: MapTopM
 }
 /**
  * One slope or ski route as the source lists it.
@@ -123,6 +141,8 @@ colour: Colour
 status: Status1
 length_m: LengthM1
 map_length_m: MapLengthM1
+map_bottom_m: MapBottomM1
+map_top_m: MapTopM1
 }
 /**
  * The lowest or highest point of a resort's lifts on the map.

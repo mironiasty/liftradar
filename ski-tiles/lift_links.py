@@ -390,33 +390,19 @@ def grow(item: dict, key: str, seeds: list[int], lines: list[dict], touching) ->
     return ways or sorted(have)
 
 
-def lengths(details_dir: Path, lifts: list[dict], runs: list[dict], measured: dict[int, float] | None = None) -> dict:
-    """After `link`: the length of each linked lift and slope on the map, in metres (rounded to 10), as
-    {"<country>/<id>": {"lifts": {item id: m}, "slopes": {...}}}. A lift is the sum of its OSM lines (its sections),
-    along the slope; a slope the sum of its segments (`grow`), drawn as lines (a piste drawn only as an area has
-    none). `measured`: id() of a line -> its length from the full geometry, before simplifying."""
-    measured = measured or {}
+def item_lines(details_dir: Path, lifts: list[dict], runs: list[dict]) -> dict[str, dict[str, list[dict]]]:
+    """After `link`: the lines of each linked lift and slope, {"lifts": {item: [lines]}, "slopes": {...}}. A lift is
+    its OSM lines (its sections, each once); a slope its segments (`grow`), drawn as lines (a piste drawn only as an
+    area has none)."""
     items = {
         f"{d['country']}/{d['id']}/{slope['id']}": slope for d in load_details(details_dir) for slope in d["slopes"]
     }
-
-    def length(f: dict) -> float:
-        return measured.get(id(f)) or line_metres(f["c"])
-
-    out: dict = defaultdict(lambda: {"lifts": {}, "slopes": {}})
-
-    def put(item: str, kind: str, m: float) -> None:
-        if m >= 10:
-            resort, item_id = item.rsplit("/", 1)
-            out[resort][kind][item_id] = int(round(m, -1))
-
-    seen, by_item = set(), defaultdict(float)
+    found: dict[str, dict[str, list[dict]]] = {"lifts": defaultdict(list), "slopes": {}}
+    seen = set()
     for f in lifts:
         if f.get("item") and f.get("c") and (f.get("osm") or id(f)) not in seen:
             seen.add(f.get("osm") or id(f))
-            by_item[f["item"]] += length(f)
-    for item, m in by_item.items():
-        put(item, "lifts", m)
+            found["lifts"][f["item"]].append(f)
 
     lines = [f for f in runs if f.get("c") and "downhill" in (f.get("uses") or [])]
     cell = lambda p: (round(p[0] * 400), round(p[1] * 600))  # cells of about 150-200 m
@@ -449,8 +435,54 @@ def lengths(details_dir: Path, lifts: list[dict], runs: list[dict], measured: di
     for item, mine in seeds.items():
         details = items.get(item)
         segments = grow(details, item, mine, lines, touching) if details else mine
-        put(item, "slopes", sum(length(lines[i]) for i in segments))
+        found["slopes"][item] = [lines[i] for i in segments]
+    return found
+
+
+def by_resort(values: dict[str, dict], keep) -> dict:
+    """{kind: {"<country>/<id>/<item id>": value}} as {"<country>/<id>": {kind: {item id: kept value}}}, without
+    the values `keep` gives None for."""
+    out: dict = defaultdict(lambda: {"lifts": {}, "slopes": {}})
+    for kind, found in values.items():
+        for item, value in found.items():
+            if (kept := keep(value)) is not None:
+                resort, item_id = item.rsplit("/", 1)
+                out[resort][kind][item_id] = kept
     return {k: out[k] for k in sorted(out)}
+
+
+def lengths(
+    details_dir: Path,
+    lifts: list[dict],
+    runs: list[dict],
+    measured: dict[int, float] | None = None,
+    lines: dict | None = None,
+) -> dict:
+    """After `link`: the length of each linked lift and slope on the map, in metres (rounded to 10), as
+    {"<country>/<id>": {"lifts": {item id: m}, "slopes": {...}}}: the sum of its lines (`item_lines`, or `lines`
+    when given), along the slope. `measured`: id() of a line -> its length from the full geometry, before
+    simplifying."""
+    measured = measured or {}
+    lines = lines if lines is not None else item_lines(details_dir, lifts, runs)
+    total = {
+        kind: {item: sum(measured.get(id(f)) or line_metres(f["c"]) for f in fs) for item, fs in found.items()}
+        for kind, found in lines.items()
+    }
+    return by_resort(total, lambda m: int(round(m, -1)) if m >= 10 else None)
+
+
+def item_ends(lines: dict, full: dict[int, list] | None = None) -> dict:
+    """After `link`: the lowest and highest elevation (m) of each linked lift and slope (its lines from `item_lines`,
+    the full ones from `full` when there), as {"<country>/<id>": {"lifts": {item id: [bottom, top]}, "slopes":
+    {...}}}; for elevations.json, which liftradar-fetcher reads as the details' `bottom_m` and `top_m`. Items whose
+    lines have no elevations are left out."""
+    full = full or {}
+
+    def ends(fs: list[dict]) -> list[int] | None:
+        heights = [p[2] for f in fs for p in full.get(id(f)) or f["c"] if len(p) > 2 and p[2] is not None]
+        return [round(min(heights)), round(max(heights))] if heights else None
+
+    return by_resort(lines, ends)
 
 
 LENGTHS_FILE = "lengths.json"
@@ -490,6 +522,166 @@ def elevations(lifts: list[dict]) -> dict:
     return {key: {"bottom": low, "top": high} for key, (low, high) in sorted(ends.items())}
 
 
+PROFILE_STEP_M = 25  # a line is weighed in steps of about this length
+BAND_M = 500  # elevation bands of `km_by_band`
+ASPECTS = ["n", "ne", "e", "se", "s", "sw", "w", "nw"]
+FLAT = 0.03  # a stretch of piste dropping less than this (3%) has no aspect
+
+
+GRADIENT_STEP_M = 25  # a run's gradient is read every this many metres (on the map, flat)
+GRADIENT_WINDOW_M = 100  # over this stretch, which smooths the terrain model's noise
+GRADIENT_BANDS = [0, 15, 25, 40]  # %, bands of `km_by_band`: under 15% is gentle, 40% and over very steep
+MIN_GRADIENT_LINE_M = 30  # a shorter run has no gradient
+
+
+def gradients(line: list) -> list[tuple[float, float]]:
+    """A line's gradient (%, unsigned) over each GRADIENT_WINDOW_M stretch, read every GRADIENT_STEP_M, each with the
+    flat metres it stands for. A line shorter than the window is one stretch; points without elevation are skipped."""
+    points = [p for p in line if len(p) > 2 and p[2] is not None]
+    if len(points) < 2:
+        return []
+    at = [0.0]
+    for a, b in itertools.pairwise(points):
+        at.append(at[-1] + metres(a, b))
+    total = at[-1]
+    if total < MIN_GRADIENT_LINE_M:
+        return []
+    if total <= GRADIENT_WINDOW_M:
+        return [(abs(points[0][2] - points[-1][2]) / total * 100, total)]
+
+    def height(d: float) -> float:
+        i = max(1, min(len(at) - 1, next((j for j in range(1, len(at)) if at[j] >= d), len(at) - 1)))
+        span = at[i] - at[i - 1]
+        t = (d - at[i - 1]) / span if span else 0.0
+        return points[i - 1][2] + (points[i][2] - points[i - 1][2]) * t
+
+    steps = int((total - GRADIENT_WINDOW_M) // GRADIENT_STEP_M) + 1
+    weight = total / steps
+    return [
+        (
+            abs(height(k * GRADIENT_STEP_M + GRADIENT_WINDOW_M) - height(k * GRADIENT_STEP_M))
+            / GRADIENT_WINDOW_M
+            * 100,
+            weight,
+        )
+        for k in range(steps)
+    ]
+
+
+def percentile(weights: dict[int, float], share: float) -> int | None:
+    """The value below which `share` of the weight lies, of {value: weight}."""
+    total = sum(weights.values())
+    seen = 0.0
+    for value in sorted(weights):
+        seen += weights[value]
+        if seen >= total * share:
+            return value
+    return None
+
+
+class Profile:
+    """The elevations along a resort's lifts or downhill runs, weighed by length (along the slope)."""
+
+    def __init__(self) -> None:
+        self.metres: dict[int, float] = defaultdict(float)  # elevation (m) -> metres of line at it
+        self.low: list | None = None
+        self.high: list | None = None
+        self.aspect: dict[str, float] = defaultdict(float)
+        self.gradient: dict[int, float] = defaultdict(float)  # % -> flat metres of run that steep
+        self.by_difficulty: dict[str, dict[int, float]] = defaultdict(lambda: defaultdict(float))
+
+    def add(self, line: list, aspect: bool = False, difficulty: str | None = None) -> None:
+        if aspect:  # a run: its gradient too
+            for g, m in gradients(line):
+                self.gradient[round(g)] += m
+                if difficulty:
+                    self.by_difficulty[difficulty][round(g)] += m
+        for p in line:
+            if len(p) > 2 and p[2] is not None:
+                if self.low is None or p[2] < self.low[2]:
+                    self.low = p
+                if self.high is None or p[2] > self.high[2]:
+                    self.high = p
+        for a, b in itertools.pairwise(line):
+            if len(a) < 3 or len(b) < 3 or None in (a[2], b[2]):
+                continue
+            flat = metres(a, b)
+            drop = a[2] - b[2]
+            along = math.hypot(flat, drop)
+            steps = max(1, math.ceil(along / PROFILE_STEP_M))
+            for k in range(steps):
+                self.metres[round(a[2] - drop * (k + 0.5) / steps)] += along / steps
+            if aspect and flat > 0 and abs(drop) / flat >= FLAT:
+                # The way the slope faces: the direction it descends in (a piste may be drawn either way).
+                high, low = (a, b) if drop > 0 else (b, a)
+                east = (low[0] - high[0]) * math.cos(math.radians(high[1]))
+                north = low[1] - high[1]
+                bearing = math.degrees(math.atan2(east, north)) % 360
+                self.aspect[ASPECTS[round(bearing / 45) % 8]] += along
+
+    def summary(self) -> dict | None:
+        total = sum(self.metres.values())
+        if not total or self.low is None or self.high is None:
+            return None
+        median, seen = None, 0.0
+        for elevation in sorted(self.metres):
+            seen += self.metres[elevation]
+            if seen >= total / 2:
+                median = elevation
+                break
+        bands: dict[int, float] = defaultdict(float)
+        for elevation, m in self.metres.items():
+            bands[elevation // BAND_M * BAND_M] += m
+        out = {
+            "min": [round(self.low[0], 5), round(self.low[1], 5), round(self.low[2])],
+            "max": [round(self.high[0], 5), round(self.high[1], 5), round(self.high[2])],
+            "median": median,
+            "mean": round(sum(e * m for e, m in self.metres.items()) / total),
+            "km": round(total / 1000, 1),
+            "km_by_band": {str(b): round(m / 1000, 1) for b, m in sorted(bands.items()) if m >= 50},
+        }
+        if self.aspect:
+            out["km_by_aspect"] = {a: round(self.aspect[a] / 1000, 1) for a in ASPECTS if self.aspect[a] >= 50}
+        if gradient := self.gradient:
+            flat = sum(gradient.values())
+            bands: dict[int, float] = defaultdict(float)
+            for g, m in gradient.items():
+                bands[max(b for b in GRADIENT_BANDS if b <= g)] += m
+            out["gradient"] = {
+                "median": percentile(gradient, 0.5),
+                "mean": round(sum(g * m for g, m in gradient.items()) / flat),
+                "p90": percentile(gradient, 0.9),
+                "max": max(gradient),
+                "km_by_band": {str(b): round(bands[b] / 1000, 1) for b in GRADIENT_BANDS if bands[b] >= 50},
+            }
+            out["gradient_by_difficulty"] = {
+                d: {"median": percentile(w, 0.5), "p90": percentile(w, 0.9), "km": round(sum(w.values()) / 1000, 1)}
+                for d, w in sorted(self.by_difficulty.items())
+                if sum(w.values()) >= 50
+            }
+        return out
+
+
+def profiles(lifts: list[dict], runs: list[dict], full: dict[int, list]) -> dict:
+    """Each resort's lifts and downhill runs (`lr`) by elevation, for elevations.json: the lowest and highest point,
+    the median and mean elevation along them, their km, km in each BAND_M band and, for the runs, km facing each way.
+    `full`: id() of a tile line -> its full geometry, before simplifying. The same lifts as `elevations`; runs drawn as
+    lines only (not as areas), without those made from route relations, whose members are runs too."""
+    found: dict[str, dict[str, Profile]] = defaultdict(lambda: {"lifts": Profile(), "runs": Profile()})
+    for lift in lifts:
+        if (key := lift.get("lr")) and lift.get("status") not in GONE and lift.get("type") not in NOT_COUNTED:
+            found[key]["lifts"].add(full.get(id(lift)) or lift.get("c") or [])
+    for run in runs:
+        if (key := run.get("lr")) and run.get("c") and "downhill" in (run.get("uses") or []) and not from_relation(run):
+            found[key]["runs"].add(full.get(id(run)) or run["c"], aspect=True, difficulty=run.get("difficulty"))
+    out = {}
+    for key in sorted(found):
+        parts = {kind: s for kind, p in found[key].items() if (s := p.summary())}
+        if parts:
+            out[key] = parts
+    return out
+
+
 def write_elevations(out: Path, found: dict, data_time: str | None) -> str:
     """Write elevations.json next to the tiles (DEVELOPMENT.md "Ski tiles"); returns its text."""
     body = {"data_time": data_time, "resorts": found}
@@ -502,6 +694,12 @@ def summary(counts: dict) -> str:
     (lm, lt), (sm, st) = counts["lifts"], counts["slopes"]
     resorts = len(counts["resorts"])
     return f"linked {lm} of {lt} lifts and {sm} of {st} slopes of {resorts} resorts' details"
+
+
+def profile_summary(found: dict) -> str:
+    lifts = sum("lifts" in r for r in found.values())
+    runs = sum("runs" in r for r in found.values())
+    return f"elevations along the lifts of {lifts} resorts and the runs of {runs}"
 
 
 def length_summary(measured: dict) -> str:

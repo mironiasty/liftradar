@@ -286,6 +286,7 @@ def build(args) -> dict:
     tiles = defaultdict(lambda: {"areas": {}, "lifts": [], "runs": []})
     tile_lifts, tile_runs = [], []  # each once, for lift_links
     measured = {}  # id() of a tile lift or run -> its length before simplifying, for lift_links.lengths
+    full = {}  # id() of a tile lift or run -> its full line, for lift_links.profiles
     # Areas: in every tile their outline (or point) touches; and in those of their lifts and runs, below.
     lifted = {a for f in lifts for a in f["_areas"]}
     for a, area in areas.items():
@@ -302,6 +303,7 @@ def build(args) -> dict:
             lift["lr"] = lift_lr[i]
         lift["c"] = [rounded(c) for c in simplify(f["_coords"], SIMPLIFY_M)]
         measured[id(lift)] = lift_links.line_metres(f["_coords"])
+        full[id(lift)] = f["_coords"]
         tile_lifts.append(lift)
         for t in line_tiles(f["_coords"]):
             for a in f["_areas"]:
@@ -321,6 +323,7 @@ def build(args) -> dict:
             coords = f["geometry"]["coordinates"]
             run["c"] = [rounded(c[:2]) for c in simplify(coords, SIMPLIFY_M)]
             measured[id(run)] = lift_links.line_metres(coords)
+            full[id(run)] = coords
             covered = line_tiles(coords)
         else:
             run["poly"] = rings(f["_geom"])
@@ -335,7 +338,8 @@ def build(args) -> dict:
     # Experimental: the lifts and slopes of the resorts' details files (next to the index), for their status.
     linked = lift_links.link(Path(args.index).parent, tile_lifts, tile_runs)
     print(lift_links.summary(linked))
-    map_lengths = lift_links.lengths(Path(args.index).parent, tile_lifts, tile_runs, measured)
+    item_lines = lift_links.item_lines(Path(args.index).parent, tile_lifts, tile_runs)
+    map_lengths = lift_links.lengths(Path(args.index).parent, tile_lifts, tile_runs, measured, item_lines)
     print(lift_links.length_summary(map_lengths))
 
     def area_entry(a: str) -> dict:
@@ -380,6 +384,13 @@ def build(args) -> dict:
     digest.update(lift_links.write_lengths(new, map_lengths, args.data_time).encode())
     resort_elevations = lift_links.elevations(tile_lifts)
     print(f"bottom and top of {len(resort_elevations)} resorts")
+    resort_profiles = lift_links.profiles(tile_lifts, tile_runs, full)
+    print(lift_links.profile_summary(resort_profiles))
+    for key, parts in resort_profiles.items():
+        resort_elevations.setdefault(key, {}).update(parts)
+    for key, items in lift_links.item_ends(item_lines, full).items():
+        resort_elevations.setdefault(key, {})["items"] = items
+    resort_elevations = dict(sorted(resort_elevations.items()))
     digest.update(lift_links.write_elevations(new, resort_elevations, args.data_time).encode())
     # The schema and the attribution go out with the tiles too: a change to either is a new build.
     digest.update(SCHEMA.read_bytes() + ATTRIBUTION.encode())
