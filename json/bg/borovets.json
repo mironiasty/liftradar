@@ -9,9 +9,9 @@
     "lon": 23.6074
   },
   "website": "https://www.borovets-bg.com",
-  "status": "no_report",
-  "fetched_at": "2026-11-30T08:40:43.699244+01:00",
-  "status_from": "2026-11-27T08:40:39.059277+01:00",
+  "status": "closed",
+  "fetched_at": "2026-11-30T13:40:48.080902+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -25,9 +25,9 @@
     "total": 12
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 24,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 58
   },
   "lifts_by_type": {
@@ -46,32 +46,32 @@
   },
   "slopes_by_difficulty": {
     "other": {
-      "open": null,
+      "open": 0,
       "total": 24,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
+  "details": "json/bg/borovets.details.json",
   "avalanche": null,
   "sources": [
-    "https://www.borovets-bg.com/",
+    "https://borovets-bg.com/",
     "https://www.skiresort.com/"
   ],
   "source_details": {
-    "conditions": [],
-    "resort_info": [
+    "conditions": [
       {
-        "url": "https://www.borovets-bg.com/",
+        "url": "https://borovets-bg.com/",
         "attribution_required": null
-      },
+      }
+    ],
+    "resort_info": [
       {
         "url": "https://www.skiresort.com/",
         "attribution_required": null
       }
     ]
   },
-  "errors": [
-    "status: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)"
-  ]
+  "errors": []
 }

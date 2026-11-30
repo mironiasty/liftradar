@@ -10,7 +10,7 @@
   },
   "website": "https://www.hoch-ybrig.ch",
   "status": "closed",
-  "fetched_at": "2026-11-30T08:40:43.680948+01:00",
+  "fetched_at": "2026-11-30T13:40:48.062812+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -18,7 +18,16 @@
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "Wanne (SLF)",
+        "elevation_m": 1701,
+        "depth_cm": 47,
+        "fresh_cm": 0,
+        "temperature_c": null,
+        "condition": null
+      }
+    ]
   },
   "lifts": {
     "open": 0,
@@ -80,7 +89,7 @@
       "total_km": 3
     }
   },
-  "lifts_updated_at": "2026-11-30T08:31:00+01:00",
+  "lifts_updated_at": "2026-11-30T13:31:00+01:00",
   "details": "json/ch/hoch-ybrig.details.json",
   "avalanche": {
     "region_id": "CH-2132",
@@ -105,8 +114,8 @@
   },
   "sources": [
     "https://infosnow.ch/",
-    "https://www.skiresort.com/",
-    "https://www.slf.ch/"
+    "https://www.slf.ch/en/services-and-products/slf-data-service",
+    "https://www.skiresort.com/"
   ],
   "source_details": {
     "conditions": [
@@ -115,7 +124,7 @@
         "attribution_required": null
       },
       {
-        "url": "https://www.slf.ch/",
+        "url": "https://www.slf.ch/en/services-and-products/slf-data-service",
         "attribution_required": null
       }
     ],
