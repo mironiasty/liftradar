@@ -161,9 +161,13 @@ export function sampleReader(countries = ["at"]) {
     },
     "ski/v1/meta.json": { build: "1", elevations: "elevations.json" },
     "ski/v1/elevations.json": {
-      resorts: Object.fromEntries(
-        resorts.map((r) => [`${r.country}/${r.id}`, { bottom: [11, 47, 1000], top: [11, 47, 2100] }]),
-      ),
+      resorts: {
+        ...Object.fromEntries(
+          resorts.map((r) => [`${r.country}/${r.id}`, { bottom: [11, 47, 1000], top: [11, 47, 2100] }]),
+        ),
+        // The tiles' file also has entries of another shape, which the readers skip.
+        "at/sample/lift": { items: [] },
+      },
     },
     ...Object.fromEntries(resorts.map((r) => [`json/${r.country}/${r.id}.json`, r])),
   };

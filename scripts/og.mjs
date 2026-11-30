@@ -108,7 +108,12 @@ export function resortImage(r, heights) {
 function elevations(read) {
   const meta = read("ski/v1/meta.json");
   const resorts = meta ? read(`ski/v1/${meta.elevations}`)?.resorts : null;
-  return new Map(Object.entries(resorts ?? {}).map(([key, { bottom, top }]) => [key, [bottom[2], top[2]]]));
+  // Entries without bottom and top (a lift's own, keyed by more than the resort) are left out.
+  return new Map(
+    Object.entries(resorts ?? {})
+      .filter(([, { bottom, top }]) => bottom && top)
+      .map(([key, { bottom, top }]) => [key, [bottom[2], top[2]]]),
+  );
 }
 
 // Every resort's image, under out/og/; how many.
