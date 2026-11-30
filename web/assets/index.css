@@ -115,6 +115,20 @@ main {
   text-transform: uppercase;
   color: var(--muted);
 }
+/* Their title, and on the right a link to compare them (compare.html), shown when there are two or more. */
+.fav-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.fav-head .compare-favs {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.fav-head .compare-favs[hidden] {
+  display: none;
+}
 .fav-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));

@@ -226,6 +226,13 @@ function memberCard(group, resorts) {
     bar,
     // A pass's resorts are a ranking, the most open first.
     el(group.kind === "region" ? "ol" : "ul", { class: "members" }, ...items),
+    known.length > 1
+      ? el(
+          "a",
+          { class: "compare-members", href: comparePage(known.slice(0, 4).map(resortKey)) },
+          known.length > 4 ? t("Compare the first four →") : t("Compare them side by side →"),
+        )
+      : "",
   );
 }
 
