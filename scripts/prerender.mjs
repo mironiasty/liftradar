@@ -84,6 +84,29 @@ export function reader(dir) {
   };
 }
 
+// A page whose scripts throw is left out with a warning rather than stopping the build, and the deploy of the data
+// with it (DEVELOPMENT.md "Resort pages"): an unusual report shouldn't keep json/ from going out. Many failing at
+// once is a bug in the scripts, not in a report: that stops the build. Returns the page's HTML, or null.
+/** @param {string} what @param {() => Promise<string | null>} draw @param {{ failed: number }} count */
+export async function tolerant(what, draw, count) {
+  try {
+    return await draw();
+  } catch (error) {
+    count.failed++;
+    console.warn(`No page for ${what}: ${error instanceof Error ? (error.stack ?? error.message) : error}`);
+    return null;
+  }
+}
+
+// The share of pages that may fail (tolerant()) before the build stops.
+const MAX_FAILED = 0.05;
+/** @param {string} kind @param {number} failed @param {number} total */
+export function checkFailed(kind, failed, total) {
+  if (failed > Math.max(1, total * MAX_FAILED)) {
+    throw new Error(`${failed} of ${total} ${kind} pages failed: a bug in their scripts, not in a report`);
+  }
+}
+
 // Data for <script type="application/json">: no "</script>" inside.
 export const embedded = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
 

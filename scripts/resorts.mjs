@@ -18,7 +18,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { countryPaths, escaped, prefix, translator } from "./countries.mjs";
-import { drawer, embedded, reader, SITE, sampleReader } from "./prerender.mjs";
+import { checkFailed, drawer, embedded, reader, SITE, sampleReader, tolerant } from "./prerender.mjs";
 import { languages, translatePage } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -207,6 +207,7 @@ export async function writeResortPages(out, dir, { sample: made = false, seen = 
     draw: drawer(template(language, strings, seen[language]), read),
   }));
   let written = 0;
+  const count = { failed: 0 };
   for (const { country, id } of index) {
     // A resort whose file can't be read (missing, broken) goes without a page, rather than stopping the deploy.
     const files = filesOf(read, country, id);
@@ -216,8 +217,12 @@ export async function writeResortPages(out, dir, { sample: made = false, seen = 
     }
     for (const { language, strings, draw } of all) {
       const options = { draw, details: files.details, weather: files.weather, seen: seen[language] };
-      const html = await resortPage(files.r, language, strings, options);
-      if (!out) continue;
+      const html = await tolerant(
+        `${language}/${country}/${id}`,
+        () => resortPage(files.r, language, strings, options),
+        count,
+      );
+      if (!html || !out) continue;
       // The check validates pages one folder down: English goes in en/.
       const base = language === "en" ? (made ? join(out, "en") : out) : join(out, language);
       mkdirSync(join(base, "resort", country), { recursive: true });
@@ -225,6 +230,7 @@ export async function writeResortPages(out, dir, { sample: made = false, seen = 
       written++;
     }
   }
+  checkFailed("resort", count.failed, index.length * all.length);
   return written;
 }
 
