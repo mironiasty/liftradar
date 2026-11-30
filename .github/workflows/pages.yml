@@ -60,9 +60,6 @@ jobs:
       - name: Install packages
         run: npm ci --prefix site
 
-      # The site and the data combined into _site/, as `npm run build` does locally (DEVELOPMENT.md
-      # "Running locally"): the 3D engine, the translated pages, the sitemap, minified, the asset
-      # links versioned.
       # The resort images of the last deploy (scripts/og.mjs), named by what they show: the build draws only those that
       # changed (a few, of about 4,700), and deletes those no resort shows any more.
       - name: Restore the resort images
@@ -73,6 +70,9 @@ jobs:
           key: og-${{ github.run_id }}
           restore-keys: og-
 
+      # The site and the data combined into _site/, as `npm run build` does locally (DEVELOPMENT.md
+      # "Running locally"): the 3D engine, the translated pages, the sitemap, minified, the asset
+      # links versioned.
       - name: Build
         run: node site/scripts/build.mjs --data data --out _site --image-cache og-cache
 
