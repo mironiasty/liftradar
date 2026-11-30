@@ -126,7 +126,10 @@ node("countries.mjs", out);
 // Each resort's page in each language, at /resort/<country>/<id> (DEVELOPMENT.md "Resort pages"), and each ski
 // area's, at /area/<id>. The site links to them: without them it doesn't go out.
 // Each resort's preview image (og.mjs), before its pages, which name it as their og:image when it's there.
-optional("The resort images", () => node("og.mjs", out));
+// With --expose-gc, og.mjs frees resvg's pixels as it goes.
+optional("The resort images", () =>
+  execFileSync(process.execPath, ["--expose-gc", join(root, "scripts", "og.mjs"), out], { stdio: "inherit" }),
+);
 node("resorts.mjs", out);
 node("areas.mjs", out);
 // After the translated pages, the country pages and the ski tiles: it lists them (DEVELOPMENT.md "Sitemap").

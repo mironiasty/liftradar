@@ -107,9 +107,11 @@ export function checkFailed(kind, failed, total) {
   }
 }
 
-// A resort's preview image (og.mjs) on the site, for its pages' og:image.
-/** @param {{ country: string, id: string }} r */
-export const imagePath = (r) => `/og/${r.country}/${r.id}.png`;
+// A resort's preview image (og.mjs) on the site, for its pages' og:image in the language: /og/ for English and
+// /<language>/og/ for the others (/og/pl/ is Poland's).
+/** @param {{ country: string, id: string }} r @param {string} language */
+export const imagePath = (r, language = "en") =>
+  `${language === "en" ? "" : `/${language}`}/og/${r.country}/${r.id}.png`;
 
 // Data for <script type="application/json">: no "</script>" inside.
 export const embedded = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");

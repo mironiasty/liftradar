@@ -3,7 +3,7 @@
 // 1200×630, in the site's look (scripts/og-image.svg): the resort's name, region and country, and its size (lifts, km of
 // slopes, and the height of its lowest and highest lift from the ski tiles' elevations). Nothing of today: social
 // networks and chats keep an image for days, so today's numbers go in the pages' og:description instead. One image
-// for every language, in English. SVG to PNG with resvg, and the Inter font from npm (only in the build).
+// in each language (the country's name and the facts' words, from i18n/). SVG to PNG with resvg, and the Inter font from npm (only in the build).
 //
 //   node scripts/og.mjs <site directory>            from <dir>/json/index.json, in the build (build.mjs)
 //   node scripts/og.mjs <directory> --sample        from made-up resorts, for npm run check
@@ -13,8 +13,9 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
-import { escaped } from "./countries.mjs";
+import { escaped, translator } from "./countries.mjs";
 import { imagePath, reader, sampleReader } from "./prerender.mjs";
+import { languages } from "./translate.mjs";
 
 const require = createRequire(import.meta.url);
 const font = (file) => require.resolve(`@expo-google-fonts/inter/${file}`);
@@ -85,23 +86,27 @@ export function imageSvg(name, place, facts) {
 </svg>`;
 }
 
-const COUNTRIES = new Intl.DisplayNames(["en"], { type: "region" });
-const NUMBER = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
-
 /**
- * The resort's image as PNG. heights: its lowest and highest lift in metres, from the ski tiles, or null.
- * @param {any} r a resort of the index @param {[number, number] | null} heights
+ * The image's texts in the language: the place ("Tirol · Österreich") and the facts ("12 wyciągów · 45 km tras ·
+ * 1350–3250 m"). heights: the resort's lowest and highest lift in metres, from the ski tiles, or null.
+ * @param {any} r a resort of the index @param {[number, number] | null} heights @param {string} language
+ * @param {(text: string, values?: Record<string, any>) => string} t translator() of countries.mjs, in the language
  */
-export function resortImage(r, heights) {
-  const place = [r.region, COUNTRIES.of(r.country.toUpperCase())].filter(Boolean).join(" · ");
+export function imageTexts(r, heights, language, t) {
+  const number = new Intl.NumberFormat(language, { maximumFractionDigits: 0 });
+  const country = new Intl.DisplayNames([language], { type: "region" }).of(r.country.toUpperCase());
+  const lifts = r.lifts?.total;
   const facts = [
-    r.lifts?.total ? `${r.lifts.total} ${r.lifts.total === 1 ? "lift" : "lifts"}` : null,
-    r.slopes?.total_km ? `${NUMBER.format(r.slopes.total_km)} km of slopes` : null,
-    heights ? `${NUMBER.format(heights[0])}–${NUMBER.format(heights[1])} m` : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
-  return new Resvg(imageSvg(r.name, place, facts), OPTIONS).render().asPng();
+    lifts ? (lifts === 1 ? t("1 lift") : t("{n} lifts|count", { n: lifts })) : null,
+    r.slopes?.total_km ? t("{km} km of slopes", { km: number.format(r.slopes.total_km) }) : null,
+    heights ? `${number.format(heights[0])}–${number.format(heights[1])} m` : null,
+  ];
+  return { place: [r.region, country].filter(Boolean).join(" · "), facts: facts.filter(Boolean).join(" · ") };
+}
+
+/** The resort's image as PNG, with imageTexts(). @param {string} name @param {{ place: string, facts: string }} texts */
+export function resortImage(name, { place, facts }) {
+  return new Resvg(imageSvg(name, place, facts), OPTIONS).render().asPng();
 }
 
 // The ski tiles' lowest and highest lift of each resort ("at/soelden" to [bottom, top]), or none without the tiles.
@@ -116,17 +121,28 @@ function elevations(read) {
   );
 }
 
-// Every resort's image, under out/og/; how many.
-/** @param {string} out @param {{ sample?: boolean }} options */
-export function writeResortImages(out, { sample = false } = {}) {
-  const read = sample ? sampleReader() : reader(out);
+// Every resort's image in every language (imagePath(): og/ for English, <language>/og/ for the others); how many. Without
+// out, only the texts, for translate.mjs: seen collects the strings used, by language, as there.
+// resvg's pixels (3 MB an image) are freed only once its objects are collected, which takes a turn of the event loop:
+// it gets one every few images, and a collection when node runs with --expose-gc (build.mjs), or 4,700 images take 15 GB.
+/** @param {string | null} out @param {{ sample?: boolean, seen?: Record<string, any> | null }} options */
+export async function writeResortImages(out, { sample = false, seen = null } = {}) {
+  const read = sample ? sampleReader() : reader(/** @type {string} */ (out));
   const heights = elevations(read);
   let written = 0;
-  for (const r of read("json/index.json")?.resorts ?? []) {
-    const file = join(out, imagePath(r));
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, resortImage(r, heights.get(`${r.country}/${r.id}`) ?? null));
-    written++;
+  for (const { language, strings } of [{ language: "en", strings: {} }, ...languages()]) {
+    const t = translator(language, strings, seen?.[language]);
+    for (const r of read("json/index.json")?.resorts ?? []) {
+      const texts = imageTexts(r, heights.get(`${r.country}/${r.id}`) ?? null, language, t);
+      if (!out) continue;
+      const file = join(out, imagePath(r, language));
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, resortImage(r.name, texts));
+      if (++written % 10 === 0) {
+        await new Promise((resolve) => setImmediate(resolve));
+        globalThis.gc?.();
+      }
+    }
   }
   return written;
 }
@@ -138,6 +154,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(2);
   }
   const started = Date.now();
-  const written = writeResortImages(out, { sample: process.argv[3] === "--sample" });
+  const written = await writeResortImages(out, { sample: process.argv[3] === "--sample" });
   console.log(`Resort images: ${written} (${((Date.now() - started) / 1000).toFixed(1)} s)`);
 }

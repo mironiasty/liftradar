@@ -155,10 +155,10 @@ export async function resortPage(
     .replace(/<meta (?:name="description"|property="og:(?:title|description)") content="[^"]*">\n/g, "")
     .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n/g, "")
     .replace('<script src="/assets/lang.js">', `${head}\n<script src="/assets/lang.js">`);
-  // Its own preview image: the resort's name, place and size (og.mjs), the same in every language.
+  // Its own preview image in the language: the resort's name, place and size (og.mjs).
   if (image) {
     html = html
-      .replace(/(<meta property="og:image" content=")[^"]*"/, `$1${SITE}${imagePath(r)}"`)
+      .replace(/(<meta property="og:image" content=")[^"]*"/, `$1${SITE}${imagePath(r, language)}"`)
       .replace(/(<meta property="og:image:alt" content=")[^"]*"/, `$1${escaped(`${r.name} – LiftRadar`)}"`);
   }
   // The language menu goes to this resort's page in each language.
@@ -228,7 +228,7 @@ export async function writeResortPages(out, dir, { sample: made = false, seen = 
       continue;
     }
     for (const { language, strings, draw } of all) {
-      const image = Boolean(out) && existsSync(join(out, imagePath({ country, id })));
+      const image = Boolean(out) && existsSync(join(out, imagePath({ country, id }, language)));
       const options = { draw, details: files.details, weather: files.weather, seen: seen[language], image };
       const html = await tolerant(
         `${language}/${country}/${id}`,

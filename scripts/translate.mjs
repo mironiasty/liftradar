@@ -25,6 +25,7 @@ import { runInNewContext } from "node:vm";
 // Imported by it too: it only uses this module's functions once both are loaded.
 import { writeAreaPages } from "./areas.mjs";
 import { writeCountryPages } from "./countries.mjs";
+import { writeResortImages } from "./og.mjs";
 import { writeResortPages } from "./resorts.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -222,6 +223,8 @@ async function collect(all) {
   // And the resort and area pages' (resorts.mjs, areas.mjs).
   await writeResortPages(null, null, { sample: true, seen });
   await writeAreaPages(null, null, { sample: true, seen });
+  // And the resort images' (og.mjs).
+  await writeResortImages(null, { sample: true, seen });
   return seen;
 }
 
