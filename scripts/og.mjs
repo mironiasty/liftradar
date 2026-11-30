@@ -1,14 +1,16 @@
 #!/usr/bin/env node
+
 // Draws each resort's preview image, the og:image of its pages (DEVELOPMENT.md "Social preview"): og/<country>/<id>.png,
 // 1200×630, in the site's look (scripts/og-image.svg): the resort's name, region and country, and its size (lifts, km of
 // slopes, and the height of its lowest and highest lift from the ski tiles' elevations). Nothing of today: social
 // networks and chats keep an image for days, so today's numbers go in the pages' og:description instead. One image
 // in each language (the country's name and the facts' words, from i18n/). SVG to PNG with resvg, and the Inter font from npm (only in the build).
 //
-//   node scripts/og.mjs <site directory>            from <dir>/json/index.json, in the build (build.mjs)
+//   node scripts/og.mjs <site directory> [--cache <dir>]   from <dir>/json/index.json, in the build (build.mjs)
 //   node scripts/og.mjs <directory> --sample        from made-up resorts, for npm run check
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -121,15 +123,30 @@ function elevations(read) {
   );
 }
 
-// Every resort's image in every language (imagePath(): og/ for English, <language>/og/ for the others); how many. Without
-// out, only the texts, for translate.mjs: seen collects the strings used, by language, as there.
+// The drawing itself: a change to this file or to the fonts draws every image again, with the cache.
+const DRAWING = createHash("sha256")
+  .update(readFileSync(fileURLToPath(import.meta.url)))
+  .update(FONTS.map((file) => readFileSync(font(file))).join(""))
+  .digest("hex");
+
+// Every resort's image in every language (imagePath(): og/ for English, <language>/og/ for the others); how many drawn
+// and how many taken from the cache. Without out, only the texts, for translate.mjs: seen collects the strings used, by
+// language, as there. With cache, a folder of the images of the last run, each named by a hash of what it shows (the
+// drawing, the name and the texts): only those not there are drawn, and those no resort shows any more are deleted.
+// The build keeps it between deploys (pages.yml), where most images stay the same.
 // resvg's pixels (3 MB an image) are freed only once its objects are collected, which takes a turn of the event loop:
 // it gets one every few images, and a collection when node runs with --expose-gc (build.mjs), or 4,700 images take 15 GB.
-/** @param {string | null} out @param {{ sample?: boolean, seen?: Record<string, any> | null }} options */
-export async function writeResortImages(out, { sample = false, seen = null } = {}) {
+/**
+ * @param {string | null} out
+ * @param {{ sample?: boolean, seen?: Record<string, any> | null, cache?: string | null }} options
+ */
+export async function writeResortImages(out, { sample = false, seen = null, cache = null } = {}) {
   const read = sample ? sampleReader() : reader(/** @type {string} */ (out));
   const heights = elevations(read);
-  let written = 0;
+  if (cache) mkdirSync(cache, { recursive: true });
+  const used = new Set();
+  let drawn = 0;
+  let cached = 0;
   for (const { language, strings } of [{ language: "en", strings: {} }, ...languages()]) {
     const t = translator(language, strings, seen?.[language]);
     for (const r of read("json/index.json")?.resorts ?? []) {
@@ -137,23 +154,47 @@ export async function writeResortImages(out, { sample = false, seen = null } = {
       if (!out) continue;
       const file = join(out, imagePath(r, language));
       mkdirSync(dirname(file), { recursive: true });
+      const kept =
+        cache &&
+        join(
+          cache,
+          `${createHash("sha256")
+            .update(JSON.stringify([DRAWING, r.name, texts]))
+            .digest("hex")
+            .slice(0, 32)}.png`,
+        );
+      if (kept) used.add(kept);
+      if (kept && existsSync(kept)) {
+        copyFileSync(kept, file);
+        cached++;
+        continue;
+      }
       writeFileSync(file, resortImage(r.name, texts));
-      if (++written % 10 === 0) {
+      if (kept) copyFileSync(file, kept);
+      if (++drawn % 10 === 0) {
         await new Promise((resolve) => setImmediate(resolve));
         globalThis.gc?.();
       }
     }
   }
-  return written;
+  if (cache && out) {
+    for (const name of readdirSync(cache)) if (!used.has(join(cache, name))) rmSync(join(cache, name), { force: true });
+  }
+  return { drawn, cached };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const out = process.argv[2];
+  const [out, ...rest] = process.argv.slice(2);
   if (!out) {
-    console.error("Usage: og.mjs <site directory> [--sample]");
+    console.error("Usage: og.mjs <site directory> [--sample] [--cache <dir>]");
     process.exit(2);
   }
+  const at = rest.indexOf("--cache");
   const started = Date.now();
-  const written = await writeResortImages(out, { sample: process.argv[3] === "--sample" });
-  console.log(`Resort images: ${written} (${((Date.now() - started) / 1000).toFixed(1)} s)`);
+  const { drawn, cached } = await writeResortImages(out, {
+    sample: rest.includes("--sample"),
+    cache: at >= 0 ? rest[at + 1] : null,
+  });
+  const time = ((Date.now() - started) / 1000).toFixed(1);
+  console.log(`Resort images: ${drawn + cached}, ${drawn} drawn, ${cached} from the cache (${time} s)`);
 }
