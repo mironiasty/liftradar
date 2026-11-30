@@ -338,7 +338,8 @@ def build(args) -> dict:
     # Experimental: the lifts and slopes of the resorts' details files (next to the index), for their status.
     linked = lift_links.link(Path(args.index).parent, tile_lifts, tile_runs)
     print(lift_links.summary(linked))
-    map_lengths = lift_links.lengths(Path(args.index).parent, tile_lifts, tile_runs, measured)
+    item_lines = lift_links.item_lines(Path(args.index).parent, tile_lifts, tile_runs)
+    map_lengths = lift_links.lengths(Path(args.index).parent, tile_lifts, tile_runs, measured, item_lines)
     print(lift_links.length_summary(map_lengths))
 
     def area_entry(a: str) -> dict:
@@ -387,6 +388,8 @@ def build(args) -> dict:
     print(lift_links.profile_summary(resort_profiles))
     for key, parts in resort_profiles.items():
         resort_elevations.setdefault(key, {}).update(parts)
+    for key, items in lift_links.item_ends(item_lines, full).items():
+        resort_elevations.setdefault(key, {})["items"] = items
     resort_elevations = dict(sorted(resort_elevations.items()))
     digest.update(lift_links.write_elevations(new, resort_elevations, args.data_time).encode())
     # The schema and the attribution go out with the tiles too: a change to either is a new build.

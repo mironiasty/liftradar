@@ -329,8 +329,15 @@ once a day; its own vector tiles may not be used directly.
   along their full lines, weighed by length along the slope: `min` and `max` (`[lon, lat, elevation]`), `median` (half
   of the km lie above it) and `mean` (m), `km`, `km_by_band` (km in each 500 m band, by its lower bound: `"1500"`
   is 1500–1999 m) and, for the runs, `km_by_aspect` (km facing `n`, `ne`, … `nw`: the way a stretch descends,
-  left out when it drops less than 3%). Bands and aspects under 50 m are left out; a resort without elevations on
-  either has no entry for it. For the resort page and comparing resorts; not read by the site yet.
+  left out when it drops less than 3%). The runs also have `gradient`: how steep they are (%, read every 25 m
+  over 100 m stretches, which smooths the terrain model's noise), its `median`, `mean`, `p90` and `max` (the steepest
+  100 m, which can be an error of the map), `km_by_band` (under 15%, 15–25%, 25–40%, 40% and over, by the lower
+  bound), and `gradient_by_difficulty` (`median`, `p90` and `km` for each difficulty OpenSkiData gives). Bands and
+  aspects under 50 m are left out; a resort without elevations on either has no entry for it. And `items`: the
+  bottom and top (m) of each lift and slope of its details file linked to the map (below), `{"lifts": {<item id>:
+  [bottom, top]}, "slopes": {…}}`, on the same lines as `lengths.json`; liftradar-fetcher reads them as the details'
+  `bottom_m` and `top_m` where the source gives none. For the resort page and comparing resorts; the site doesn't
+  read them yet.
 - `ski/v1/resorts.geojson`: a feature per liftradar resort with lifts there, `id` `<country>/<id>`:
   its outline (the geometry), `point` (`[lon, lat]`, its marker), and `lifts`, `runs` (downhill),
   `km` (of downhill runs drawn as lines) and `areas` (the OpenSkiData areas' names) as OpenSkiData
