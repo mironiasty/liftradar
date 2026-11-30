@@ -3,14 +3,14 @@
 // (DEVELOPMENT.md "Area pages"): /area/sella-ronda, /de/area/sella-ronda… (files area/sella-ronda.html), from
 // web/area.html, translated as the other pages: its title, description, canonical address, language alternates and
 // JSON-LD, and the page drawn by area.js (prerender.mjs). In the browser area.js draws the map and the charts, from the
-// group and its resorts the page carries; area?g=sella-ronda stays as it is.
+// group and its resorts the page carries. area?g=sella-ronda sends the visitor here (moveTo()).
 //
 //   node scripts/areas.mjs <site directory>            from <dir>/json/, in the build (build.mjs)
 //   node scripts/areas.mjs <directory> --sample        from made-up resorts, for npm run check (English in en/)
 //
 // The dev server (serve.mjs) builds a page as it's asked for, with areaPageFor.
 //
-// A trial, as the resort pages (resorts.mjs): nothing links to them, the sitemap leaves them out, and they say noindex.
+// The site links to these pages (areaPage() in common.js), and the sitemap lists them.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -21,8 +21,9 @@ import { languages, translatePage } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PAGE = "area.html";
-// Whether search engines may index the pages: false until the site links to them (and the sitemap lists them).
-const INDEXED = false;
+// Whether search engines may index the pages: they're the resorts' addresses, which the site links to and the
+// sitemap lists.
+const INDEXED = true;
 
 /** @type {string[] | undefined} */
 let allLanguages;

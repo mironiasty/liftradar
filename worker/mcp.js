@@ -177,7 +177,7 @@ function createServer(env, origin) {
           avalanche: r.avalanche,
           location: r.location,
           checked_at: r.checked_at,
-          page: `${SITE}/resort?r=${r.country}/${r.id}`,
+          page: `${SITE}/resort/${r.country}/${r.id}`,
         })),
       });
     },
@@ -196,7 +196,7 @@ function createServer(env, origin) {
     async ({ country, id }) => {
       const resort = await read(`/json/${country}/${id}.json`);
       if (!resort) return notFound(country, id);
-      return json({ ...resort, page: `${SITE}/resort?r=${country}/${id}` });
+      return json({ ...resort, page: `${SITE}/resort/${country}/${id}` });
     },
   );
 
@@ -262,7 +262,7 @@ function createServer(env, origin) {
           length_m: s.length_m,
           map_length_m: s.map_length_m ?? null,
         })),
-        page: `${SITE}/resort?r=${country}/${id}`,
+        page: `${SITE}/resort/${country}/${id}`,
       });
     },
   );

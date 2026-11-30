@@ -593,8 +593,9 @@ async function show() {
   if (!id) return fail(t("No ski area given."));
   const drawn = await draw(id);
   if (!drawn) return;
+  // area?g=…: the group's own page instead.
+  if (!location.pathname.includes("/area/")) return moveTo(areaPage(id));
   document.title = `${drawn.group.name} – LiftRadar`;
-  setPageAddress(`g=${id}`);
   drawLive(drawn, drawn.mapBox, drawn.chartsBox);
 }
 

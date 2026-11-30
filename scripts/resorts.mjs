@@ -4,15 +4,14 @@
 // other pages, and the resort's files: its title, description, canonical address, language alternates and JSON-LD,
 // and the page itself, drawn by its own scripts (web/assets/resort*.js) run here on a DOM (linkedom), with what they
 // read taken from the data's files. In the browser resort.js then draws it again from the files the page carries,
-// the same, with the map, the charts and what needs a click; resort?r=at/soelden stays as it is.
+// the same, with the map, the charts and what needs a click. resort?r=at/soelden sends the visitor here (moveTo()).
 //
 //   node scripts/resorts.mjs <site directory>            from <dir>/json/, in the build (build.mjs)
 //   node scripts/resorts.mjs <directory> --sample        from made-up resorts, for npm run check (English in en/)
 //
 // The dev server (serve.mjs) builds a page as it's asked for, with resortPageFor.
 //
-// A trial for now: nothing links to these pages, the sitemap leaves them out, and they say noindex (INDEXED), so
-// they can be checked on a deploy before the site's links move to them.
+// The site links to these pages (resortPage() in common.js), and the sitemap lists them.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -23,8 +22,9 @@ import { languages, translatePage } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PAGE = "resort.html";
-// Whether search engines may index the pages: false until the site links to them (and the sitemap lists them).
-const INDEXED = false;
+// Whether search engines may index the pages: they're the resorts' addresses, which the site links to and the
+// sitemap lists.
+const INDEXED = true;
 
 // The site's languages and the country pages' addresses, read once (the i18n files, countries.js), not per page.
 /** @type {string[] | undefined} */

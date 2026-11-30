@@ -198,7 +198,7 @@ test("search_resorts: near a point, closest first, within the radius", async () 
 test("get_resort: the report with its page, or an error naming the way to find one", async () => {
   const found = await call("get_resort", { country: "at", id: "soelden" });
   assert.equal(found.data.name, "Sölden");
-  assert.equal(found.data.page, "https://liftradar.eu/resort?r=at/soelden");
+  assert.equal(found.data.page, "https://liftradar.eu/resort/at/soelden");
   const missing = await call("get_resort", { country: "at", id: "nowhere" });
   assert.ok(missing.error);
   assert.match(missing.text, /search_resorts/);

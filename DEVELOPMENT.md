@@ -39,9 +39,10 @@ and the short way to run it, is in the [README](README.md).
     on 7 November 2026, `json/at/ski-arlberg.json`, before their season opened: the old files
     (`st-anton-am-arlberg`, `lech-zuers`, `warth-schroecken`) are gone.
 - **Website** (branch `main`, this): `index.html` (table), `map.html` (map),
-  `resort.html?r=<country>/<resort>` (one resort: all its data, its area on the map and
-  its history, as graphs and as a timeline of what changed; the same at `/resort/<country>/<resort>`, built for each
-  resort, see [Resort pages](#resort-pages)), `area.html?g=<group>` (a linked ski area or a pass from `json/groups.json`: its totals, its
+  `/resort/<country>/<resort>` (one resort: all its data, its area on the map and
+  its history, as graphs and as a timeline of what changed; a page built for each resort, see
+  [Resort pages](#resort-pages); the old `resort.html?r=<country>/<resort>` sends the visitor there),
+  `/area/<group>` (built the same way; `area.html?g=<group>` sends the visitor there: a linked ski area or a pass from `json/groups.json`: its totals, its
   resorts ranked and on the map, its lifts and slopes, and its season so far, summed from the members' files),
   each country's page (`/austria`, `/de/oesterreich`…, a country at a glance; see [Country pages](#country-pages)),
   `3d.html?r=<country>/<resort>` (the resort in 3D, as a diorama), `api.html` (the JSON files, for developers, with `openapi.json`: the same in OpenAPI 3.1, referring to the JSON Schemas by URL, so keep its paths and descriptions in step with `api.html`), `sources.html` (data sources, incl. every website in the
@@ -65,13 +66,14 @@ also at <https://liftradar.liftradar.workers.dev>. `_headers` lets any origin re
 the colours of the footer's `assets/author.svg`; `assets/notfound.js` suggests the resorts the address looks most like,
 from `json/index.json`, and searches them). Cloudflare redirects `about.html` to `/about` (and so on), keeping the query string: the deploy rewrites
 the links to the pages without `.html`, so search engines don't reach them through a redirect. Every page but
-`404.html` has a canonical address on liftradar.eu (the resort and 3D pages set theirs, with `?r=`, and the ski area page with `?g=`, in `setPageAddress()`), so the copy on
+`404.html` has a canonical address on liftradar.eu (the resort and area pages have theirs from the build; the 3D page's is its resort's page, set by `canonicalTo()`, so it isn't indexed as a page of its own), so the copy on
 workers.dev and the addresses with filters aren't taken for duplicates.
 
 ## App links
 
 The phone apps (TrailRider's repo, `apps/liftradar`) open the site's pages they can show, when the site vouches for
-them: the first page (`/`), `/resort?r=<country>/<id>[&view=3d]`, the 3D page (`/3d?r=…`) and the map (`/map[?r=…]`),
+them: the first page (`/`), `/resort?r=<country>/<id>[&view=3d]` and `/resort/<country>/<id>` (the apps read the
+resort from the path from their next version on; the one before opens its first screen), the 3D page (`/3d?r=…`) and the map (`/map[?r=…]`),
 in each language (`/pl/`, `/pl/resort`…) and as `.html`. Not the site's other pages (about, stats, the API, the JSON
 files), which a link still opens in the browser. `.well-known/apple-app-site-association` does it for iOS (the company team's app
 ID, `85CCW66723.eu.liftradar.app`; `_headers` serves it as JSON), once the app has the Associated Domains
@@ -83,9 +85,9 @@ is installed or updated, and then opens those links in the app without asking. A
 ## Sitemap
 
 `scripts/sitemap.mjs` writes `sitemap.xml` on deploy, from the site as it goes out: every page in every language,
-each resort's page, and its 3D map when the ski tiles have its area, and each group's `area.html` page, at the
-addresses without `.html`. Translations
-with `noindex` (still partly in English) are left out. `robots.txt` points to it; Cloudflare adds its own lines to it.
+each resort's own page (`/resort/<country>/<id>`; not its 3D map, whose canonical address is the resort's page), and each group's
+own page (`/area/<id>`), at the addresses without `.html`, the resort and area pages only where the build wrote them.
+Translations with `noindex` (still partly in English) are left out, and so are the resort and area pages built from them. `robots.txt` points to it; Cloudflare adds its own lines to it.
 
 ## Social preview
 
@@ -252,8 +254,9 @@ once, before its scripts run and without fetching the data, and link previews ha
 details and forecast, `<script type="application/json" id="resort-data">`): in the browser `resort.js` draws it again
 from them, the same, rather than reading them again, with what only works there (the map, the charts, the
 favourite's star, the back link's filters, the buttons, the forecast for the hour), and keeps the cards that needed
-more files (the groups, the resorts nearby, the change history until the history is in). `resort?r=…` is drawn in the
-browser as before. What runs at build time can't wait for a click or a map: `mapItemsReady(null)`, listeners are
+more files (the groups, the resorts nearby, the change history until the history is in). `resort?r=…` (the old
+address, in links and bookmarks) reads the resort and sends the visitor to its page (`moveTo()` in `common.js`), with
+the rest of the query (`?tab=`, `?view=3d`); a village merged into an area goes to the area's, the `id` in its file. What runs at build time can't wait for a click or a map: `mapItemsReady(null)`, listeners are
 dropped, and `render()` resolves once everything else is drawn. The drawn HTML has inline styles (`--c` and the
 like), as the scripts make it: `npm run check` validates the sample pages (and the translated ones, whose English is
 validated as it is) with `scripts/drawn.htmlvalidate.json`, which allows them. About 40 s for the 4,660 pages; `npm run dev` builds a page as it's asked for.
@@ -266,13 +269,14 @@ Each linked ski area and pass (`json/groups.json`) has one too, at `/area/<id>` 
 `scripts/areas.mjs` builds them the same way from `web/area.html`, drawn by `assets/area.js`, with their head (the
 title, a description with the kind, the resorts and what's open, breadcrumbs). They carry only what the map and the
 charts need (the group, its resorts from the index, the index's time: `id="area-data"`), and `area.js` keeps the page
-as it is and draws those two; `area?g=…` is drawn in the browser as before. The country pages are drawn the same way
+as it is and draws those two; `area?g=…` sends the visitor to the group's page. The country pages are drawn the same way
 (see [Country pages](#country-pages)). The shared part, running a page's scripts on a DOM, is
 `scripts/prerender.mjs`, with the made-up data `npm run check` draws the sample pages from.
 
-For now a trial, to check them on a preview before the site moves to them (`INDEXED` in `resorts.mjs` and `areas.mjs`): they say
-`noindex`, the sitemap leaves them out, and the site, the app links and the apps still use `resort?r=…` and
-`area?g=…`, which stay as they are. A preview: run "Deploy site" (`pages.yml`) by hand on the branch, with "preview": the version is
+The site links to these pages (`resortPage()` and `areaPage()` in `common.js`, relative to the language's folder:
+`resort/at/soelden`), the sitemap lists them, and the build doesn't go out without them. A resort whose file can't be
+read gets no page (a warning in the build). `INDEXED` in `resorts.mjs` and `areas.mjs` can make them `noindex` again.
+To check a change before it goes out: run "Deploy site" (`pages.yml`) by hand on the branch, with "preview": the version is
 uploaded to Cloudflare without being deployed, at <https://preview-liftradar.liftradar.workers.dev> and an address
 of its own (both in the run's summary), while liftradar.eu keeps serving the deployed one.
 
