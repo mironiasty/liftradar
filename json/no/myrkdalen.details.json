@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "myrkdalen",
   "country": "no",
-  "fetched_at": "2026-11-29T13:40:44.119581+01:00",
-  "updated_at": "2026-11-29T06:53:25+01:00",
+  "fetched_at": "2026-11-30T08:40:43.696214+01:00",
+  "updated_at": "2026-11-30T07:12:32+01:00",
   "source": "https://fnugg.no/myrkdalen/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 1520,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 456,
+      "map_top_m": 855
     },
     {
       "id": "lift-b-landsbytrekket",
@@ -28,7 +30,9 @@
       "map_length_m": 1000,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 459,
+      "map_top_m": 766
     },
     {
       "id": "lift-c-helgatuntrekket",
@@ -40,7 +44,9 @@
       "map_length_m": 1470,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 464,
+      "map_top_m": 730
     },
     {
       "id": "lift-d-kari-traa-trekket",
@@ -52,7 +58,9 @@
       "map_length_m": 1320,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 719,
+      "map_top_m": 1067
     },
     {
       "id": "lift-e-krani-trekket",
@@ -64,7 +72,9 @@
       "map_length_m": 990,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 719,
+      "map_top_m": 951
     },
     {
       "id": "lift-f-badnabandet",
@@ -76,7 +86,9 @@
       "map_length_m": 50,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 447,
+      "map_top_m": 451
     },
     {
       "id": "lift-g-haretrekket",
@@ -88,7 +100,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-g-eventyrtrekket",
@@ -100,7 +114,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-h-storhaugekspressen",
@@ -112,7 +128,9 @@
       "map_length_m": 1650,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 508,
+      "map_top_m": 946
     },
     {
       "id": "lift-i-husagrotrekket",
@@ -124,7 +142,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-j-hagamyrtrekket",
@@ -136,7 +156,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -148,7 +170,9 @@
       "colour": "blue",
       "status": "open",
       "length_m": null,
-      "map_length_m": 2280
+      "map_length_m": 2280,
+      "map_bottom_m": 484,
+      "map_top_m": 810
     },
     {
       "id": "slope-2-bygardslypo",
@@ -158,7 +182,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1330
+      "map_length_m": 1330,
+      "map_bottom_m": 504,
+      "map_top_m": 856
     },
     {
       "id": "slope-3-strandalypo",
@@ -168,7 +194,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1250
+      "map_length_m": 1250,
+      "map_bottom_m": 457,
+      "map_top_m": 772
     },
     {
       "id": "slope-4-landsbybakken",
@@ -178,7 +206,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 350
+      "map_length_m": 350,
+      "map_bottom_m": 458,
+      "map_top_m": 517
     },
     {
       "id": "slope-5-helgatunlypo",
@@ -186,9 +216,11 @@
       "name": "5. Helgatunløypo",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
-      "map_length_m": 890
+      "map_length_m": 890,
+      "map_bottom_m": 463,
+      "map_top_m": 645
     },
     {
       "id": "slope-6-botnalypo",
@@ -198,7 +230,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 920
+      "map_length_m": 920,
+      "map_bottom_m": 719,
+      "map_top_m": 852
     },
     {
       "id": "slope-7-kranilypo",
@@ -208,7 +242,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1030
+      "map_length_m": 1030,
+      "map_bottom_m": 734,
+      "map_top_m": 951
     },
     {
       "id": "slope-8-fessarholelypo",
@@ -218,7 +254,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1160
+      "map_length_m": 1160,
+      "map_bottom_m": 719,
+      "map_top_m": 951
     },
     {
       "id": "slope-9-finnbulypo",
@@ -228,7 +266,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1440
+      "map_length_m": 1440,
+      "map_bottom_m": 718,
+      "map_top_m": 1067
     },
     {
       "id": "slope-10-kari-traa-lypo",
@@ -238,7 +278,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1380
+      "map_length_m": 1380,
+      "map_bottom_m": 718,
+      "map_top_m": 1067
     },
     {
       "id": "slope-11-badnabakken",
@@ -248,7 +290,9 @@
       "colour": "green",
       "status": "open",
       "length_m": null,
-      "map_length_m": 350
+      "map_length_m": 350,
+      "map_bottom_m": 446,
+      "map_top_m": 496
     },
     {
       "id": "slope-12-myrkdalscrossen",
@@ -258,7 +302,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1510
+      "map_length_m": 1510,
+      "map_bottom_m": 553,
+      "map_top_m": 855
     },
     {
       "id": "slope-13-huldreskogen",
@@ -268,7 +314,9 @@
       "colour": "green",
       "status": "open",
       "length_m": null,
-      "map_length_m": 400
+      "map_length_m": 400,
+      "map_bottom_m": 446,
+      "map_top_m": 501
     },
     {
       "id": "slope-14-skogscrossen",
@@ -278,7 +326,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 370
+      "map_length_m": 370,
+      "map_bottom_m": 446,
+      "map_top_m": 484
     },
     {
       "id": "slope-15-transporten",
@@ -288,7 +338,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 230
+      "map_length_m": 230,
+      "map_bottom_m": 475,
+      "map_top_m": 479
     },
     {
       "id": "slope-16-leinevegen",
@@ -298,7 +350,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 850
+      "map_length_m": 850,
+      "map_bottom_m": 696,
+      "map_top_m": 855
     },
     {
       "id": "slope-17-ondrahaugen",
@@ -308,7 +362,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1230
+      "map_length_m": 1230,
+      "map_bottom_m": 508,
+      "map_top_m": 846
     },
     {
       "id": "slope-18-overland",
@@ -318,7 +374,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1420
+      "map_length_m": 1420,
+      "map_bottom_m": 521,
+      "map_top_m": 848
     },
     {
       "id": "slope-19-hyrtamyra",
@@ -328,7 +386,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2880
+      "map_length_m": 2880,
+      "map_bottom_m": 508,
+      "map_top_m": 951
     },
     {
       "id": "slope-20-skaret",
@@ -338,7 +398,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 830
+      "map_length_m": 830,
+      "map_bottom_m": 810,
+      "map_top_m": 946
     },
     {
       "id": "slope-21-storhaugen",
@@ -348,7 +410,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1430
+      "map_length_m": 1430,
+      "map_bottom_m": 584,
+      "map_top_m": 930
     },
     {
       "id": "slope-22-storhaugcrossen",
@@ -358,7 +422,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-23-hyrtacrossen",
@@ -368,7 +434,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-24-mrkvestl",
@@ -378,7 +446,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-25-husagro-lypo",
@@ -388,7 +458,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-26-hagamyra",
@@ -398,7 +470,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

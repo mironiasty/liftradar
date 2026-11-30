@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "fuentes-de-invierno",
   "country": "es",
-  "fetched_at": "2026-11-29T13:40:44.121589+01:00",
+  "fetched_at": "2026-11-30T08:40:43.698229+01:00",
   "updated_at": null,
   "source": "https://www.fuentesdeinvierno.com/",
   "lifts": [
@@ -16,7 +16,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-entresierras",
@@ -28,7 +30,9 @@
       "map_length_m": 820,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1672,
+      "map_top_m": 1905
     },
     {
       "id": "lift-llana-el-fitu",
@@ -40,7 +44,9 @@
       "map_length_m": 880,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1492,
+      "map_top_m": 1676
     },
     {
       "id": "lift-llomba",
@@ -52,7 +58,9 @@
       "map_length_m": 720,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1673,
+      "map_top_m": 1949
     },
     {
       "id": "lift-toneo",
@@ -64,7 +72,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -76,7 +86,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 680
+      "map_length_m": 680,
+      "map_bottom_m": 1493,
+      "map_top_m": 1628
     },
     {
       "id": "slope-llana-l-fitu",
@@ -86,7 +98,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2320
+      "map_length_m": 2320,
+      "map_bottom_m": 1493,
+      "map_top_m": 1675
     },
     {
       "id": "slope-brezales",
@@ -96,7 +110,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 310
+      "map_length_m": 310,
+      "map_bottom_m": 1673,
+      "map_top_m": 1718
     },
     {
       "id": "slope-pequeno-laurel",
@@ -106,7 +122,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 110
+      "map_length_m": 110,
+      "map_bottom_m": 1676,
+      "map_top_m": 1681
     },
     {
       "id": "slope-toneo",
@@ -116,7 +134,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 370
+      "map_length_m": 370,
+      "map_bottom_m": 1664,
+      "map_top_m": 1718
     },
     {
       "id": "slope-tubu-entresierras",
@@ -126,7 +146,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 400
+      "map_length_m": 400,
+      "map_bottom_m": 1773,
+      "map_top_m": 1905
     },
     {
       "id": "slope-enlace",
@@ -136,7 +158,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 510
+      "map_length_m": 510,
+      "map_bottom_m": 1498,
+      "map_top_m": 1538
     },
     {
       "id": "slope-la-hoya",
@@ -146,7 +170,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 550
+      "map_length_m": 550,
+      "map_bottom_m": 1673,
+      "map_top_m": 1805
     },
     {
       "id": "slope-entresierras",
@@ -156,7 +182,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1210
+      "map_length_m": 1210,
+      "map_bottom_m": 1663,
+      "map_top_m": 1905
     },
     {
       "id": "slope-aller",
@@ -166,7 +194,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 950
+      "map_length_m": 950,
+      "map_bottom_m": 1673,
+      "map_top_m": 1905
     },
     {
       "id": "slope-piornales",
@@ -176,7 +206,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 130
+      "map_length_m": 130,
+      "map_bottom_m": 1781,
+      "map_top_m": 1833
     },
     {
       "id": "slope-tubu-toneo",
@@ -186,7 +218,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 680
+      "map_length_m": 680,
+      "map_bottom_m": 1673,
+      "map_top_m": 1867
     },
     {
       "id": "slope-llomba",
@@ -196,7 +230,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 820
+      "map_length_m": 820,
+      "map_bottom_m": 1762,
+      "map_top_m": 1948
     },
     {
       "id": "slope-rebecos",
@@ -206,7 +242,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 370
+      "map_length_m": 370,
+      "map_bottom_m": 1803,
+      "map_top_m": 1949
     },
     {
       "id": "slope-arandaneras",
@@ -216,7 +254,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 280
+      "map_length_m": 280,
+      "map_bottom_m": 1838,
+      "map_top_m": 1941
     }
   ],
   "bottom": {

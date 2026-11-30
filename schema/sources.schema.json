@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://liftradar.eu/schema/sources.schema.json",
+  "$defs": {
+    "DescribedSource": {
+      "additionalProperties": false,
+      "description": "One source (or a few that give the same), as the sources page describes it.",
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "links": {
+          "description": "Its public pages, one per site (the page names each by its host); empty for a group of the resorts' own sites, which the description links.",
+          "items": {
+            "pattern": "^https?://\\S+$",
+            "type": "string"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "description": {
+          "description": "What it gives, in English. May hold Markdown links, [text](https://...), and nothing else.",
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "caveat": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What it doesn't give, where readers should know (no report time, no snow depth); same format as description.",
+          "title": "Caveat"
+        }
+      },
+      "required": [
+        "name",
+        "links",
+        "description",
+        "caveat"
+      ],
+      "title": "DescribedSource",
+      "type": "object"
+    },
+    "SourceSection": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "conditions, lifts_and_slopes, avalanche, weather, location; more may be added.",
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/DescribedSource"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "sources"
+      ],
+      "title": "SourceSection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "const": "https://liftradar.eu/schema/sources.schema.json",
+      "default": "https://liftradar.eu/schema/sources.schema.json",
+      "title": "$Schema",
+      "type": "string"
+    },
+    "sections": {
+      "description": "In the order the sources page shows them.",
+      "items": {
+        "$ref": "#/$defs/SourceSection"
+      },
+      "minItems": 1,
+      "title": "Sections",
+      "type": "array"
+    }
+  },
+  "required": [
+    "$schema",
+    "sections"
+  ],
+  "title": "The sources the data is built from, described",
+  "type": "object"
+}

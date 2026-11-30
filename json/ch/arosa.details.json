@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "arosa",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.104743+01:00",
-  "updated_at": "2026-11-29T13:32:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.679827+01:00",
+  "updated_at": "2026-11-30T08:39:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -11,24 +11,28 @@
       "ref": null,
       "name": "A • Weisshorn 1. Sektion",
       "type": "cable_car",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1240,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1749,
+      "map_top_m": 2009
     },
     {
       "id": "lift-c-weisshorn-2-sektion",
       "ref": null,
       "name": "C • Weisshorn 2. Sektion",
       "type": "cable_car",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1960,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2010,
+      "map_top_m": 2630
     },
     {
       "id": "lift-e-hornli-express",
@@ -40,7 +44,9 @@
       "map_length_m": 3120,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1830,
+      "map_top_m": 2492
     },
     {
       "id": "lift-g-urdenbahn",
@@ -52,7 +58,9 @@
       "map_length_m": 1690,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2492,
+      "map_top_m": 2557
     },
     {
       "id": "lift-h-hornli",
@@ -64,7 +72,9 @@
       "map_length_m": 1250,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2146,
+      "map_top_m": 2495
     },
     {
       "id": "lift-i-plattenhorn",
@@ -76,7 +86,9 @@
       "map_length_m": 1480,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2002,
+      "map_top_m": 2309
     },
     {
       "id": "lift-j-carmenna",
@@ -88,7 +100,9 @@
       "map_length_m": 2150,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1903,
+      "map_top_m": 2515
     },
     {
       "id": "lift-k-kulm",
@@ -100,7 +114,9 @@
       "map_length_m": 680,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1846,
+      "map_top_m": 2049
     },
     {
       "id": "lift-l-tschuggen-ost",
@@ -112,7 +128,9 @@
       "map_length_m": 960,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1746,
+      "map_top_m": 2046
     },
     {
       "id": "lift-m-bruggerhorn",
@@ -124,7 +142,9 @@
       "map_length_m": 1320,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2010,
+      "map_top_m": 2443
     },
     {
       "id": "lift-n-tomeli",
@@ -136,7 +156,9 @@
       "map_length_m": 720,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1918,
+      "map_top_m": 2049
     },
     {
       "id": "lift-o-tschuggen-west",
@@ -148,7 +170,9 @@
       "map_length_m": 440,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1960,
+      "map_top_m": 2046
     },
     {
       "id": "lift-p-ried",
@@ -160,7 +184,9 @@
       "map_length_m": 380,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1960,
+      "map_top_m": 2018
     },
     {
       "id": "lift-q-pratschli",
@@ -172,7 +198,9 @@
       "map_length_m": 320,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1899,
+      "map_top_m": 1940
     }
   ],
   "slopes": [
@@ -184,7 +212,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-1-hintere-piste-oberer-teil",
@@ -194,7 +224,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": 2070
+      "map_length_m": 2070,
+      "map_bottom_m": 2147,
+      "map_top_m": 2495
     },
     {
       "id": "slope-1a-hintere-piste-unterer-teil",
@@ -204,7 +236,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-1b-skibob-piste",
@@ -214,7 +248,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-1h-heimfahrtspiste-robinson",
@@ -224,7 +260,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1300
+      "map_length_m": 1300,
+      "map_bottom_m": 1723,
+      "map_top_m": 1831
     },
     {
       "id": "slope-2-mittlere-piste",
@@ -234,7 +272,9 @@
       "colour": "red",
       "status": "open",
       "length_m": 1500,
-      "map_length_m": 990
+      "map_length_m": 990,
+      "map_bottom_m": 2213,
+      "map_top_m": 2489
     },
     {
       "id": "slope-2a-munggaegg",
@@ -244,7 +284,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 800,
-      "map_length_m": 420
+      "map_length_m": 420,
+      "map_bottom_m": 2213,
+      "map_top_m": 2316
     },
     {
       "id": "slope-2b-herrenbachli-hundschopf-alpenblick",
@@ -254,7 +296,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1430
+      "map_length_m": 1430,
+      "map_bottom_m": 1983,
+      "map_top_m": 2157
     },
     {
       "id": "slope-2c-alpenblick-hornli-express-tal",
@@ -264,7 +308,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": 1200
+      "map_length_m": 1200,
+      "map_bottom_m": 1832,
+      "map_top_m": 2029
     },
     {
       "id": "slope-3-direttisima",
@@ -274,7 +320,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1290
+      "map_length_m": 1290,
+      "map_bottom_m": 2148,
+      "map_top_m": 2467
     },
     {
       "id": "slope-3a-piste-3",
@@ -284,7 +332,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-4-skiclub",
@@ -294,7 +344,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": 1160
+      "map_length_m": 1160,
+      "map_bottom_m": 2143,
+      "map_top_m": 2423
     },
     {
       "id": "slope-5-hornli-traverse",
@@ -304,7 +356,9 @@
       "colour": "blue",
       "status": "open",
       "length_m": 1800,
-      "map_length_m": 1550
+      "map_length_m": 1550,
+      "map_bottom_m": 2271,
+      "map_top_m": 2495
     },
     {
       "id": "slope-5a-strada-oberer-teil",
@@ -314,7 +368,9 @@
       "colour": "blue",
       "status": "open",
       "length_m": 600,
-      "map_length_m": 310
+      "map_length_m": 310,
+      "map_bottom_m": 2196,
+      "map_top_m": 2271
     },
     {
       "id": "slope-5b-zufahrt-sb-hornli-talstation",
@@ -324,7 +380,9 @@
       "colour": "blue",
       "status": "open",
       "length_m": 500,
-      "map_length_m": 400
+      "map_length_m": 400,
+      "map_bottom_m": 2143,
+      "map_top_m": 2196
     },
     {
       "id": "slope-5c-strada-unterer-teil",
@@ -334,7 +392,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": 1140
+      "map_length_m": 1140,
+      "map_bottom_m": 2000,
+      "map_top_m": 2196
     },
     {
       "id": "slope-5d-sbp-tal-carmenna-tal",
@@ -344,7 +404,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": 1160
+      "map_length_m": 1160,
+      "map_bottom_m": 1885,
+      "map_top_m": 2002
     },
     {
       "id": "slope-5e-klempen-alpentobel",
@@ -354,7 +416,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": 850
+      "map_length_m": 850,
+      "map_bottom_m": 1904,
+      "map_top_m": 1983
     },
     {
       "id": "slope-6-sbp-berg-oberer-carmennahang-unterer-carmennahang-zufahrt-sbp-tal",
@@ -362,9 +426,11 @@
       "name": "6 • SBP Berg-Oberer Carmennahang-Unterer Carmennahang-Zufahrt SBP Tal",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "closed",
+      "status": "open",
       "length_m": 2600,
-      "map_length_m": 1790
+      "map_length_m": 1790,
+      "map_bottom_m": 2002,
+      "map_top_m": 2309
     },
     {
       "id": "slope-6a-emsla",
@@ -372,9 +438,11 @@
       "name": "6a • Emsla",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "closed",
+      "status": "open",
       "length_m": 1700,
-      "map_length_m": 800
+      "map_length_m": 800,
+      "map_bottom_m": 1922,
+      "map_top_m": 2043
     },
     {
       "id": "slope-7-obersasspiste",
@@ -384,7 +452,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 790
+      "map_length_m": 790,
+      "map_bottom_m": 2128,
+      "map_top_m": 2291
     },
     {
       "id": "slope-8-weisshorn-carmennaberg",
@@ -394,7 +464,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": 490
+      "map_length_m": 490,
+      "map_bottom_m": 2511,
+      "map_top_m": 2638
     },
     {
       "id": "slope-8a-carmennaberg-carmennahutte",
@@ -404,7 +476,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1730
+      "map_length_m": 1730,
+      "map_bottom_m": 2043,
+      "map_top_m": 2511
     },
     {
       "id": "slope-9-carmenna-berg-carmenna-mitte",
@@ -414,7 +488,9 @@
       "colour": "red_black",
       "status": "closed",
       "length_m": 2300,
-      "map_length_m": 2900
+      "map_length_m": 2900,
+      "map_bottom_m": 2002,
+      "map_top_m": 2514
     },
     {
       "id": "slope-9a-carmenna-mitte-briggerhang-traverse-ried-berg",
@@ -424,7 +500,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": 1450
+      "map_length_m": 1450,
+      "map_bottom_m": 2013,
+      "map_top_m": 2161
     },
     {
       "id": "slope-9b-carmenna-mitte-emsla",
@@ -434,7 +512,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1900,
-      "map_length_m": 370
+      "map_length_m": 370,
+      "map_bottom_m": 1987,
+      "map_top_m": 2072
     },
     {
       "id": "slope-9c-pgs",
@@ -444,7 +524,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1600,
-      "map_length_m": 540
+      "map_length_m": 540,
+      "map_bottom_m": 1901,
+      "map_top_m": 2002
     },
     {
       "id": "slope-9d-donauwellen",
@@ -454,7 +536,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-9e-kollerhupf-verlangerung",
@@ -464,7 +548,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-10-weisshorngipfel-sattelhutte-law-mitte",
@@ -474,7 +560,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 3700,
-      "map_length_m": 3430
+      "map_length_m": 3430,
+      "map_bottom_m": 2014,
+      "map_top_m": 2638
     },
     {
       "id": "slope-10a-traxloch-kreuzung-hintere-hutte",
@@ -484,7 +572,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 1260
+      "map_length_m": 1260,
+      "map_bottom_m": 1955,
+      "map_top_m": 2192
     },
     {
       "id": "slope-10b-kreuzung-hintere-hutte-ried-tal",
@@ -494,7 +584,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-11-leichte-maran-oberer-teil",
@@ -504,7 +596,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2500,
-      "map_length_m": 2650
+      "map_length_m": 2650,
+      "map_bottom_m": 2017,
+      "map_top_m": 2433
     },
     {
       "id": "slope-11a-leichte-maran-unterer-teil",
@@ -514,7 +608,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2800,
-      "map_length_m": 2750
+      "map_length_m": 2750,
+      "map_bottom_m": 1899,
+      "map_top_m": 2173
     },
     {
       "id": "slope-11h-heimfahrtspiste-valsana",
@@ -524,7 +620,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1900,
-      "map_length_m": 1280
+      "map_length_m": 1280,
+      "map_bottom_m": 1741,
+      "map_top_m": 1939
     },
     {
       "id": "slope-12-diamond-slope",
@@ -534,7 +632,9 @@
       "colour": "black_blue",
       "status": "closed",
       "length_m": 2400,
-      "map_length_m": 1430
+      "map_length_m": 1430,
+      "map_bottom_m": 2017,
+      "map_top_m": 2432
     },
     {
       "id": "slope-13-ried-berg-gondelbahn-kulm-tal",
@@ -544,7 +644,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 940
+      "map_length_m": 940,
+      "map_bottom_m": 1844,
+      "map_top_m": 2017
     },
     {
       "id": "slope-13a-carmenna-tal-hornli-express-tal",
@@ -552,9 +654,11 @@
       "name": "13a • Carmenna Tal - Hörnli-Express Tal",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "closed",
+      "status": "open",
       "length_m": 1000,
-      "map_length_m": 630
+      "map_length_m": 630,
+      "map_bottom_m": 1830,
+      "map_top_m": 1902
     },
     {
       "id": "slope-13b-kulmwiese",
@@ -564,7 +668,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 780
+      "map_length_m": 780,
+      "map_bottom_m": 1832,
+      "map_top_m": 1904
     },
     {
       "id": "slope-14-gondelbahn-kulm-berg-tschuggenhutte-ried-tal",
@@ -574,7 +680,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": 1660
+      "map_length_m": 1660,
+      "map_bottom_m": 1959,
+      "map_top_m": 2045
     },
     {
       "id": "slope-14a-gondelbahn-kulm-berg-ried-berg",
@@ -584,7 +692,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": 310
+      "map_length_m": 310,
+      "map_bottom_m": 2014,
+      "map_top_m": 2049
     },
     {
       "id": "slope-14h-heimfahrtspiste-tschuggen",
@@ -594,7 +704,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 160
+      "map_length_m": 160,
+      "map_bottom_m": 1993,
+      "map_top_m": 2005
     },
     {
       "id": "slope-15-tomelisteilhang",
@@ -604,7 +716,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 900,
-      "map_length_m": 920
+      "map_length_m": 920,
+      "map_bottom_m": 1971,
+      "map_top_m": 2049
     },
     {
       "id": "slope-15a-law-mittelstation-tomeli-tal-vetter",
@@ -614,7 +728,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": 2310
+      "map_length_m": 2310,
+      "map_bottom_m": 1745,
+      "map_top_m": 2014
     },
     {
       "id": "slope-16-pratschli-pisten",
@@ -624,7 +740,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": 780
+      "map_length_m": 780,
+      "map_bottom_m": 1899,
+      "map_top_m": 1936
     }
   ],
   "bottom": {

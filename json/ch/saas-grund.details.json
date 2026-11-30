@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "saas-grund",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105792+01:00",
-  "updated_at": "2026-11-29T13:30:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.682152+01:00",
+  "updated_at": "2026-11-30T08:31:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 2200,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2397,
+      "map_top_m": 3142
     },
     {
       "id": "lift-saas-grund-kreuzboden",
@@ -28,7 +30,9 @@
       "map_length_m": 2460,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1553,
+      "map_top_m": 2395
     },
     {
       "id": "lift-intermediate-station-trift",
@@ -40,7 +44,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-kreuzboden",
@@ -52,7 +58,9 @@
       "map_length_m": 910,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2408,
+      "map_top_m": 2600
     },
     {
       "id": "lift-children-s-land",
@@ -64,7 +72,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-sandiger-boden",
@@ -76,7 +86,9 @@
       "map_length_m": 850,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2404,
+      "map_top_m": 2535
     },
     {
       "id": "lift-magic-carpet-pipo",
@@ -88,7 +100,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-ziebel-village-lift",
@@ -100,7 +114,9 @@
       "map_length_m": 160,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1566,
+      "map_top_m": 1588
     },
     {
       "id": "lift-bodu-saas-balen",
@@ -112,7 +128,9 @@
       "map_length_m": 340,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1473,
+      "map_top_m": 1521
     }
   ],
   "slopes": [
@@ -124,7 +142,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2500,
-      "map_length_m": 1430
+      "map_length_m": 1430,
+      "map_bottom_m": 2792,
+      "map_top_m": 3138
     },
     {
       "id": "slope-1a-gletscher-hohkraut",
@@ -134,7 +154,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2100,
-      "map_length_m": 2900
+      "map_length_m": 2900,
+      "map_bottom_m": 2545,
+      "map_top_m": 3110
     },
     {
       "id": "slope-2-weissmiespiste",
@@ -144,7 +166,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 5000,
-      "map_length_m": 2960
+      "map_length_m": 2960,
+      "map_bottom_m": 2580,
+      "map_top_m": 3142
     },
     {
       "id": "slope-2a-talli",
@@ -154,7 +178,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": 590
+      "map_length_m": 590,
+      "map_bottom_m": 2922,
+      "map_top_m": 3064
     },
     {
       "id": "slope-3-kreuzboden",
@@ -164,7 +190,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1600,
-      "map_length_m": 980
+      "map_length_m": 980,
+      "map_bottom_m": 2399,
+      "map_top_m": 2600
     },
     {
       "id": "slope-4-sandiger-boden",
@@ -174,7 +202,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2400,
-      "map_length_m": 1380
+      "map_length_m": 1380,
+      "map_bottom_m": 2399,
+      "map_top_m": 2600
     },
     {
       "id": "slope-5-snowland",
@@ -184,7 +214,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 310
+      "map_length_m": 310,
+      "map_bottom_m": 2402,
+      "map_top_m": 2432
     },
     {
       "id": "slope-6-trift",
@@ -194,7 +226,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": 1620
+      "map_length_m": 1620,
+      "map_bottom_m": 2082,
+      "map_top_m": 2416
     },
     {
       "id": "slope-7-talabfahrt-saas-grund",
@@ -204,7 +238,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 4800,
-      "map_length_m": 820
+      "map_length_m": 820,
+      "map_bottom_m": 1557,
+      "map_top_m": 1982
     },
     {
       "id": "slope-8-talabfahrt-saas-balen",
@@ -214,7 +250,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 2100,
-      "map_length_m": 2220
+      "map_length_m": 2220,
+      "map_bottom_m": 1504,
+      "map_top_m": 1745
     },
     {
       "id": "slope-9-ziebel",
@@ -224,7 +262,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 300,
-      "map_length_m": 180
+      "map_length_m": 180,
+      "map_bottom_m": 1566,
+      "map_top_m": 1588
     },
     {
       "id": "slope-10-bodu-saas-balen",
@@ -234,7 +274,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": 310
+      "map_length_m": 310,
+      "map_bottom_m": 1473,
+      "map_top_m": 1510
     },
     {
       "id": "slope-hohkraut-gelb",
@@ -244,7 +286,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2140
+      "map_length_m": 2140,
+      "map_bottom_m": 2260,
+      "map_top_m": 2934
     }
   ],
   "bottom": {

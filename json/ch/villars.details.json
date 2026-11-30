@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "villars",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.106105+01:00",
-  "updated_at": "2026-11-29T13:30:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.682757+01:00",
+  "updated_at": "2026-11-30T08:31:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -11,84 +11,98 @@
       "ref": null,
       "name": "BVB Villars - Col de Soud",
       "type": "other",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-bvb-col-de-soud-bretaye",
       "ref": null,
       "name": "BVB Col de Soud - Bretaye",
       "type": "other",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-tapis-bretaye",
       "ref": null,
       "name": "Tapis Bretaye",
       "type": "carpet",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-a-bvb-villars-bretaye",
       "ref": null,
       "name": "A • BVB Villars-Bretaye",
       "type": "other",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-b-villars-roc-d-orsay",
       "ref": null,
       "name": "B • Villars-Roc d'Orsay",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 2290,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1269,
+      "map_top_m": 1948
     },
     {
       "id": "lift-c-grand-chamossaire",
       "ref": null,
       "name": "C • Grand Chamossaire",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1150,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1784,
+      "map_top_m": 2097
     },
     {
       "id": "lift-d-bretaye-orsay",
       "ref": null,
       "name": "D • Bretaye-Orsay",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 720,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1788,
+      "map_top_m": 1947
     },
     {
       "id": "lift-e-combe-d-orsay",
@@ -100,31 +114,37 @@
       "map_length_m": 680,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1780,
+      "map_top_m": 1969
     },
     {
       "id": "lift-f-lac-noir-chaux-ronde",
       "ref": null,
       "name": "F • Lac Noir-Chaux Ronde",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 970,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1716,
+      "map_top_m": 1978
     },
     {
       "id": "lift-g-lac-noir-bretaye",
       "ref": null,
       "name": "G • Lac Noir-Bretaye",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 580,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1717,
+      "map_top_m": 1815
     },
     {
       "id": "lift-j-chaux-ronde-i-ii",
@@ -136,31 +156,37 @@
       "map_length_m": 790,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1798,
+      "map_top_m": 1973
     },
     {
       "id": "lift-k-lac-de-bretaye",
       "ref": null,
       "name": "K • Lac de Bretaye",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 240,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1781,
+      "map_top_m": 1809
     },
     {
       "id": "lift-k-petit-chamossaire",
       "ref": null,
       "name": "K • Petit Chamossaire",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1060,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1713,
+      "map_top_m": 2035
     },
     {
       "id": "lift-m-rasse-chaux-ronde",
@@ -172,7 +198,9 @@
       "map_length_m": 2240,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1348,
+      "map_top_m": 1974
     },
     {
       "id": "lift-w-chavonnes",
@@ -184,7 +212,9 @@
       "map_length_m": 130,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1700,
+      "map_top_m": 1715
     }
   ],
   "slopes": [
@@ -196,7 +226,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-montjoie",
@@ -206,7 +238,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-tetra",
@@ -214,9 +248,11 @@
       "name": "Tetra",
       "difficulty": "difficult",
       "colour": "black",
-      "status": "open",
+      "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-01-populaire-bretaye-col-de-soud",
@@ -226,7 +262,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-02-lapins",
@@ -236,7 +274,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-03-golette",
@@ -246,7 +286,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-05-parc",
@@ -256,7 +298,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-06-loveresse",
@@ -266,7 +310,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 2600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-07-bouquetins",
@@ -276,7 +322,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 3600,
-      "map_length_m": 1430
+      "map_length_m": 1430,
+      "map_bottom_m": 1457,
+      "map_top_m": 1862
     },
     {
       "id": "slope-08-bretaye-orsay",
@@ -284,9 +332,11 @@
       "name": "08 • Bretaye-Orsay",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 1000,
-      "map_length_m": 880
+      "map_length_m": 880,
+      "map_bottom_m": 1787,
+      "map_top_m": 1948
     },
     {
       "id": "slope-09-combe-d-orsay",
@@ -296,7 +346,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-10-chamossaire-nord",
@@ -306,7 +358,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-11-chamossaire-sud",
@@ -314,9 +368,11 @@
       "name": "11 • Chamossaire-Sud",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-13-aigle",
@@ -324,9 +380,11 @@
       "name": "13 • Aigle",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 2000,
-      "map_length_m": 1820
+      "map_length_m": 1820,
+      "map_bottom_m": 1713,
+      "map_top_m": 2035
     },
     {
       "id": "slope-14-chamois",
@@ -336,7 +394,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 260
+      "map_length_m": 260,
+      "map_bottom_m": 1911,
+      "map_top_m": 2006
     },
     {
       "id": "slope-14a-chavonnes",
@@ -346,7 +406,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-15-lac-de-bretaye",
@@ -354,9 +416,11 @@
       "name": "15 • Lac de Bretaye",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 600,
-      "map_length_m": 250
+      "map_length_m": 250,
+      "map_bottom_m": 1781,
+      "map_top_m": 1809
     },
     {
       "id": "slope-16-lac-noir-bleu",
@@ -364,9 +428,11 @@
       "name": "16 • Lac Noir Bleu",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 900,
-      "map_length_m": 1720
+      "map_length_m": 1720,
+      "map_bottom_m": 1713,
+      "map_top_m": 1817
     },
     {
       "id": "slope-16b-lac-noir-rouge",
@@ -374,9 +440,11 @@
       "name": "16b • Lac Noir Rouge",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-17-chaux-ronde-bleu",
@@ -384,9 +452,11 @@
       "name": "17 • Chaux Ronde Bleu",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 2100,
-      "map_length_m": 1470
+      "map_length_m": 1470,
+      "map_bottom_m": 1786,
+      "map_top_m": 1978
     },
     {
       "id": "slope-18-chaux-ronde-rouge",
@@ -394,9 +464,11 @@
       "name": "18 • Chaux Ronde Rouge",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 2400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-19-la-traverse",
@@ -406,7 +478,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2200,
-      "map_length_m": 2660
+      "map_length_m": 2660,
+      "map_bottom_m": 1712,
+      "map_top_m": 1978
     },
     {
       "id": "slope-20-les-rochers",
@@ -416,7 +490,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-21-les-vernes",
@@ -426,7 +502,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-22-le-crot",
@@ -436,7 +514,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 3400,
-      "map_length_m": 2640
+      "map_length_m": 2640,
+      "map_bottom_m": 1410,
+      "map_top_m": 1969
     },
     {
       "id": "slope-24-la-rasse",
@@ -446,7 +526,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4200,
-      "map_length_m": 1710
+      "map_length_m": 1710,
+      "map_bottom_m": 1348,
+      "map_top_m": 1676
     },
     {
       "id": "slope-25-palace",
@@ -456,7 +538,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 300,
-      "map_length_m": 190
+      "map_length_m": 190,
+      "map_bottom_m": 1265,
+      "map_top_m": 1294
     }
   ],
   "bottom": {

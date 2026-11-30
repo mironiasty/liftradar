@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "venter-seilbahnen",
   "country": "at",
-  "fetched_at": "2026-11-29T13:42:00.476416+01:00",
-  "updated_at": "2026-11-29T13:35:11+01:00",
+  "fetched_at": "2026-11-30T08:41:59.882712+01:00",
+  "updated_at": "2026-11-30T08:37:58+01:00",
   "source": "https://www.intermaps.com/",
   "lifts": [
     {
@@ -13,10 +13,12 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": 1040,
-      "map_length_m": null,
+      "map_length_m": 1040,
       "capacity_per_hour": 570,
       "bottom_m": 1900,
-      "top_m": 2354
+      "top_m": 2354,
+      "map_bottom_m": 1883,
+      "map_top_m": 2356
     },
     {
       "id": "L_98423",
@@ -25,10 +27,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 190,
-      "map_length_m": null,
+      "map_length_m": 210,
       "capacity_per_hour": 727,
       "bottom_m": 1900,
-      "top_m": 1936
+      "top_m": 1936,
+      "map_bottom_m": 1892,
+      "map_top_m": 1942
     },
     {
       "id": "L_98424",
@@ -37,10 +41,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 440,
-      "map_length_m": null,
+      "map_length_m": 440,
       "capacity_per_hour": 448,
       "bottom_m": 1910,
-      "top_m": 2019
+      "top_m": 2019,
+      "map_bottom_m": 1904,
+      "map_top_m": 2027
     },
     {
       "id": "L_98425",
@@ -49,10 +55,12 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": 920,
-      "map_length_m": null,
+      "map_length_m": 940,
       "capacity_per_hour": 1565,
       "bottom_m": 2354,
-      "top_m": 2664
+      "top_m": 2664,
+      "map_bottom_m": 2352,
+      "map_top_m": 2644
     }
   ],
   "slopes": [
@@ -64,7 +72,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": 2370,
+      "map_bottom_m": 1883,
+      "map_top_m": 2356
     },
     {
       "id": "R_98428",
@@ -74,7 +84,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": 1110,
+      "map_bottom_m": 2354,
+      "map_top_m": 2644
     },
     {
       "id": "R_98430",
@@ -84,7 +96,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": 1950,
+      "map_bottom_m": 2361,
+      "map_top_m": 2644
     },
     {
       "id": "R_98431",
@@ -94,7 +108,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": 580,
+      "map_bottom_m": 1892,
+      "map_top_m": 1930
     },
     {
       "id": "R_98432",
@@ -104,7 +120,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": 420,
+      "map_bottom_m": 1904,
+      "map_top_m": 2014
     },
     {
       "id": "R_98433",
@@ -114,7 +132,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": 800,
+      "map_bottom_m": 1908,
+      "map_top_m": 2014
     }
   ],
   "bottom": {

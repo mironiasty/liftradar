@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "anzere",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.104696+01:00",
-  "updated_at": "2026-11-29T08:00:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.679736+01:00",
+  "updated_at": "2026-11-29T16:09:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -11,24 +11,28 @@
       "ref": null,
       "name": "1 • Anzère - Tsalan - Pas de Maimbré",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 2210,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1548,
+      "map_top_m": 2361
     },
     {
       "id": "lift-2-les-luys-pas-de-maimbre",
       "ref": null,
       "name": "2 • Les Luys - Pas de Maimbré",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1600,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1850,
+      "map_top_m": 2374
     },
     {
       "id": "lift-3-grillesses-conches",
@@ -40,7 +44,9 @@
       "map_length_m": 1660,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1687,
+      "map_top_m": 2187
     },
     {
       "id": "lift-4-les-grillesses-le-bate-malo-express",
@@ -52,7 +58,9 @@
       "map_length_m": 1800,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1822,
+      "map_top_m": 2405
     },
     {
       "id": "lift-5-les-rousses-le-bate",
@@ -64,19 +72,23 @@
       "map_length_m": 2890,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1772,
+      "map_top_m": 2411
     },
     {
       "id": "lift-6-la-combe",
       "ref": null,
       "name": "6 • La Combe",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1110,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2091,
+      "map_top_m": 2352
     },
     {
       "id": "lift-7-turin",
@@ -88,19 +100,23 @@
       "map_length_m": 400,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2252,
+      "map_top_m": 2374
     },
     {
       "id": "lift-8-tapis-pas-de-maimbre",
       "ref": null,
       "name": "8 • Tapis Pas de Maimbré",
       "type": "carpet",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-9-tsalan-ecole",
@@ -112,7 +128,9 @@
       "map_length_m": 220,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1941,
+      "map_top_m": 1982
     },
     {
       "id": "lift-10-village",
@@ -124,7 +142,9 @@
       "map_length_m": 240,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1535,
+      "map_top_m": 1602
     },
     {
       "id": "lift-11-village-tapis",
@@ -136,19 +156,23 @@
       "map_length_m": 100,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1516,
+      "map_top_m": 1536
     },
     {
       "id": "lift-12-tapis-magic-la-cuvette-red",
       "ref": null,
       "name": "12 • Tapis Magic La Cuvette Red",
       "type": "carpet",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 220,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2333,
+      "map_top_m": 2357
     }
   ],
   "slopes": [
@@ -160,7 +184,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 200,
-      "map_length_m": 60
+      "map_length_m": 60,
+      "map_bottom_m": 2058,
+      "map_top_m": 2061
     },
     {
       "id": "slope-2-le-teleski-du-village",
@@ -170,7 +196,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": 1548,
+      "map_top_m": 1549
     },
     {
       "id": "slope-3-la-forestiere",
@@ -180,7 +208,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1800,
-      "map_length_m": 770
+      "map_length_m": 770,
+      "map_bottom_m": 2332,
+      "map_top_m": 2363
     },
     {
       "id": "slope-4-la-cuvette-tapis-gris",
@@ -188,9 +218,11 @@
       "name": "4 • La Cuvette - Tapis Gris",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 1300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-6-les-ecuries-de-tsalan",
@@ -200,7 +232,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1160
+      "map_length_m": 1160,
+      "map_bottom_m": 1961,
+      "map_top_m": 2287
     },
     {
       "id": "slope-7-les-patres",
@@ -210,7 +244,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2600,
-      "map_length_m": 190
+      "map_length_m": 190,
+      "map_bottom_m": 2125,
+      "map_top_m": 2155
     },
     {
       "id": "slope-8-les-grillesses-bleu",
@@ -220,7 +256,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4500,
-      "map_length_m": 1070
+      "map_length_m": 1070,
+      "map_bottom_m": 1857,
+      "map_top_m": 2176
     },
     {
       "id": "slope-9-la-kunz",
@@ -230,7 +268,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-10-la-route-des-grillesses",
@@ -240,7 +280,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4300,
-      "map_length_m": 140
+      "map_length_m": 140,
+      "map_bottom_m": 2091,
+      "map_top_m": 2106
     },
     {
       "id": "slope-11-la-liaison-telecabine",
@@ -250,7 +292,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 400,
-      "map_length_m": 70
+      "map_length_m": 70,
+      "map_bottom_m": 1532,
+      "map_top_m": 1603
     },
     {
       "id": "slope-21-la-turin",
@@ -260,7 +304,9 @@
       "colour": "blue_red",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-22-les-luys",
@@ -268,9 +314,11 @@
       "name": "22 • Les Luys",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 2000,
-      "map_length_m": 1400
+      "map_length_m": 1400,
+      "map_bottom_m": 1627,
+      "map_top_m": 1743
     },
     {
       "id": "slope-23-les-marmottes",
@@ -280,7 +328,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 490
+      "map_length_m": 490,
+      "map_bottom_m": 1549,
+      "map_top_m": 1588
     },
     {
       "id": "slope-24-la-combe",
@@ -288,9 +338,11 @@
       "name": "24 • La Combe",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 2800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-25-le-goulet-des-patres",
@@ -300,7 +352,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-26-les-grillesse-rouge",
@@ -310,7 +364,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 3500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-27-le-luche",
@@ -320,7 +376,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-28-la-route-des-genisses",
@@ -330,7 +388,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-29-la-route-du-col",
@@ -340,7 +400,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-30-la-chaux-rouge",
@@ -350,7 +412,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-31-la-combe-d-heremence",
@@ -360,7 +424,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-32-les-rousses",
@@ -370,7 +436,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 3900,
-      "map_length_m": 20
+      "map_length_m": 20,
+      "map_bottom_m": 1866,
+      "map_top_m": 1870
     },
     {
       "id": "slope-33-la-route-a-pinpin",
@@ -380,7 +448,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-34-la-route-a-firmin",
@@ -390,7 +460,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-41-les-masques-superieur",
@@ -398,9 +470,11 @@
       "name": "41 • Les Masques supérieur",
       "difficulty": "difficult",
       "colour": "black",
-      "status": "open",
+      "status": "closed",
       "length_m": 1600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-42-les-masques-inferieur",
@@ -410,7 +484,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 3900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-43-la-plaque-a-willy",
@@ -420,7 +496,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-44-la-audey",
@@ -430,7 +508,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-45-les-chardons",
@@ -440,7 +520,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 2100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-46-la-chaux-noire",
@@ -450,7 +532,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-51-la-raphy",
@@ -460,7 +544,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-52-le-tsalan",
@@ -470,7 +556,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-53-les-ecluses",
@@ -480,7 +568,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-54-la-kunz",
@@ -490,7 +580,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 2500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-55-les-pralans-les-reines",
@@ -500,7 +592,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 5400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

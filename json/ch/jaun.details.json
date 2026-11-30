@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "jaun",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105327+01:00",
+  "fetched_at": "2026-11-30T08:40:43.681071+01:00",
   "updated_at": "2026-11-26T08:36:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
@@ -16,7 +16,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-a-gastlosenexpress-fussganger",
@@ -28,7 +30,9 @@
       "map_length_m": 1640,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1021,
+      "map_top_m": 1570
     },
     {
       "id": "lift-b-schattenhalb",
@@ -40,7 +44,9 @@
       "map_length_m": 740,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1021,
+      "map_top_m": 1213
     },
     {
       "id": "lift-c-fussmatta",
@@ -52,7 +58,9 @@
       "map_length_m": 730,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1029,
+      "map_top_m": 1212
     },
     {
       "id": "lift-d-oberbach-teleski-enfants",
@@ -64,7 +72,9 @@
       "map_length_m": 260,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1024,
+      "map_top_m": 1058
     }
   ],
   "slopes": [
@@ -76,7 +86,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 6400,
-      "map_length_m": 1900
+      "map_length_m": 1900,
+      "map_bottom_m": 1025,
+      "map_top_m": 1570
     },
     {
       "id": "slope-1-schortritzen",
@@ -86,7 +98,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": 700
+      "map_length_m": 700,
+      "map_bottom_m": 1447,
+      "map_top_m": 1534
     },
     {
       "id": "slope-2-moos",
@@ -96,7 +110,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-3-eggweidli",
@@ -106,7 +122,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-4-steinweidli",
@@ -116,7 +134,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 800,
-      "map_length_m": 350
+      "map_length_m": 350,
+      "map_bottom_m": 1255,
+      "map_top_m": 1309
     },
     {
       "id": "slope-5-fussmatta",
@@ -126,7 +146,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-6-oberbach",
@@ -136,7 +158,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": 560
+      "map_length_m": 560,
+      "map_bottom_m": 1024,
+      "map_top_m": 1058
     },
     {
       "id": "slope-7-marliweg",
@@ -146,7 +170,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-10-schattenhalb-fis",
@@ -156,7 +182,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": 450
+      "map_length_m": 450,
+      "map_bottom_m": 1021,
+      "map_top_m": 1340
     },
     {
       "id": "slope-11-musersbergli",
@@ -166,7 +194,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": 370
+      "map_length_m": 370,
+      "map_bottom_m": 1534,
+      "map_top_m": 1563
     },
     {
       "id": "slope-12-ober-moos",
@@ -176,7 +206,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": 440
+      "map_length_m": 440,
+      "map_bottom_m": 1029,
+      "map_top_m": 1114
     },
     {
       "id": "slope-13-hess",
@@ -186,7 +218,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": 1020
+      "map_length_m": 1020,
+      "map_bottom_m": 1023,
+      "map_top_m": 1196
     },
     {
       "id": "slope-14-trainingspiste",
@@ -196,7 +230,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-15-buhl",
@@ -206,7 +242,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 2130
+      "map_length_m": 2130,
+      "map_bottom_m": 1022,
+      "map_top_m": 1231
     },
     {
       "id": "slope-16-egg-pilarda",
@@ -216,7 +254,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 3200,
-      "map_length_m": 870
+      "map_length_m": 870,
+      "map_bottom_m": 1038,
+      "map_top_m": 1293
     },
     {
       "id": "slope-18-schwarze-piste",
@@ -226,7 +266,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-19-abfahrtsroute-1",
@@ -236,7 +278,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-20-abfahrtsroute-2",
@@ -246,7 +290,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

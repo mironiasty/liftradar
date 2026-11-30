@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "hochzillertal-hochfuegen",
   "country": "at",
-  "fetched_at": "2026-11-29T13:41:48.943033+01:00",
-  "updated_at": "2026-11-29T08:15:36+01:00",
+  "fetched_at": "2026-11-30T08:41:47.658429+01:00",
+  "updated_at": "2026-11-30T08:15:41+01:00",
   "source": "https://www.intermaps.com/",
   "lifts": [
     {
@@ -13,22 +13,26 @@
       "type": "gondola",
       "status": "closed",
       "length_m": 3053,
-      "map_length_m": null,
+      "map_length_m": 1270,
       "capacity_per_hour": null,
       "bottom_m": 558,
-      "top_m": 1738
+      "top_m": 1738,
+      "map_bottom_m": 553,
+      "map_top_m": 1053
     },
     {
       "id": "L_23266",
       "ref": null,
       "name": "Hochzillertal III",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": 3063,
-      "map_length_m": null,
+      "map_length_m": 3090,
       "capacity_per_hour": null,
       "bottom_m": 558,
-      "top_m": 1733
+      "top_m": 1733,
+      "map_bottom_m": 553,
+      "map_top_m": 1732
     },
     {
       "id": "L_23267",
@@ -37,34 +41,40 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": 1633,
-      "map_length_m": null,
+      "map_length_m": 1670,
       "capacity_per_hour": null,
       "bottom_m": 1615,
-      "top_m": 2143
+      "top_m": 2143,
+      "map_bottom_m": 1614,
+      "map_top_m": 2141
     },
     {
       "id": "L_23268",
       "ref": null,
       "name": "Sonnenjet",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 2044,
-      "map_length_m": null,
+      "map_length_m": 2060,
       "capacity_per_hour": null,
       "bottom_m": 1677,
-      "top_m": 2193
+      "top_m": 2193,
+      "map_bottom_m": 1676,
+      "map_top_m": 2192
     },
     {
       "id": "L_23269",
       "ref": null,
       "name": "Neuhüttenbahn",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 1440,
-      "map_length_m": null,
+      "map_length_m": 1560,
       "capacity_per_hour": null,
       "bottom_m": 1701,
-      "top_m": 2168
+      "top_m": 2168,
+      "map_bottom_m": 1704,
+      "map_top_m": 2167
     },
     {
       "id": "L_23270",
@@ -73,10 +83,12 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": 1167,
-      "map_length_m": null,
+      "map_length_m": 1190,
       "capacity_per_hour": null,
       "bottom_m": 2036,
-      "top_m": 2374
+      "top_m": 2374,
+      "map_bottom_m": 2035,
+      "map_top_m": 2372
     },
     {
       "id": "L_23272",
@@ -85,10 +97,12 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": 899,
-      "map_length_m": null,
+      "map_length_m": 900,
       "capacity_per_hour": null,
       "bottom_m": 1933,
-      "top_m": 2146
+      "top_m": 2146,
+      "map_bottom_m": 1931,
+      "map_top_m": 2146
     },
     {
       "id": "L_23273",
@@ -97,10 +111,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 874,
-      "map_length_m": null,
+      "map_length_m": 870,
       "capacity_per_hour": null,
       "bottom_m": 1938,
-      "top_m": 2149
+      "top_m": 2149,
+      "map_bottom_m": 1938,
+      "map_top_m": 2148
     },
     {
       "id": "L_23274",
@@ -109,10 +125,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 415,
-      "map_length_m": null,
+      "map_length_m": 490,
       "capacity_per_hour": null,
       "bottom_m": 2080,
-      "top_m": 2146
+      "top_m": 2146,
+      "map_bottom_m": 2080,
+      "map_top_m": 2158
     },
     {
       "id": "L_23275",
@@ -121,22 +139,26 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 310,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2051,
+      "map_top_m": 2136
     },
     {
       "id": "L_23276",
       "ref": null,
       "name": "Zirbenlift I + II",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": 587,
-      "map_length_m": null,
+      "map_length_m": 610,
       "capacity_per_hour": null,
       "bottom_m": 1682,
-      "top_m": 1819
+      "top_m": 1819,
+      "map_bottom_m": 1682,
+      "map_top_m": 1819
     },
     {
       "id": "L_23277",
@@ -145,10 +167,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 625,
-      "map_length_m": null,
+      "map_length_m": 630,
       "capacity_per_hour": null,
       "bottom_m": 1679,
-      "top_m": 1730
+      "top_m": 1730,
+      "map_bottom_m": 1678,
+      "map_top_m": 1728
     },
     {
       "id": "L_23278",
@@ -157,10 +181,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 91,
-      "map_length_m": null,
+      "map_length_m": 230,
       "capacity_per_hour": null,
       "bottom_m": 1713,
-      "top_m": 1722
+      "top_m": 1722,
+      "map_bottom_m": 1699,
+      "map_top_m": 1722
     },
     {
       "id": "L_23279",
@@ -172,7 +198,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": 1738,
-      "top_m": 1746
+      "top_m": 1746,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "L_23280",
@@ -181,10 +209,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 240,
-      "map_length_m": null,
+      "map_length_m": 230,
       "capacity_per_hour": null,
       "bottom_m": 1690,
-      "top_m": 1699
+      "top_m": 1699,
+      "map_bottom_m": 1689,
+      "map_top_m": 1698
     },
     {
       "id": "L_23281",
@@ -193,10 +223,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 210,
-      "map_length_m": null,
+      "map_length_m": 210,
       "capacity_per_hour": null,
       "bottom_m": 1678,
-      "top_m": 1697
+      "top_m": 1697,
+      "map_bottom_m": 1677,
+      "map_top_m": 1696
     },
     {
       "id": "L_23282",
@@ -205,10 +237,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 235,
-      "map_length_m": null,
+      "map_length_m": 90,
       "capacity_per_hour": null,
       "bottom_m": 1700,
-      "top_m": 1722
+      "top_m": 1722,
+      "map_bottom_m": 1712,
+      "map_top_m": 1721
     },
     {
       "id": "L_23294",
@@ -217,22 +251,26 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": 1408,
-      "map_length_m": null,
+      "map_length_m": 1420,
       "capacity_per_hour": null,
       "bottom_m": 1761,
-      "top_m": 2161
+      "top_m": 2161,
+      "map_bottom_m": 1760,
+      "map_top_m": 2155
     },
     {
       "id": "L_23295",
       "ref": null,
       "name": "Mizunbahn",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 1703,
-      "map_length_m": null,
+      "map_length_m": 1730,
       "capacity_per_hour": null,
       "bottom_m": 1650,
-      "top_m": 2050
+      "top_m": 2050,
+      "map_bottom_m": 1644,
+      "map_top_m": 2052
     },
     {
       "id": "L_23304",
@@ -244,7 +282,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "L_23305",
@@ -256,7 +296,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "L_23306",
@@ -265,10 +307,12 @@
       "type": "gondola",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1880,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1053,
+      "map_top_m": 1734
     },
     {
       "id": "L_23307",
@@ -277,22 +321,26 @@
       "type": "gondola",
       "status": "closed",
       "length_m": 2181,
-      "map_length_m": null,
+      "map_length_m": 2200,
       "capacity_per_hour": null,
       "bottom_m": 1632,
-      "top_m": 2340
+      "top_m": 2340,
+      "map_bottom_m": 1627,
+      "map_top_m": 2333
     },
     {
       "id": "L_23315",
       "ref": null,
       "name": "Zauberteppich Marendalm",
       "type": "carpet",
-      "status": "open",
+      "status": "closed",
       "length_m": 80,
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": 1690,
-      "top_m": 1698
+      "top_m": 1698,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "L_23390",
@@ -301,22 +349,26 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 620,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2036,
+      "map_top_m": 2209
     },
     {
       "id": "L_23402",
       "ref": null,
       "name": "8er Jet Hochfügen",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": 2240,
-      "map_length_m": null,
+      "map_length_m": 2300,
       "capacity_per_hour": 2000,
       "bottom_m": 1486,
-      "top_m": 2133
+      "top_m": 2133,
+      "map_bottom_m": 1481,
+      "map_top_m": 2127
     },
     {
       "id": "L_23403",
@@ -325,10 +377,12 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": 1934,
-      "map_length_m": null,
+      "map_length_m": 1930,
       "capacity_per_hour": 2000,
       "bottom_m": 1472,
-      "top_m": 2170
+      "top_m": 2170,
+      "map_bottom_m": 1467,
+      "map_top_m": 2166
     },
     {
       "id": "L_23404",
@@ -337,10 +391,12 @@
       "type": "gondola",
       "status": "closed",
       "length_m": 2504,
-      "map_length_m": null,
+      "map_length_m": 2540,
       "capacity_per_hour": 2164,
       "bottom_m": 1494,
-      "top_m": 2378
+      "top_m": 2378,
+      "map_bottom_m": 1487,
+      "map_top_m": 2374
     },
     {
       "id": "L_23406",
@@ -349,10 +405,12 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": 1687,
-      "map_length_m": null,
+      "map_length_m": 1710,
       "capacity_per_hour": 1346,
       "bottom_m": 1501,
-      "top_m": 2075
+      "top_m": 2075,
+      "map_bottom_m": 1478,
+      "map_top_m": 2051
     },
     {
       "id": "L_23408",
@@ -361,10 +419,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 750,
-      "map_length_m": null,
+      "map_length_m": 810,
       "capacity_per_hour": 1230,
       "bottom_m": 1500,
-      "top_m": 1760
+      "top_m": 1760,
+      "map_bottom_m": 1478,
+      "map_top_m": 1695
     },
     {
       "id": "L_23409",
@@ -373,10 +433,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 430,
-      "map_length_m": null,
+      "map_length_m": 490,
       "capacity_per_hour": 1300,
       "bottom_m": 1460,
-      "top_m": 1572
+      "top_m": 1572,
+      "map_bottom_m": 1465,
+      "map_top_m": 1574
     },
     {
       "id": "L_23410",
@@ -385,10 +447,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 430,
-      "map_length_m": null,
+      "map_length_m": 490,
       "capacity_per_hour": 1300,
       "bottom_m": 1460,
-      "top_m": 1572
+      "top_m": 1572,
+      "map_bottom_m": 1465,
+      "map_top_m": 1574
     },
     {
       "id": "L_23411",
@@ -397,22 +461,26 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": 250,
-      "map_length_m": null,
+      "map_length_m": 230,
       "capacity_per_hour": 720,
       "bottom_m": 1460,
-      "top_m": 1513
+      "top_m": 1513,
+      "map_bottom_m": 1462,
+      "map_top_m": 1501
     },
     {
       "id": "L_23412",
       "ref": null,
       "name": "SL Achteralm",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": 250,
-      "map_length_m": null,
+      "map_length_m": 220,
       "capacity_per_hour": 720,
       "bottom_m": 2115,
-      "top_m": 2156
+      "top_m": 2156,
+      "map_bottom_m": 2116,
+      "map_top_m": 2152
     },
     {
       "id": "L_23451",
@@ -424,19 +492,23 @@
       "map_length_m": null,
       "capacity_per_hour": 720,
       "bottom_m": 1460,
-      "top_m": 1500
+      "top_m": 1500,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "L_23452",
       "ref": null,
       "name": "6er Sesselbahn Waidoffen",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 1090,
-      "map_length_m": null,
+      "map_length_m": 1090,
       "capacity_per_hour": 2388,
       "bottom_m": 1992,
-      "top_m": 2313
+      "top_m": 2313,
+      "map_bottom_m": 1989,
+      "map_top_m": 2307
     },
     {
       "id": "L_24624",
@@ -448,7 +520,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -460,7 +534,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2510,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_23245",
@@ -470,7 +546,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2240,
-      "map_length_m": null
+      "map_length_m": 3150,
+      "map_bottom_m": 1044,
+      "map_top_m": 1714
     },
     {
       "id": "R_23246",
@@ -478,9 +556,11 @@
       "name": "3 6er Neuhütten",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 2271,
-      "map_length_m": null
+      "map_length_m": 4040,
+      "map_bottom_m": 1704,
+      "map_top_m": 2167
     },
     {
       "id": "R_23247",
@@ -490,7 +570,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 480,
-      "map_length_m": null
+      "map_length_m": 450,
+      "map_bottom_m": 1973,
+      "map_top_m": 2143
     },
     {
       "id": "R_23248",
@@ -500,7 +582,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2060,
-      "map_length_m": null
+      "map_length_m": 1960,
+      "map_bottom_m": 1760,
+      "map_top_m": 2173
     },
     {
       "id": "R_23249",
@@ -508,9 +592,11 @@
       "name": "5 Sonnenjet zur Marendalm",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 2200,
-      "map_length_m": null
+      "map_length_m": 4390,
+      "map_bottom_m": 1667,
+      "map_top_m": 2334
     },
     {
       "id": "R_23250",
@@ -520,7 +606,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 3130,
-      "map_length_m": null
+      "map_length_m": 4470,
+      "map_bottom_m": 1630,
+      "map_top_m": 2334
     },
     {
       "id": "R_23251",
@@ -530,7 +618,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1420,
-      "map_length_m": null
+      "map_length_m": 2170,
+      "map_bottom_m": 1614,
+      "map_top_m": 2065
     },
     {
       "id": "R_23252",
@@ -540,7 +630,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 950,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_23253",
@@ -550,7 +642,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 960,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_23254",
@@ -560,7 +654,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1620,
-      "map_length_m": null
+      "map_length_m": 5040,
+      "map_bottom_m": 1614,
+      "map_top_m": 2147
     },
     {
       "id": "R_23255",
@@ -570,7 +666,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 900,
-      "map_length_m": null
+      "map_length_m": 900,
+      "map_bottom_m": 1937,
+      "map_top_m": 2147
     },
     {
       "id": "R_23256",
@@ -580,7 +678,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 980,
-      "map_length_m": null
+      "map_length_m": 1860,
+      "map_bottom_m": 2036,
+      "map_top_m": 2209
     },
     {
       "id": "R_23257",
@@ -590,7 +690,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 490,
-      "map_length_m": null
+      "map_length_m": 1860,
+      "map_bottom_m": 2036,
+      "map_top_m": 2209
     },
     {
       "id": "R_23258",
@@ -600,7 +702,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1590,
-      "map_length_m": null
+      "map_length_m": 2310,
+      "map_bottom_m": 1700,
+      "map_top_m": 1978
     },
     {
       "id": "R_23259",
@@ -610,7 +714,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 530,
-      "map_length_m": null
+      "map_length_m": 580,
+      "map_bottom_m": 2135,
+      "map_top_m": 2277
     },
     {
       "id": "R_23260",
@@ -618,9 +724,11 @@
       "name": "14 Anfängerlifte bei Marendalm",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 1120,
-      "map_length_m": null
+      "map_length_m": 2120,
+      "map_bottom_m": 1609,
+      "map_top_m": 1990
     },
     {
       "id": "R_23261",
@@ -630,7 +738,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 570,
-      "map_length_m": null
+      "map_length_m": 1540,
+      "map_bottom_m": 1789,
+      "map_top_m": 2139
     },
     {
       "id": "R_23262",
@@ -638,9 +748,11 @@
       "name": "Z Zentralstation",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 13620,
-      "map_length_m": null
+      "map_length_m": 3500,
+      "map_bottom_m": 1676,
+      "map_top_m": 2021
     },
     {
       "id": "R_23263",
@@ -648,9 +760,11 @@
       "name": "3 Neuhüttenbahn - leicht",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 4040,
+      "map_bottom_m": 1704,
+      "map_top_m": 2167
     },
     {
       "id": "R_23264",
@@ -658,9 +772,11 @@
       "name": "5 Zirbenlift - leicht",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 490,
-      "map_length_m": null
+      "map_length_m": 4450,
+      "map_bottom_m": 1667,
+      "map_top_m": 2334
     },
     {
       "id": "R_23285",
@@ -670,7 +786,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 3060,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_23286",
@@ -680,7 +798,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1010,
-      "map_length_m": null
+      "map_length_m": 1340,
+      "map_bottom_m": 1636,
+      "map_top_m": 1939
     },
     {
       "id": "R_23287",
@@ -690,7 +810,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1490,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_23296",
@@ -698,9 +820,11 @@
       "name": "6 Mizunbahn leicht",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 2440,
-      "map_length_m": null
+      "map_length_m": 3460,
+      "map_bottom_m": 1645,
+      "map_top_m": 2139
     },
     {
       "id": "R_23297",
@@ -710,7 +834,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_23298",
@@ -720,7 +846,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": 1520,
+      "map_bottom_m": 1614,
+      "map_top_m": 1760
     },
     {
       "id": "R_23303",
@@ -730,7 +858,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": 1040,
+      "map_bottom_m": 2080,
+      "map_top_m": 2152
     },
     {
       "id": "R_23311",
@@ -740,7 +870,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 700,
-      "map_length_m": null
+      "map_length_m": 450,
+      "map_bottom_m": 1881,
+      "map_top_m": 2032
     },
     {
       "id": "R_23316",
@@ -750,7 +882,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": 4240,
+      "map_bottom_m": 1614,
+      "map_top_m": 2152
     },
     {
       "id": "R_23317",
@@ -760,7 +894,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 3010,
+      "map_bottom_m": 612,
+      "map_top_m": 1636
     },
     {
       "id": "R_23413",
@@ -770,7 +906,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 5488,
-      "map_length_m": null
+      "map_length_m": 2330,
+      "map_bottom_m": 1489,
+      "map_top_m": 2374
     },
     {
       "id": "R_23414",
@@ -780,7 +918,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1564,
-      "map_length_m": null
+      "map_length_m": 640,
+      "map_bottom_m": 1682,
+      "map_top_m": 1868
     },
     {
       "id": "R_23415",
@@ -790,7 +930,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 8473,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_23416",
@@ -800,7 +942,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1067,
-      "map_length_m": null
+      "map_length_m": 2410,
+      "map_bottom_m": 1639,
+      "map_top_m": 2321
     },
     {
       "id": "R_23417",
@@ -810,7 +954,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 775,
-      "map_length_m": null
+      "map_length_m": 1210,
+      "map_bottom_m": 1576,
+      "map_top_m": 1810
     },
     {
       "id": "R_23418",
@@ -820,7 +966,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2139,
-      "map_length_m": null
+      "map_length_m": 1580,
+      "map_bottom_m": 1508,
+      "map_top_m": 1987
     },
     {
       "id": "R_23419",
@@ -830,7 +978,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 807,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_23420",
@@ -840,7 +990,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 901,
-      "map_length_m": null
+      "map_length_m": 2700,
+      "map_bottom_m": 1478,
+      "map_top_m": 2141
     },
     {
       "id": "R_23421",
@@ -850,7 +1002,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 638,
-      "map_length_m": null
+      "map_length_m": 1710,
+      "map_bottom_m": 1465,
+      "map_top_m": 2146
     },
     {
       "id": "R_23422",
@@ -860,7 +1014,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 630,
-      "map_length_m": null
+      "map_length_m": 1060,
+      "map_bottom_m": 1464,
+      "map_top_m": 1572
     },
     {
       "id": "R_23423",
@@ -868,9 +1024,11 @@
       "name": "10 DSL Pfaffenbühel Berg zu Tal",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 1950,
-      "map_length_m": null
+      "map_length_m": 360,
+      "map_bottom_m": 1969,
+      "map_top_m": 2051
     },
     {
       "id": "R_23424",
@@ -878,9 +1036,11 @@
       "name": "11 6er Waidoffen Berg zu Tal, Anschluss an die Pisten 10, 13 und 14",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 2417,
-      "map_length_m": null
+      "map_length_m": 1200,
+      "map_bottom_m": 1990,
+      "map_top_m": 2307
     },
     {
       "id": "R_23425",
@@ -890,7 +1050,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 621,
-      "map_length_m": null
+      "map_length_m": 230,
+      "map_bottom_m": 2194,
+      "map_top_m": 2231
     },
     {
       "id": "R_23426",
@@ -900,7 +1062,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 924,
-      "map_length_m": null
+      "map_length_m": 1000,
+      "map_bottom_m": 1987,
+      "map_top_m": 2051
     },
     {
       "id": "R_23427",
@@ -908,9 +1072,11 @@
       "name": "13 8er Jet Berg zu Tal",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 9220,
-      "map_length_m": null
+      "map_length_m": 2190,
+      "map_bottom_m": 1700,
+      "map_top_m": 1947
     },
     {
       "id": "R_23428",
@@ -918,9 +1084,11 @@
       "name": "14 6er Waidoffen Tal zu SL Pfaffenbühel II Tal",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 1037,
-      "map_length_m": null
+      "map_length_m": 620,
+      "map_bottom_m": 1774,
+      "map_top_m": 1947
     },
     {
       "id": "R_23448",
@@ -930,7 +1098,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_24251",
@@ -940,7 +1110,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_25020",
@@ -950,7 +1122,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 512,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

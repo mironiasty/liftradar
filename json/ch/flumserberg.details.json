@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "flumserberg",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105104+01:00",
-  "updated_at": "2026-11-29T13:30:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.680602+01:00",
+  "updated_at": "2026-11-30T08:31:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -11,72 +11,84 @@
       "ref": null,
       "name": "A1 • SeeJet Sektion 1 (Unterterzen - Oberterzen)",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1210,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 429,
+      "map_top_m": 661
     },
     {
       "id": "lift-a2-seejet-sektion-2-oberterzen-tannenboden",
       "ref": null,
       "name": "A2 • SeeJet Sektion 2 (Oberterzen - Tannenboden)",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 2250,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 661,
+      "map_top_m": 1381
     },
     {
       "id": "lift-b1-bergjet-tannenboden-maschgenkamm",
       "ref": null,
       "name": "B1 • BergJet (Tannenboden - Maschgenkamm)",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 3300,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1389,
+      "map_top_m": 2014
     },
     {
       "id": "lift-b2-chruz",
       "ref": null,
       "name": "B2 • Chrüz",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1310,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1388,
+      "map_top_m": 1634
     },
     {
       "id": "lift-b3-stelli",
       "ref": null,
       "name": "B3 • Stelli",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1580,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1597,
+      "map_top_m": 1840
     },
     {
       "id": "lift-b4-arve",
       "ref": null,
       "name": "B4 • Arve",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1030,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1688,
+      "map_top_m": 2012
     },
     {
       "id": "lift-b5-seeben",
@@ -88,7 +100,9 @@
       "map_length_m": 600,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1620,
+      "map_top_m": 1803
     },
     {
       "id": "lift-b7-leist",
@@ -100,7 +114,9 @@
       "map_length_m": 1120,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1842,
+      "map_top_m": 2218
     },
     {
       "id": "lift-b8-panuol",
@@ -112,7 +128,9 @@
       "map_length_m": 960,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1798,
+      "map_top_m": 2012
     },
     {
       "id": "lift-b9-plattis",
@@ -124,43 +142,51 @@
       "map_length_m": 360,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1808,
+      "map_top_m": 1856
     },
     {
       "id": "lift-c1-prodalp-express",
       "ref": null,
       "name": "C1 • Prodalp-Express",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1440,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1221,
+      "map_top_m": 1571
     },
     {
       "id": "lift-c2-prodkamm",
       "ref": null,
       "name": "C2 • Prodkamm",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1760,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1576,
+      "map_top_m": 1946
     },
     {
       "id": "lift-c3-twarchamm",
       "ref": null,
       "name": "C3 • Twärchamm",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 500,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1627,
+      "map_top_m": 1823
     },
     {
       "id": "lift-d1-tannenboden",
@@ -172,7 +198,9 @@
       "map_length_m": 460,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1359,
+      "map_top_m": 1419
     },
     {
       "id": "lift-d2-schwammkopf",
@@ -184,7 +212,9 @@
       "map_length_m": 540,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1358,
+      "map_top_m": 1452
     },
     {
       "id": "lift-d3-madils",
@@ -196,7 +226,9 @@
       "map_length_m": 230,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1388,
+      "map_top_m": 1419
     },
     {
       "id": "lift-d4-mittenwald",
@@ -208,7 +240,9 @@
       "map_length_m": 630,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1282,
+      "map_top_m": 1400
     }
   ],
   "slopes": [
@@ -218,9 +252,11 @@
       "name": "01 • Spigapiste",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 3700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-01a-talabfahrt-tannenheim-cafrida",
@@ -230,7 +266,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-01b-prodalp-schnabel",
@@ -240,7 +278,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-02-prodkamm-prodalppiste",
@@ -248,9 +288,11 @@
       "name": "02 • Prodkamm-Prodalppiste",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 2800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-02a-verbindung",
@@ -258,9 +300,11 @@
       "name": "02a • Verbindung",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-03-talabfahrt-tannenheim-rennpiste",
@@ -270,7 +314,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-03a-tannenheimhangpiste",
@@ -280,7 +326,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-03b-verbindungspiste-mittenwald",
@@ -290,7 +338,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-04-edypiste",
@@ -298,9 +348,11 @@
       "name": "04 • Edypiste",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 1800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-04a-twarchamm-verbindungspiste",
@@ -308,9 +360,11 @@
       "name": "04a • Twärchamm Verbindungspiste",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-04b-verbindung-chruzboden",
@@ -318,9 +372,11 @@
       "name": "04b • Verbindung Chrüzböden",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-05-c-piste",
@@ -330,7 +386,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-06-twarchammgratpiste",
@@ -340,7 +398,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-07-twarchammpiste",
@@ -348,9 +408,11 @@
       "name": "07 • Twärchammpiste",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 2300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-07a-verbindungspiste-twarchamm-stelli",
@@ -358,9 +420,11 @@
       "name": "07a • Verbindungspiste Twärchamm - Stelli",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-07b-bosplangpiste",
@@ -370,7 +434,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-08-untere-nordabfahrtpiste",
@@ -378,9 +444,11 @@
       "name": "08 • Untere Nordabfahrtpiste",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 1200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-09-chuewegpiste",
@@ -390,7 +458,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-10-mittenwaldpisten",
@@ -400,7 +470,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1150
+      "map_length_m": 1150,
+      "map_bottom_m": 1282,
+      "map_top_m": 1399
     },
     {
       "id": "slope-11-haldenpiste",
@@ -410,7 +482,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 1280
+      "map_length_m": 1280,
+      "map_bottom_m": 1388,
+      "map_top_m": 1577
     },
     {
       "id": "slope-12-sennenstubepiste",
@@ -420,7 +494,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": 750
+      "map_length_m": 750,
+      "map_bottom_m": 1304,
+      "map_top_m": 1414
     },
     {
       "id": "slope-13-tannenbodenpiste",
@@ -430,7 +506,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-14-schwammkopfpisten",
@@ -440,7 +518,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": 2210
+      "map_length_m": 2210,
+      "map_bottom_m": 1358,
+      "map_top_m": 1448
     },
     {
       "id": "slope-15-madilspiste",
@@ -450,7 +530,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": 240
+      "map_length_m": 240,
+      "map_bottom_m": 1388,
+      "map_top_m": 1419
     },
     {
       "id": "slope-20-arvepiste",
@@ -458,9 +540,11 @@
       "name": "20 • Arvepiste",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 2200,
-      "map_length_m": 1340
+      "map_length_m": 1340,
+      "map_bottom_m": 1733,
+      "map_top_m": 2012
     },
     {
       "id": "slope-20-obersasspiste",
@@ -468,9 +552,11 @@
       "name": "20 • Obersässpiste",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 2300,
-      "map_length_m": 180
+      "map_length_m": 180,
+      "map_bottom_m": 1616,
+      "map_top_m": 1668
     },
     {
       "id": "slope-20-talabfahrt-tannenboden-chruzpiste",
@@ -478,9 +564,11 @@
       "name": "20 • Talabfahrt Tannenboden - Chrüzpiste",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 2500,
-      "map_length_m": 140
+      "map_length_m": 140,
+      "map_bottom_m": 1591,
+      "map_top_m": 1604
     },
     {
       "id": "slope-20a-kanonenleitung",
@@ -490,7 +578,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-20b-arvetal",
@@ -500,7 +590,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 200,
-      "map_length_m": 190
+      "map_length_m": 190,
+      "map_bottom_m": 1688,
+      "map_top_m": 1734
     },
     {
       "id": "slope-20c-arvetal",
@@ -508,9 +600,11 @@
       "name": "20c • Arvetal",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-21-grueb-seebenpiste",
@@ -520,7 +614,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 3100,
-      "map_length_m": 2360
+      "map_length_m": 2360,
+      "map_bottom_m": 1622,
+      "map_top_m": 1980
     },
     {
       "id": "slope-21a-umfahrung-grueb",
@@ -530,7 +626,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-22-seebenpiste",
@@ -540,7 +638,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": 710
+      "map_length_m": 710,
+      "map_bottom_m": 1621,
+      "map_top_m": 1803
     },
     {
       "id": "slope-22a-rennpiste-seeben",
@@ -550,7 +650,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": 230
+      "map_length_m": 230,
+      "map_bottom_m": 1754,
+      "map_top_m": 1838
     },
     {
       "id": "slope-23-stellipiste",
@@ -558,9 +660,11 @@
       "name": "23 • Stellipiste",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 900,
-      "map_length_m": 310
+      "map_length_m": 310,
+      "map_bottom_m": 1756,
+      "map_top_m": 1801
     },
     {
       "id": "slope-23a-geissruckenpiste",
@@ -568,9 +672,11 @@
       "name": "23a • Geissrückenpiste",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 900,
-      "map_length_m": 840
+      "map_length_m": 840,
+      "map_bottom_m": 1616,
+      "map_top_m": 1734
     },
     {
       "id": "slope-24-luggapiste",
@@ -580,7 +686,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 800
+      "map_length_m": 800,
+      "map_bottom_m": 1839,
+      "map_top_m": 1996
     },
     {
       "id": "slope-24a-galgnipiste",
@@ -588,9 +696,11 @@
       "name": "24a • Galgnipiste",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-25-stellitalipiste",
@@ -600,7 +710,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2400,
-      "map_length_m": 1820
+      "map_length_m": 1820,
+      "map_bottom_m": 1493,
+      "map_top_m": 1735
     },
     {
       "id": "slope-26-waldpiste-chruz",
@@ -610,7 +722,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": 1300
+      "map_length_m": 1300,
+      "map_bottom_m": 1390,
+      "map_top_m": 1577
     },
     {
       "id": "slope-27-chalchofenpiste",
@@ -620,7 +734,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1000
+      "map_length_m": 1000,
+      "map_bottom_m": 1623,
+      "map_top_m": 1891
     },
     {
       "id": "slope-30-panuolpiste",
@@ -630,7 +746,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": 1040
+      "map_length_m": 1040,
+      "map_bottom_m": 1798,
+      "map_top_m": 1966
     },
     {
       "id": "slope-32-cuncelspiste",
@@ -640,7 +758,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": 960
+      "map_length_m": 960,
+      "map_bottom_m": 1797,
+      "map_top_m": 1966
     },
     {
       "id": "slope-38-fuchsnipiste",
@@ -650,7 +770,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": 470
+      "map_length_m": 470,
+      "map_bottom_m": 1802,
+      "map_top_m": 1854
     },
     {
       "id": "slope-39-plattispiste",
@@ -660,7 +782,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 400,
-      "map_length_m": 420
+      "map_length_m": 420,
+      "map_bottom_m": 1797,
+      "map_top_m": 1856
     },
     {
       "id": "slope-40-sachserpiste",
@@ -670,7 +794,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": 1920
+      "map_length_m": 1920,
+      "map_bottom_m": 1750,
+      "map_top_m": 2215
     },
     {
       "id": "slope-40a-sachserpiste-grueb",
@@ -680,7 +806,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-41-vorderleistpiste",
@@ -690,7 +818,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1700,
-      "map_length_m": 640
+      "map_length_m": 640,
+      "map_bottom_m": 1847,
+      "map_top_m": 2048
     },
     {
       "id": "slope-42-breitmantelpiste",
@@ -700,7 +830,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 2100,
-      "map_length_m": 2020
+      "map_length_m": 2020,
+      "map_bottom_m": 1807,
+      "map_top_m": 2218
     },
     {
       "id": "slope-43-zigerfurgglenpiste",
@@ -710,7 +842,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1600,
-      "map_length_m": 1280
+      "map_length_m": 1280,
+      "map_bottom_m": 1808,
+      "map_top_m": 2048
     },
     {
       "id": "slope-43a-verbindungspiste-zigerfurgglen-panuol",
@@ -720,7 +854,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-50-talabfahrt-oberterzen-terzaabfahrt",
@@ -730,7 +866,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 4180
+      "map_length_m": 4180,
+      "map_bottom_m": 667,
+      "map_top_m": 1694
     },
     {
       "id": "slope-51-haxawaldli",
@@ -740,7 +878,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 790
+      "map_length_m": 790,
+      "map_bottom_m": 1430,
+      "map_top_m": 1552
     },
     {
       "id": "slope-61-ubungsland-prodalp",
@@ -748,9 +888,11 @@
       "name": "61 • Übungsland Prodalp",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-62-ubungsland-tannenboden",
@@ -758,9 +900,11 @@
       "name": "62 • Übungsland Tannenboden",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

@@ -10,8 +10,8 @@
   },
   "website": "https://www.skiworldahrntal.it",
   "ski_region": "suedtirol-skiarena",
-  "status": "no_report",
-  "fetched_at": "2026-11-29T13:40:44.107365+01:00",
+  "status": "closed",
+  "fetched_at": "2026-11-30T08:40:43.683703+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,14 +26,47 @@
     "total": 11
   },
   "slopes": {
-    "open": null,
-    "total": 36,
-    "open_km": null,
+    "open": 0,
+    "total": 34,
+    "open_km": 0.0,
     "total_km": 41
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": "2026-04-27T23:57:06.367000+02:00",
+  "lifts_by_type": {
+    "carpet": {
+      "open": 0,
+      "total": 3
+    },
+    "chairlift": {
+      "open": 0,
+      "total": 4
+    },
+    "gondola": {
+      "open": 0,
+      "total": 4
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 12,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 13,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 9,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
+  "lifts_updated_at": null,
+  "details": "json/it/klausberg.details.json",
   "avalanche": {
     "region_id": "IT-32-BZ-11",
     "region": "Durreck Range",
@@ -43,12 +76,12 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2200,
+        "upper_bound": 2400,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2200,
+        "lower_bound": 2400,
         "upper_bound": null,
         "period": "all_day"
       }
@@ -57,12 +90,13 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-11-28T17:00:00+01:00",
-    "valid_from": "2026-11-28T17:00:00+01:00",
-    "valid_until": "2026-11-29T17:00:00+01:00"
+    "published_at": "2026-11-29T17:00:00+01:00",
+    "valid_from": "2026-11-29T17:00:00+01:00",
+    "valid_until": "2026-11-30T17:00:00+01:00"
   },
   "sources": [
     "https://opendatahub.com/",
+    "https://www.skiworldahrntal.it/",
     "https://www.skiresort.com/",
     "https://avalanche.report/"
   ],
@@ -70,6 +104,10 @@
     "conditions": [
       {
         "url": "https://opendatahub.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://www.skiworldahrntal.it/",
         "attribution_required": null
       },
       {
@@ -84,7 +122,5 @@
       }
     ]
   },
-  "errors": [
-    "live: ConnectError: "
-  ]
+  "errors": []
 }

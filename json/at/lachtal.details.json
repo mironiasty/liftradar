@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "lachtal",
   "country": "at",
-  "fetched_at": "2026-11-29T13:40:44.097492+01:00",
-  "updated_at": "2026-11-28T08:51:41+01:00",
+  "fetched_at": "2026-11-30T08:40:43.670828+01:00",
+  "updated_at": "2026-11-29T16:09:35+01:00",
   "source": "https://www.intermaps.com/",
   "lifts": [
     {
@@ -11,12 +11,14 @@
       "ref": null,
       "name": "A Lachtal",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1630,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1572,
+      "map_top_m": 1980
     },
     {
       "id": "L_105582",
@@ -28,31 +30,37 @@
       "map_length_m": 1030,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1653,
+      "map_top_m": 1939
     },
     {
       "id": "L_105583",
       "ref": null,
       "name": "C Hebert 1",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": 240,
       "map_length_m": 250,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1572,
+      "map_top_m": 1639
     },
     {
       "id": "L_105584",
       "ref": null,
       "name": "D Hebert 2",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": 850,
       "map_length_m": 900,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1572,
+      "map_top_m": 1814
     },
     {
       "id": "L_105585",
@@ -64,7 +72,9 @@
       "map_length_m": 960,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1913,
+      "map_top_m": 2199
     },
     {
       "id": "L_105586",
@@ -76,7 +86,9 @@
       "map_length_m": 900,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1626,
+      "map_top_m": 1893
     },
     {
       "id": "L_105587",
@@ -88,7 +100,9 @@
       "map_length_m": 990,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1664,
+      "map_top_m": 1938
     },
     {
       "id": "L_105588",
@@ -100,31 +114,37 @@
       "map_length_m": 1050,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1694,
+      "map_top_m": 1934
     },
     {
       "id": "L_105589",
       "ref": null,
       "name": "I Zauberteppich",
       "type": "carpet",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 50,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1572,
+      "map_top_m": 1579
     },
     {
       "id": "L_105590",
       "ref": null,
       "name": "J Teddy Seillift",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 100,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1580,
+      "map_top_m": 1597
     }
   ],
   "slopes": [
@@ -134,9 +154,11 @@
       "name": "1 Nici-Hang",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "preparation",
+      "status": "closed",
       "length_m": 1600,
-      "map_length_m": 1670
+      "map_length_m": 1670,
+      "map_bottom_m": 1589,
+      "map_top_m": 1980
     },
     {
       "id": "R_105592",
@@ -144,9 +166,11 @@
       "name": "1a Skiweg Schönberg-Lachtal",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 1650,
-      "map_length_m": 770
+      "map_length_m": 770,
+      "map_bottom_m": 1572,
+      "map_top_m": 1631
     },
     {
       "id": "R_105593",
@@ -154,9 +178,11 @@
       "name": "2 Kanonenrohr",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 1700,
-      "map_length_m": 670
+      "map_length_m": 670,
+      "map_bottom_m": 1639,
+      "map_top_m": 1821
     },
     {
       "id": "R_105594",
@@ -166,7 +192,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 650,
-      "map_length_m": 880
+      "map_length_m": 880,
+      "map_bottom_m": 1589,
+      "map_top_m": 1821
     },
     {
       "id": "R_105595",
@@ -176,7 +204,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_105596",
@@ -184,9 +214,11 @@
       "name": "3 Hebert-Abfahrt",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 300,
-      "map_length_m": 290
+      "map_length_m": 290,
+      "map_bottom_m": 1572,
+      "map_top_m": 1639
     },
     {
       "id": "R_105597",
@@ -194,9 +226,11 @@
       "name": "3a Hebertweg",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 300,
-      "map_length_m": 390
+      "map_length_m": 390,
+      "map_bottom_m": 1572,
+      "map_top_m": 1635
     },
     {
       "id": "R_105598",
@@ -204,9 +238,11 @@
       "name": "4 Sepp‘n-Leit‘n",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "preparation",
+      "status": "closed",
       "length_m": 800,
-      "map_length_m": 410
+      "map_length_m": 410,
+      "map_bottom_m": 1821,
+      "map_top_m": 1918
     },
     {
       "id": "R_105599",
@@ -216,7 +252,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 950,
-      "map_length_m": 590
+      "map_length_m": 590,
+      "map_bottom_m": 1728,
+      "map_top_m": 1862
     },
     {
       "id": "R_105600",
@@ -224,9 +262,11 @@
       "name": "5a Kleinlachtalweg",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 800,
-      "map_length_m": 730
+      "map_length_m": 730,
+      "map_bottom_m": 1639,
+      "map_top_m": 1728
     },
     {
       "id": "R_105601",
@@ -236,7 +276,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2300,
-      "map_length_m": 2680
+      "map_length_m": 2680,
+      "map_bottom_m": 1728,
+      "map_top_m": 2199
     },
     {
       "id": "R_105602",
@@ -246,7 +288,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1050,
-      "map_length_m": 1040
+      "map_length_m": 1040,
+      "map_bottom_m": 1940,
+      "map_top_m": 2093
     },
     {
       "id": "R_105603",
@@ -256,7 +300,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1020
+      "map_length_m": 1020,
+      "map_bottom_m": 1912,
+      "map_top_m": 2200
     },
     {
       "id": "R_105604",
@@ -266,7 +312,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1700,
-      "map_length_m": 1530
+      "map_length_m": 1530,
+      "map_bottom_m": 1663,
+      "map_top_m": 1938
     },
     {
       "id": "R_105605",
@@ -276,7 +324,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": 1070
+      "map_length_m": 1070,
+      "map_bottom_m": 1646,
+      "map_top_m": 1934
     },
     {
       "id": "R_105606",
@@ -286,7 +336,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 700,
-      "map_length_m": 670
+      "map_length_m": 670,
+      "map_bottom_m": 1828,
+      "map_top_m": 1891
     },
     {
       "id": "R_105607",
@@ -296,7 +348,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1350,
-      "map_length_m": 1380
+      "map_length_m": 1380,
+      "map_bottom_m": 1646,
+      "map_top_m": 1938
     },
     {
       "id": "R_105608",
@@ -306,7 +360,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": 680
+      "map_length_m": 680,
+      "map_bottom_m": 1699,
+      "map_top_m": 1891
     },
     {
       "id": "R_105609",
@@ -316,7 +372,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1350,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_105610",
@@ -326,7 +384,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1700,
-      "map_length_m": 1520
+      "map_length_m": 1520,
+      "map_bottom_m": 1694,
+      "map_top_m": 1927
     },
     {
       "id": "R_105611",
@@ -336,7 +396,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2350,
-      "map_length_m": 2100
+      "map_length_m": 2100,
+      "map_bottom_m": 1626,
+      "map_top_m": 1858
     },
     {
       "id": "R_105612",
@@ -346,7 +408,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_105613",
@@ -354,9 +418,11 @@
       "name": "Kinder Lachtal",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_105618",
@@ -366,7 +432,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 800,
-      "map_length_m": 750
+      "map_length_m": 750,
+      "map_bottom_m": 1664,
+      "map_top_m": 1884
     }
   ],
   "bottom": {

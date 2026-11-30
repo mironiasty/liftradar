@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "wildhaus",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.106142+01:00",
-  "updated_at": "2026-11-29T13:30:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.682794+01:00",
+  "updated_at": "2026-11-30T08:31:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 810,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1016,
+      "map_top_m": 1230
     },
     {
       "id": "lift-b-freienalpbahn",
@@ -28,7 +30,9 @@
       "map_length_m": 1320,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1216,
+      "map_top_m": 1435
     },
     {
       "id": "lift-c-gamsalpbahn",
@@ -40,7 +44,9 @@
       "map_length_m": 2040,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1224,
+      "map_top_m": 1768
     },
     {
       "id": "lift-d-gamserrugglift",
@@ -52,7 +58,9 @@
       "map_length_m": 1680,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1718,
+      "map_top_m": 2070
     },
     {
       "id": "lift-e-oberdorflift",
@@ -64,7 +72,9 @@
       "map_length_m": 400,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1220,
+      "map_top_m": 1287
     },
     {
       "id": "lift-f-zauberteppich-oberdorf",
@@ -76,7 +86,9 @@
       "map_length_m": 30,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1227,
+      "map_top_m": 1232
     }
   ],
   "slopes": [
@@ -88,7 +100,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": 1870
+      "map_length_m": 1870,
+      "map_bottom_m": 1016,
+      "map_top_m": 1219
     },
     {
       "id": "slope-1b-oberdorf-wildhaus",
@@ -98,7 +112,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-2-schwendi",
@@ -108,7 +124,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1900,
-      "map_length_m": 1790
+      "map_length_m": 1790,
+      "map_bottom_m": 1015,
+      "map_top_m": 1225
     },
     {
       "id": "slope-3-alpenrose",
@@ -118,7 +136,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 2200,
-      "map_length_m": 2020
+      "map_length_m": 2020,
+      "map_bottom_m": 1048,
+      "map_top_m": 1240
     },
     {
       "id": "slope-4-oberdorf",
@@ -128,7 +148,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-5-familienpiste",
@@ -138,7 +160,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2400,
-      "map_length_m": 1860
+      "map_length_m": 1860,
+      "map_bottom_m": 1215,
+      "map_top_m": 1436
     },
     {
       "id": "slope-6-chessler",
@@ -148,7 +172,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2200,
-      "map_length_m": 770
+      "map_length_m": 770,
+      "map_bottom_m": 1230,
+      "map_top_m": 1374
     },
     {
       "id": "slope-6a-chessler",
@@ -158,7 +184,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 900,
-      "map_length_m": 530
+      "map_length_m": 530,
+      "map_bottom_m": 1291,
+      "map_top_m": 1415
     },
     {
       "id": "slope-6b-chessler",
@@ -168,7 +196,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 800,
-      "map_length_m": 600
+      "map_length_m": 600,
+      "map_bottom_m": 1255,
+      "map_top_m": 1362
     },
     {
       "id": "slope-7-hagis",
@@ -178,7 +208,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": 1260
+      "map_length_m": 1260,
+      "map_bottom_m": 1184,
+      "map_top_m": 1375
     },
     {
       "id": "slope-8-gamsalp-freienalp",
@@ -188,7 +220,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1790
+      "map_length_m": 1790,
+      "map_bottom_m": 1415,
+      "map_top_m": 1765
     },
     {
       "id": "slope-8a-gamsalp-freienalp",
@@ -198,7 +232,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 300,
-      "map_length_m": 260
+      "map_length_m": 260,
+      "map_bottom_m": 1372,
+      "map_top_m": 1415
     },
     {
       "id": "slope-8b-gamsalp-freienalp",
@@ -208,7 +244,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-9-munggepfiff",
@@ -218,7 +256,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": 1060
+      "map_length_m": 1060,
+      "map_bottom_m": 1487,
+      "map_top_m": 1765
     },
     {
       "id": "slope-10-warmtobel",
@@ -228,7 +268,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1600
+      "map_length_m": 1600,
+      "map_bottom_m": 1375,
+      "map_top_m": 1768
     },
     {
       "id": "slope-11-gamserrugg",
@@ -238,7 +280,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2300,
-      "map_length_m": 2530
+      "map_length_m": 2530,
+      "map_bottom_m": 1749,
+      "map_top_m": 2070
     },
     {
       "id": "slope-11a-gamserrugg",
@@ -248,7 +292,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-11b-gamserrugg",
@@ -258,7 +304,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-12-yeti",
@@ -268,7 +316,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1380
+      "map_length_m": 1380,
+      "map_bottom_m": 1683,
+      "map_top_m": 1900
     },
     {
       "id": "slope-12a-yeti",
@@ -278,7 +328,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-13-gamserrugg-ostabfahrt",
@@ -288,7 +340,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1600,
-      "map_length_m": 1480
+      "map_length_m": 1480,
+      "map_bottom_m": 1681,
+      "map_top_m": 2008
     },
     {
       "id": "slope-14-galferroute",
@@ -298,7 +352,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 8360
+      "map_length_m": 8360,
+      "map_bottom_m": 530,
+      "map_top_m": 1910
     }
   ],
   "bottom": {

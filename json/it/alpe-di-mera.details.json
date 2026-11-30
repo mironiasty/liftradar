@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "alpe-di-mera",
   "country": "it",
-  "fetched_at": "2026-11-29T13:40:44.108456+01:00",
+  "fetched_at": "2026-11-30T08:40:43.685350+01:00",
   "updated_at": "2026-11-28T08:00:00+01:00",
   "source": "https://www.skiinfo.fr/",
   "lifts": [
@@ -16,7 +16,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-tapis-roulant-alpe-di-mera",
@@ -28,7 +30,9 @@
       "map_length_m": 60,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1473,
+      "map_top_m": 1485
     },
     {
       "id": "lift-camparient",
@@ -40,7 +44,9 @@
       "map_length_m": 980,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1421,
+      "map_top_m": 1737
     },
     {
       "id": "lift-bimella",
@@ -52,7 +58,9 @@
       "map_length_m": 1380,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1345,
+      "map_top_m": 1724
     },
     {
       "id": "lift-campo",
@@ -64,7 +72,9 @@
       "map_length_m": 390,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1510,
+      "map_top_m": 1600
     }
   ],
   "slopes": [
@@ -76,7 +86,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1780
+      "map_length_m": 1780,
+      "map_bottom_m": 1338,
+      "map_top_m": 1724
     },
     {
       "id": "slope-colma",
@@ -86,7 +98,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 360
+      "map_length_m": 360,
+      "map_bottom_m": 1567,
+      "map_top_m": 1675
     },
     {
       "id": "slope-autostrada",
@@ -96,7 +110,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-capricorno",
@@ -106,7 +122,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1000
+      "map_length_m": 1000,
+      "map_bottom_m": 1196,
+      "map_top_m": 1520
     },
     {
       "id": "slope-tapis-camparient",
@@ -116,7 +134,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 440
+      "map_length_m": 440,
+      "map_bottom_m": 1418,
+      "map_top_m": 1484
     },
     {
       "id": "slope-rientro-capricorno",
@@ -126,7 +146,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 410
+      "map_length_m": 410,
+      "map_bottom_m": 1153,
+      "map_top_m": 1196
     },
     {
       "id": "slope-rasto",
@@ -136,7 +158,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 330
+      "map_length_m": 330,
+      "map_bottom_m": 1302,
+      "map_top_m": 1375
     },
     {
       "id": "slope-trogo",
@@ -146,7 +170,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 540
+      "map_length_m": 540,
+      "map_bottom_m": 1241,
+      "map_top_m": 1395
     },
     {
       "id": "slope-pianaccia",
@@ -156,7 +182,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1450
+      "map_length_m": 1450,
+      "map_bottom_m": 1194,
+      "map_top_m": 1418
     },
     {
       "id": "slope-raccordo-pianaccia-alto",
@@ -166,7 +194,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-mera-scopello",
@@ -176,7 +206,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2170
+      "map_length_m": 2170,
+      "map_bottom_m": 684,
+      "map_top_m": 1196
     },
     {
       "id": "slope-camparient-alto",
@@ -186,7 +218,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-camparient-basso",
@@ -196,7 +230,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-var-camparient-basso",
@@ -206,7 +242,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 200
+      "map_length_m": 200,
+      "map_bottom_m": 1608,
+      "map_top_m": 1646
     },
     {
       "id": "slope-canalone-alto",
@@ -216,7 +254,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 400
+      "map_length_m": 400,
+      "map_bottom_m": 1669,
+      "map_top_m": 1738
     },
     {
       "id": "slope-canalone-basso",
@@ -226,7 +266,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1010
+      "map_length_m": 1010,
+      "map_bottom_m": 1421,
+      "map_top_m": 1669
     },
     {
       "id": "slope-primavera",
@@ -236,7 +278,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 840
+      "map_length_m": 840,
+      "map_bottom_m": 1468,
+      "map_top_m": 1732
     },
     {
       "id": "slope-raccordo-primavera",
@@ -246,7 +290,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-campo",
@@ -256,7 +302,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 420
+      "map_length_m": 420,
+      "map_bottom_m": 1508,
+      "map_top_m": 1600
     },
     {
       "id": "slope-azzurri",
@@ -266,7 +314,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-scoiattolo",
@@ -276,7 +326,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-boschetto",
@@ -286,7 +338,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1440
+      "map_length_m": 1440,
+      "map_bottom_m": 1484,
+      "map_top_m": 1737
     },
     {
       "id": "slope-baita",
@@ -296,7 +350,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 920
+      "map_length_m": 920,
+      "map_bottom_m": 1483,
+      "map_top_m": 1736
     }
   ],
   "bottom": {

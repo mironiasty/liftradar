@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "gstaad",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105267+01:00",
-  "updated_at": "2026-11-29T10:40:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.680889+01:00",
+  "updated_at": "2026-11-30T08:37:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 3160,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 968,
+      "map_top_m": 2154
     },
     {
       "id": "lift-a2-lengebrand-parwengesattel",
@@ -28,7 +30,9 @@
       "map_length_m": 2140,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1380,
+      "map_top_m": 1989
     },
     {
       "id": "lift-b1-zweisimmen-eggweid",
@@ -40,7 +44,9 @@
       "map_length_m": 2970,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 944,
+      "map_top_m": 1453
     },
     {
       "id": "lift-b2-eggweid-rinderberg",
@@ -52,7 +58,9 @@
       "map_length_m": 2080,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1453,
+      "map_top_m": 2002
     },
     {
       "id": "lift-b3-birrmoos",
@@ -64,7 +72,9 @@
       "map_length_m": 530,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1378,
+      "map_top_m": 1504
     },
     {
       "id": "lift-b6-oeschseite-buelti",
@@ -76,31 +86,37 @@
       "map_length_m": 1510,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1197,
+      "map_top_m": 1585
     },
     {
       "id": "lift-c10-lochstafel",
       "ref": null,
       "name": "C10 • Lochstafel",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1090,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1578,
+      "map_top_m": 1798
     },
     {
       "id": "lift-c1-saanenmoser-saanenwald",
       "ref": null,
       "name": "C1 • Saanenmöser - Saanenwald",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 2090,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1417,
+      "map_top_m": 1936
     },
     {
       "id": "lift-c12-oeschseite-chubeli",
@@ -112,19 +128,23 @@
       "map_length_m": 2150,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1196,
+      "map_top_m": 1694
     },
     {
       "id": "lift-c2-saanenwald-saanerslochgrat",
       "ref": null,
       "name": "C2 • Saanenwald - Saanerslochgrat",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 840,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1269,
+      "map_top_m": 1417
     },
     {
       "id": "lift-c4-chaltebrunne-saanerslochgrat-verbindung",
@@ -136,7 +156,9 @@
       "map_length_m": 710,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1679,
+      "map_top_m": 1950
     },
     {
       "id": "lift-c5-chaltebrunne-parwengesattel-verbindung",
@@ -148,43 +170,51 @@
       "map_length_m": 850,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1680,
+      "map_top_m": 1989
     },
     {
       "id": "lift-c7-saanenwald-hornberg",
       "ref": null,
       "name": "C7 • Saanenwald - Hornberg",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 2260,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1417,
+      "map_top_m": 1809
     },
     {
       "id": "lift-c8-hornfluh",
       "ref": null,
       "name": "C8 • Hornfluh",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 510,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1798,
+      "map_top_m": 1888
     },
     {
       "id": "lift-c9-huenerspil",
       "ref": null,
       "name": "C9 • Hüenerspil",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 460,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1813,
+      "map_top_m": 1920
     },
     {
       "id": "lift-d1-schonried-horneggli",
@@ -196,7 +226,9 @@
       "map_length_m": 2000,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1232,
+      "map_top_m": 1768
     },
     {
       "id": "lift-o2-lauenen",
@@ -208,7 +240,9 @@
       "map_length_m": 1050,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1239,
+      "map_top_m": 1409
     },
     {
       "id": "lift-g1-gstaad-wasserngrat",
@@ -220,7 +254,9 @@
       "map_length_m": 1800,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1272,
+      "map_top_m": 1938
     },
     {
       "id": "lift-h1-gstaad-wispile",
@@ -232,19 +268,23 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-d2-lager",
       "ref": null,
       "name": "D2 • Läger",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-h3-stand-wispile",
@@ -256,7 +296,9 @@
       "map_length_m": 270,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1908,
+      "map_top_m": 1933
     },
     {
       "id": "lift-h5-rutti",
@@ -268,7 +310,9 @@
       "map_length_m": 1200,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1050,
+      "map_top_m": 1330
     },
     {
       "id": "lift-h6-zuckerli",
@@ -280,7 +324,9 @@
       "map_length_m": 420,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1044,
+      "map_top_m": 1124
     },
     {
       "id": "lift-j1-gstaad-eggli",
@@ -292,7 +338,9 @@
       "map_length_m": 1470,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1041,
+      "map_top_m": 1556
     },
     {
       "id": "lift-j2-stand-eggli",
@@ -304,7 +352,9 @@
       "map_length_m": 920,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1540,
+      "map_top_m": 1669
     },
     {
       "id": "lift-j3-saanen-eggli",
@@ -316,7 +366,9 @@
       "map_length_m": 2410,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1033,
+      "map_top_m": 1591
     },
     {
       "id": "lift-j4-schopfen",
@@ -328,7 +380,9 @@
       "map_length_m": 880,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1394,
+      "map_top_m": 1557
     },
     {
       "id": "lift-j6-chalberhoni-vorderes-eggli",
@@ -340,7 +394,9 @@
       "map_length_m": 1200,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1345,
+      "map_top_m": 1673
     },
     {
       "id": "lift-k1-chalberhoni-les-gouilles",
@@ -352,7 +408,9 @@
       "map_length_m": 2870,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1345,
+      "map_top_m": 2012
     },
     {
       "id": "lift-l3-les-gouilles-va-et-vient",
@@ -364,7 +422,9 @@
       "map_length_m": 330,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2007,
+      "map_top_m": 2157
     },
     {
       "id": "lift-o1-gsteig",
@@ -376,7 +436,9 @@
       "map_length_m": 490,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1223,
+      "map_top_m": 1351
     }
   ],
   "slopes": [
@@ -388,7 +450,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-02-parwengesattel-lengebrand",
@@ -398,7 +462,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 4600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-03-parwengesattel-lengebrand",
@@ -408,7 +474,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-04-chalberweid",
@@ -418,7 +486,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-05-parwengesattel-chalberweid",
@@ -428,7 +498,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-06-chalen",
@@ -438,7 +510,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-07-ostgrat",
@@ -448,7 +522,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 4100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-08-ostgrat-lengebrand-rinderberg-ronda",
@@ -458,7 +534,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-09-talabfahrt-zweisimmen",
@@ -468,7 +546,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 5000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-10-rinderberg-eggweid",
@@ -478,7 +558,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-11-ostgrat-west",
@@ -488,7 +570,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 2300,
-      "map_length_m": 3120
+      "map_length_m": 3120,
+      "map_bottom_m": 1414,
+      "map_top_m": 1830
     },
     {
       "id": "slope-12-birrmoos",
@@ -498,7 +582,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-13-buelti-oeschseite",
@@ -508,7 +594,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3100,
-      "map_length_m": 1270
+      "map_length_m": 1270,
+      "map_bottom_m": 1328,
+      "map_top_m": 1565
     },
     {
       "id": "slope-15-chubeli-oeschseite",
@@ -518,7 +606,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4900,
-      "map_length_m": 1730
+      "map_length_m": 1730,
+      "map_bottom_m": 1200,
+      "map_top_m": 1518
     },
     {
       "id": "slope-16-chubeli",
@@ -528,7 +618,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-17-lochstafel",
@@ -538,7 +630,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-20-parwengesattel-chaltebrunne",
@@ -548,7 +642,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-21-parwengesattel-chaltebrunne-verbindungspiste",
@@ -558,7 +654,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2300,
-      "map_length_m": 1290
+      "map_length_m": 1290,
+      "map_bottom_m": 1680,
+      "map_top_m": 1989
     },
     {
       "id": "slope-22-saanerslochgrat-chaltebrunne-verbindungspiste",
@@ -568,7 +666,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3300,
-      "map_length_m": 1360
+      "map_length_m": 1360,
+      "map_bottom_m": 1680,
+      "map_top_m": 1944
     },
     {
       "id": "slope-23-talabfahrt-saanenmoser",
@@ -578,7 +678,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-24-saanerslochgrat-saanenwald",
@@ -586,9 +688,11 @@
       "name": "24 • Saanerslochgrat-Saanenwald",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 5500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-25-saanerslochgrat-chubeli-saanenwald",
@@ -598,7 +702,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 6600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-26-hornberg-lochstafel",
@@ -608,7 +714,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-27-huhnerspiel-lochstafel",
@@ -616,9 +724,11 @@
       "name": "27 • Hühnerspiel-Lochstafel",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 3400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-28-huhnerspiel-hornberg",
@@ -628,7 +738,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": 2560
+      "map_length_m": 2560,
+      "map_bottom_m": 1577,
+      "map_top_m": 1920
     },
     {
       "id": "slope-29-hornfluh-hornberg-saanenwald",
@@ -636,9 +748,11 @@
       "name": "29 • Hornfluh-Hornberg-Saanenwald",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 6600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-30-hornberg-lochstafel",
@@ -646,9 +760,11 @@
       "name": "30 • Hornberg-Lochstafel",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 1600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-31-horneggli-saanenwald",
@@ -656,9 +772,11 @@
       "name": "31 • Horneggli-Saanenwald",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-32-talabfahrt-schonried",
@@ -668,7 +786,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 5200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-33-horevorschess-schonried",
@@ -678,7 +798,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-34-horneggli-schonried",
@@ -688,7 +810,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 5400,
-      "map_length_m": 1030
+      "map_length_m": 1030,
+      "map_bottom_m": 1513,
+      "map_top_m": 1770
     },
     {
       "id": "slope-35-horevorschess",
@@ -698,7 +822,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-36-hornfluh-gfell-lager",
@@ -706,9 +832,11 @@
       "name": "36 • Hornfluh-Gfell-Läger",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 2300,
-      "map_length_m": 2010
+      "map_length_m": 2010,
+      "map_bottom_m": 1426,
+      "map_top_m": 1888
     },
     {
       "id": "slope-37-horneggli-lager",
@@ -716,9 +844,11 @@
       "name": "37 • Horneggli-Läger",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 1700,
-      "map_length_m": 1020
+      "map_length_m": 1020,
+      "map_bottom_m": 1606,
+      "map_top_m": 1766
     },
     {
       "id": "slope-38-horneggli-schonried",
@@ -728,7 +858,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 3600,
-      "map_length_m": 1330
+      "map_length_m": 1330,
+      "map_bottom_m": 1310,
+      "map_top_m": 1577
     },
     {
       "id": "slope-39-lager",
@@ -738,7 +870,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 200,
-      "map_length_m": 440
+      "map_length_m": 440,
+      "map_bottom_m": 1614,
+      "map_top_m": 1750
     },
     {
       "id": "slope-46-stand-eggli",
@@ -748,7 +882,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-47-horneggli-verbingungspiste",
@@ -758,7 +894,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-55-talabfahrt-wasserngrat-bissen",
@@ -768,7 +906,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-56-tiger-run",
@@ -778,7 +918,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 2500,
-      "map_length_m": 1830
+      "map_length_m": 1830,
+      "map_bottom_m": 1272,
+      "map_top_m": 1887
     },
     {
       "id": "slope-57-talabfahrt-wasserngrat-bissen",
@@ -788,7 +930,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-58-trainingspiste",
@@ -798,7 +942,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-61-bodme-rutti-bergstation",
@@ -808,7 +954,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-62-rutti-gstaad",
@@ -818,7 +966,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-63-wispile-bodme",
@@ -828,7 +978,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-64-wispile-bodme",
@@ -838,7 +990,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-65-stand-wispile",
@@ -848,7 +1002,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-67-zuckerli",
@@ -858,7 +1014,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-68-neue-matte",
@@ -868,7 +1026,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-70-talabfahrt-eggli-gstaad",
@@ -878,7 +1038,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 3800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-71-eggli-talabfahrt-blau",
@@ -888,7 +1050,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1950
+      "map_length_m": 1950,
+      "map_bottom_m": 1041,
+      "map_top_m": 1417
     },
     {
       "id": "slope-73-eggli-schopfen",
@@ -898,7 +1062,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 2400
+      "map_length_m": 2400,
+      "map_bottom_m": 1034,
+      "map_top_m": 1553
     },
     {
       "id": "slope-74-latzi-rossfalli",
@@ -908,7 +1074,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-75-stand-fang",
@@ -918,7 +1086,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3200,
-      "map_length_m": 1120
+      "map_length_m": 1120,
+      "map_bottom_m": 1382,
+      "map_top_m": 1590
     },
     {
       "id": "slope-76-eggli-saanen",
@@ -928,7 +1098,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-77-schopfen-fang-verbindungspiste",
@@ -938,7 +1110,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-79-stand-chalberhoni",
@@ -948,7 +1122,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1800,
-      "map_length_m": 1600
+      "map_length_m": 1600,
+      "map_bottom_m": 1346,
+      "map_top_m": 1667
     },
     {
       "id": "slope-80-skiweg-chalberhoni",
@@ -958,7 +1134,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 5500,
-      "map_length_m": 3400
+      "map_length_m": 3400,
+      "map_bottom_m": 1345,
+      "map_top_m": 1670
     },
     {
       "id": "slope-81-stand-chalberhoni",
@@ -968,7 +1146,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2900,
-      "map_length_m": 1450
+      "map_length_m": 1450,
+      "map_bottom_m": 1345,
+      "map_top_m": 1673
     },
     {
       "id": "slope-82-les-gouilles-chalberhoni",
@@ -978,7 +1158,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 7500,
-      "map_length_m": 4010
+      "map_length_m": 4010,
+      "map_bottom_m": 1345,
+      "map_top_m": 1999
     },
     {
       "id": "slope-83-les-gouilles-chalberhoni",
@@ -988,7 +1170,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 5900,
-      "map_length_m": 2910
+      "map_length_m": 2910,
+      "map_bottom_m": 1351,
+      "map_top_m": 1913
     },
     {
       "id": "slope-84-videmanette-les-gouilles",
@@ -998,7 +1182,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1900,
-      "map_length_m": 930
+      "map_length_m": 930,
+      "map_bottom_m": 1999,
+      "map_top_m": 2152
     },
     {
       "id": "slope-85-charles-louis",
@@ -1008,7 +1194,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": 950
+      "map_length_m": 950,
+      "map_bottom_m": 1749,
+      "map_top_m": 1913
     },
     {
       "id": "slope-86-les-romonts",
@@ -1018,7 +1206,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 800,
-      "map_length_m": 720
+      "map_length_m": 720,
+      "map_bottom_m": 1749,
+      "map_top_m": 1949
     },
     {
       "id": "slope-87-les-gouilles-rougemont",
@@ -1028,7 +1218,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 8500,
-      "map_length_m": 5090
+      "map_length_m": 5090,
+      "map_bottom_m": 968,
+      "map_top_m": 1999
     },
     {
       "id": "slope-88-videmanette-les-gouilles",
@@ -1038,7 +1230,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": 290
+      "map_length_m": 290,
+      "map_bottom_m": 2007,
+      "map_top_m": 2121
     },
     {
       "id": "slope-89-la-verra",
@@ -1048,7 +1242,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 1340
+      "map_length_m": 1340,
+      "map_bottom_m": 1423,
+      "map_top_m": 1826
     },
     {
       "id": "slope-90-lauenen-blau",
@@ -1058,7 +1254,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-91-gsteig-blau",
@@ -1068,7 +1266,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-92-lauenen-rot",
@@ -1078,7 +1278,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-93-gsteig-rot",
@@ -1088,7 +1290,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

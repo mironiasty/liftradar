@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "zieleniec",
   "country": "pl",
-  "fetched_at": "2026-11-29T13:40:44.110625+01:00",
+  "fetched_at": "2026-11-30T08:40:43.687552+01:00",
   "updated_at": null,
   "source": "https://zieleniec.pl/",
   "lifts": [
@@ -11,108 +11,14 @@
       "ref": null,
       "name": "B1 Bartuś 1",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 150,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
-    },
-    {
-      "id": "lift-bt-tasma-bartus",
-      "ref": null,
-      "name": "BT Taśma Bartuś",
-      "type": "carpet",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 120,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null
-    },
-    {
-      "id": "lift-d3-diament-3",
-      "ref": null,
-      "name": "D3 Diament 3",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 400,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null
-    },
-    {
-      "id": "lift-g1-gryglowka",
-      "ref": null,
-      "name": "G1 Gryglówka",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 590,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null
-    },
-    {
-      "id": "lift-g2-sniezka",
-      "ref": null,
-      "name": "G2 Snieżka",
-      "type": "drag_lift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 240,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null
-    },
-    {
-      "id": "lift-m1-mieszko-czerwona",
-      "ref": null,
-      "name": "M1 Mieszko Czerwona",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 500,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null
-    },
-    {
-      "id": "lift-m2-mieszko-ii",
-      "ref": null,
-      "name": "M2 Mieszko II",
-      "type": "drag_lift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 340,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null
-    },
-    {
-      "id": "lift-w3-winterpol-pomaranczowa-trojka",
-      "ref": null,
-      "name": "W3 Winterpol Pomarańczowa Trójka",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 640,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null
-    },
-    {
-      "id": "lift-wt2-tasma-duza",
-      "ref": null,
-      "name": "WT2 Taśma duża",
-      "type": "carpet",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 90,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 885,
+      "map_top_m": 910
     },
     {
       "id": "lift-b2-bartus-2",
@@ -124,7 +30,23 @@
       "map_length_m": 150,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 885,
+      "map_top_m": 910
+    },
+    {
+      "id": "lift-bt-tasma-bartus",
+      "ref": null,
+      "name": "BT Taśma Bartuś",
+      "type": "carpet",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 120,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 887,
+      "map_top_m": 905
     },
     {
       "id": "lift-nt-tasma-cezbud",
@@ -136,7 +58,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-d1-diament-1",
@@ -148,7 +72,9 @@
       "map_length_m": 220,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 824,
+      "map_top_m": 862
     },
     {
       "id": "lift-d2-diament-2",
@@ -160,7 +86,51 @@
       "map_length_m": 200,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 825,
+      "map_top_m": 856
+    },
+    {
+      "id": "lift-d3-diament-3",
+      "ref": null,
+      "name": "D3 Diament 3",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 400,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 799,
+      "map_top_m": 860
+    },
+    {
+      "id": "lift-g1-gryglowka",
+      "ref": null,
+      "name": "G1 Gryglówka",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 590,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 884,
+      "map_top_m": 1009
+    },
+    {
+      "id": "lift-g2-sniezka",
+      "ref": null,
+      "name": "G2 Snieżka",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 240,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 882,
+      "map_top_m": 923
     },
     {
       "id": "lift-g3-kaja",
@@ -172,7 +142,9 @@
       "map_length_m": 440,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 881,
+      "map_top_m": 986
     },
     {
       "id": "lift-g4-irenka",
@@ -184,7 +156,9 @@
       "map_length_m": 150,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 867,
+      "map_top_m": 901
     },
     {
       "id": "lift-g5-dziesiatka",
@@ -196,7 +170,9 @@
       "map_length_m": 560,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 871,
+      "map_top_m": 1015
     },
     {
       "id": "lift-n10a-antek-i",
@@ -208,7 +184,9 @@
       "map_length_m": 90,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 880,
+      "map_top_m": 893
     },
     {
       "id": "lift-n10b-antek-ii",
@@ -220,7 +198,37 @@
       "map_length_m": 110,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 879,
+      "map_top_m": 896
+    },
+    {
+      "id": "lift-m1-mieszko-czerwona",
+      "ref": null,
+      "name": "M1 Mieszko Czerwona",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 500,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 791,
+      "map_top_m": 881
+    },
+    {
+      "id": "lift-m2-mieszko-ii",
+      "ref": null,
+      "name": "M2 Mieszko II",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 340,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 818,
+      "map_top_m": 875
     },
     {
       "id": "lift-m3-mieszko-i",
@@ -232,7 +240,9 @@
       "map_length_m": 270,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 832,
+      "map_top_m": 899
     },
     {
       "id": "lift-m4-mieszko-s1",
@@ -244,7 +254,9 @@
       "map_length_m": 200,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 830,
+      "map_top_m": 862
     },
     {
       "id": "lift-m5-mieszko-s2",
@@ -256,7 +268,9 @@
       "map_length_m": 80,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 839,
+      "map_top_m": 853
     },
     {
       "id": "lift-n1-transit-masarykowa",
@@ -268,7 +282,9 @@
       "map_length_m": 140,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1014,
+      "map_top_m": 1014
     },
     {
       "id": "lift-n2-skyway-express",
@@ -280,7 +296,9 @@
       "map_length_m": 770,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 827,
+      "map_top_m": 1010
     },
     {
       "id": "lift-n3-patyczak-1",
@@ -292,7 +310,9 @@
       "map_length_m": 230,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 824,
+      "map_top_m": 859
     },
     {
       "id": "lift-n4-patyczak-2",
@@ -304,7 +324,9 @@
       "map_length_m": 160,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 828,
+      "map_top_m": 843
     },
     {
       "id": "lift-n5-transit-nart-wint",
@@ -316,7 +338,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-n7-puchatek",
@@ -328,7 +352,23 @@
       "map_length_m": 90,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 839,
+      "map_top_m": 842
+    },
+    {
+      "id": "lift-w3-winterpol-pomaranczowa-trojka",
+      "ref": null,
+      "name": "W3 Winterpol Pomarańczowa Trójka",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 640,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 873,
+      "map_top_m": 1014
     },
     {
       "id": "lift-w4-czworka",
@@ -340,7 +380,9 @@
       "map_length_m": 440,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 875,
+      "map_top_m": 984
     },
     {
       "id": "lift-w5-piatka",
@@ -352,7 +394,9 @@
       "map_length_m": 730,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 811,
+      "map_top_m": 983
     },
     {
       "id": "lift-w6-szostka",
@@ -364,7 +408,9 @@
       "map_length_m": 530,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 739,
+      "map_top_m": 878
     },
     {
       "id": "lift-wt1-tasma-maa",
@@ -376,7 +422,23 @@
       "map_length_m": 50,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 889,
+      "map_top_m": 899
+    },
+    {
+      "id": "lift-wt2-tasma-duza",
+      "ref": null,
+      "name": "WT2 Taśma duża",
+      "type": "carpet",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 90,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 882,
+      "map_top_m": 902
     }
   ],
   "slopes": [
@@ -386,169 +448,11 @@
       "name": "B1 Ośla łączka",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 200,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-bt-prawa",
-      "ref": null,
-      "name": "BT Prawa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 140,
-      "map_length_m": 630
-    },
-    {
-      "id": "slope-d3-lewa",
-      "ref": null,
-      "name": "D3 Lewa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 550,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-d3-prawa",
-      "ref": null,
-      "name": "D3 Prawa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 550,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-g1-lewa",
-      "ref": null,
-      "name": "G1 Lewa",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "open",
-      "length_m": 600,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-g1-prawa",
-      "ref": null,
-      "name": "G1 Prawa",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 650,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-g1-prawa-2",
-      "ref": null,
-      "name": "G1 Prawa 2",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 850,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-g1-prawa-3",
-      "ref": null,
-      "name": "G1 Prawa 3",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 1100,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-g2-prawa",
-      "ref": null,
-      "name": "G2 Prawa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 280,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-m1-lewa",
-      "ref": null,
-      "name": "M1 Lewa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 520,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-m1-prawa",
-      "ref": null,
-      "name": "M1 Prawa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 620,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-m1-prawa-2",
-      "ref": null,
-      "name": "M1 Prawa 2",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 700,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-m2-prawa",
-      "ref": null,
-      "name": "M2 Prawa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 450,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-w3-lewa",
-      "ref": null,
-      "name": "W3 Lewa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 800,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-w3-prawa",
-      "ref": null,
-      "name": "W3 Prawa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 750,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-w3-prawa-2",
-      "ref": null,
-      "name": "W3 Prawa 2",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 850,
-      "map_length_m": null
-    },
-    {
-      "id": "slope-wt2",
-      "ref": null,
-      "name": "WT2",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 120,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-b2-prawa",
@@ -558,7 +462,21 @@
       "colour": null,
       "status": "closed",
       "length_m": 200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-bt-prawa",
+      "ref": null,
+      "name": "BT Prawa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 140,
+      "map_length_m": 630,
+      "map_bottom_m": 884,
+      "map_top_m": 1009
     },
     {
       "id": "slope-nt",
@@ -568,7 +486,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 80,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-d1-prawa",
@@ -578,7 +498,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-d2-lewa",
@@ -588,7 +510,93 @@
       "colour": null,
       "status": "closed",
       "length_m": 310,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-d3-lewa",
+      "ref": null,
+      "name": "D3 Lewa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 550,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-d3-prawa",
+      "ref": null,
+      "name": "D3 Prawa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 550,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-g1-lewa",
+      "ref": null,
+      "name": "G1 Lewa",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 600,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-g1-prawa",
+      "ref": null,
+      "name": "G1 Prawa",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 650,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-g1-prawa-2",
+      "ref": null,
+      "name": "G1 Prawa 2",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 850,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-g1-prawa-3",
+      "ref": null,
+      "name": "G1 Prawa 3",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1100,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-g2-prawa",
+      "ref": null,
+      "name": "G2 Prawa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 280,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-g3-prawa",
@@ -598,7 +606,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 460,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-g4-prawa",
@@ -608,7 +618,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-g10-lewa",
@@ -618,7 +630,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-g10-prawa",
@@ -628,7 +642,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 650,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-n10a",
@@ -638,7 +654,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 140,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-n10b",
@@ -648,7 +666,57 @@
       "colour": null,
       "status": "closed",
       "length_m": 100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-m1-lewa",
+      "ref": null,
+      "name": "M1 Lewa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 520,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-m1-prawa",
+      "ref": null,
+      "name": "M1 Prawa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 620,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-m1-prawa-2",
+      "ref": null,
+      "name": "M1 Prawa 2",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 700,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-m2-prawa",
+      "ref": null,
+      "name": "M2 Prawa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 450,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-m3-lewa",
@@ -658,7 +726,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-m4-lewa",
@@ -668,7 +738,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 220,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-m5-prawa",
@@ -678,7 +750,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-transit-masarykowa",
@@ -688,7 +762,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 147,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-alpina",
@@ -698,7 +774,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 950,
-      "map_length_m": 330
+      "map_length_m": 330,
+      "map_bottom_m": 926,
+      "map_top_m": 1013
     },
     {
       "id": "slope-na-kreche",
@@ -708,7 +786,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 810,
-      "map_length_m": 510
+      "map_length_m": 510,
+      "map_bottom_m": 868,
+      "map_top_m": 1004
     },
     {
       "id": "slope-serpentina",
@@ -718,7 +798,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 570
+      "map_length_m": 570,
+      "map_bottom_m": 868,
+      "map_top_m": 1004
     },
     {
       "id": "slope-spacerowa",
@@ -728,7 +810,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2800,
-      "map_length_m": 2130
+      "map_length_m": 2130,
+      "map_bottom_m": 847,
+      "map_top_m": 995
     },
     {
       "id": "slope-z-masarykowej",
@@ -738,7 +822,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2050,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-n3-lewa",
@@ -748,7 +834,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 240,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-n4-prawa",
@@ -758,7 +846,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 170,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-n5",
@@ -768,7 +858,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 480,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-n7-lewa",
@@ -778,7 +870,45 @@
       "colour": null,
       "status": "closed",
       "length_m": 120,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-w3-lewa",
+      "ref": null,
+      "name": "W3 Lewa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 800,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-w3-prawa",
+      "ref": null,
+      "name": "W3 Prawa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 750,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-w3-prawa-2",
+      "ref": null,
+      "name": "W3 Prawa 2",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 850,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-w4-lewa",
@@ -788,7 +918,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-w4-prawa",
@@ -798,7 +930,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 410,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-w5-lewa",
@@ -808,7 +942,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-w5-prawa",
@@ -818,7 +954,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-w6-lewa",
@@ -828,7 +966,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 550,
-      "map_length_m": 680
+      "map_length_m": 680,
+      "map_bottom_m": 739,
+      "map_top_m": 878
     },
     {
       "id": "slope-w6-prawa",
@@ -838,7 +978,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 570,
-      "map_length_m": 560
+      "map_length_m": 560,
+      "map_bottom_m": 739,
+      "map_top_m": 878
     },
     {
       "id": "slope-wt1",
@@ -848,7 +990,21 @@
       "colour": null,
       "status": "closed",
       "length_m": 50,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-wt2",
+      "ref": null,
+      "name": "WT2",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 120,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "schwarzsee",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105826+01:00",
-  "updated_at": "2026-11-29T13:30:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.682248+01:00",
+  "updated_at": "2026-11-30T08:31:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 1310,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1048,
+      "map_top_m": 1486
     },
     {
       "id": "lift-b-chairlift-kaiseregg",
@@ -28,7 +30,9 @@
       "map_length_m": 1240,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1353,
+      "map_top_m": 1748
     },
     {
       "id": "lift-c-ski-lift-riggisalpboden",
@@ -40,7 +44,9 @@
       "map_length_m": 1430,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1354,
+      "map_top_m": 1580
     },
     {
       "id": "lift-d-trainer-lift",
@@ -52,7 +58,9 @@
       "map_length_m": 470,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1054,
+      "map_top_m": 1134
     },
     {
       "id": "lift-e-ski-school-area",
@@ -64,7 +72,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-f-drachenland",
@@ -76,7 +86,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -88,7 +100,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": 2600
+      "map_length_m": 2600,
+      "map_bottom_m": 1054,
+      "map_top_m": 1486
     },
     {
       "id": "slope-2-riggisalp-rot-oben",
@@ -98,7 +112,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 3500,
-      "map_length_m": 1250
+      "map_length_m": 1250,
+      "map_bottom_m": 1258,
+      "map_top_m": 1485
     },
     {
       "id": "slope-3-riggisalp-rot-unten-fis-piste",
@@ -108,7 +124,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 710
+      "map_length_m": 710,
+      "map_bottom_m": 1063,
+      "map_top_m": 1258
     },
     {
       "id": "slope-4-trainerliftpiste",
@@ -118,7 +136,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-5-bodenlift-piste",
@@ -128,7 +148,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": 1380
+      "map_length_m": 1380,
+      "map_bottom_m": 1375,
+      "map_top_m": 1580
     },
     {
       "id": "slope-6-piste-oberweg",
@@ -138,7 +160,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 900,
-      "map_length_m": 1190
+      "map_length_m": 1190,
+      "map_bottom_m": 1471,
+      "map_top_m": 1580
     },
     {
       "id": "slope-7-kaiseregg-blau",
@@ -148,7 +172,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": 980
+      "map_length_m": 980,
+      "map_bottom_m": 1470,
+      "map_top_m": 1748
     },
     {
       "id": "slope-8-kaiseregg-rot",
@@ -158,7 +184,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": 920
+      "map_length_m": 920,
+      "map_bottom_m": 1407,
+      "map_top_m": 1747
     },
     {
       "id": "slope-9-kaiseregg-schwarz",
@@ -168,7 +196,9 @@
       "colour": "red_black",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": 430
+      "map_length_m": 430,
+      "map_bottom_m": 1430,
+      "map_top_m": 1596
     },
     {
       "id": "slope-10-skischulgelande",
@@ -178,7 +208,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

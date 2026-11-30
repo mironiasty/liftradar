@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "leysin",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105605+01:00",
-  "updated_at": "2026-11-29T13:30:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.681700+01:00",
+  "updated_at": "2026-11-30T08:31:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -11,24 +11,28 @@
       "ref": null,
       "name": "1L • Leysin-Berneuse",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1900,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1324,
+      "map_top_m": 2036
     },
     {
       "id": "lift-2l-ai-berneuse",
       "ref": null,
       "name": "2L • Aï-Berneuse",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 470,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1891,
+      "map_top_m": 2037
     },
     {
       "id": "lift-3l-ai-chaux-de-mont",
@@ -40,7 +44,9 @@
       "map_length_m": 990,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1892,
+      "map_top_m": 2192
     },
     {
       "id": "lift-4l-leysin-tete-d-ai",
@@ -52,7 +58,9 @@
       "map_length_m": 2260,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1327,
+      "map_top_m": 1912
     },
     {
       "id": "lift-5l-fer-brion-tete-d-ai",
@@ -64,7 +72,9 @@
       "map_length_m": 1560,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1574,
+      "map_top_m": 1912
     },
     {
       "id": "lift-6l-choulet-le-fer",
@@ -76,7 +86,9 @@
       "map_length_m": 1040,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1440,
+      "map_top_m": 1700
     },
     {
       "id": "lift-7l-solepraz",
@@ -88,19 +100,23 @@
       "map_length_m": 1220,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1324,
+      "map_top_m": 1659
     },
     {
       "id": "lift-8l-baby-lift-berneuse",
       "ref": null,
       "name": "8L • Baby-lift Berneuse",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 70,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2031,
+      "map_top_m": 2040
     },
     {
       "id": "lift-9l-vallee-blanche",
@@ -112,7 +128,9 @@
       "map_length_m": 180,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1369,
+      "map_top_m": 1390
     },
     {
       "id": "lift-10l-jardin-des-neiges",
@@ -124,7 +142,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-11l-telecorde-dai",
@@ -136,7 +156,9 @@
       "map_length_m": 120,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1892,
+      "map_top_m": 1906
     },
     {
       "id": "lift-12l-tobogganning",
@@ -148,7 +170,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-le-bag",
@@ -160,7 +184,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -172,7 +198,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 12000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-2-noire-leysin",
@@ -182,7 +210,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 2500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-3-rouge-leysin",
@@ -192,7 +222,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-4-rouge-lta",
@@ -202,7 +234,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-6-rouge-berneuse",
@@ -212,7 +246,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-7-bleue-berneuse",
@@ -220,9 +256,11 @@
       "name": "7 • Bleue Berneuse",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-8-chaux-de-mont-superieur",
@@ -232,7 +270,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-9-bleue-chaux-de-mont",
@@ -242,7 +282,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-10-bleue-mayen",
@@ -252,7 +294,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-11-poteaux",
@@ -262,7 +306,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-12-rte-de-mayen",
@@ -272,7 +318,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-13-brion",
@@ -282,7 +330,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-14-le-fer",
@@ -292,7 +342,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-15-choulet",
@@ -302,7 +354,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-16-choulet-solepraz",
@@ -312,7 +366,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-17-solepraz",
@@ -322,7 +378,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-18-solepraz-bouquetins",
@@ -332,7 +390,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-19-solepraz-rouge",
@@ -342,7 +402,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-20-solepraz-noire",
@@ -352,7 +414,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-21-baby-lift-berneuse",
@@ -360,9 +424,11 @@
       "name": "21 • Baby-lift Berneuse",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-22-telecorde-ai",
@@ -372,7 +438,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-24-vallee-blanche",
@@ -382,7 +450,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

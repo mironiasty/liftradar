@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "czarna-gora",
   "country": "pl",
-  "fetched_at": "2026-11-29T13:40:44.111279+01:00",
-  "updated_at": "2026-11-28T10:39:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.688058+01:00",
+  "updated_at": "2026-11-30T07:51:00+01:00",
   "source": "https://czarnagora.pl/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 1320,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 791,
+      "map_top_m": 1160
     },
     {
       "id": "lift-zmija",
@@ -28,7 +30,9 @@
       "map_length_m": 1060,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 813,
+      "map_top_m": 1078
     },
     {
       "id": "lift-proca",
@@ -40,7 +44,9 @@
       "map_length_m": 820,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 871,
+      "map_top_m": 1095
     },
     {
       "id": "lift-baba",
@@ -52,7 +58,9 @@
       "map_length_m": 170,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 795,
+      "map_top_m": 822
     },
     {
       "id": "lift-jaga",
@@ -64,7 +72,9 @@
       "map_length_m": 170,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 795,
+      "map_top_m": 822
     },
     {
       "id": "lift-bartus",
@@ -76,31 +86,37 @@
       "map_length_m": 310,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 790,
+      "map_top_m": 844
     },
     {
       "id": "lift-efka",
       "ref": null,
       "name": "Efka",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 350,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 786,
+      "map_top_m": 845
     },
     {
       "id": "lift-biba",
       "ref": null,
       "name": "Biba",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 350,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 800,
+      "map_top_m": 888
     },
     {
       "id": "lift-jedrus",
@@ -112,7 +128,9 @@
       "map_length_m": 240,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 789,
+      "map_top_m": 822
     }
   ],
   "slopes": [
@@ -124,7 +142,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-b",
@@ -134,7 +154,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1680,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-c",
@@ -144,7 +166,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1250,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-d",
@@ -154,7 +178,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1250,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-e",
@@ -164,7 +190,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1050,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-f",
@@ -174,7 +202,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1020,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-g",
@@ -184,7 +214,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 230,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-h",
@@ -194,7 +226,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-i",
@@ -204,7 +238,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 350,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-j",
@@ -212,9 +248,11 @@
       "name": "Trasa J",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-k",
@@ -222,9 +260,11 @@
       "name": "Trasa K",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 450,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-l",
@@ -234,7 +274,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 450,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-m",
@@ -242,9 +284,11 @@
       "name": "Trasa M",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 450,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-trasa-n",
@@ -254,7 +298,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 260,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-bartusiowa",
@@ -264,7 +310,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 420,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-czarodziejska",
@@ -272,9 +320,11 @@
       "name": "Czarodziejska",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-misiowa",
@@ -284,7 +334,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 100,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

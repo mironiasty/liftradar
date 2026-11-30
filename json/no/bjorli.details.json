@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "bjorli",
   "country": "no",
-  "fetched_at": "2026-11-29T13:40:44.119827+01:00",
-  "updated_at": "2026-11-29T08:51:55+01:00",
+  "fetched_at": "2026-11-30T08:40:43.696462+01:00",
+  "updated_at": "2026-11-30T08:09:36+01:00",
   "source": "https://fnugg.no/bjorli/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 1620,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 575,
+      "map_top_m": 996
     },
     {
       "id": "lift-bjorli-ekspressen",
@@ -28,7 +30,9 @@
       "map_length_m": 1830,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 575,
+      "map_top_m": 1034
     },
     {
       "id": "lift-heis-3",
@@ -40,7 +44,9 @@
       "map_length_m": 900,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 742,
+      "map_top_m": 978
     },
     {
       "id": "lift-fjellheisen",
@@ -52,7 +58,9 @@
       "map_length_m": 970,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 973,
+      "map_top_m": 1213
     },
     {
       "id": "lift-mini-maneuver",
@@ -64,19 +72,23 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-lykke-maneuver",
       "ref": null,
       "name": "Lykke-maNeuver",
       "type": "other",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -88,7 +100,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-anderslypa",
@@ -98,7 +112,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-lyslypa",
@@ -108,7 +124,9 @@
       "colour": "red",
       "status": "open",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-fjellypa-sr",
@@ -118,7 +136,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-bvra",
@@ -128,7 +148,9 @@
       "colour": "black",
       "status": "open",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-barmanlypa",
@@ -138,7 +160,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-nm-lypa",
@@ -148,7 +172,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-fjellype-nord",
@@ -158,7 +184,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-randonne",
@@ -168,7 +196,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-mini-maneuver-bakken",
@@ -176,9 +206,11 @@
       "name": "Mini-maNeuver Bakken",
       "difficulty": "easy",
       "colour": "green",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-bjorlikrusen",
@@ -188,7 +220,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "la-tzoumaz",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105407+01:00",
-  "updated_at": "2026-11-29T07:46:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.681274+01:00",
+  "updated_at": "2026-11-30T07:39:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 180,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2318,
+      "map_top_m": 2364
     },
     {
       "id": "lift-200-les-creux-savoleyres",
@@ -28,7 +30,9 @@
       "map_length_m": 1480,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1937,
+      "map_top_m": 2336
     },
     {
       "id": "lift-208-piguet-galland-tmx-savoleyres",
@@ -40,7 +44,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-207-tournelle",
@@ -52,7 +58,9 @@
       "map_length_m": 800,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2143,
+      "map_top_m": 2366
     },
     {
       "id": "lift-201-la-tzoumaz-savoleyres",
@@ -64,7 +72,9 @@
       "map_length_m": 2810,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1526,
+      "map_top_m": 2337
     },
     {
       "id": "lift-tapis-tzoumaz",
@@ -76,7 +86,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-203-etablons",
@@ -88,7 +100,9 @@
       "map_length_m": 1440,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1642,
+      "map_top_m": 2130
     },
     {
       "id": "lift-204-taillay",
@@ -100,7 +114,9 @@
       "map_length_m": 1390,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1905,
+      "map_top_m": 2251
     },
     {
       "id": "lift-205-nord",
@@ -112,7 +128,9 @@
       "map_length_m": 1110,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2024,
+      "map_top_m": 2340
     }
   ],
   "slopes": [
@@ -124,7 +142,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-taillay",
@@ -134,7 +154,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 8800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-planards-carrefour",
@@ -144,7 +166,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1800,
-      "map_length_m": 250
+      "map_length_m": 250,
+      "map_bottom_m": 1931,
+      "map_top_m": 1956
     },
     {
       "id": "slope-route-du-marteau",
@@ -154,7 +178,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-croix-de-coeur-planards",
@@ -164,7 +190,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2130
+      "map_length_m": 2130,
+      "map_bottom_m": 1956,
+      "map_top_m": 2174
     },
     {
       "id": "slope-cur-superieur",
@@ -174,7 +202,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 8000,
-      "map_length_m": 1590
+      "map_length_m": 1590,
+      "map_bottom_m": 2027,
+      "map_top_m": 2312
     },
     {
       "id": "slope-cur-inferieur",
@@ -184,7 +214,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1210
+      "map_length_m": 1210,
+      "map_bottom_m": 1880,
+      "map_top_m": 2141
     },
     {
       "id": "slope-etablons",
@@ -194,7 +226,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 6300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-combe-du-nord",
@@ -204,7 +238,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 6300,
-      "map_length_m": 1600
+      "map_length_m": 1600,
+      "map_bottom_m": 2077,
+      "map_top_m": 2364
     },
     {
       "id": "slope-tournelle",
@@ -214,7 +250,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 9300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-planards",
@@ -224,7 +262,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 6600,
-      "map_length_m": 1650
+      "map_length_m": 1650,
+      "map_bottom_m": 1757,
+      "map_top_m": 1931
     },
     {
       "id": "slope-planards-esserts",
@@ -234,7 +274,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1700,
-      "map_length_m": 1580
+      "map_length_m": 1580,
+      "map_bottom_m": 1612,
+      "map_top_m": 1952
     },
     {
       "id": "slope-sud",
@@ -244,7 +286,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

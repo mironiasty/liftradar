@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "moelltaler-gletscher",
   "country": "at",
-  "fetched_at": "2026-11-29T13:42:14.226368+01:00",
-  "updated_at": "2026-11-28T07:37:36+01:00",
+  "fetched_at": "2026-11-30T08:42:12.172348+01:00",
+  "updated_at": "2026-11-30T07:30:06+01:00",
   "source": "https://www.intermaps.com/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 4860,
       "capacity_per_hour": 1600,
       "bottom_m": 1222,
-      "top_m": 2234
+      "top_m": 2234,
+      "map_bottom_m": 1228,
+      "map_top_m": 2243
     },
     {
       "id": "L_103134",
@@ -28,19 +30,23 @@
       "map_length_m": 1810,
       "capacity_per_hour": 2400,
       "bottom_m": 2241,
-      "top_m": 2800
+      "top_m": 2800,
+      "map_bottom_m": 2223,
+      "map_top_m": 2794
     },
     {
       "id": "L_103135",
       "ref": null,
       "name": "Panoramabahn Klühspies",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 989,
       "map_length_m": 980,
       "capacity_per_hour": 1420,
       "bottom_m": 2483,
-      "top_m": 2795
+      "top_m": 2795,
+      "map_bottom_m": 2480,
+      "map_top_m": 2786
     },
     {
       "id": "L_103136",
@@ -52,7 +58,9 @@
       "map_length_m": 770,
       "capacity_per_hour": 2400,
       "bottom_m": 2108,
-      "top_m": 2384
+      "top_m": 2384,
+      "map_bottom_m": 2103,
+      "map_top_m": 2380
     },
     {
       "id": "L_103137",
@@ -64,7 +72,9 @@
       "map_length_m": 1090,
       "capacity_per_hour": 3000,
       "bottom_m": 2717,
-      "top_m": 3122
+      "top_m": 3122,
+      "map_bottom_m": 2712,
+      "map_top_m": 3084
     },
     {
       "id": "L_103138",
@@ -76,7 +86,9 @@
       "map_length_m": 200,
       "capacity_per_hour": 700,
       "bottom_m": 2228,
-      "top_m": 2265
+      "top_m": 2265,
+      "map_bottom_m": 2227,
+      "map_top_m": 2264
     },
     {
       "id": "L_103139",
@@ -88,19 +100,23 @@
       "map_length_m": 220,
       "capacity_per_hour": 636,
       "bottom_m": 2226,
-      "top_m": 2261
+      "top_m": 2261,
+      "map_bottom_m": 2222,
+      "map_top_m": 2261
     },
     {
       "id": "L_103158",
       "ref": null,
       "name": "Alteck",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 851,
       "map_length_m": 850,
       "capacity_per_hour": 2014,
       "bottom_m": 2430,
-      "top_m": 2751
+      "top_m": 2751,
+      "map_bottom_m": 2426,
+      "map_top_m": 2746
     },
     {
       "id": "L_103165",
@@ -112,7 +128,9 @@
       "map_length_m": null,
       "capacity_per_hour": 1440,
       "bottom_m": 2716,
-      "top_m": 3122
+      "top_m": 3122,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -124,7 +142,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 1240
+      "map_length_m": 1240,
+      "map_bottom_m": 2717,
+      "map_top_m": 3051
     },
     {
       "id": "R_103141",
@@ -134,7 +154,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 1160
+      "map_length_m": 1160,
+      "map_bottom_m": 2747,
+      "map_top_m": 3074
     },
     {
       "id": "R_103142",
@@ -144,7 +166,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 1300
+      "map_length_m": 1300,
+      "map_bottom_m": 2710,
+      "map_top_m": 3044
     },
     {
       "id": "R_103143",
@@ -154,7 +178,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1370
+      "map_length_m": 1370,
+      "map_bottom_m": 2688,
+      "map_top_m": 3081
     },
     {
       "id": "R_103144",
@@ -164,7 +190,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_103145",
@@ -174,7 +202,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 880
+      "map_length_m": 880,
+      "map_bottom_m": 2518,
+      "map_top_m": 2711
     },
     {
       "id": "R_103146",
@@ -182,9 +212,11 @@
       "name": "7 Wurtenboden Trainingspiste",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 500,
-      "map_length_m": 760
+      "map_length_m": 760,
+      "map_bottom_m": 2514,
+      "map_top_m": 2716
     },
     {
       "id": "R_103147",
@@ -192,9 +224,11 @@
       "name": "8 Wurten Restaurant",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 500,
-      "map_length_m": 560
+      "map_length_m": 560,
+      "map_bottom_m": 2514,
+      "map_top_m": 2697
     },
     {
       "id": "R_103148",
@@ -204,7 +238,9 @@
       "colour": null,
       "status": "open",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_103149",
@@ -214,7 +250,9 @@
       "colour": null,
       "status": "open",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_103150",
@@ -224,7 +262,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_103151",
@@ -234,7 +274,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 660
+      "map_length_m": 660,
+      "map_bottom_m": 2245,
+      "map_top_m": 2380
     },
     {
       "id": "R_103155",
@@ -244,7 +286,9 @@
       "colour": null,
       "status": "open",
       "length_m": 200,
-      "map_length_m": null
+      "map_length_m": 500,
+      "map_bottom_m": 2222,
+      "map_top_m": 2264
     },
     {
       "id": "R_103156",
@@ -252,9 +296,11 @@
       "name": "13 Alteck Racing Piste",
       "difficulty": "difficult",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 1000,
-      "map_length_m": 970
+      "map_length_m": 970,
+      "map_bottom_m": 2448,
+      "map_top_m": 2746
     },
     {
       "id": "R_103157",
@@ -262,9 +308,11 @@
       "name": "14 Alteck 2",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 1000,
-      "map_length_m": 1540
+      "map_length_m": 1540,
+      "map_bottom_m": 2488,
+      "map_top_m": 2734
     },
     {
       "id": "R_103159",
@@ -274,7 +322,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 490
+      "map_length_m": 490,
+      "map_bottom_m": 2600,
+      "map_top_m": 2746
     },
     {
       "id": "R_103160",
@@ -284,7 +334,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_103161",
@@ -294,7 +346,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_103162",
@@ -304,7 +358,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_103163",
@@ -314,7 +370,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

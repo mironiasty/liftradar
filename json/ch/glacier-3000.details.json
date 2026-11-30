@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "glacier-3000",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105124+01:00",
-  "updated_at": "2026-11-29T07:48:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.680637+01:00",
+  "updated_at": "2026-11-30T07:58:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 1970,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1542,
+      "map_top_m": 2522
     },
     {
       "id": "lift-cabane-scex-rouge",
@@ -28,7 +30,9 @@
       "map_length_m": 1670,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2521,
+      "map_top_m": 2926
     },
     {
       "id": "lift-glacier-scex-rouge",
@@ -40,7 +44,9 @@
       "map_length_m": 380,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2817,
+      "map_top_m": 2931
     },
     {
       "id": "lift-oldenalp-oldenegg",
@@ -52,7 +58,9 @@
       "map_length_m": 750,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1840,
+      "map_top_m": 1959
     },
     {
       "id": "lift-oldenegg-cabane",
@@ -64,7 +72,9 @@
       "map_length_m": 2340,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1920,
+      "map_top_m": 2524
     },
     {
       "id": "lift-dome",
@@ -76,7 +86,9 @@
       "map_length_m": 1090,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2799,
+      "map_top_m": 2960
     },
     {
       "id": "lift-tsanfleuron",
@@ -88,7 +100,9 @@
       "map_length_m": 2310,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2576,
+      "map_top_m": 2922
     },
     {
       "id": "lift-quille-du-diable",
@@ -100,7 +114,9 @@
       "map_length_m": 1490,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2581,
+      "map_top_m": 2868
     },
     {
       "id": "lift-borer-scex-rouge",
@@ -112,7 +128,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-col-d-audon",
@@ -124,7 +142,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-reusch-oldenegg",
@@ -136,7 +156,9 @@
       "map_length_m": 1620,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1346,
+      "map_top_m": 1921
     }
   ],
   "slopes": [
@@ -148,7 +170,9 @@
       "colour": "red",
       "status": "open",
       "length_m": 500,
-      "map_length_m": 330
+      "map_length_m": 330,
+      "map_bottom_m": 2812,
+      "map_top_m": 2908
     },
     {
       "id": "slope-108-dome",
@@ -158,7 +182,9 @@
       "colour": "blue",
       "status": "open",
       "length_m": 1200,
-      "map_length_m": 950
+      "map_length_m": 950,
+      "map_bottom_m": 2794,
+      "map_top_m": 2930
     },
     {
       "id": "slope-105-tsanfleuron",
@@ -168,7 +194,9 @@
       "colour": "blue",
       "status": "open",
       "length_m": 2600,
-      "map_length_m": 2390
+      "map_length_m": 2390,
+      "map_bottom_m": 2576,
+      "map_top_m": 2922
     },
     {
       "id": "slope-106-quille",
@@ -178,7 +206,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1490
+      "map_length_m": 1490,
+      "map_bottom_m": 2583,
+      "map_top_m": 2849
     },
     {
       "id": "slope-107-yeti",
@@ -188,7 +218,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1420
+      "map_length_m": 1420,
+      "map_bottom_m": 2585,
+      "map_top_m": 2850
     },
     {
       "id": "slope-102-olden-slope",
@@ -198,7 +230,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 7000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-114a-black-wall",
@@ -208,7 +242,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 800,
-      "map_length_m": 240
+      "map_length_m": 240,
+      "map_bottom_m": 2304,
+      "map_top_m": 2332
     },
     {
       "id": "slope-112-red-run",
@@ -218,7 +254,9 @@
       "colour": "red",
       "status": "open",
       "length_m": 3000,
-      "map_length_m": 1790
+      "map_length_m": 1790,
+      "map_bottom_m": 2484,
+      "map_top_m": 2809
     },
     {
       "id": "slope-101-martisberg",
@@ -228,7 +266,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": 2580
+      "map_length_m": 2580,
+      "map_bottom_m": 1922,
+      "map_top_m": 2522
     },
     {
       "id": "slope-100-reusch",
@@ -238,7 +278,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 3300,
-      "map_length_m": 200
+      "map_length_m": 200,
+      "map_bottom_m": 1911,
+      "map_top_m": 1922
     },
     {
       "id": "slope-115-pierres-pointes-itinerary",
@@ -248,7 +290,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": 980
+      "map_length_m": 980,
+      "map_bottom_m": 1865,
+      "map_top_m": 2256
     },
     {
       "id": "slope-114b-black-wall-part-2",
@@ -258,7 +302,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1100,
-      "map_length_m": 1310
+      "map_length_m": 1310,
+      "map_bottom_m": 1545,
+      "map_top_m": 2333
     },
     {
       "id": "slope-113-martisberg-part-1",
@@ -268,7 +314,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-111-scex-rouge-croisee",
@@ -278,7 +326,9 @@
       "colour": "red",
       "status": "open",
       "length_m": 300,
-      "map_length_m": 1040
+      "map_length_m": 1040,
+      "map_bottom_m": 2794,
+      "map_top_m": 2900
     },
     {
       "id": "slope-103-croisee-dome",
@@ -288,7 +338,9 @@
       "colour": "blue",
       "status": "open",
       "length_m": 1600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-104-dome-tsanfleuron",
@@ -298,7 +350,9 @@
       "colour": "blue",
       "status": "open",
       "length_m": 1200,
-      "map_length_m": 1230
+      "map_length_m": 1230,
+      "map_bottom_m": 2675,
+      "map_top_m": 2794
     },
     {
       "id": "slope-109-retour-scex-rouge",
@@ -308,7 +362,9 @@
       "colour": "blue",
       "status": "open",
       "length_m": 1600,
-      "map_length_m": 760
+      "map_length_m": 760,
+      "map_bottom_m": 2803,
+      "map_top_m": 2823
     }
   ],
   "bottom": {

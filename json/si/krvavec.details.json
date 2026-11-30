@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "krvavec",
   "country": "si",
-  "fetched_at": "2026-11-29T13:40:44.122148+01:00",
-  "updated_at": "2026-11-26T14:38:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.698720+01:00",
+  "updated_at": "2026-11-30T08:16:00+01:00",
   "source": "https://rtc-krvavec.si/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-stirisedeznica-tiha-dolina",
@@ -28,7 +30,9 @@
       "map_length_m": 560,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1480,
+      "map_top_m": 1598
     },
     {
       "id": "lift-sestsedeznica-vrh-krvavca",
@@ -40,7 +44,9 @@
       "map_length_m": 1290,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1479,
+      "map_top_m": 1849
     },
     {
       "id": "lift-dvosedeznica-njivice-1",
@@ -52,7 +58,9 @@
       "map_length_m": 770,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1590,
+      "map_top_m": 1844
     },
     {
       "id": "lift-dvosedeznica-njivice-2",
@@ -64,7 +72,9 @@
       "map_length_m": 770,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1590,
+      "map_top_m": 1844
     },
     {
       "id": "lift-sestsedeznica-otp-banka-zvoh",
@@ -76,7 +86,9 @@
       "map_length_m": 1340,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1592,
+      "map_top_m": 1962
     },
     {
       "id": "lift-dvosedeznica-kriska-planina",
@@ -88,7 +100,9 @@
       "map_length_m": 660,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1482,
+      "map_top_m": 1693
     },
     {
       "id": "lift-enosedeznica-gospinca",
@@ -100,7 +114,9 @@
       "map_length_m": 720,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1480,
+      "map_top_m": 1693
     },
     {
       "id": "lift-vlecnica-luza",
@@ -112,7 +128,9 @@
       "map_length_m": 260,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1487,
+      "map_top_m": 1530
     },
     {
       "id": "lift-vlecnica-krzisce-a",
@@ -124,7 +142,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-vlecnica-krzisce-b",
@@ -136,7 +156,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-otroski-trak-gospinca",
@@ -148,7 +170,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-otroski-trak-kriska-planina",
@@ -160,7 +184,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -172,7 +198,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 550
+      "map_length_m": 550,
+      "map_bottom_m": 1495,
+      "map_top_m": 1599
     },
     {
       "id": "slope-luza-za-zacetnike",
@@ -182,7 +210,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 310
+      "map_length_m": 310,
+      "map_bottom_m": 1486,
+      "map_top_m": 1530
     },
     {
       "id": "slope-hanek",
@@ -192,7 +222,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 770
+      "map_length_m": 770,
+      "map_bottom_m": 1489,
+      "map_top_m": 1693
     },
     {
       "id": "slope-dom-gospinca-freeride",
@@ -202,7 +234,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 710
+      "map_length_m": 710,
+      "map_bottom_m": 1480,
+      "map_top_m": 1690
     },
     {
       "id": "slope-dom-tiha-dolina",
@@ -212,7 +246,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 420
+      "map_length_m": 420,
+      "map_bottom_m": 1599,
+      "map_top_m": 1693
     },
     {
       "id": "slope-neteptana-gospinca-freeride",
@@ -222,7 +258,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-otroska",
@@ -232,7 +270,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 820
+      "map_length_m": 820,
+      "map_bottom_m": 1480,
+      "map_top_m": 1602
     },
     {
       "id": "slope-loacker-park",
@@ -242,7 +282,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-dom-kriska-planina",
@@ -252,7 +294,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1090
+      "map_length_m": 1090,
+      "map_bottom_m": 1481,
+      "map_top_m": 1693
     },
     {
       "id": "slope-vrh-krvavca-gradisce-tiha-dolina",
@@ -262,7 +306,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1550
+      "map_length_m": 1550,
+      "map_bottom_m": 1591,
+      "map_top_m": 1848
     },
     {
       "id": "slope-njivice-gradisce",
@@ -272,7 +318,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 550
+      "map_length_m": 550,
+      "map_bottom_m": 1715,
+      "map_top_m": 1830
     },
     {
       "id": "slope-spomladanska-proga",
@@ -282,7 +330,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-zvoh",
@@ -292,7 +342,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 690
+      "map_length_m": 690,
+      "map_bottom_m": 1766,
+      "map_top_m": 1962
     },
     {
       "id": "slope-smucarska-proga",
@@ -302,7 +354,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-njivice-1",
@@ -312,7 +366,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 790
+      "map_length_m": 790,
+      "map_bottom_m": 1590,
+      "map_top_m": 1836
     },
     {
       "id": "slope-poligon-triglav-fis-race-course-1",
@@ -322,7 +378,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 530
+      "map_length_m": 530,
+      "map_bottom_m": 1590,
+      "map_top_m": 1742
     },
     {
       "id": "slope-proga-jureta-kosirja",
@@ -332,7 +390,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 480
+      "map_length_m": 480,
+      "map_bottom_m": 1590,
+      "map_top_m": 1742
     },
     {
       "id": "slope-poligon-triglav-fis-race-course-2",
@@ -342,7 +402,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 320
+      "map_length_m": 320,
+      "map_bottom_m": 1742,
+      "map_top_m": 1834
     },
     {
       "id": "slope-smucarska-proga-2",
@@ -352,7 +414,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-vrh-krvavca-plato-tiha-dolina",
@@ -362,7 +426,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 550
+      "map_length_m": 550,
+      "map_bottom_m": 1705,
+      "map_top_m": 1841
     },
     {
       "id": "slope-intersport-proga",
@@ -372,7 +438,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 870
+      "map_length_m": 870,
+      "map_bottom_m": 1590,
+      "map_top_m": 1705
     },
     {
       "id": "slope-njivice-2",
@@ -382,7 +450,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 680
+      "map_length_m": 680,
+      "map_bottom_m": 1602,
+      "map_top_m": 1834
     },
     {
       "id": "slope-krzisce-a",
@@ -392,7 +462,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 740
+      "map_length_m": 740,
+      "map_bottom_m": 1475,
+      "map_top_m": 1643
     },
     {
       "id": "slope-krzisce-b",
@@ -402,7 +474,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 650
+      "map_length_m": 650,
+      "map_bottom_m": 1478,
+      "map_top_m": 1642
     }
   ],
   "bottom": {

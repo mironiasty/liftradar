@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "veysonnaz",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105956+01:00",
-  "updated_at": "2026-11-29T13:30:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.682535+01:00",
+  "updated_at": "2026-11-30T08:31:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 140,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2104,
+      "map_top_m": 2130
     },
     {
       "id": "lift-bambino-ii",
@@ -28,7 +30,9 @@
       "map_length_m": 170,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2103,
+      "map_top_m": 2139
     },
     {
       "id": "lift-inalpe",
@@ -40,7 +44,9 @@
       "map_length_m": 490,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2028,
+      "map_top_m": 2123
     },
     {
       "id": "lift-drus",
@@ -52,19 +58,23 @@
       "map_length_m": 470,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1976,
+      "map_top_m": 2116
     },
     {
       "id": "lift-cheminee",
       "ref": null,
       "name": "Cheminée",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1110,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2117,
+      "map_top_m": 2386
     },
     {
       "id": "lift-tsa",
@@ -76,7 +86,9 @@
       "map_length_m": 560,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2156,
+      "map_top_m": 2309
     },
     {
       "id": "lift-les-chottes-la-meina-greppon-blanc",
@@ -88,7 +100,9 @@
       "map_length_m": 1760,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2145,
+      "map_top_m": 2612
     },
     {
       "id": "lift-veysonnaz",
@@ -100,19 +114,23 @@
       "map_length_m": 2580,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1357,
+      "map_top_m": 2115
     },
     {
       "id": "lift-piste-de-l-ours",
       "ref": null,
       "name": "Piste de l'Ours",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 2060,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1476,
+      "map_top_m": 2122
     },
     {
       "id": "lift-thyon-2000",
@@ -124,7 +142,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -136,7 +156,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-piste-de-l-ours",
@@ -144,9 +166,11 @@
       "name": "Piste de l'Ours",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 2300,
-      "map_length_m": 2280
+      "map_length_m": 2280,
+      "map_bottom_m": 1474,
+      "map_top_m": 2110
     },
     {
       "id": "slope-les-mayens",
@@ -156,7 +180,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2800,
-      "map_length_m": 3950
+      "map_length_m": 3950,
+      "map_bottom_m": 1357,
+      "map_top_m": 2075
     },
     {
       "id": "slope-bambino",
@@ -166,7 +192,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 200,
-      "map_length_m": 540
+      "map_length_m": 540,
+      "map_bottom_m": 2091,
+      "map_top_m": 2139
     },
     {
       "id": "slope-inalpe",
@@ -176,7 +204,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-les-drus",
@@ -186,7 +216,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 830
+      "map_length_m": 830,
+      "map_bottom_m": 1978,
+      "map_top_m": 2110
     },
     {
       "id": "slope-cheminee",
@@ -194,9 +226,11 @@
       "name": "Cheminée",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 1000,
-      "map_length_m": 1100
+      "map_length_m": 1100,
+      "map_bottom_m": 2122,
+      "map_top_m": 2386
     },
     {
       "id": "slope-tsa",
@@ -206,7 +240,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": 2680
+      "map_length_m": 2680,
+      "map_bottom_m": 1976,
+      "map_top_m": 2292
     },
     {
       "id": "slope-les-chottes",
@@ -216,7 +252,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": 3640
+      "map_length_m": 3640,
+      "map_bottom_m": 2130,
+      "map_top_m": 2422
     }
   ],
   "bottom": {

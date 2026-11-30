@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "thyon",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105939+01:00",
-  "updated_at": "2026-11-29T13:30:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.682487+01:00",
+  "updated_at": "2026-11-30T08:31:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 1160,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1847,
+      "map_top_m": 2140
     },
     {
       "id": "lift-petit-vallon",
@@ -28,7 +30,9 @@
       "map_length_m": 320,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1849,
+      "map_top_m": 1914
     },
     {
       "id": "lift-piccolo",
@@ -40,7 +44,9 @@
       "map_length_m": 210,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2076,
+      "map_top_m": 2128
     },
     {
       "id": "lift-theytaz-2",
@@ -52,7 +58,9 @@
       "map_length_m": 1040,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1933,
+      "map_top_m": 2215
     },
     {
       "id": "lift-muraz",
@@ -64,7 +72,9 @@
       "map_length_m": 1010,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1940,
+      "map_top_m": 2233
     },
     {
       "id": "lift-les-masses",
@@ -76,19 +86,23 @@
       "map_length_m": 1210,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1509,
+      "map_top_m": 1940
     },
     {
       "id": "lift-trabanta",
       "ref": null,
       "name": "Trabanta",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1490,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1795,
+      "map_top_m": 2189
     },
     {
       "id": "lift-etherolla",
@@ -100,7 +114,9 @@
       "map_length_m": 1650,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1878,
+      "map_top_m": 2413
     },
     {
       "id": "lift-slow-vallon",
@@ -112,19 +128,23 @@
       "map_length_m": 40,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1848,
+      "map_top_m": 1855
     },
     {
       "id": "lift-la-matze",
       "ref": null,
       "name": "La Matze",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 910,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1861,
+      "map_top_m": 2090
     }
   ],
   "slopes": [
@@ -136,7 +156,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-snowpark",
@@ -146,7 +168,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 890
+      "map_length_m": 890,
+      "map_bottom_m": 1936,
+      "map_top_m": 2128
     },
     {
       "id": "slope-grenier",
@@ -156,7 +180,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-etherolla",
@@ -166,7 +192,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 6000,
-      "map_length_m": 1690
+      "map_length_m": 1690,
+      "map_bottom_m": 1883,
+      "map_top_m": 2412
     },
     {
       "id": "slope-les-masses",
@@ -176,7 +204,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 5000,
-      "map_length_m": 1840
+      "map_length_m": 1840,
+      "map_bottom_m": 1508,
+      "map_top_m": 1872
     },
     {
       "id": "slope-trabanta",
@@ -184,9 +214,11 @@
       "name": "Trabanta",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 5000,
-      "map_length_m": 3770
+      "map_length_m": 3770,
+      "map_bottom_m": 1792,
+      "map_top_m": 2185
     },
     {
       "id": "slope-matze",
@@ -194,9 +226,11 @@
       "name": "Matze",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 3000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-theytaz-1",
@@ -206,7 +240,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-joc",
@@ -216,7 +252,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": 1220
+      "map_length_m": 1220,
+      "map_bottom_m": 1847,
+      "map_top_m": 2076
     },
     {
       "id": "slope-petit-vallon",
@@ -226,7 +264,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": 420
+      "map_length_m": 420,
+      "map_bottom_m": 1848,
+      "map_top_m": 1915
     },
     {
       "id": "slope-piccolo",
@@ -236,7 +276,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": 320
+      "map_length_m": 320,
+      "map_bottom_m": 2074,
+      "map_top_m": 2128
     },
     {
       "id": "slope-theytaz-2",
@@ -246,7 +288,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": 1300
+      "map_length_m": 1300,
+      "map_bottom_m": 1933,
+      "map_top_m": 2195
     },
     {
       "id": "slope-muraz",
@@ -256,7 +300,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": 1150
+      "map_length_m": 1150,
+      "map_bottom_m": 1916,
+      "map_top_m": 2221
     },
     {
       "id": "slope-les-cretes",
@@ -266,7 +312,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": 450
+      "map_length_m": 450,
+      "map_bottom_m": 2386,
+      "map_top_m": 2413
     }
   ],
   "bottom": {

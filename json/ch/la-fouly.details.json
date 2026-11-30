@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "la-fouly",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105384+01:00",
-  "updated_at": "2026-11-29T13:30:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.681224+01:00",
+  "updated_at": "2026-11-30T08:31:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -11,48 +11,56 @@
       "ref": null,
       "name": "N • Arpalle 1",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 800,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1607,
+      "map_top_m": 1992
     },
     {
       "id": "lift-o-petite-combe",
       "ref": null,
       "name": "O • Petite Combe",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 510,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1607,
+      "map_top_m": 1694
     },
     {
       "id": "lift-p-arpalle-2",
       "ref": null,
       "name": "P • Arpalle 2",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 550,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1960,
+      "map_top_m": 2172
     },
     {
       "id": "lift-q-tapis-glisse",
       "ref": null,
       "name": "Q • Tapis-glisse",
       "type": "carpet",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -62,9 +70,11 @@
       "name": "1 • Petite Combe",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 600,
-      "map_length_m": 580
+      "map_length_m": 580,
+      "map_bottom_m": 1607,
+      "map_top_m": 1686
     },
     {
       "id": "slope-2-la-route",
@@ -72,9 +82,11 @@
       "name": "2 • La Route",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 1900,
-      "map_length_m": 1130
+      "map_length_m": 1130,
+      "map_bottom_m": 1826,
+      "map_top_m": 1992
     },
     {
       "id": "slope-3-la-marmotte",
@@ -82,9 +94,11 @@
       "name": "3 • La Marmotte",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 1900,
-      "map_length_m": 1150
+      "map_length_m": 1150,
+      "map_bottom_m": 1627,
+      "map_top_m": 1826
     },
     {
       "id": "slope-4-le-chemin-du-loup",
@@ -92,9 +106,11 @@
       "name": "4 • Le Chemin du Loup",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 1900,
-      "map_length_m": 980
+      "map_length_m": 980,
+      "map_bottom_m": 1611,
+      "map_top_m": 1722
     },
     {
       "id": "slope-5-le-plateau",
@@ -102,9 +118,11 @@
       "name": "5 • Le Plateau",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 1100,
-      "map_length_m": 640
+      "map_length_m": 640,
+      "map_bottom_m": 1960,
+      "map_top_m": 2159
     },
     {
       "id": "slope-6-le-lievre",
@@ -112,9 +130,11 @@
       "name": "6 • Le Liévre",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 700,
-      "map_length_m": 620
+      "map_length_m": 620,
+      "map_bottom_m": 1607,
+      "map_top_m": 1826
     },
     {
       "id": "slope-7-l-ecurie",
@@ -122,9 +142,11 @@
       "name": "7 • L'Ecurie",
       "difficulty": "difficult",
       "colour": "black",
-      "status": "open",
+      "status": "closed",
       "length_m": 700,
-      "map_length_m": 420
+      "map_length_m": 420,
+      "map_bottom_m": 1992,
+      "map_top_m": 2159
     },
     {
       "id": "slope-8-la-combe-verte",
@@ -132,9 +154,11 @@
       "name": "8 • La Combe verte",
       "difficulty": "difficult",
       "colour": "black",
-      "status": "open",
+      "status": "closed",
       "length_m": 1000,
-      "map_length_m": 800
+      "map_length_m": 800,
+      "map_bottom_m": 1684,
+      "map_top_m": 2001
     },
     {
       "id": "slope-9-les-bassins",
@@ -142,9 +166,11 @@
       "name": "9 • Les Bassins",
       "difficulty": "difficult",
       "colour": "black",
-      "status": "open",
+      "status": "closed",
       "length_m": 700,
-      "map_length_m": 510
+      "map_length_m": 510,
+      "map_bottom_m": 1826,
+      "map_top_m": 2042
     },
     {
       "id": "slope-10-le-chamois",
@@ -154,7 +180,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": 540
+      "map_length_m": 540,
+      "map_bottom_m": 1617,
+      "map_top_m": 1826
     },
     {
       "id": "slope-11-le-bouquetin",
@@ -164,7 +192,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 490
+      "map_length_m": 490,
+      "map_bottom_m": 1707,
+      "map_top_m": 1952
     },
     {
       "id": "slope-12-les-melezes",
@@ -174,7 +204,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": 630
+      "map_length_m": 630,
+      "map_bottom_m": 1799,
+      "map_top_m": 2119
     },
     {
       "id": "slope-13-les-luis",
@@ -184,7 +216,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": 1490
+      "map_length_m": 1490,
+      "map_bottom_m": 1699,
+      "map_top_m": 2156
     }
   ],
   "bottom": {

@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "planneralm",
   "country": "at",
-  "fetched_at": "2026-11-29T13:40:44.097527+01:00",
-  "updated_at": "2026-11-27T14:26:37+01:00",
+  "fetched_at": "2026-11-30T08:40:43.670861+01:00",
+  "updated_at": "2026-11-29T16:01:21+01:00",
   "source": "https://www.intermaps.com/",
   "lifts": [
     {
@@ -16,19 +16,23 @@
       "map_length_m": 1330,
       "capacity_per_hour": 1200,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1618,
+      "map_top_m": 1957
     },
     {
       "id": "L_18070",
       "ref": null,
       "name": "Plannereckbahn",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 1100,
       "map_length_m": 1100,
       "capacity_per_hour": 1600,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1589,
+      "map_top_m": 1916
     },
     {
       "id": "L_18071",
@@ -40,7 +44,9 @@
       "map_length_m": null,
       "capacity_per_hour": 1802,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "L_18072",
@@ -52,7 +58,9 @@
       "map_length_m": 470,
       "capacity_per_hour": 950,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1603,
+      "map_top_m": 1729
     },
     {
       "id": "L_18073",
@@ -64,7 +72,9 @@
       "map_length_m": null,
       "capacity_per_hour": 360,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "L_22700",
@@ -76,7 +86,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -88,7 +100,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_18075",
@@ -98,7 +112,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 1370
+      "map_length_m": 1370,
+      "map_bottom_m": 1596,
+      "map_top_m": 1916
     },
     {
       "id": "R_18076",
@@ -106,9 +122,11 @@
       "name": "Plannereck Piste",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 1300,
-      "map_length_m": 1190
+      "map_length_m": 1190,
+      "map_bottom_m": 1592,
+      "map_top_m": 1908
     },
     {
       "id": "R_18077",
@@ -116,9 +134,11 @@
       "name": "Eck Leitn",
       "difficulty": "difficult",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 400,
-      "map_length_m": 1190
+      "map_length_m": 1190,
+      "map_bottom_m": 1592,
+      "map_top_m": 1908
     },
     {
       "id": "R_18078",
@@ -128,7 +148,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 380
+      "map_length_m": 380,
+      "map_bottom_m": 1692,
+      "map_top_m": 1751
     },
     {
       "id": "R_18079",
@@ -138,7 +160,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 1140
+      "map_length_m": 1140,
+      "map_bottom_m": 1589,
+      "map_top_m": 1882
     },
     {
       "id": "R_18080",
@@ -148,7 +172,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 1140
+      "map_length_m": 1140,
+      "map_bottom_m": 1589,
+      "map_top_m": 1882
     },
     {
       "id": "R_18081",
@@ -158,7 +184,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 300
+      "map_length_m": 300,
+      "map_bottom_m": 1744,
+      "map_top_m": 1801
     },
     {
       "id": "R_18082",
@@ -168,7 +196,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 800,
-      "map_length_m": 710
+      "map_length_m": 710,
+      "map_bottom_m": 1623,
+      "map_top_m": 1856
     },
     {
       "id": "R_18083",
@@ -178,7 +208,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_18084",
@@ -188,7 +220,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": 1600
+      "map_length_m": 1600,
+      "map_bottom_m": 1618,
+      "map_top_m": 1957
     },
     {
       "id": "R_18085",
@@ -198,7 +232,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 300,
-      "map_length_m": 270
+      "map_length_m": 270,
+      "map_bottom_m": 1750,
+      "map_top_m": 1815
     },
     {
       "id": "R_18086",
@@ -208,7 +244,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_18087",
@@ -218,7 +256,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 1600
+      "map_length_m": 1600,
+      "map_bottom_m": 1618,
+      "map_top_m": 1957
     },
     {
       "id": "R_18088",
@@ -228,7 +268,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": 1480
+      "map_length_m": 1480,
+      "map_bottom_m": 1617,
+      "map_top_m": 1957
     },
     {
       "id": "R_18125",
@@ -238,7 +280,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_22694",
@@ -248,7 +292,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": 530
+      "map_length_m": 530,
+      "map_bottom_m": 1867,
+      "map_top_m": 1913
     },
     {
       "id": "R_22695",
@@ -258,7 +304,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 140
+      "map_length_m": 140,
+      "map_bottom_m": 1667,
+      "map_top_m": 1703
     },
     {
       "id": "R_22696",
@@ -268,7 +316,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "R_22697",
@@ -278,7 +328,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 900,
-      "map_length_m": 910
+      "map_length_m": 910,
+      "map_bottom_m": 1619,
+      "map_top_m": 1740
     },
     {
       "id": "R_22698",
@@ -288,7 +340,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 1300
+      "map_length_m": 1300,
+      "map_bottom_m": 1616,
+      "map_top_m": 1849
     },
     {
       "id": "R_22699",
@@ -298,7 +352,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "soerenberg",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.105867+01:00",
-  "updated_at": "2026-11-29T13:30:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.682329+01:00",
+  "updated_at": "2026-11-30T08:31:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -11,24 +11,28 @@
       "ref": null,
       "name": "Sörenberg – Brienzer Rothorn",
       "type": "cable_car",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 2750,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1243,
+      "map_top_m": 2285
     },
     {
       "id": "lift-eisee-brienzer-rothorn",
       "ref": null,
       "name": "Eisee – Brienzer Rothorn",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1030,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1954,
+      "map_top_m": 2255
     },
     {
       "id": "lift-habchegg-verbindungslift-rothorn-dorf",
@@ -40,7 +44,9 @@
       "map_length_m": 370,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1239,
+      "map_top_m": 1302
     },
     {
       "id": "lift-sorenberg-platz",
@@ -52,7 +58,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-steinetli",
@@ -64,7 +72,9 @@
       "map_length_m": 1040,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1163,
+      "map_top_m": 1405
     },
     {
       "id": "lift-sorenberg-rossweid",
@@ -76,7 +86,9 @@
       "map_length_m": 1450,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1160,
+      "map_top_m": 1461
     },
     {
       "id": "lift-doppelskilift-rossweid",
@@ -88,7 +100,9 @@
       "map_length_m": 530,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1397,
+      "map_top_m": 1500
     },
     {
       "id": "lift-schonisei",
@@ -100,7 +114,9 @@
       "map_length_m": 1570,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1160,
+      "map_top_m": 1465
     },
     {
       "id": "lift-dorf-ag1",
@@ -112,7 +128,9 @@
       "map_length_m": 90,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1157,
+      "map_top_m": 1169
     },
     {
       "id": "lift-doppelskilift-schwarzenegg-ag2",
@@ -124,7 +142,9 @@
       "map_length_m": 1440,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1324,
+      "map_top_m": 1594
     },
     {
       "id": "lift-hundsknubel",
@@ -136,7 +156,9 @@
       "map_length_m": 540,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1516,
+      "map_top_m": 1675
     },
     {
       "id": "lift-ochsenweid-zubringerlift-08-30-12-00-uhr",
@@ -148,7 +170,9 @@
       "map_length_m": 830,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1125,
+      "map_top_m": 1339
     }
   ],
   "slopes": [
@@ -158,9 +182,11 @@
       "name": "1 • Sonnenpiste Eisee",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 3000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-2-eisee",
@@ -168,9 +194,11 @@
       "name": "2 • Eisee",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 3000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-3-talabfahrt-rothorn",
@@ -180,7 +208,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 4000,
-      "map_length_m": 4260
+      "map_length_m": 4260,
+      "map_bottom_m": 1243,
+      "map_top_m": 1959
     },
     {
       "id": "slope-3-variante-wald",
@@ -190,7 +220,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": 410
+      "map_length_m": 410,
+      "map_bottom_m": 1383,
+      "map_top_m": 1548
     },
     {
       "id": "slope-verbindung-sorenberg-platz",
@@ -200,7 +232,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-verbindung-rothorn",
@@ -210,7 +244,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-4-hinterschwarzenegg-steinetli-altes-trassee",
@@ -220,7 +256,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-4b-hinterschwarzenegg-steinetli",
@@ -230,7 +268,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-5-hinterschwarzenegg-steinetli-fluepiste",
@@ -240,7 +280,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-18-schwand-platz",
@@ -250,7 +292,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-19-steinetli-platz-schwandhoger",
@@ -260,7 +304,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-21-steinetli-rossweid",
@@ -270,7 +316,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 340
+      "map_length_m": 340,
+      "map_bottom_m": 1500,
+      "map_top_m": 1562
     },
     {
       "id": "slope-22-rossweid-steinetli",
@@ -280,7 +328,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-rossweidli",
@@ -290,7 +340,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-6-talabfahrt-rossweid",
@@ -300,7 +352,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": 1460
+      "map_length_m": 1460,
+      "map_bottom_m": 1160,
+      "map_top_m": 1398
     },
     {
       "id": "slope-6c-schwand-dorf",
@@ -310,7 +364,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 680
+      "map_length_m": 680,
+      "map_bottom_m": 1305,
+      "map_top_m": 1405
     },
     {
       "id": "slope-7-husili",
@@ -320,7 +376,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": 550
+      "map_length_m": 550,
+      "map_bottom_m": 1165,
+      "map_top_m": 1294
     },
     {
       "id": "slope-hundsknubel-schwarzenegg",
@@ -330,7 +388,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-hundsknubel",
@@ -340,7 +400,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-8-schwarzenegg-ag-2",
@@ -350,7 +412,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-8b-ag-2-dorf",
@@ -360,7 +424,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 670
+      "map_length_m": 670,
+      "map_bottom_m": 1202,
+      "map_top_m": 1325
     },
     {
       "id": "slope-9-dorfpiste",
@@ -370,7 +436,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-20-steinetli-schwarzenegg",
@@ -380,7 +448,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-10-grossmutter",
@@ -390,7 +460,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3700,
-      "map_length_m": 2920
+      "map_length_m": 2920,
+      "map_bottom_m": 1157,
+      "map_top_m": 1578
     },
     {
       "id": "slope-11c-schonisei",
@@ -400,7 +472,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 1020
+      "map_length_m": 1020,
+      "map_bottom_m": 1125,
+      "map_top_m": 1339
     }
   ],
   "bottom": {

@@ -1,0 +1,709 @@
+{
+  "$schema": "https://liftradar.eu/schema/sources.schema.json",
+  "sections": [
+    {
+      "id": "conditions",
+      "title": "Snow and resort status",
+      "sources": [
+        {
+          "name": "Tirol Snow Card",
+          "links": [
+            "https://www.snowcard.tirol.at/skigebiete"
+          ],
+          "description": "Daily reports of the Tirol resorts (snow depth, lifts, slopes, open/closed), as the resorts submit them to iSKI.",
+          "caveat": null
+        },
+        {
+          "name": "SalzburgerLand snow report",
+          "links": [
+            "https://www.salzburgerland.com/de/schneebericht/"
+          ],
+          "description": "The same kind of report for the Salzburg resorts, from the regional tourism board (also Feuerkogel).",
+          "caveat": null
+        },
+        {
+          "name": "Kärnten snow report",
+          "links": [
+            "https://www.kaernten.at/golf/service/wetter/schneeberichte"
+          ],
+          "description": "The same kind of report for the Carinthian resorts, from Kärnten Werbung, the regional tourism board.",
+          "caveat": null
+        },
+        {
+          "name": "Schladming-Dachstein",
+          "links": [
+            "https://www.schladming-dachstein.at/de/info-und-service/betriebszeiten-bergbahnen-winter"
+          ],
+          "description": "The tourism board's page of each area's lifts and slopes with their state, for the Schladming 4-Berge-Skischaukel (Planai, Hochwurzen, Hauser Kaibling and Reiteralm, added up), Galsterberg and Ramsau am Dachstein (Rittisberg).",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Ski amadé",
+          "links": [
+            "https://www.skiamade.com/de/live-infos/pisten-liftanlagen"
+          ],
+          "description": "Every lift and slope with its state, for Hochkönig (Maria Alm, Dienten and Mühlbach, added up), Shuttleberg Flachauwinkl - Kleinarl and Großarltal - Dorfgastein: they say what's open, the snow comes from the SalzburgerLand report.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Resorts' own websites",
+          "links": [],
+          "description": "Snow measuring stations of [Hintertuxer Gletscher](https://www.hintertuxergletscher.at/en/), Sölden, Kitzsteinhorn, Kaunertaler Gletscher and Pitztaler Gletscher, used instead of their regional report, and the date of the last snowfall at Hintertux and Sölden. Every lift and slope with its state for [Ski Juwel Alpbachtal Wildschönau](https://www.skijuwel.com/de/winter/lifte-und-pisten), [St. Johann in Tirol](https://www.bergbahnen-stjohann.at), Wildkogel, Nauders, [Katschberg](https://www.katschi.at/live-vom-berg), [Grosseck-Speiereck](https://www.speiereck.at) and Bad Kleinkirchheim (with its snow depth), which say what's open while their regional report isn't up to date.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Ski Arlberg",
+          "links": [
+            "https://www.skiarlberg.at/de/live-infos/anlagen"
+          ],
+          "description": "Every lift and slope of St. Anton, Lech Zürs and Warth-Schröcken, and the snow depth of St. Anton and Lech Zürs, from the lift companies' live info.",
+          "caveat": null
+        },
+        {
+          "name": "infosnow (APG|SGA)",
+          "links": [
+            "https://infosnow.ch/portal/"
+          ],
+          "description": "Live status of Swiss ski areas, as the lift companies publish it: every lift and slope with its type, difficulty and length, plus snow depths where the resort enters them.",
+          "caveat": null
+        },
+        {
+          "name": "Titlis (SISMEDIA)",
+          "links": [
+            "https://www.titlis.ch/de/live"
+          ],
+          "description": "Engelberg-Titlis' status export (Siscontrol's SISMEDIA), which its website reads: every lift and slope with its state and type, and slope lengths.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Jungfraubahnen",
+          "links": [
+            "https://www.jungfrau.ch/de-ch/live/pistendaten/"
+          ],
+          "description": "Live data of the Jungfrau Ski Region's three areas (Grindelwald-Wengen, Grindelwald-First, Mürren-Schilthorn): every ski lift and slope with its state, the update time, and snow on the peak and in the valley.",
+          "caveat": null
+        },
+        {
+          "name": "Aletsch Arena",
+          "links": [
+            "https://www.aletscharena.ch/hier-jetzt/live/statusbericht/statusbericht-winter"
+          ],
+          "description": "The winter status report: every lift and slope with its state and type, and the update time.",
+          "caveat": null
+        },
+        {
+          "name": "Airolo Pesciüm",
+          "links": [
+            "https://www.airolo.ch/stato-impianti-piste-airolo.php"
+          ],
+          "description": "The lift company's status page: when it says the area is closed for the season, Airolo reads closed rather than “no report” while its infosnow entry isn't updated. Lifts and slopes are infosnow's.",
+          "caveat": null
+        },
+        {
+          "name": "Davos Klosters",
+          "links": [
+            "https://www.davos.ch/entdecken/berge-in-davos-klosters/wintersportbericht/anlagen-und-pistenbericht"
+          ],
+          "description": "The tourism board's lift and slope report, by mountain (Parsenn, Jakobshorn, Madrisa, Rinerhorn, Schatzalp): every lift and slope with its state, slope lengths, and SLF's snow depth at Weissfluhjoch while it's current.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "SLF, WSL Institute for Snow and Avalanche Research",
+          "links": [
+            "https://www.slf.ch/en/services-and-products/slf-data-service"
+          ],
+          "description": "Measured snow depth and new snow at the stations nearest to Swiss resorts that don't report depths (automatic IMIS stations and observers' study plots), CC BY 4.0.",
+          "caveat": null
+        },
+        {
+          "name": "Open Data Hub South Tyrol",
+          "links": [
+            "https://opendatahub.com"
+          ],
+          "description": "Live status of every lift and slope of the Dolomiti Superski areas, as [Dolomiti Superski](https://www.dolomitisuperski.com) publishes it (CC0), and the South Tyrol snow report (lifts, slopes, snow measuring points) from the province's tourism database.",
+          "caveat": null
+        },
+        {
+          "name": "Valle d'Aosta snow bulletin",
+          "links": [
+            "https://www.lovevda.it/it/prima-di-partire/bollettino-neve-sci-discesa"
+          ],
+          "description": "Every lift and slope of the Aosta Valley areas (and Alagna), with snow depth, from the regional tourism board.",
+          "caveat": null
+        },
+        {
+          "name": "Trentino snow bulletin",
+          "links": [
+            "https://www.visittrentino.info/it/meteo/bollettino-neve-sci-alpino/trentino"
+          ],
+          "description": "Lifts, slope km, snow depth and last snowfall of the Trentino areas, from the provincial tourism board.",
+          "caveat": null
+        },
+        {
+          "name": "Valtellina di Bormio",
+          "links": [
+            "https://www.bormio.eu/it/live-info/impianti-e-piste"
+          ],
+          "description": "Every lift and slope of Bormio (with San Colombano), Santa Caterina and the Stelvio glacier, from the tourism board.",
+          "caveat": null
+        },
+        {
+          "name": "Livigno",
+          "links": [
+            "https://www.livigno.eu/en/lifts"
+          ],
+          "description": "Lift status of Livigno's three lift companies, from the tourism board.",
+          "caveat": null
+        },
+        {
+          "name": "Riserva Bianca, Aprica, Monte Pora",
+          "links": [
+            "https://riservabianca.it/impianti-piste",
+            "https://www.apricaonline.com/it/situazione-neve-e-piste",
+            "https://www.montepora.com/impianti/"
+          ],
+          "description": "The resorts' own status pages: every lift and slope with its state (and, for Aprica and Riserva Bianca, each slope's length).",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Campo Felice, Abetone, Ovindoli",
+          "links": [
+            "https://www.campofelice.it/ita/impianti.php",
+            "https://www.multipassabetone.it/stato-impianti",
+            "https://www.ovindolimagnola.it/live.html"
+          ],
+          "description": "The resorts' own status pages: every lift and slope with its state (Campo Felice and Abetone, with each slope's length), or only how many are open (Ovindoli).",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Monte Cimone, Mondolè Ski",
+          "links": [
+            "https://www.cimonesci.it/impianti-aperti/",
+            "https://www.pratonevoso.com/inverno/live/aperture/"
+          ],
+          "description": "The resorts' own status pages, with the report's time: every lift and slope with its state, for Monte Cimone and for Mondolè Ski's two areas, Prato Nevoso and Frabosa Soprana.",
+          "caveat": null
+        },
+        {
+          "name": "EtnaSci",
+          "links": [
+            "https://www.etnasci.it/localita/k2/bollettino-neve"
+          ],
+          "description": "The snow report of the Etna's ski school, kept by its instructors: every lift of Etna Nord (Piano Provenzana) with its state, the snow on the slopes, and the day it was updated.",
+          "caveat": null
+        },
+        {
+          "name": "Italian resorts' own live lists",
+          "links": [
+            "https://roccaraso.net/impianti-e-piste/index.html",
+            "https://www.skiareavalchiavenna.it/impianti-ski/",
+            "https://www.courmayeur-montblanc.com/piste-impianti/situazione-live/",
+            "https://www.skiworldahrntal.it/en/winter/information/general/open-slopes-lifts/",
+            "https://www.merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html",
+            "https://www.artesina.it/page.asp?pg=mondoleski",
+            "https://pianidibobbio.com/it/ski-area/mappa/bobbio-valtorta",
+            "https://www.san-domenico.com/inverno/info-live/situazione-impianti/",
+            "https://alpedimera.it/bollettino-neve-e-piste/alpe-mera",
+            "https://www.manivaski.it/ski-area/live/index.php",
+            "https://www.montealpet.com/info-neve/",
+            "https://matese.ski/",
+            "https://nuovalizzola.it/impianti-sciistici-bergamo/",
+            "https://www.sciareapescasseroli.it/impianti-piste.html",
+            "https://doganaccia2000.it/impianti-e-piste/",
+            "https://cornoallescale.org/stato/",
+            "https://www.ilgransasso.it/piste-e-impianti/",
+            "https://www.skilagorai.it/it/inverno/skiarea/impianti-e-piste/"
+          ],
+          "description": "The status pages of resorts whose regional report is out of date before the season, or that have none: Roccaraso, Madesimo, Courmayeur, Klausberg, Schwemmalm (Meran's tourism board), Artesina, Piani di Bobbio, San Domenico, Alpe di Mera, Maniva, Monte Alpet, Campitello Matese, Lizzola, Pescasseroli, Doganaccia, Corno alle Scale and Campo Imperatore. Every lift (and, except Monte Alpet and Lizzola, every slope) with its state, which decides whether the resort is open; snow and the area's size stay the regional report's. Only Maniva, Alpe di Mera and Courmayeur give the report's time. SkiLagorai: only how many lifts and slopes are open.",
+          "caveat": null
+        },
+        {
+          "name": "Kudy z nudy (CzechTourism)",
+          "links": [
+            "https://www.kudyznudy.cz/nahory"
+          ],
+          "description": "The snow report of the Czech state tourism agency, from each ski area's page: every lift and slope with its type, difficulty and length, snow depth on the slopes and new snow, as the resorts enter them.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Czech ski areas' own pages",
+          "links": [
+            "https://www.skiresort.cz/skiarealy/velka-upa/upa-lanovky-a-vleky/",
+            "https://novakojachymov.cz/"
+          ],
+          "description": "Velká Úpa from its operator's (SkiResort Černá hora – Pec) lift and slope tables: every lift and slope with its state, type or colour and length, no report time. Jáchymov from the counters on its home page: how many lifts and slopes are open, no report time.",
+          "caveat": null
+        },
+        {
+          "name": "Polskie Koleje Linowe (PKL)",
+          "links": [
+            "https://www.pkl.pl/trasy-narciarskie.html"
+          ],
+          "description": "Every lift and slope of Kasprowy Wierch, Jaworzyna Krynicka, Palenica and Mosorny Groń, with snow cover, from the lift company.",
+          "caveat": null
+        },
+        {
+          "name": "Zieleniec",
+          "links": [
+            "https://zieleniec.pl/zima/aktualne-warunki"
+          ],
+          "description": "Every lift and slope of Zieleniec, with snow cover, from Zieleniec Sport Arena. The site refuses the fetcher's servers for now, so only the area's size is shown.",
+          "caveat": null
+        },
+        {
+          "name": "Tatry Mountain Resorts (TMR)",
+          "links": [
+            "https://www.jasna.sk"
+          ],
+          "description": "The lift and slope tables TMR's sites embed, for Jasná, [Tatranská Lomnica, Štrbské Pleso, Starý Smokovec](https://www.vt.sk) and [Szczyrk](https://www.szczyrkowski.pl): every lift and slope with its state, type or difficulty and length. No report time. Outside the season the lift tables list only the summer lifts, so they're used only while a slope is open.",
+          "caveat": null
+        },
+        {
+          "name": "Slovak ski areas' own pages",
+          "links": [],
+          "description": "Every lift and slope with its state on the sites of [Park Snow Donovaly](https://www.parksnow.sk/), [Kubínska hoľa](https://www.kubinska.sk/kubinska-live/) (with snow depth and report time), [Veľká Rača](https://www.snowparadise.sk/zima/lyzovanie/lanovky-a-zjazdovky/) (report time), [Malinô Brdo](https://www.skipark.sk/stredisko/skipark/zjazdovky/) and [Orava Snow](https://www.oravasnow.sk/lanovky-a-zjazdovky/) (snow depth); how many lifts and slopes are open on [Vrátna](https://www.vratna.sk/)'s and [Ski Telgárt](https://www.skitelgart.sk/)'s home pages. The others have no report time.",
+          "caveat": null
+        },
+        {
+          "name": "Beskid Sport Arena",
+          "links": [
+            "https://beskidsportarena.pl/szczyrk-trasy-narciarskie/"
+          ],
+          "description": "The tables of its lifts and slopes on its own site, each with its state.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Tylicz.ski",
+          "links": [
+            "https://tylicz.ski/"
+          ],
+          "description": "The states of its lifts and slopes on its home page.",
+          "caveat": "No report time; its slope km from [OpenSkiMap](https://openskimap.org/)."
+        },
+        {
+          "name": "Kotelnica Białczańska",
+          "links": [
+            "https://bialkatatrzanska.pl/warunki-narciarskie/"
+          ],
+          "description": "The state of every lift and slope its conditions page shows (Bania, Kaniówka and Horników Wierch with it), with the snow cover on each slope.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Tatry Super Ski",
+          "links": [
+            "https://tatrysuperski.pl"
+          ],
+          "description": "The conditions widget of the Tatry Super Ski pass that its stations show on their sites, for Grapa, Jurgów, Rusiń-Ski, Koziniec, Czorsztyn-Ski, Harenda, Ski Suche and, in Slovakia, Bachledka, Strednica, Strachan and Oravice: every lift and slope with its state, and the slopes' snow cover.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Polish ski areas' own pages",
+          "links": [],
+          "description": "The lift and slope states on the sites of Czarna Góra, Karpacz Ski Arena, Ski Arena Szrenica, Pilsko, Wierchomla, Laskowa-Kamionna, Czarny Groń, Cieńków, Soszów, Nowa Osada, Kiczera Ski, Czarnów-Ski, Szwajcaria Bałtowska and Kasina Ski, and Master Ski's opening hours page (the slopes and lifts it says are open). Only Czarna Góra, Karpacz and Master Ski date their conditions. Some list only their slopes; their lift totals and, where the page gives no lengths, their slope km are the area's size.",
+          "caveat": null
+        },
+        {
+          "name": "Lumiplan snow bulletins",
+          "links": [
+            "https://www.lumiplan.com"
+          ],
+          "description": "The daily report French resorts enter in Lumiplan, from each station's bulletin: snow depth, snow quality and the last snowfall at the resort's measuring points, and every lift and slope with its state.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Montgenèvre",
+          "links": [
+            "https://montgenevre.com/hiver/en-direct/infos-neige/"
+          ],
+          "description": "The resort's Infos Neige page, which shows Lumiplan's data (digisnow): every lift and slope of Montgenèvre's own sector with its state, and of the Italian Via Lattea's (Sestriere, Sauze d'Oulx, Sansicario, Claviere), whose own site refuses automated requests.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "ATEN Altitude",
+          "links": [
+            "https://live.aten-altitude.com/alpehuez/"
+          ],
+          "description": "Alpe d'Huez's live page: every lift and slope with its state, and snow depth, snow quality and the last snowfall at its measuring points (before the season, those with snow in the last 30 days).",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Altiservice",
+          "links": [
+            "https://www.altiservice.com/saint-lary/info-pistes"
+          ],
+          "description": "The Info pistes pages of Saint-Lary and Font-Romeu Pyrénées 2000, from their operator: every lift and slope with its state. Lifts and slopes only, no report time; the snow from Météo-France.",
+          "caveat": null
+        },
+        {
+          "name": "Les Orres",
+          "links": [
+            "https://www.lesorres.com/infos-pratiques/infos-neige-et-ouverture-des-pistes"
+          ],
+          "description": "The resort's Infos neige & ouverture des pistes page: every lift and slope of its sectors with its state. Lifts and slopes only, no report time.",
+          "caveat": null
+        },
+        {
+          "name": "La Rosière",
+          "links": [
+            "https://www.larosiere.ski/fr/ouvertures"
+          ],
+          "description": "The operator's Ouvertures page: every lift and slope of La Rosière's side of the Espace San Bernardo with its state. Lifts and slopes only, no report time.",
+          "caveat": null
+        },
+        {
+          "name": "Ubaye",
+          "links": [
+            "https://www.ubaye.com/ski/sainte-anne/bulletin-neige-sainte-anne/"
+          ],
+          "description": "The tourist office's snow report for Sainte-Anne-la-Condamine: every lift and slope with its state, and when it was last updated. Lifts and slopes only.",
+          "caveat": null
+        },
+        {
+          "name": "Gresse-en-Vercors",
+          "links": [
+            "https://gresse-en-vercors.fr/ouverture-des-pistes-ski-alpin-hauteur-de-neige/"
+          ],
+          "description": "The commune's table of its lifts and slopes, kept by hand, each open or closed. Lifts and slopes only, no report time.",
+          "caveat": null
+        },
+        {
+          "name": "Suomen Hiihtokeskusyhdistys",
+          "links": [
+            "https://ski.fi/hiihtokeskukset/"
+          ],
+          "description": "The Finnish Ski Area Association's resort pages: the block each resort fills in (open slopes and lifts, and the day it was updated), the area's slopes by colour and lifts by type, and the list flagging each resort open or closed.",
+          "caveat": "No snow depth and no report time."
+        },
+        {
+          "name": "Finnish resorts' own pages",
+          "links": [],
+          "description": "Open/total slopes and lifts on the sites of Ylläs, Tahko, Himos, Salla, Ukkohalla, Ounasvaara, Riihivuori, Suomutunturi, Kasurila and Teijo, and every slope (and lift) with its state on Vuokatti's, Laajis' and Messilä's.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Panoraama (HS-visual Art)",
+          "links": [
+            "https://www.panoraama.com/"
+          ],
+          "description": "The slope maps' live data: Ruka's open slopes and lifts and natural snow depth, and every slope and lift of Iso-Syöte with its state (no report time); every slope and lift of Pyhä, Luosto and Pikku-Syöte with its state and colour, and the time the map was updated.",
+          "caveat": null
+        },
+        {
+          "name": "Finnish Meteorological Institute (FMI)",
+          "links": [
+            "https://en.ilmatieteenlaitos.fi/open-data"
+          ],
+          "description": "Measured snow depth at the weather station nearest to each Finnish resort, CC BY 4.0.",
+          "caveat": null
+        },
+        {
+          "name": "Fnugg (Norske Alpinanlegg og Fjelldestinasjoner)",
+          "links": [
+            "https://fnugg.no"
+          ],
+          "description": "The Norwegian ski resorts' association's service: every lift and slope of a resort with its state, and the report the resort enters (snow depth, new snow, conditions, dated). Snow and lift data provided by fnugg; its weather, from Yr, isn't used.",
+          "caveat": "No slope lengths."
+        },
+        {
+          "name": "Skimore",
+          "links": [
+            "https://skimore.no/oslo/status"
+          ],
+          "description": "The status pages of Skimore's Oslo - Tryvann, Kongsberg and Drammen (not on fnugg): every lift and slope with its state, slopes with their colour.",
+          "caveat": "No report time, no snow depth."
+        },
+        {
+          "name": "Pirineu365 (FGC)",
+          "links": [
+            "https://pirineu365.cat/infoneu-pirineu365/"
+          ],
+          "description": "The Catalan government's railway company's report of La Molina, Vall de Núria, Vallter, Espot, Port Ainé and Boí Taüll: every lift and slope with its state, snow min/max and quality.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Spanish resorts' own sites",
+          "links": [],
+          "description": "Every lift and slope with its state on the report pages of [Valdezcaray](https://www.valdezcaray.es/parte-de-nieve/), [Manzaneda](https://www.manzaneda.com/parte-de-nieve-webcams), [Valgrande-Pajares](https://www.valgrande-pajares.com/parte-de-nieve-meteo/), [Fuentes de Invierno](https://www.fuentesdeinvierno.com/es/parte-meteorologico.html), [Valdesquí](https://valdesqui.es/valdesqui-hoy/) and [Alto Campoo](https://altocampoo.com/) (with a report time), and in the data the report pages of [Baqueira Beret](https://www.baqueira.es/es/estado-de-la-estacion), [Sierra Nevada](https://sierranevada.es/es/) (report time, snow depth) and [Astún-Candanchú](https://candanchu.com/es/parte-de-nieve) (each resort's report time, snow depth) read; Formigal-Panticosa from its slope map. The Diputación de León's [San Isidro](https://www.nieveleonsanisidro.com/pistas_remontes/cebolledo/) and [Leitariegos](https://www.nieveleonleitariegos.com/pistas_remontes/sector/): every lift and slope with its state, dated by the day. [Masella](https://www.masella.com/ca/infoneu): how many slopes and lifts are open, and its snow depth. Aramón's [Cerler](https://www.aramon.com/cerler/partes/parteNieve), Javalambre and Valdelinares: only whether the resort is closed, and when the report was issued. Puerto de Navacerrada, La Covatilla and Tavascán are listed with their size only, from the operators' sites and skiresort.com.",
+          "caveat": null
+        },
+        {
+          "name": "Slovenian resorts' own sites",
+          "links": [],
+          "description": "Every lift and slope with its state on the sites of [Krvavec](https://rtc-krvavec.si) (with its snow depth and report time), [Mariborsko Pohorje](https://www.visitpohorje.si/obratovalni-casi/), [Golte](https://www.golte.si/zima/smucanje/proge/) and [Stari vrh](https://starivrh.si/razmere/) (snow depth, report time), and the report [Soriška planina](https://www.soriska-planina.si/info) and [Gače](https://www.scgace.si/skiinfo) show on theirs (state for each day of the week, snow, report time); open/total lifts and slopes on [Kranjska Gora](https://www.ski-kranjska-gora.com/sl/zima/naprave-in-proge)'s, every lift on [Vogel](https://vogel.si/naprave-proge-zima/)'s, and every lift and slope with its state, the snow depth and the time of the last edit on [Cerkno](https://www.hotel-cerkno.com/sl/smucisce/stanje-na-smuciscu)'s. Rogla, Kope, Velika planina and Ribniško Pohorje are listed with their size only, from the operators' sites and skiresort.com. Snežni telefon, where most resorts enter their report, is a commercial portal and isn't used.",
+          "caveat": null
+        },
+        {
+          "name": "Grandvalira Resorts",
+          "links": [
+            "https://www.grandvalira.com/ca/estacio/estat-de-pistes",
+            "https://www.ordinoarcalis.com/ca/estacio/estat-de-pistes",
+            "https://www.palarinsal.com/ca/estacio/comunicat-neu"
+          ],
+          "description": "The \"Estat de pistes\" page of each Andorran resort: every lift and slope of each sector with its state, the snow depth range and the time it was updated.",
+          "caveat": null
+        },
+        {
+          "name": "Wintersport-Arena Sauerland",
+          "links": [
+            "https://www.wintersport-arena.de/skifahren-boarden/skigebiete-und-schneehoehen"
+          ],
+          "description": "The lift overview of the Sauerland's lift operators: every lift of each area with its type and state (shuttle buses and lifts running for visitors only aren't counted). Other German resorts are read from their slope maps or their operators' pages, or have no source yet.",
+          "caveat": "No report time, snow depth, slopes or km."
+        },
+        {
+          "name": "Oberstdorf · Kleinwalsertal Bergbahnen",
+          "links": [
+            "https://www.ok-bergbahnen.com/skigebiete/status-anlagen-pisten-wege/"
+          ],
+          "description": "The operator's status page: every lift and slope of Fellhorn - Kanzelwand, Nebelhorn and Söllereck with its state, type or difficulty and length.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Balderschwang",
+          "links": [
+            "https://www.skigebiet-balderschwang.de/lifte/"
+          ],
+          "description": "The ski area's own lift and slope pages: every lift and slope with its state.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Intermaps snow reports",
+          "links": [
+            "https://sdds4.intermaps.com/arber/v3/skireport_arber.aspx?website_usage=1"
+          ],
+          "description": "The snow reports the Großer Arber and the Geißkopf embed on their sites: every lift and slope with its state, type or colour, the valley and mountain snow depth and the report time.",
+          "caveat": null
+        },
+        {
+          "name": "German resorts' own status pages",
+          "links": [],
+          "description": "Every lift and slope with its state on the pages of [Bad Hindelang - Oberjoch](https://www.bergbahnen-hindelang-oberjoch.de/status/), [Wurmberg - Braunlage](https://www.wurmberg-seilbahn.de/uebersicht-lifte-pisten.html) and [Grasgehren](https://www.bergbahnen-bg.de/skigebiet/anlagen-pistenplan.html) (with its snow depths), and every lift with its state on those of [Todtnauberg](https://www.skilifte-todtnauberg.de/aktuelles-2), [Kranzberg - Mittenwald](https://www.familienparadies-kranzberg.de/pisten-lifte.html), [Kreuzberg - Bischofsheim](https://skilifte-kreuzberg.de/) (and its summit station's snow depth) and [Münstertal - Wieden](https://www.skilifte-muenstertal-wieden.de/preise-oeffungszeiten.php): these are open when a lift is.",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Size only: Polish and Austrian areas",
+          "links": [],
+          "description": "Lift and slope totals and km of 12 more Polish areas of over 2 km whose sites show no live states (Master Ski in Tylicz, Henryk Ski, Stożek, Grupa Pingwina's stations and others: their own sites, Małopolska's and Podkarpackie's tourism portals ([visitmalopolska.pl](https://visitmalopolska.pl)), or [OpenSkiMap](https://openskimap.org/)'s lifts and runs from OpenStreetMap where they publish no list), and of small areas next to covered ones (Słotwiny Arena, Kompleks Narciarski Słotwiny, Nosal, Füssener Jöchle, Seefeld's Birkenlift; the operators' or tourism sites, OnTheSnow, skiresort.com).",
+          "caveat": "No live status yet."
+        },
+        {
+          "name": "Size only: Italian areas",
+          "links": [],
+          "description": "Lift and slope totals and km of 50 Italian areas (Bardonecchia, Roccaraso, Artesina and smaller ones): from OnTheSnow, or the resort's own site; km otherwise skiresort.com's. 13 of them (Roccaraso, Artesina, Piani di Bobbio and smaller ones) are open or closed by their own live list (above); the others have no live status yet.",
+          "caveat": null
+        },
+        {
+          "name": "Size only: French areas",
+          "links": [],
+          "description": "Lift and slope totals and km of 73 French areas whose status we can't read yet (Val Cenis, Saint-Lary, Auron, Les Orres, Chamrousse, Ax 3 Domaines, Orcières and smaller ones): from the resort's own site, otherwise OnTheSnow; km otherwise skiresort.com's.",
+          "caveat": "No live status yet."
+        },
+        {
+          "name": "Size only: Slovak areas",
+          "links": [
+            "https://slovakia.travel/"
+          ],
+          "description": "Lift and slope totals and km of 18 Slovak areas whose status we can't read yet (Martinky, Tále, Roháče - Spálená and smaller ones), and the location of these and of the seven read from their own pages: from each area's page on slovakia.travel, the Slovak tourism agency's site (Vrátna's km too).",
+          "caveat": "No live status yet."
+        },
+        {
+          "name": "Bulgarian resorts' own pages",
+          "links": [],
+          "description": "Every lift and slope with its state on the pages of [Bansko](https://www.banskoski.com/bg/page/lifts-and-ski-slopes) (with three snow depths), [Borovets](https://borovets-bg.com/bg/info/status-liftove) (with its snow depth) and [Vitosha](https://skivitosha.com/information/liftsslopes) (online in its season only).",
+          "caveat": "No report time."
+        },
+        {
+          "name": "Size only: Bulgarian areas",
+          "links": [],
+          "description": "Lift totals and km of 9 Bulgarian areas (Pamporovo, Mechi Chal and smaller ones), and Bansko's, Borovets' and Vitosha's km: from skiresort.com.",
+          "caveat": "No live status yet."
+        }
+      ]
+    },
+    {
+      "id": "lifts_and_slopes",
+      "title": "Lifts and slopes",
+      "sources": [
+        {
+          "name": "Resorts' slope maps (Intermaps)",
+          "links": [
+            "https://www.intermaps.com"
+          ],
+          "description": "Live status of every lift and slope, with lift types and slope difficulties, for the bigger Austrian areas (the only source for most resorts in Vorarlberg, Styria, Upper and Lower Austria), for Tirol areas whose Snow Card report can lag behind (Axamer Lizum, Berwang, Ehrwald, Galtür, Hochzeiger, Kössen, Maurach, Vent) and for Andermatt Sedrun Disentis, the Friuli Venezia Giulia areas, Madesimo, Schöneben-Haideralm and the German areas with a current map (Winterberg, Postwiese - Neuastenberg, Altastenberg and Sahnehang, which share Winterberg's map and each take their own lift and slope numbers on it, Sudelfeld, Brauneck, Spitzingsee, Großer Arber, Ofterschwang, Bolsterlang, Fichtelberg, Zugspitze, Garmisch-Classic, Feldberg, Hohenbogen). Avoriaz gets its part of the Portes du Soleil's map: the items whose names match its lifts and slopes in [OpenSkiData](https://openskidata.org) (29 of its 35 lifts, 34 of its 56 slopes).",
+          "caveat": null
+        },
+        {
+          "name": "Resorts' slope maps (Lumiplan)",
+          "links": [
+            "https://www.lumiplan.com"
+          ],
+          "description": "Live status of every lift and slope, with lift types, slope difficulties and lengths, for the French resorts whose sites embed a Lumiplan map (e.g. Les 3 Vallées, Paradiski, Évasion Mont-Blanc), split by resort.",
+          "caveat": null
+        },
+        {
+          "name": "Resorts' own websites",
+          "links": [],
+          "description": "The size of most ski areas (total slope km, and lift and slope totals the reports lack), and Hintertux's live open km.",
+          "caveat": null
+        },
+        {
+          "name": "OnTheSnow and skiresort",
+          "links": [
+            "https://www.skiinfo.fr/",
+            "https://www.skiresort.com/"
+          ],
+          "description": "The size of ski areas whose own sites give none: lifts, slopes and km as resorts enter them on OnTheSnow, and skiresort.com's km where neither gives one, and km by difficulty for some bigger areas.",
+          "caveat": null
+        },
+        {
+          "name": "OpenStreetMap contributors",
+          "links": [
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "description": "Slope lengths for the open km of Kitzsteinhorn and Kaunertal (ODbL).",
+          "caveat": null
+        }
+      ]
+    },
+    {
+      "id": "avalanche",
+      "title": "Avalanche danger",
+      "sources": [
+        {
+          "name": "Euregio avalanche bulletin",
+          "links": [
+            "https://avalanche.report"
+          ],
+          "description": "Avalanche bulletin of the Euregio Tirol – South Tyrol – Trentino, for Tirol, South Tyrol and Trentino resorts.",
+          "caveat": null
+        },
+        {
+          "name": "SLF avalanche bulletin",
+          "links": [
+            "https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/"
+          ],
+          "description": "The Swiss avalanche bulletin, for Swiss resorts.",
+          "caveat": null
+        },
+        {
+          "name": "AINEVA",
+          "links": [
+            "https://bollettini.aineva.it"
+          ],
+          "description": "The joint avalanche bulletin of the Italian regions, for Italian resorts outside South Tyrol and Trentino (those use the Euregio's).",
+          "caveat": null
+        },
+        {
+          "name": "Horská služba ČR",
+          "links": [
+            "https://www.horskasluzba.cz/cz/pocasi-na-horach/lavinova-predpoved"
+          ],
+          "description": "The Czech Mountain Rescue's avalanche bulletin, for Czech resorts in Krkonoše and Jeseníky, read from the EAWS bulletin files that [avalanche.report](https://avalanche.report) publishes.",
+          "caveat": null
+        },
+        {
+          "name": "Lavínové stredisko HZS",
+          "links": [
+            "https://www.laviny.sk"
+          ],
+          "description": "The Slovak avalanche bulletin, for Jasná, Tatranská Lomnica, Štrbské Pleso, Vrátna, Martinky, Malinô Brdo, Jasenská dolina, Roháče - Spálená and Strednica - Ždiar, from the same EAWS files.",
+          "caveat": null
+        },
+        {
+          "name": "TOPR",
+          "links": [
+            "https://lawiny.topr.pl"
+          ],
+          "description": "The Tatra Volunteer Rescue's avalanche bulletin for the Polish Tatras, for Kasprowy Wierch, from the same EAWS files.",
+          "caveat": null
+        },
+        {
+          "name": "Météo-France",
+          "links": [
+            "https://meteofrance.com/meteo-montagne"
+          ],
+          "description": "The French avalanche bulletin (bulletin d'estimation du risque d'avalanche), by massif, for French resorts in the Alps and Pyrenees, from the same EAWS files.",
+          "caveat": null
+        },
+        {
+          "name": "NVE (Varsom)",
+          "links": [
+            "https://www.varsom.no/en/avalanches/avalanche-warnings/"
+          ],
+          "description": "The Norwegian Water Resources and Energy Directorate's avalanche warnings, for Norway's mountain regions.",
+          "caveat": null
+        },
+        {
+          "name": "AEMET, ICGC and the Centre de Lauegi d'Aran",
+          "links": [
+            "https://www.aemet.es/es/eltiempo/prediccion/montana",
+            "https://www.icgc.cat",
+            "https://lauegi.report"
+          ],
+          "description": "Spain's avalanche bulletins, for Spanish resorts in Aragón, Madrid, Cantabria, Catalonia and the Val d'Aran, from the same EAWS files.",
+          "caveat": null
+        },
+        {
+          "name": "Servei Meteorològic Nacional d'Andorra",
+          "links": [
+            "https://www.meteo.ad/"
+          ],
+          "description": "Andorra's avalanche bulletin, for its three warning regions, from the same EAWS files.",
+          "caveat": null
+        },
+        {
+          "name": "ARSO",
+          "links": [
+            "https://meteo.arso.gov.si/met/sl/avalanche/"
+          ],
+          "description": "The Slovenian Environment Agency's avalanche bulletin, for Slovenian resorts in the Julian Alps and Prealps, the Karawanks and the Kamnik and Savinja Alps (not Pohorje), from the same EAWS files.",
+          "caveat": null
+        },
+        {
+          "name": "Lawinenwarndienst Bayern",
+          "links": [
+            "https://www.lawinenwarndienst.bayern.de"
+          ],
+          "description": "The Bavarian Avalanche Warning Service's bulletin, for German resorts in the Bavarian Alps, from the same EAWS files.",
+          "caveat": null
+        },
+        {
+          "name": "EAWS warning regions",
+          "links": [
+            "https://gitlab.com/eaws/eaws-regions"
+          ],
+          "description": "Region boundaries (CC0), to find each resort's warning region.",
+          "caveat": null
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "Weather",
+      "sources": [
+        {
+          "name": "Open-Meteo",
+          "links": [
+            "https://open-meteo.com/"
+          ],
+          "description": "The 7-day forecast on the resort pages, at each resort's bottom and top (CC BY 4.0): the current temperature, weather and wind, and each day's weather, highest and lowest temperature, snowfall, precipitation, strongest gusts and hours of sunshine.",
+          "caveat": null
+        }
+      ]
+    },
+    {
+      "id": "location",
+      "title": "Resort location",
+      "sources": [
+        {
+          "name": "OpenStreetMap contributors",
+          "links": [
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "description": "The location of the villages of Italian, Czech, Polish and French resorts and of the TMR resorts in Slovakia, of Austrian ones outside the Snow Card and of the Finnish resorts' fells and hills and the German, Spanish and Slovenian ski areas (Nominatim). Swiss resorts are placed at their infosnow location, and those read from their operators at the centre of their [OpenSkiData](https://openskidata.org) area.",
+          "caveat": null
+        }
+      ]
+    }
+  ]
+}

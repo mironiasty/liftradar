@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "geilo",
   "country": "no",
-  "fetched_at": "2026-11-29T13:40:44.119488+01:00",
-  "updated_at": "2026-11-29T09:33:09+01:00",
+  "fetched_at": "2026-11-30T08:40:43.696127+01:00",
+  "updated_at": "2026-11-30T08:33:16+01:00",
   "source": "https://fnugg.no/geilo/",
   "lifts": [
     {
@@ -13,10 +13,12 @@
       "type": "other",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 950,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 832,
+      "map_top_m": 1105
     },
     {
       "id": "lift-b-fugleleiken",
@@ -25,10 +27,12 @@
       "type": "other",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 580,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 904,
+      "map_top_m": 1070
     },
     {
       "id": "lift-d-geiloheisen-ekspress",
@@ -37,10 +41,12 @@
       "type": "other",
       "status": "open",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 760,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 826,
+      "map_top_m": 1074
     },
     {
       "id": "lift-g-slaattaheisen",
@@ -49,10 +55,12 @@
       "type": "other",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 500,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 816,
+      "map_top_m": 875
     },
     {
       "id": "lift-g-barneheisen",
@@ -64,7 +72,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-g-slaatta-skiband",
@@ -76,7 +86,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-h-korken",
@@ -85,10 +97,12 @@
       "type": "other",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 370,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 869,
+      "map_top_m": 999
     },
     {
       "id": "lift-k-arnetrekket",
@@ -97,10 +111,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 450,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 967,
+      "map_top_m": 1067
     },
     {
       "id": "lift-k-barnetrekket",
@@ -109,10 +125,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 220,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 968,
+      "map_top_m": 1004
     },
     {
       "id": "lift-k-havsdalen-skiband-1",
@@ -124,7 +142,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-l-fjellheisen",
@@ -133,10 +153,12 @@
       "type": "other",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1210,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 968,
+      "map_top_m": 1163
     },
     {
       "id": "lift-m-vestliaheisen-ekspress",
@@ -148,7 +170,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-m-bjdnaheisen",
@@ -157,10 +181,12 @@
       "type": "other",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1190,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 779,
+      "map_top_m": 1050
     },
     {
       "id": "lift-m-trollheisen",
@@ -169,34 +195,40 @@
       "type": "other",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1460,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 778,
+      "map_top_m": 1044
     },
     {
       "id": "lift-n-trollklubben",
       "ref": null,
       "name": "N-Trollklubben",
       "type": "other",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 160,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 783,
+      "map_top_m": 798
     },
     {
       "id": "lift-n-trollklubben-skiband",
       "ref": null,
       "name": "N-Trollklubben skibånd",
       "type": "other",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-p-hufseheisen",
@@ -205,10 +237,12 @@
       "type": "other",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 190,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 997,
+      "map_top_m": 1017
     },
     {
       "id": "lift-r-toppheisen",
@@ -217,10 +251,12 @@
       "type": "other",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 430,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1009,
+      "map_top_m": 1066
     },
     {
       "id": "lift-p-kikut-skiband",
@@ -232,7 +268,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-s-kikutheisen-ekspress",
@@ -241,10 +279,12 @@
       "type": "other",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1100,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 920,
+      "map_top_m": 1065
     }
   ],
   "slopes": [
@@ -256,7 +296,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-12-steinspretten",
@@ -266,7 +308,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-13-musikkbakken",
@@ -276,7 +320,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-14-orreleiken",
@@ -286,7 +332,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-15-tiurspranget",
@@ -296,7 +344,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-16-fugleleiken",
@@ -306,7 +356,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-19-rypestien",
@@ -316,7 +368,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-21-sonjalypa",
@@ -326,7 +380,9 @@
       "colour": "blue",
       "status": "open",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-22-telemarken",
@@ -336,7 +392,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-23-olalypa",
@@ -346,7 +404,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-24-vest-alleen",
@@ -356,7 +416,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-26-geilolypa",
@@ -364,9 +426,11 @@
       "name": "26-Geiloløypa",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-27-sentrumsbakken",
@@ -376,7 +440,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-30a-slaattalypa",
@@ -386,7 +452,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-30b-hakkebakken",
@@ -396,7 +464,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-31-slaattajordet",
@@ -406,7 +476,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-32-slaattasvingen",
@@ -416,7 +488,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 700,
+      "map_bottom_m": 844,
+      "map_top_m": 999
     },
     {
       "id": "slope-33-s-n",
@@ -426,7 +500,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-34-storekorken",
@@ -436,7 +512,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-35-bukkene-bruse",
@@ -446,7 +524,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-36-anne-lypa",
@@ -456,7 +536,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-37-hexelypa",
@@ -466,7 +548,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-41-arne-lypa",
@@ -476,7 +560,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-42-sentrumslypa",
@@ -486,7 +572,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-43-barne-lypa",
@@ -496,7 +584,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-44-trinelypa",
@@ -506,7 +596,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-45-fjell-lypa",
@@ -516,7 +608,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-46-fjellrypa",
@@ -526,7 +620,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-47-havsdalslypa",
@@ -536,7 +632,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-48-fjellcrossen",
@@ -546,7 +644,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-50-bjdnastigen",
@@ -556,7 +656,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 250,
+      "map_bottom_m": 896,
+      "map_top_m": 916
     },
     {
       "id": "slope-51-bjdnalypa",
@@ -566,7 +668,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 1940,
+      "map_bottom_m": 796,
+      "map_top_m": 1048
     },
     {
       "id": "slope-52-eivalypa",
@@ -576,7 +680,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 790,
+      "map_bottom_m": 854,
+      "map_top_m": 995
     },
     {
       "id": "slope-53-vestlialypa",
@@ -586,7 +692,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 1170,
+      "map_bottom_m": 796,
+      "map_top_m": 1050
     },
     {
       "id": "slope-54-randi-lypa",
@@ -596,7 +704,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 1100,
+      "map_bottom_m": 813,
+      "map_top_m": 1050
     },
     {
       "id": "slope-55-geiloparken",
@@ -606,7 +716,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-56-trollklubben",
@@ -614,9 +726,11 @@
       "name": "56-Trollklubben",
       "difficulty": "easy",
       "colour": "green",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 170,
+      "map_bottom_m": 783,
+      "map_top_m": 798
     },
     {
       "id": "slope-57-trollbakken-m-park",
@@ -626,7 +740,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 390,
+      "map_bottom_m": 779,
+      "map_top_m": 828
     },
     {
       "id": "slope-58-hallingen",
@@ -636,7 +752,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 750,
+      "map_bottom_m": 833,
+      "map_top_m": 1044
     },
     {
       "id": "slope-59-asle-lypa",
@@ -646,7 +764,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 1310,
+      "map_bottom_m": 779,
+      "map_top_m": 1044
     },
     {
       "id": "slope-61-hufselypa",
@@ -656,7 +776,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-63-davidlypa",
@@ -666,7 +788,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 480,
+      "map_bottom_m": 1008,
+      "map_top_m": 1065
     },
     {
       "id": "slope-64-gurolypa",
@@ -676,7 +800,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 380,
+      "map_bottom_m": 1016,
+      "map_top_m": 1065
     },
     {
       "id": "slope-65-tonelypa",
@@ -686,7 +812,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 1390,
+      "map_bottom_m": 932,
+      "map_top_m": 1065
     },
     {
       "id": "slope-66-eventyrlypa",
@@ -696,7 +824,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 570,
+      "map_bottom_m": 932,
+      "map_top_m": 1009
     },
     {
       "id": "slope-68-kikutlypa",
@@ -706,7 +836,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": 1050,
+      "map_bottom_m": 928,
+      "map_top_m": 1065
     }
   ],
   "bottom": {

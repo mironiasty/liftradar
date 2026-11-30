@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "la-thuile",
   "country": "it",
-  "fetched_at": "2026-11-29T13:40:44.107069+01:00",
-  "updated_at": "2026-11-29T12:30:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.683404+01:00",
+  "updated_at": "2026-11-30T07:15:00+01:00",
   "source": "https://www.lovevda.it/",
   "lifts": [
     {
@@ -11,12 +11,14 @@
       "ref": null,
       "name": "Les Suches",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1800,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1462,
+      "map_top_m": 2172
     },
     {
       "id": "lift-vedette",
@@ -25,10 +27,12 @@
       "type": "gondola",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1100,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2178,
+      "map_top_m": 2318
     },
     {
       "id": "lift-bosco-express",
@@ -40,7 +44,9 @@
       "map_length_m": 1440,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1471,
+      "map_top_m": 2087
     },
     {
       "id": "lift-maison-blanche",
@@ -52,19 +58,23 @@
       "map_length_m": 540,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1469,
+      "map_top_m": 1649
     },
     {
       "id": "lift-chalet-express",
       "ref": null,
       "name": "Chalet Express",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1400,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2083,
+      "map_top_m": 2344
     },
     {
       "id": "lift-chaz-dura-express",
@@ -76,7 +86,9 @@
       "map_length_m": 1130,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2160,
+      "map_top_m": 2319
     },
     {
       "id": "lift-argillien-express",
@@ -88,7 +100,9 @@
       "map_length_m": 2030,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1993,
+      "map_top_m": 2391
     },
     {
       "id": "lift-arnouvaz",
@@ -100,7 +114,9 @@
       "map_length_m": 990,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1934,
+      "map_top_m": 2235
     },
     {
       "id": "lift-belvedere",
@@ -112,7 +128,9 @@
       "map_length_m": 740,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2399,
+      "map_top_m": 2608
     },
     {
       "id": "lift-fourclaz-express",
@@ -124,7 +142,9 @@
       "map_length_m": 1570,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2011,
+      "map_top_m": 2484
     },
     {
       "id": "lift-piccolo-san-bernardo-express",
@@ -136,31 +156,37 @@
       "map_length_m": 1140,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2181,
+      "map_top_m": 2526
     },
     {
       "id": "lift-piloni",
       "ref": null,
       "name": "Piloni",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 530,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2030,
+      "map_top_m": 2171
     },
     {
       "id": "lift-gran-testa",
       "ref": null,
       "name": "Gran Testa",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 650,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2297,
+      "map_top_m": 2393
     },
     {
       "id": "lift-nastro-gallery",
@@ -172,7 +198,9 @@
       "map_length_m": 50,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2381,
+      "map_top_m": 2389
     },
     {
       "id": "lift-nastro-edelweiss",
@@ -184,7 +212,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-baby-nastro-1",
@@ -196,7 +226,9 @@
       "map_length_m": 50,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1469,
+      "map_top_m": 1474
     },
     {
       "id": "lift-baby-nastro-2",
@@ -208,7 +240,9 @@
       "map_length_m": 40,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1472,
+      "map_top_m": 1476
     }
   ],
   "slopes": [
@@ -220,7 +254,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 930
+      "map_length_m": 930,
+      "map_bottom_m": 1509,
+      "map_top_m": 2050
     },
     {
       "id": "slope-3-franco-berthod",
@@ -230,7 +266,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 800
+      "map_length_m": 800,
+      "map_bottom_m": 1628,
+      "map_top_m": 1868
     },
     {
       "id": "slope-4-la-tour",
@@ -240,7 +278,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2210
+      "map_length_m": 2210,
+      "map_bottom_m": 1820,
+      "map_top_m": 2194
     },
     {
       "id": "slope-4a-combemar",
@@ -250,7 +290,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 520
+      "map_length_m": 520,
+      "map_bottom_m": 1940,
+      "map_top_m": 1989
     },
     {
       "id": "slope-5-muret",
@@ -260,7 +302,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1300
+      "map_length_m": 1300,
+      "map_bottom_m": 1719,
+      "map_top_m": 2154
     },
     {
       "id": "slope-6-la-nouva",
@@ -270,7 +314,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 4990
+      "map_length_m": 4990,
+      "map_bottom_m": 1471,
+      "map_top_m": 2297
     },
     {
       "id": "slope-7-san-bernardo",
@@ -280,7 +326,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 9880
+      "map_length_m": 9880,
+      "map_bottom_m": 1519,
+      "map_top_m": 2560
     },
     {
       "id": "slope-7a-pont-serrand",
@@ -290,7 +338,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-7b-eaux-rousses",
@@ -300,7 +350,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-8-primavera",
@@ -310,7 +362,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1390
+      "map_length_m": 1390,
+      "map_bottom_m": 2126,
+      "map_top_m": 2444
     },
     {
       "id": "slope-9-chaz-dura",
@@ -320,7 +374,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1940
+      "map_length_m": 1940,
+      "map_bottom_m": 2320,
+      "map_top_m": 2575
     },
     {
       "id": "slope-9a-chaz-dura-alta",
@@ -330,7 +386,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 300
+      "map_length_m": 300,
+      "map_bottom_m": 2493,
+      "map_top_m": 2576
     },
     {
       "id": "slope-10-gran-testa",
@@ -338,9 +396,11 @@
       "name": "10 GRAN TESTA",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": 1000
+      "map_length_m": 1000,
+      "map_bottom_m": 2298,
+      "map_top_m": 2557
     },
     {
       "id": "slope-11-boulevard",
@@ -348,9 +408,11 @@
       "name": "11 BOULEVARD",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": 1260
+      "map_length_m": 1260,
+      "map_bottom_m": 2177,
+      "map_top_m": 2320
     },
     {
       "id": "slope-12-piloni",
@@ -358,9 +420,11 @@
       "name": "12 PILONI",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": 750
+      "map_length_m": 750,
+      "map_bottom_m": 2030,
+      "map_top_m": 2177
     },
     {
       "id": "slope-13-edelweiss",
@@ -370,7 +434,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 240
+      "map_length_m": 240,
+      "map_bottom_m": 1469,
+      "map_top_m": 1491
     },
     {
       "id": "slope-14-terres-noires",
@@ -378,9 +444,11 @@
       "name": "14 TERRES NOIRES",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": 1000
+      "map_length_m": 1000,
+      "map_bottom_m": 2082,
+      "map_top_m": 2343
     },
     {
       "id": "slope-15-chalets",
@@ -390,7 +458,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 120
+      "map_length_m": 120,
+      "map_bottom_m": 2304,
+      "map_top_m": 2312
     },
     {
       "id": "slope-16-standard",
@@ -398,9 +468,11 @@
       "name": "16 STANDARD",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": 1880
+      "map_length_m": 1880,
+      "map_bottom_m": 2154,
+      "map_top_m": 2302
     },
     {
       "id": "slope-17-cerellaz",
@@ -410,7 +482,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2390
+      "map_length_m": 2390,
+      "map_bottom_m": 2081,
+      "map_top_m": 2389
     },
     {
       "id": "slope-18-ponteilles",
@@ -420,7 +494,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 4010
+      "map_length_m": 4010,
+      "map_bottom_m": 1934,
+      "map_top_m": 2501
     },
     {
       "id": "slope-19-fourclaz",
@@ -430,7 +506,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2640
+      "map_length_m": 2640,
+      "map_bottom_m": 2308,
+      "map_top_m": 2608
     },
     {
       "id": "slope-19a-fourclaz-bassa",
@@ -440,7 +518,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2640
+      "map_length_m": 2640,
+      "map_bottom_m": 2308,
+      "map_top_m": 2608
     },
     {
       "id": "slope-19b-variante-belvedere",
@@ -450,7 +530,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 790
+      "map_length_m": 790,
+      "map_bottom_m": 2470,
+      "map_top_m": 2608
     },
     {
       "id": "slope-20-promenade",
@@ -458,9 +540,11 @@
       "name": "20 PROMENADE",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": 3110
+      "map_length_m": 3110,
+      "map_bottom_m": 2154,
+      "map_top_m": 2484
     },
     {
       "id": "slope-22-longet",
@@ -470,7 +554,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1610
+      "map_length_m": 1610,
+      "map_bottom_m": 2182,
+      "map_top_m": 2526
     },
     {
       "id": "slope-23-touriasse",
@@ -480,7 +566,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 980
+      "map_length_m": 980,
+      "map_bottom_m": 2180,
+      "map_top_m": 2471
     },
     {
       "id": "slope-24-canalino",
@@ -490,7 +578,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1440
+      "map_length_m": 1440,
+      "map_bottom_m": 2154,
+      "map_top_m": 2389
     },
     {
       "id": "slope-24a-collet",
@@ -500,7 +590,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 250
+      "map_length_m": 250,
+      "map_bottom_m": 2228,
+      "map_top_m": 2235
     },
     {
       "id": "slope-25-belvedere",
@@ -510,7 +602,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2120
+      "map_length_m": 2120,
+      "map_bottom_m": 2007,
+      "map_top_m": 2564
     },
     {
       "id": "slope-26-liaison",
@@ -520,7 +614,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 5410
+      "map_length_m": 5410,
+      "map_bottom_m": 2071,
+      "map_top_m": 2592
     },
     {
       "id": "slope-28-raccordo",
@@ -530,7 +626,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 940
+      "map_length_m": 940,
+      "map_bottom_m": 1770,
+      "map_top_m": 1853
     },
     {
       "id": "slope-30-leyse",
@@ -540,7 +638,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1050
+      "map_length_m": 1050,
+      "map_bottom_m": 1993,
+      "map_top_m": 2199
     },
     {
       "id": "slope-31-torrent",
@@ -550,7 +650,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1220
+      "map_length_m": 1220,
+      "map_bottom_m": 2086,
+      "map_top_m": 2295
     },
     {
       "id": "slope-32-pousaz",
@@ -560,7 +662,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-33-maisonnettes",
@@ -570,7 +674,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 600
+      "map_length_m": 600,
+      "map_bottom_m": 2040,
+      "map_top_m": 2195
     },
     {
       "id": "slope-34-argillien",
@@ -580,7 +686,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2120
+      "map_length_m": 2120,
+      "map_bottom_m": 1976,
+      "map_top_m": 2233
     },
     {
       "id": "slope-35-le-teste",
@@ -590,7 +698,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 350
+      "map_length_m": 350,
+      "map_bottom_m": 1513,
+      "map_top_m": 1649
     },
     {
       "id": "slope-36-golette",
@@ -600,7 +710,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1340
+      "map_length_m": 1340,
+      "map_bottom_m": 1469,
+      "map_top_m": 1661
     },
     {
       "id": "slope-36a-variante-san-carlo",
@@ -610,7 +722,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 210
+      "map_length_m": 210,
+      "map_bottom_m": 1501,
+      "map_top_m": 1549
     },
     {
       "id": "slope-37-maison-blanche",
@@ -620,7 +734,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 470
+      "map_length_m": 470,
+      "map_bottom_m": 1473,
+      "map_top_m": 1650
     }
   ],
   "bottom": {

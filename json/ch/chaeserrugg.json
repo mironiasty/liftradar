@@ -9,12 +9,12 @@
     "lon": 9.3093
   },
   "website": "https://www.chaeserrugg.ch",
-  "status": "open",
-  "fetched_at": "2026-11-29T13:40:44.104847+01:00",
+  "status": "closed",
+  "fetched_at": "2026-11-30T08:40:43.680052+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 10,
-    "valley_cm": 70,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-26",
     "condition": null,
@@ -38,18 +38,18 @@
     ]
   },
   "lifts": {
-    "open": 7,
+    "open": 0,
     "total": 14
   },
   "slopes": {
-    "open": 5,
+    "open": 0,
     "total": 23,
-    "open_km": 8.1,
+    "open_km": 0.0,
     "total_km": 41
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "carpet": {
@@ -61,29 +61,29 @@
       "total": 2
     },
     "drag_lift": {
-      "open": 3,
+      "open": 0,
       "total": 6
     },
     "funicular": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "gondola": {
-      "open": 2,
+      "open": 0,
       "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 2,
+      "open": 0,
       "total": 7,
-      "open_km": 1.4,
+      "open_km": 0.0,
       "total_km": 8
     },
     "intermediate": {
-      "open": 3,
+      "open": 0,
       "total": 11,
-      "open_km": 6.7,
+      "open_km": 0.0,
       "total_km": 26
     },
     "difficult": {
@@ -99,7 +99,7 @@
       "total_km": 7
     }
   },
-  "lifts_updated_at": "2026-11-29T07:24:00+01:00",
+  "lifts_updated_at": "2026-11-30T07:57:00+01:00",
   "details": "json/ch/chaeserrugg.details.json",
   "avalanche": {
     "region_id": "CH-3222",
@@ -115,12 +115,12 @@
       }
     ],
     "problems": [
-      "wind_slab",
+      "no_distinct_avalanche_problem",
       "gliding_snow"
     ],
-    "published_at": "2026-11-28T17:00:00+01:00",
-    "valid_from": "2026-11-28T17:00:00+01:00",
-    "valid_until": "2026-11-29T17:00:00+01:00"
+    "published_at": "2026-11-29T17:00:00+01:00",
+    "valid_from": "2026-11-29T17:00:00+01:00",
+    "valid_until": "2026-11-30T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",

@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "verbier",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.106044+01:00",
-  "updated_at": "2026-11-29T13:41:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.682702+01:00",
+  "updated_at": "2026-11-30T08:41:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": 2350,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 820,
+      "map_top_m": 1524
     },
     {
       "id": "lift-101-barnes-line-medran-4",
@@ -28,19 +30,23 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-102-medran-2",
       "ref": null,
       "name": "102 • Médran 2",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1660,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1525,
+      "map_top_m": 2192
     },
     {
       "id": "lift-107-mayentzet",
@@ -52,19 +58,23 @@
       "map_length_m": 1470,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1728,
+      "map_top_m": 2252
     },
     {
       "id": "lift-113-chaux-express",
       "ref": null,
       "name": "113 • Chaux-Express",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1750,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2202,
+      "map_top_m": 2469
     },
     {
       "id": "lift-104-funispace",
@@ -76,19 +86,23 @@
       "map_length_m": 1570,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2190,
+      "map_top_m": 2723
     },
     {
       "id": "lift-112-attelas",
       "ref": null,
       "name": "112 • Attelas",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1480,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2222,
+      "map_top_m": 2717
     },
     {
       "id": "lift-114-chaux-2",
@@ -100,7 +114,9 @@
       "map_length_m": 1090,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2265,
+      "map_top_m": 2480
     },
     {
       "id": "lift-116-lac-des-vaux-1",
@@ -112,7 +128,9 @@
       "map_length_m": 580,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2548,
+      "map_top_m": 2724
     },
     {
       "id": "lift-118-lac-des-vaux-2",
@@ -124,7 +142,9 @@
       "map_length_m": 760,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2548,
+      "map_top_m": 2744
     },
     {
       "id": "lift-119-tortin-chassoure",
@@ -136,7 +156,9 @@
       "map_length_m": 2260,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2044,
+      "map_top_m": 2740
     },
     {
       "id": "lift-106-mont-gele",
@@ -148,7 +170,9 @@
       "map_length_m": 860,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 2729,
+      "map_top_m": 3001
     },
     {
       "id": "lift-303-esserts",
@@ -160,7 +184,9 @@
       "map_length_m": 400,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1612,
+      "map_top_m": 1682
     },
     {
       "id": "lift-304-tapis-esserts",
@@ -172,7 +198,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-300-moulins",
@@ -184,7 +212,9 @@
       "map_length_m": 320,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1491,
+      "map_top_m": 1541
     },
     {
       "id": "lift-302-rouge",
@@ -196,7 +226,9 @@
       "map_length_m": 760,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1575,
+      "map_top_m": 1749
     },
     {
       "id": "lift-305-tapis-rouge",
@@ -208,7 +240,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -220,7 +254,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 800,
-      "map_length_m": 360
+      "map_length_m": 360,
+      "map_bottom_m": 1490,
+      "map_top_m": 1543
     },
     {
       "id": "slope-rouge",
@@ -230,7 +266,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3700,
-      "map_length_m": 1110
+      "map_length_m": 1110,
+      "map_bottom_m": 1574,
+      "map_top_m": 1757
     },
     {
       "id": "slope-esserts",
@@ -240,7 +278,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2100,
-      "map_length_m": 470
+      "map_length_m": 470,
+      "map_bottom_m": 1577,
+      "map_top_m": 1614
     },
     {
       "id": "slope-etiertses",
@@ -250,7 +290,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 8300,
-      "map_length_m": 20
+      "map_length_m": 20,
+      "map_bottom_m": 1757,
+      "map_top_m": 1759
     },
     {
       "id": "slope-chaux",
@@ -258,9 +300,11 @@
       "name": "Chaux",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 5600,
-      "map_length_m": 1200
+      "map_length_m": 1200,
+      "map_bottom_m": 2270,
+      "map_top_m": 2480
     },
     {
       "id": "slope-route-de-medran",
@@ -270,7 +314,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 3500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-lacs",
@@ -280,7 +326,9 @@
       "colour": "blue",
       "status": "open",
       "length_m": 2800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-grands-creux",
@@ -290,7 +338,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 750
+      "map_length_m": 750,
+      "map_bottom_m": 2351,
+      "map_top_m": 2477
     },
     {
       "id": "slope-bleue-a-fernand",
@@ -300,7 +350,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1000,
-      "map_length_m": 1610
+      "map_length_m": 1610,
+      "map_bottom_m": 2265,
+      "map_top_m": 2469
     },
     {
       "id": "slope-fontanet",
@@ -308,9 +360,11 @@
       "name": "Fontanet",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 6000,
-      "map_length_m": null
+      "map_length_m": 500,
+      "map_bottom_m": 2228,
+      "map_top_m": 2392
     },
     {
       "id": "slope-hattey",
@@ -320,7 +374,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 5300,
-      "map_length_m": 1050
+      "map_length_m": 1050,
+      "map_bottom_m": 1826,
+      "map_top_m": 2132
     },
     {
       "id": "slope-attelas",
@@ -330,7 +386,9 @@
       "colour": "red",
       "status": "open",
       "length_m": 6300,
-      "map_length_m": 3410
+      "map_length_m": 3410,
+      "map_bottom_m": 2226,
+      "map_top_m": 2712
     },
     {
       "id": "slope-lacs-2",
@@ -340,7 +398,9 @@
       "colour": "red",
       "status": "open",
       "length_m": 2300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-lacs-ii",
@@ -350,7 +410,9 @@
       "colour": "red",
       "status": "open",
       "length_m": null,
-      "map_length_m": 1680
+      "map_length_m": 1680,
+      "map_bottom_m": 2548,
+      "map_top_m": 2729
     },
     {
       "id": "slope-chaux-2",
@@ -358,9 +420,11 @@
       "name": "Chaux",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 3200,
-      "map_length_m": 3240
+      "map_length_m": 3240,
+      "map_bottom_m": 2309,
+      "map_top_m": 2898
     },
     {
       "id": "slope-combe",
@@ -370,7 +434,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1420
+      "map_length_m": 1420,
+      "map_bottom_m": 1739,
+      "map_top_m": 2107
     },
     {
       "id": "slope-tsarbonne",
@@ -378,9 +444,11 @@
       "name": "Tsarbonné",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-fis-superieure",
@@ -390,7 +458,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 7600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-fis-intermediaire",
@@ -398,9 +468,11 @@
       "name": "FIS - intermédiaire",
       "difficulty": "difficult",
       "colour": "black",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-fis-inferieure",
@@ -410,7 +482,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-piste-des-profs",
@@ -420,7 +494,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-lacs-3",
@@ -430,7 +506,9 @@
       "colour": "black",
       "status": "open",
       "length_m": 800,
-      "map_length_m": 700
+      "map_length_m": 700,
+      "map_bottom_m": 2641,
+      "map_top_m": 2745
     },
     {
       "id": "slope-vallon-d-arbi",
@@ -440,7 +518,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 11000,
-      "map_length_m": 1710
+      "map_length_m": 1710,
+      "map_bottom_m": 1843,
+      "map_top_m": 2322
     },
     {
       "id": "slope-mont-gele-tortin-grande-journee",
@@ -450,7 +530,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 17500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-mont-gele-chaux",
@@ -460,7 +542,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1600
+      "map_length_m": 1600,
+      "map_bottom_m": 2439,
+      "map_top_m": 2928
     },
     {
       "id": "slope-chassoure-tortin",
@@ -470,7 +554,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 6300,
-      "map_length_m": 3120
+      "map_length_m": 3120,
+      "map_bottom_m": 2045,
+      "map_top_m": 2745
     },
     {
       "id": "slope-col-des-mines",
@@ -480,7 +566,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 3300,
-      "map_length_m": 970
+      "map_length_m": 970,
+      "map_bottom_m": 1948,
+      "map_top_m": 2322
     },
     {
       "id": "slope-clambin",
@@ -490,7 +578,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 2800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {

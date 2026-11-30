@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "chaeserrugg",
   "country": "ch",
-  "fetched_at": "2026-11-29T13:40:44.104847+01:00",
-  "updated_at": "2026-11-29T07:24:00+01:00",
+  "fetched_at": "2026-11-30T08:40:43.680052+01:00",
+  "updated_at": "2026-11-30T07:57:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -16,7 +16,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-ponylift-zinggen",
@@ -28,7 +30,9 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-zauberteppich-alt-st-johann",
@@ -40,19 +44,23 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-k-unterwasser-iltios",
       "ref": null,
       "name": "K • Unterwasser-Iltios",
       "type": "funicular",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 80,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1101,
+      "map_top_m": 1132
     },
     {
       "id": "lift-s-alt-st-johann-sellamatt",
@@ -64,19 +72,23 @@
       "map_length_m": 1500,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 891,
+      "map_top_m": 1391
     },
     {
       "id": "lift-l-iltios-chaserrugg",
       "ref": null,
       "name": "L • Iltios - Chäserrugg",
       "type": "cable_car",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 3480,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1342,
+      "map_top_m": 2260
     },
     {
       "id": "lift-t-verbindungslift-sellamatt-zinggen",
@@ -88,19 +100,23 @@
       "map_length_m": 570,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1393,
+      "map_top_m": 1437
     },
     {
       "id": "lift-m-chaserrugg",
       "ref": null,
       "name": "M • Chäserrugg",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1850,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1895,
+      "map_top_m": 2258
     },
     {
       "id": "lift-u-ruestel",
@@ -112,43 +128,51 @@
       "map_length_m": 1130,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1429,
+      "map_top_m": 1726
     },
     {
       "id": "lift-o-espel-stofeli-1-sektion",
       "ref": null,
       "name": "O • Espel - Stöfeli (1. Sektion)",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1510,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1261,
+      "map_top_m": 1683
     },
     {
       "id": "lift-n-stofeli-chaserrugg-2-sektion",
       "ref": null,
       "name": "N • Stöfeli - Chäserrugg (2. Sektion)",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1070,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1680,
+      "map_top_m": 2068
     },
     {
       "id": "lift-p-iltios",
       "ref": null,
       "name": "P • Iltios",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 520,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": 1330,
+      "map_top_m": 1423
     },
     {
       "id": "lift-zauberteppich-iltios",
@@ -160,19 +184,23 @@
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "lift-ponylift-chaserrugg",
       "ref": null,
       "name": "Ponylift Chäserrugg",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
-      "top_m": null
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "slopes": [
@@ -182,9 +210,11 @@
       "name": "1 • Chäserrugg",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 3700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-2-chaserrugg-stofeli",
@@ -192,9 +222,11 @@
       "name": "2 • Chäserrugg-Stöfeli",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 1000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-3-simon-ammann-piste",
@@ -202,9 +234,11 @@
       "name": "3 • Simon Ammann-Piste",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-4-surenboden",
@@ -214,7 +248,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 2300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-5-piste-iltios",
@@ -222,9 +258,11 @@
       "name": "5 • Piste Iltios",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-6-skischulrun-iltios",
@@ -234,7 +272,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-7-iltios-park",
@@ -244,7 +284,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-8-espel-rennpiste",
@@ -254,7 +296,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-9-horen",
@@ -264,7 +308,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-10-chaserrugg-ostabfahrt",
@@ -274,7 +320,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 5300,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-11-iltios-espel",
@@ -282,9 +330,11 @@
       "name": "11 • Iltios-Espel",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-12-schwendi-unterwasser",
@@ -294,7 +344,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 2800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-13-holderen-unterwasser",
@@ -304,7 +356,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-14-stofeli-zinggen",
@@ -314,7 +368,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1700,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-15-ruestel-iltios",
@@ -324,7 +380,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2000,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-16-ruestelhang",
@@ -334,7 +392,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2900,
-      "map_length_m": 3200
+      "map_length_m": 3200,
+      "map_bottom_m": 909,
+      "map_top_m": 1323
     },
     {
       "id": "slope-17-ruestel-cross",
@@ -344,7 +404,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 900,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-18-zinggen-sellamatt",
@@ -354,7 +416,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 1500,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-19-chuweid-quell",
@@ -364,7 +428,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-20-letzi-chueweid-alt-st-johann",
@@ -374,7 +440,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": 2800,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-21-mittelschwendi",
@@ -384,7 +452,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": 950
+      "map_length_m": 950,
+      "map_bottom_m": 1434,
+      "map_top_m": 1683
     },
     {
       "id": "slope-22-burenwald",
@@ -394,7 +464,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": null
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-23-herrenwald-alt-st-johann",
@@ -404,7 +476,9 @@
       "colour": "yellow",
       "status": "closed",
       "length_m": 2800,
-      "map_length_m": 1560
+      "map_length_m": 1560,
+      "map_bottom_m": 1454,
+      "map_top_m": 1767
     }
   ],
   "bottom": {

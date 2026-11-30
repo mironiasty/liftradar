@@ -121,6 +121,34 @@
           "default": null,
           "description": "Elevation of the mountain station",
           "title": "Top M"
+        },
+        "map_bottom_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Its lowest point (m) of its lines on the map: OpenSkiData's elevations (© OpenStreetMap contributors, ODbL), from liftradar's weekly ski tiles, where they're matched to it",
+          "title": "Map Bottom M"
+        },
+        "map_top_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Its highest point (m) of its lines on the map: OpenSkiData's elevations (© OpenStreetMap contributors, ODbL), from liftradar's weekly ski tiles, where they're matched to it",
+          "title": "Map Top M"
         }
       },
       "required": [
@@ -133,7 +161,9 @@
         "map_length_m",
         "capacity_per_hour",
         "bottom_m",
-        "top_m"
+        "top_m",
+        "map_bottom_m",
+        "map_top_m"
       ],
       "title": "DetailsLift",
       "type": "object"
@@ -238,6 +268,34 @@
           "default": null,
           "description": "Its length on the map: its OpenStreetMap lines (OpenSkiData, © OpenStreetMap contributors, ODbL), measured along the slope by liftradar's weekly ski tiles, where they're matched to it; a slope's covers only its segments drawn as lines. Resorts often give longer slope lengths than their map",
           "title": "Map Length M"
+        },
+        "map_bottom_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Its lowest point (m) of its lines on the map: OpenSkiData's elevations (© OpenStreetMap contributors, ODbL), from liftradar's weekly ski tiles, where they're matched to it",
+          "title": "Map Bottom M"
+        },
+        "map_top_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Its highest point (m) of its lines on the map: OpenSkiData's elevations (© OpenStreetMap contributors, ODbL), from liftradar's weekly ski tiles, where they're matched to it",
+          "title": "Map Top M"
         }
       },
       "required": [
@@ -248,7 +306,9 @@
         "colour",
         "status",
         "length_m",
-        "map_length_m"
+        "map_length_m",
+        "map_bottom_m",
+        "map_top_m"
       ],
       "title": "DetailsSlope",
       "type": "object"
