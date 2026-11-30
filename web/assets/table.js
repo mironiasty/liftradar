@@ -424,3 +424,26 @@ Promise.all([loadIndex(), loadGroups().catch(() => ({}))])
     updated.parentElement?.classList.add("failed");
   })
   .finally(() => tableLoader.remove());
+
+// The countries' pages under the table, unless the build drew them (scripts/lists.mjs, the same list): every
+// country in countries.js, by its name in the page's language.
+const countryPages = /** @type {HTMLElement} */ (document.getElementById("country-pages"));
+if (!countryPages.childElementCount) {
+  countryPages.append(
+    ...Object.keys(COUNTRY_SLUGS)
+      .map((code) => ({ code, name: countryName(code) }))
+      .sort((a, b) => a.name.localeCompare(b.name, LANG))
+      .map(({ code, name }) =>
+        el(
+          "li",
+          {},
+          el(
+            "a",
+            { class: "country", href: countryPagePath(code) },
+            el("span", { class: "flag", "data-country": code, "aria-hidden": "true" }),
+            name,
+          ),
+        ),
+      ),
+  );
+}

@@ -125,22 +125,7 @@
   </div>
   <nav class="countries" aria-label="Countries">
     <h2 data-i18n>Ski resorts by country</h2>
-    <ul>
-      <li><a class="country" href="/andorra"><span class="flag" data-country="ad" aria-hidden="true"></span>Andorra</a></li>
-      <li><a class="country" href="/austria"><span class="flag" data-country="at" aria-hidden="true"></span>Austria</a></li>
-      <li><a class="country" href="/bulgaria"><span class="flag" data-country="bg" aria-hidden="true"></span>Bulgaria</a></li>
-      <li><a class="country" href="/czechia"><span class="flag" data-country="cz" aria-hidden="true"></span>Czechia</a></li>
-      <li><a class="country" href="/finland"><span class="flag" data-country="fi" aria-hidden="true"></span>Finland</a></li>
-      <li><a class="country" href="/france"><span class="flag" data-country="fr" aria-hidden="true"></span>France</a></li>
-      <li><a class="country" href="/germany"><span class="flag" data-country="de" aria-hidden="true"></span>Germany</a></li>
-      <li><a class="country" href="/italy"><span class="flag" data-country="it" aria-hidden="true"></span>Italy</a></li>
-      <li><a class="country" href="/norway"><span class="flag" data-country="no" aria-hidden="true"></span>Norway</a></li>
-      <li><a class="country" href="/poland"><span class="flag" data-country="pl" aria-hidden="true"></span>Poland</a></li>
-      <li><a class="country" href="/slovakia"><span class="flag" data-country="sk" aria-hidden="true"></span>Slovakia</a></li>
-      <li><a class="country" href="/slovenia"><span class="flag" data-country="si" aria-hidden="true"></span>Slovenia</a></li>
-      <li><a class="country" href="/spain"><span class="flag" data-country="es" aria-hidden="true"></span>Spain</a></li>
-      <li><a class="country" href="/switzerland"><span class="flag" data-country="ch" aria-hidden="true"></span>Switzerland</a></li>
-    </ul>
+    <ul id="country-pages"></ul>
   </nav>
   <details class="notes">
     <summary data-i18n>How to read the numbers</summary>
@@ -149,28 +134,13 @@
         &ldquo;Checked&rdquo; on the map and resort pages is when we last read a report; the resort's last change can be
         days older while nothing opens or closes, and is highlighted after 7 days.</li>
       <li data-i18n>Ski areas spanning several villages (e.g. SkiWelt, Zillertal Arena, KitzSki, Snow Space Salzburg) are listed once; their snow depths are from the village that reported last.</li>
-      <li data-i18n="index-closed">Closed resorts show nothing open and no snow depths: their reports often still carry last season's values.
-        &ldquo;No report&rdquo; means the resort hasn't reported for 14 days, or we couldn't read its report for over 2 days
-        (until then, a resort whose report couldn't be read keeps its last status and numbers); before the first day of its
-        season, a resort whose last report has nothing open is closed, and Norwegian resorts aren't open before the day
-        they entered in fnugg. Trentino, Dolomiti Superski,
-        Livigno, Ski Arlberg, PKL, Zieleniec, TMR, French (Lumiplan, ATEN, most resorts' own pages), Czech and Finnish reports carry no report time, so their open/closed is always taken as current
-        (Spanish and Slovenian resorts are open when a slope is, and Formigal-Panticosa only with a lift running too; most Slovenian sources carry no report time either; Norwegian resorts are open when a slope is, while fnugg flags them open or their report is under 14 days old and a lift runs);
-        (Finnish resorts without a live status of their own use the block they fill in on ski.fi, dated by the day);
-        the Sauerland's overview (Wintersport-Arena) carries no report time either;
-        French resorts count lifts and slopes scheduled to open later that day as open, and show &ldquo;No report&rdquo; while their slopes are outside the season.
-        Some Polish and Slovak areas, two small Austrian ones, three Spanish ones (Puerto de Navacerrada, La Covatilla, Tavascán), four Slovenian ones (Rogla, Kope ...), five Norwegian ones (Vierli, Grefsenkollen ...) and most Bulgarian ones (Pamporovo, Mechi Chal ...) are listed with their size only for now,
-        and most German areas outside the Sauerland without even that.</li>
-      <li data-i18n="index-slope-km">Total slope km is the ski area's size: the one advertised by the resort, otherwise OnTheSnow's or skiresort.com's,
-        and for sectors of a linked area (e.g. St. Anton, Verbier) the sum of the operator's slope lengths. For about 20
-        resorts without one, and the German ones, it's the sum of the slope lengths the resort reports, which can be too low.</li>
-      <li data-i18n="index-open-km">Open km are summed from slope lengths (the resort's slope map or infosnow, or OpenStreetMap for Kitzsteinhorn and
-        Kaunertal, which runs low); lift and slope counts from slope maps include practice lifts and carpets.</li>
-      <li data-i18n="index-swiss-snow">Most Swiss resorts don't report snow depths: theirs are measured at the nearest SLF stations (open ground, not
-        pistes), so they can differ from what the resort would report. Finnish resorts' valley depth is the nearest FMI
-        weather station's natural snow, not the depth on the slopes.</li>
-      <li data-i18n="index-area-counts">Slope counts of SalzburgerLand and Trentino resorts are the area's size, not reported; Livigno shows lifts only. Most resorts in Vorarlberg,
-        Styria, Upper and Lower Austria have only their slope map: lifts and slopes, no snow depth.</li>
+      <li data-i18n="index-reports">Closed resorts show nothing open and no snow depths: their reports often still carry last
+        season's values. &ldquo;No report&rdquo; means the resort hasn't reported for 14 days, or we couldn't read its report for
+        over 2 days. Some sources give no report time, and some resorts are listed with their size only for now: each
+        source and what it lacks is on <a href="sources.html">Data sources</a>.</li>
+      <li data-i18n="index-values">Total slope km is the ski area's size, mostly as the resort advertises it; open km are summed
+        from slope lengths. Where a resort reports no snow depth, it may come from the nearest measuring station, which
+        is on open ground, not on the pistes. How each value is calculated: <a href="about.html">About the data</a>.</li>
     </ul>
   </details>
   <footer class="site-footer">

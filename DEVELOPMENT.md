@@ -6,32 +6,18 @@ and the short way to run it, is in the [README](README.md).
 ## What's where
 
 
-- **Data** (branch `data`): `json/<country>/<resort>.json`, `json/index.json`, `json/stats.json`, `json/groups.json`,
-  `history/<country>/<resort>.json` and `schema/…`, published by the fetcher twice a day, plus
-  `archive/` and `logs/`, which aren't served by the site. Don't edit it by hand: every publish
-  replaces it.
-  - `json/index.json`: all resorts, with only what the table, map and sources pages read (and
-    `linked_area` / `ski_region`, the groups a resort is in, for API clients); the full report (stations, lift and slope breakdowns, avalanche bulletin, ...) is in
-    `json/<country>/<resort>.json`.
-  - `json/<country>/<resort>.details.json` (experimental, not part of the API): every lift and slope
-    with its status, for resorts whose report has `details`: those with an Intermaps slope map, and those whose
-    source lists its lifts and slopes one by one (infosnow, Lumiplan, Dolomiti Superski, Fnugg, the resorts' own
-    pages, ...; only open or closed there). The resort page lists them, each slope with its own colour (`colour`:
-    green, yellow, two-colour slopes) where the source gives one, else its difficulty's.
-  - `json/stats.json`: daily totals per country and region over the last 365 days (resorts
-    tracked and open; open lifts, slopes and km, of open resorts only), for `stats.html`.
-  - `json/groups.json`: the groups of resorts listed separately (linked ski areas, passes and
-    regions) by id, which a member's `linked_area` and `ski_region` give (in its report and the index),
-    for the resort page's group cards and `area.html`.
-  - `history/<country>/<resort>.json`: the key numbers of every run over the last 365 days
-    (open lifts and slopes, snow, status), one list per value, for the resort page's graphs and its "Change history" timeline (folded by default)
-    (`assets/resort-timeline.js`: openings, closings, season highs, list changes and snowfalls, worked out day by day).
-  - `archive/<country>/<resort>/<season>.jsonl` (e.g. `2026-27.jsonl`, from 1 July): every
-    run, one JSON object per line, with the full report when it changed. Until 29 October
-    2026 the archive was a file per changed report plus an `index.json` per resort, served by
-    the site; those files remain in the `data` branch's git history.
-  - `logs/<YYYY-MM-DDTHH-MMZ>.json`: each run's log (UTC), what failed for which resort and the
-    run's warnings, kept for 30 days. Not served by the site (the site doesn't show errors).
+- **Data** (branch `data`): published by the fetcher twice a day. Don't edit it by hand: every publish replaces
+  it. What each file holds, and its format, is in liftradar-fetcher's README
+  ([Output](https://github.com/mironiasty/liftradar-fetcher#output) and "Data details"), with a JSON Schema for each in
+  `schema/`; here only what the site reads it for:
+  - `json/index.json`: every resort, with only what the table, map, sources, area and country pages read; the full
+    report is `json/<country>/<resort>.json`, with the experimental `.details.json` (every lift and slope) and
+    `.weather.json` beside it, for the resort page.
+  - `history/<country>/<resort>.json`: the resort page's graphs and its "Change history" timeline
+    (`assets/resort-timeline.js`, worked out day by day); `json/stats.json`: `stats.html`; `json/groups.json`: the
+    resort page's group cards and the area pages; `json/sources.json`: the sources described on `sources.html`
+    (see [Sources page](#sources-page)).
+  - `archive/` (every run's report) and `logs/` (each run's log) are on the branch but not served by the site.
   - Villages merged into one ski area on 26 October 2026 keep their old links, e.g.
     `json/at/soell-skiwelt.json`, as copies of the area's report with its `id` (not in
     `index.json`); new links should use the area's, `json/at/skiwelt.json`. Their archives
@@ -58,7 +44,7 @@ and the short way to run it, is in the [README](README.md).
   `scripts/mini_map.py` from Terrain Tiles and Natural Earth (see the script); the page adds the
   resort dots from the data. Redraw them only if resorts appear outside their frame.
 
-`.github/workflows/pages.yml` combines both with `scripts/build.mjs` (as `npm run build` does locally, see [Running locally](#running-locally)), which adds the 3D engine, generates the translated pages (see [Translations](#translations)) and the sitemap, minifies `assets/*.js` and `*.css` with esbuild, compacts `json/index.json` and versions the asset links, and deploys to the Cloudflare Worker `liftradar`
+`.github/workflows/pages.yml` combines both with `scripts/build.mjs` (as `npm run build` does locally, see [Running locally](#running-locally)), which adds the 3D engine, generates the translated pages (see [Translations](#translations)), the sources page's list (see [Sources page](#sources-page)) and the sitemap, minifies `assets/*.js` and `*.css` with esbuild, compacts `json/index.json` and versions the asset links, and deploys to the Cloudflare Worker `liftradar`
 (the files, plus the MCP server at `/mcp`, see [MCP](#mcp); `wrangler.jsonc`; needs the `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` secrets), on every push to `main` and after every data update. It's
 also at <https://liftradar.liftradar.workers.dev>. `_headers` lets any origin read `json/`,
@@ -122,8 +108,8 @@ plain) isn't read by the site any more.
 
 Each resort's outline and point on the map are made weekly from OpenSkiData's lifts and pistes
 (see [Ski tiles](#ski-tiles)): a new resort gets them with the next build, or straight away by
-running `ski.yml` by hand. 921 of the 933 resorts have one in November 2026; the others are a
-marker at their `location`, with no OpenSkiData lift within 3 km.
+running `ski.yml` by hand. Nearly every resort has one (`counts.areas` in the ski tiles' `meta.json`
+says how many areas); the others are a marker at their `location`, with no OpenSkiData lift within 3 km.
 
 ## Running locally
 
@@ -179,6 +165,16 @@ files, with no build step. Types go in JSDoc comments, e.g. `/** @param {IndexRe
 - `jsconfig.json` checks each page with the scripts it loads (`types/pages/*.json`): the pages' own
   scripts share top-level names. A new page or script goes in there too.
 
+## Sources page
+
+`sources.html` describes every source the data comes from, and lists every website in the current data. The
+descriptions are liftradar-fetcher's: its `data/sources.json`, published as `json/sources.json` (sections, each
+source's name, links, what it gives and a caveat; Markdown links in the text), so a new or changed source needs no
+change here. `assets/sources.js` draws them into `#described`; on deploy `scripts/lists.mjs` draws them into every
+language's page already (by the script's `prerender()`, as the [Resort pages](#resort-pages)), and the build stops
+without `json/sources.json`. They stay in English (`<div lang="en">`), as the fetcher writes them. The page's own
+part, the map's sources (OpenStreetMap, OpenSkiData, the map's libraries and terrain), is written in `sources.html`.
+
 ## Translations
 
 The site is written in English; `/de/`, `/fr/`, `/it/` and `/pl/` are generated from it on deploy by
@@ -232,7 +228,9 @@ resorts, and the linked areas and passes from
 `json/groups.json`. `<main data-built>` tells `country.js` in the browser that it's drawn: it draws only the map (from
 `json/index.json`) and the season so far (from `json/stats.json`). `npm run dev` builds a page as it's asked for;
 `npm run check` builds them from made-up resorts, to validate them and count their strings. The sitemap lists them,
-and the table, the resort and area pages and the home page's list of countries link to them. A link to
+and the table, the resort and area pages and the home page's list of countries link to them. That list
+(`#country-pages` in `index.html`) is every country in `assets/countries.js`, by its name in the page's language: drawn
+on deploy by `scripts/lists.mjs`, and by `assets/table.js` when the page wasn't built. A link to
 `/<English slug>` in a page goes to the country's page in the page's language once translated (`translate.mjs`).
 
 ## Resort pages

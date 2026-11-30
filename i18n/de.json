@@ -28,27 +28,16 @@
     "en": "834d326b"
   },
   "Ski areas spanning several villages (e.g. SkiWelt, Zillertal Arena, KitzSki, Snow Space Salzburg) are listed once; their snow depths are from the village that reported last.": "Skigebiete über mehrere Orte (z. B. SkiWelt, Zillertal Arena, KitzSki, Snow Space Salzburg) erscheinen einmal; ihre Schneehöhen stammen aus dem Ort, der zuletzt gemeldet hat.",
-  "index-closed": {
-    "text": "Geschlossene Skigebiete zeigen nichts als offen und keine Schneehöhen: Ihre Berichte enthalten oft noch Werte der letzten Saison. „Kein Bericht“ bedeutet, dass das Skigebiet seit 14 Tagen nichts gemeldet hat oder wir seinen Bericht seit über 2 Tagen nicht lesen konnten (bis dahin behält ein Skigebiet, dessen Bericht nicht lesbar war, seinen letzten Status und seine Zahlen); vor dem ersten Tag seiner Saison ist ein Skigebiet, dessen letzter Bericht nichts als offen meldet, geschlossen, und norwegische Skigebiete sind vor dem in fnugg eingetragenen Tag nicht offen. Berichte aus dem Trentino, von Dolomiti Superski, Livigno, Ski Arlberg, PKL, Zieleniec, TMR, aus Frankreich (Lumiplan, ATEN), Tschechien und Finnland haben keine Berichtszeit, ihr Offen/Geschlossen gilt daher immer als aktuell (spanische und slowenische Skigebiete sind offen, wenn eine Piste offen ist, Formigal-Panticosa nur, wenn auch ein Lift läuft; auch die meisten slowenischen Quellen haben keine Berichtszeit; norwegische sind offen, wenn eine Piste offen ist, sonst wenn fnugg sie als offen markiert oder ihr Bericht jünger als 14 Tage ist und ein Lift läuft); (finnische Skigebiete ohne eigenen Live-Status nutzen den Block, den sie auf ski.fi ausfüllen, tagesgenau datiert); auch die Übersicht des Sauerlands (Wintersport-Arena) hat keine Berichtszeit; französische Skigebiete zählen Lifte und Pisten, die später am Tag öffnen sollen, als offen und zeigen „Kein Bericht“, solange ihre Pisten außerhalb der Saison sind. Einige polnische und slowakische Gebiete, zwei kleine österreichische, drei spanische (Puerto de Navacerrada, La Covatilla, Tavascán), vier slowenische (Rogla, Kope ...), fünf norwegische (Vierli, Grefsenkollen ...) und die meisten bulgarischen (Pamporovo, Mechi Chal ...) sind vorerst nur mit ihrer Größe aufgeführt, die meisten deutschen außerhalb des Sauerlands nicht einmal damit.",
-    "en": "54a1b19d"
+  "index-reports": {
+    "text": "Geschlossene Skigebiete zeigen nichts als offen und keine Schneehöhen: Ihre Berichte enthalten oft noch Werte der letzten Saison. „Kein Bericht“ bedeutet, dass das Skigebiet seit 14 Tagen nichts gemeldet hat oder wir seinen Bericht seit über 2 Tagen nicht lesen konnten. Manche Quellen nennen keine Berichtszeit, und manche Skigebiete sind vorerst nur mit ihrer Größe gelistet: Jede Quelle und was ihr fehlt, steht unter <a href=\"sources.html\">Datenquellen</a>.",
+    "en": "70d6e844"
   },
-  "index-slope-km": {
-    "text": "Die gesamten Pistenkilometer sind die Größe des Skigebiets: vom Skigebiet angegeben, sonst von OnTheSnow oder skiresort.com, und bei Sektoren eines verbundenen Gebiets (z. B. St. Anton, Verbier) die Summe der Pistenlängen des Betreibers. Bei etwa 20 Skigebieten ohne solche Angabe und den deutschen ist es die Summe der gemeldeten Pistenlängen, die zu niedrig sein kann.",
-    "en": "eee81018"
-  },
-  "index-open-km": {
-    "text": "Offene Kilometer sind die Summe der Pistenlängen (aus dem Pistenplan des Skigebiets oder infosnow, bei Kitzsteinhorn und Kaunertal aus OpenStreetMap, was zu niedrig ausfällt); Lift- und Pistenzahlen aus Pistenplänen enthalten Übungslifte und Förderbänder.",
-    "en": "23424c8e"
-  },
-  "index-swiss-snow": {
-    "text": "Die meisten Schweizer Skigebiete melden keine Schneehöhen: Sie werden an den nächsten SLF-Stationen gemessen (freies Gelände, nicht Pisten) und können daher von dem abweichen, was das Skigebiet melden würde. Die Talhöhe finnischer Skigebiete ist der Naturschnee an der nächsten FMI-Wetterstation, nicht die Höhe auf den Pisten.",
-    "en": "0e1211ab"
-  },
-  "index-area-counts": {
-    "text": "Pistenzahlen von Skigebieten im SalzburgerLand und im Trentino sind die Größe des Gebiets, nicht gemeldete Werte; Livigno zeigt nur Lifte. Die meisten Skigebiete in Vorarlberg, der Steiermark sowie Ober- und Niederösterreich haben nur ihren Pistenplan: Lifte und Pisten, keine Schneehöhe.",
-    "en": "a5bf6d39"
+  "index-values": {
+    "text": "Die Pistenkilometer insgesamt sind die Größe des Skigebiets, meist wie das Skigebiet sie angibt; offene Kilometer werden aus den Pistenlängen summiert. Meldet ein Skigebiet keine Schneehöhe, kann sie von der nächsten Messstation stammen, die im freien Gelände liegt, nicht auf der Piste. Wie jeder Wert berechnet wird: <a href=\"about.html\">Über die Daten</a>.",
+    "en": "be46f10e"
   },
   "Data sources": "Datenquellen",
+  "Where the data comes from: the resorts' own reports and the services that publish them, each with what it gives and what it lacks.": "Woher die Daten kommen: aus den Berichten der Skigebiete selbst und den Diensten, die sie veröffentlichen; zu jeder Quelle, was sie liefert und was ihr fehlt.",
   "Contact: miron [at] liftradar.eu": "Kontakt: miron [at] liftradar.eu",
   "GitHub": "GitHub",
   "Main": "Hauptmenü",
@@ -312,8 +301,8 @@
   },
   "Each resort is one point, which marks the area, not a lift station. Its region is the one that point lies in, so an area spanning a border is listed under one side.": "Jedes Skigebiet ist ein Punkt, der das Gebiet markiert, keine Liftstation. Seine Region ist die, in der dieser Punkt liegt, ein Gebiet über eine Grenze hinweg wird also unter einer Seite geführt.",
   "about-map-outlines": {
-    "text": "Auf der Karte stammen Umriss und Markierung eines Skigebiets aus seinen Liften und Pisten in OpenSkiData, jede Woche neu erstellt: Die Markierung steht am Punkt des Skigebiets, wenn dieser im Gebiet liegt, sonst an der nächstgelegenen Talstation. 921 der 933 Skigebiete haben einen Umriss, die übrigen nur eine Markierung. Wo sich benachbarte Skigebiete ein verbundenes Gebiet teilen, ist die Aufteilung ungefähr. Beim Hineinzoomen zeigt die Karte die Pisten und Lifte.",
-    "en": "2bd684f0"
+    "text": "Auf der Karte stammen Umriss und Markierung eines Skigebiets aus seinen Liften und Pisten in OpenSkiData, jede Woche neu erstellt: Die Markierung steht am Punkt des Skigebiets, wenn dieser im Gebiet liegt, sonst an der nächstgelegenen Talstation. Fast jedes Skigebiet hat einen Umriss, die wenigen übrigen nur eine Markierung. Wo sich benachbarte Skigebiete ein verbundenes Gebiet teilen, ist die Aufteilung ungefähr. Beim Hineinzoomen zeigt die Karte die Pisten und Lifte.",
+    "en": "209e0145"
   },
   "Data has been collected since 24 October 2026, and nothing earlier exists. Resort pages show the key numbers of the last 365 days.": "Daten werden seit dem 24. Oktober 2026 erfasst, frühere gibt es nicht. Skigebietsseiten zeigen die wichtigsten Zahlen der letzten 365 Tage.",
   "<code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>: it's <code>open</code>, <code>closed</code> or <code>no_report</code>.": "<code>null</code> bedeutet, dass die Quelle den Wert nicht veröffentlicht. <code>status</code> ist nie <code>null</code>: Es ist <code>open</code>, <code>closed</code> oder <code>no_report</code>.",
@@ -410,6 +399,7 @@
     "text": "Die Gruppen von Skigebieten, die wir einzeln führen, nach id: durch Lifte und Pisten verbundene Skigebiete (<code>linked</code>, z. B. Les 3 Vallées) und Skipässe oder Regionen, deren Gebiete nicht verbunden sind (<code>region</code>, z. B. Dolomiti Superski), jeweils mit Name, Website und Mitgliedern als <code>&lt;country&gt;/&lt;id&gt;</code> (<a href=\"/schema/groups.schema.json\">Schema</a>).",
     "en": "fdaf689d"
   },
+  "Every source the data comes from: its name, links, what it gives and what it lacks, in English (<a href=\"/schema/sources.schema.json\">schema</a>).": "Jede Quelle, aus der die Daten stammen: ihr Name, Links, was sie liefert und was ihr fehlt, auf Englisch (<a href=\"/schema/sources.schema.json\">Schema</a>).",
   "api-ski-map": {
     "text": "Die Lifte, Pisten und Skigebiete aus OpenSkiData als Kartenkacheln (XYZ, Zoom 10), jeweils mit dem Skigebiet hier, wenn es eines gibt (<a href=\"/ski/v1/tile.schema.json\">Schema</a>), und Umriss und Punkt jedes Skigebiets auf der Karte. Build und Anzahlen stehen in <code>meta.json</code>. Wöchentlich neu erstellt, unter der <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL</a>: Daten von OpenSkiData, © OpenStreetMap-Mitwirkende.",
     "en": "1d22b59b"
