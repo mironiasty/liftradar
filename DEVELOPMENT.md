@@ -62,7 +62,9 @@ and the short way to run it, is in the [README](README.md).
 (the files, plus the MCP server at `/mcp`, see [MCP](#mcp); `wrangler.jsonc`; needs the `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` secrets), on every push to `main` and after every data update. It's
 also at <https://liftradar.liftradar.workers.dev>. `_headers` lets any origin read `json/`,
-`history/`, `schema/` and `openapi.json`, and `404.html` is served for missing files. Cloudflare redirects `about.html` to `/about` (and so on), keeping the query string: the deploy rewrites
+`history/`, `schema/` and `openapi.json`, and `404.html` is served for missing files (its lost skier is an inline SVG in
+the colours of the footer's `assets/author.svg`; `assets/notfound.js` suggests the resorts the address looks most like,
+from `json/index.json`, and searches them). Cloudflare redirects `about.html` to `/about` (and so on), keeping the query string: the deploy rewrites
 the links to the pages without `.html`, so search engines don't reach them through a redirect. Every page but
 `404.html` has a canonical address on liftradar.eu (the resort and area pages have theirs from the build; the 3D page's is its resort's page, set by `canonicalTo()`, so it isn't indexed as a page of its own), so the copy on
 workers.dev and the addresses with filters aren't taken for duplicates.
@@ -258,6 +260,10 @@ the rest of the query (`?tab=`, `?view=3d`); a village merged into an area goes 
 dropped, and `render()` resolves once everything else is drawn. The drawn HTML has inline styles (`--c` and the
 like), as the scripts make it: `npm run check` validates the sample pages (and the translated ones, whose English is
 validated as it is) with `scripts/drawn.htmlvalidate.json`, which allows them. About 40 s for the 4,660 pages; `npm run dev` builds a page as it's asked for.
+A resort whose file can't be read, or whose page's scripts throw, goes without a page (a warning in the build's log;
+the 404 page guesses it), so that one unusual report doesn't stop the deploy, and `json/` with it; more than 5% of
+the pages failing (`tolerant()` and `checkFailed()` in `prerender.mjs`) is a bug in the scripts, and stops the build.
+The area pages the same.
 
 Each linked ski area and pass (`json/groups.json`) has one too, at `/area/<id>` (`/pl/area/sella-ronda`):
 `scripts/areas.mjs` builds them the same way from `web/area.html`, drawn by `assets/area.js`, with their head (the
