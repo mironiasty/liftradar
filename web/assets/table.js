@@ -15,6 +15,7 @@ const countryPage = document.getElementById("country-page");
 const empty = document.getElementById("empty");
 const favoritesSection = document.getElementById("favorites");
 const favoriteCards = document.getElementById("fav-cards");
+const compareFavorites = /** @type {HTMLAnchorElement} */ (document.getElementById("compare-favs"));
 let rows = [];
 const values = new Map();
 // What the search looks in, by row: the resort's name and those of its linked ski area and ski region (from
@@ -325,6 +326,10 @@ function showFavorites() {
   });
   favoriteCards.replaceChildren(...cards);
   favoritesSection.hidden = cards.length === 0;
+  // Two or more: a link to the first four side by side.
+  const shown = favorites().filter((key) => byKey.has(key));
+  compareFavorites.hidden = shown.length < 2;
+  compareFavorites.setAttribute("href", comparePage(shown.slice(0, 4)));
 }
 
 /** @param {IndexResort} r */

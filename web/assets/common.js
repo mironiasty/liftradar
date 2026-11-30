@@ -155,6 +155,21 @@ function backLink() {
   return link;
 }
 
+// Resorts side by side (compare.html), e.g. compare.html?r=at/soelden,ch/zermatt.
+/** @param {string[]} keys "country/id" */
+const comparePage = (keys) => `compare.html?r=${keys.join(",")}`;
+// A link to compare the resort with others: the comparison starts with it, and suggests the rest.
+/** @param {{ country: string, id: string }} r */
+function compareLink(r) {
+  const link = el("a", { class: "compare-link", href: comparePage([resortKey(r)]) });
+  link.innerHTML =
+    '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"' +
+    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/>' +
+    '<rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>';
+  link.append(t("Compare"));
+  return link;
+}
+
 // The map zoomed in on the resort (map.html), e.g. map.html?r=at/soelden.
 /** @param {{ country: string, id: string }} r */
 const resortOnMap = (r) => `map.html?r=${r.country}/${r.id}`;
