@@ -107,6 +107,12 @@ export function checkFailed(kind, failed, total) {
   }
 }
 
+// A resort's preview image (og.mjs) on the site, for its pages' og:image in the language: /og/ for English and
+// /<language>/og/ for the others (/og/pl/ is Poland's).
+/** @param {{ country: string, id: string }} r @param {string} language */
+export const imagePath = (r, language = "en") =>
+  `${language === "en" ? "" : `/${language}`}/og/${r.country}/${r.id}.png`;
+
 // Data for <script type="application/json">: no "</script>" inside.
 export const embedded = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
 
@@ -157,9 +163,13 @@ export function sampleReader(countries = ["at"]) {
     },
     "ski/v1/meta.json": { build: "1", elevations: "elevations.json" },
     "ski/v1/elevations.json": {
-      resorts: Object.fromEntries(
-        resorts.map((r) => [`${r.country}/${r.id}`, { bottom: [11, 47, 1000], top: [11, 47, 2100] }]),
-      ),
+      resorts: {
+        ...Object.fromEntries(
+          resorts.map((r) => [`${r.country}/${r.id}`, { bottom: [11, 47, 1000], top: [11, 47, 2100] }]),
+        ),
+        // The tiles' file also has entries of another shape, which the readers skip.
+        "at/sample/lift": { items: [] },
+      },
     },
     ...Object.fromEntries(resorts.map((r) => [`json/${r.country}/${r.id}.json`, r])),
   };

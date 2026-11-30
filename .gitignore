@@ -13,8 +13,9 @@ node_modules/
 /.check
 *.tsbuildinfo
 .wrangler/
-# The built site (scripts/build.mjs)
+# The built site (scripts/build.mjs), and the resort images it keeps for the next build
 /_site
+/.cache
 # Claude Code, per machine: other sessions' worktrees, dev server configs, local settings
 /.claude/worktrees/
 /.claude/launch.json

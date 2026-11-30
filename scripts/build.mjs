@@ -2,12 +2,13 @@
 // Builds the site as it's deployed: the pages and the data, combined into one folder (DEVELOPMENT.md "Running locally").
 // pages.yml runs it before uploading the folder to Cloudflare; locally, `npm run build` (then `npm run preview`):
 //
-//   node scripts/build.mjs [--data <dir>] [--out <dir>]
+//   node scripts/build.mjs [--data <dir>] [--out <dir>] [--image-cache <dir>]
 //   node scripts/build.mjs --check      the links the build stops on, in web/ as it is (npm run check)
 //
 // --data: where json/, history/ and schema/ are (the data branch), with ski/ if the ski tiles are there too
 //         (DEVELOPMENT.md "Ski tiles"); web/ when left out, where DEVELOPMENT.md "Running locally" links them.
 // --out:  the folder to build into, emptied first; _site when left out, as wrangler.jsonc reads it.
+// --image-cache: the resort images of the last build, which og.mjs draws only when they change; .cache/og when left out.
 //
 // The steps that only make the site smaller or faster (the 3D engine, minifying, compacting the index) warn and
 // go on when they fail, as the site works without them; the others stop the build.
@@ -22,7 +23,12 @@ import { PAGES } from "./translate.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const web = join(root, "web");
 const { values } = parseArgs({
-  options: { data: { type: "string" }, out: { type: "string" }, check: { type: "boolean" } },
+  options: {
+    data: { type: "string" },
+    out: { type: "string" },
+    check: { type: "boolean" },
+    "image-cache": { type: "string" },
+  },
 });
 const data = resolve(values.data ?? web);
 const out = resolve(values.out ?? join(root, "_site"));
@@ -125,6 +131,15 @@ node("translate.mjs", out);
 node("countries.mjs", out);
 // Each resort's page in each language, at /resort/<country>/<id> (DEVELOPMENT.md "Resort pages"), and each ski
 // area's, at /area/<id>. The site links to them: without them it doesn't go out.
+// Each resort's preview image (og.mjs), before its pages, which name it as their og:image when it's there.
+// With --expose-gc, og.mjs frees resvg's pixels as it goes; it draws only the images not in the cache (--image-cache,
+// .cache/og when left out), which pages.yml keeps between deploys.
+const imageCache = resolve(values["image-cache"] ?? join(root, ".cache", "og"));
+optional("The resort images", () =>
+  execFileSync(process.execPath, ["--expose-gc", join(root, "scripts", "og.mjs"), out, "--cache", imageCache], {
+    stdio: "inherit",
+  }),
+);
 node("resorts.mjs", out);
 node("areas.mjs", out);
 // After the translated pages, the country pages and the ski tiles: it lists them (DEVELOPMENT.md "Sitemap").

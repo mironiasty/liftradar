@@ -113,9 +113,14 @@ async function loadElevations() {
   try {
     const meta = await (await fetch("/ski/v1/meta.json", { cache: "no-cache" })).json();
     const data = await (await fetch(`/ski/v1/${meta.elevations}?b=${meta.build}`)).json();
-    /** @type {Record<string, { bottom: number[], top: number[] }>} */
+    /** @type {Record<string, { bottom?: number[], top?: number[] }>} */
     const resorts = data.resorts;
-    return new Map(Object.entries(resorts).map(([key, { bottom, top }]) => [key, [bottom[2], top[2]]]));
+    // Entries without bottom and top (a lift's own, keyed by more than the resort) are left out.
+    /** @type {Map<string, [number, number]>} */
+    const heights = new Map();
+    for (const [key, { bottom, top }] of Object.entries(resorts))
+      if (bottom && top) heights.set(key, [bottom[2], top[2]]);
+    return heights;
   } catch {
     return new Map();
   }

@@ -60,11 +60,29 @@ jobs:
       - name: Install packages
         run: npm ci --prefix site
 
+      # The resort images of the last deploy (scripts/og.mjs), named by what they show: the build draws only those that
+      # changed (a few, of about 4,700), and deletes those no resort shows any more.
+      - name: Restore the resort images
+        id: images
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: og-cache
+          key: og-${{ github.run_id }}
+          restore-keys: og-
+
       # The site and the data combined into _site/, as `npm run build` does locally (DEVELOPMENT.md
       # "Running locally"): the 3D engine, the translated pages, the sitemap, minified, the asset
       # links versioned.
       - name: Build
-        run: node site/scripts/build.mjs --data data --out _site
+        run: node site/scripts/build.mjs --data data --out _site --image-cache og-cache
+
+      # Saved only when the images changed: the key is a hash of them.
+      - name: Keep the resort images
+        if: ${{ hashFiles('og-cache/*.png') != '' && steps.images.outputs.cache-matched-key != format('og-{0}', hashFiles('og-cache/*.png')) }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: og-cache
+          key: og-${{ hashFiles('og-cache/*.png') }}
 
       # An assets-only Worker (wrangler.jsonc), uploaded from here: the site is combined
       # from two branches, so Cloudflare's own Git builds can't make it. wrangler is the one
