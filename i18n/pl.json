@@ -28,27 +28,16 @@
     "en": "834d326b"
   },
   "Ski areas spanning several villages (e.g. SkiWelt, Zillertal Arena, KitzSki, Snow Space Salzburg) are listed once; their snow depths are from the village that reported last.": "Tereny narciarskie obejmujące kilka miejscowości (np. SkiWelt, Zillertal Arena, KitzSki, Snow Space Salzburg) są wymienione raz; grubość śniegu pochodzi z miejscowości, która zgłosiła ją jako ostatnia.",
-  "index-closed": {
-    "text": "Zamknięte ośrodki nie pokazują nic otwartego ani grubości śniegu: ich raporty często zawierają jeszcze wartości z poprzedniego sezonu. &bdquo;Brak raportu&rdquo; oznacza, że ośrodek nie przesłał raportu od 14 dni albo nie mogliśmy go odczytać przez ponad 2 dni (do tego czasu ośrodek, którego raportu nie udało się odczytać, zachowuje ostatni stan i liczby); przed pierwszym dniem sezonu ośrodek, którego ostatni raport nie ma nic otwartego, jest zamknięty, a norweskie ośrodki nie są otwarte przed dniem wpisanym w fnugg. Raporty z Trentino, Dolomiti Superski, Livigno, Ski Arlberg, PKL, Zieleńca, TMR, Francji (Lumiplan, ATEN), Czech i Finlandii nie podają godziny raportu, więc ich stan otwarcia jest zawsze uznawany za aktualny (ośrodki hiszpańskie i słoweńskie są otwarte, gdy otwarta jest trasa, a Formigal-Panticosa dodatkowo tylko przy działającym wyciągu; większość źródeł słoweńskich także nie podaje godziny raportu; ośrodki norweskie są otwarte, gdy otwarta jest trasa, a poza tym gdy fnugg oznacza je jako otwarte albo ich raport ma mniej niż 14 dni i działa wyciąg); (ośrodki fińskie bez własnego stanu na żywo korzystają z formularza wypełnianego na ski.fi, datowanego z dokładnością do dnia); przegląd Sauerlandu (Wintersport-Arena) także nie podaje godziny raportu; ośrodki francuskie liczą jako otwarte wyciągi i trasy, które mają zostać otwarte później tego dnia, a poza sezonem swoich tras pokazują &bdquo;Brak raportu&rdquo;. Niektóre polskie i słowackie tereny, dwa małe austriackie, trzy hiszpańskie (Puerto de Navacerrada, La Covatilla, Tavascán), cztery słoweńskie (Rogla, Kope ...), pięć norweskich (Vierli, Grefsenkollen ...) oraz większość bułgarskich (Pamporovo, Mechi Chal ...) są na razie wymienione tylko z rozmiarem, a większość niemieckich poza Sauerlandem nawet bez niego.",
-    "en": "54a1b19d"
+  "index-reports": {
+    "text": "Zamknięte ośrodki nie pokazują nic otwartego ani grubości śniegu: ich raporty często zawierają jeszcze wartości z poprzedniego sezonu. &bdquo;Brak raportu&rdquo; oznacza, że ośrodek nie przesłał raportu od 14 dni albo nie mogliśmy go odczytać przez ponad 2 dni. Niektóre źródła nie podają czasu raportu, a niektóre ośrodki są na razie wymienione tylko z wielkością: każde źródło i to, czego mu brakuje, opisujemy w <a href=\"sources.html\">Źródłach danych</a>.",
+    "en": "70d6e844"
   },
-  "index-slope-km": {
-    "text": "Łączna długość tras to rozmiar terenu narciarskiego: podany przez ośrodek, a w jego braku przez OnTheSnow lub skiresort.com, a dla sektorów połączonych terenów (np. St. Anton, Verbier) suma długości tras operatora. Dla około 20 ośrodków bez takiej wartości i dla ośrodków niemieckich to suma długości tras zgłaszanych przez ośrodek, która może być zbyt niska.",
-    "en": "eee81018"
-  },
-  "index-open-km": {
-    "text": "Otwarte kilometry są sumą długości tras (z mapy tras ośrodka lub infosnow, a dla Kitzsteinhorn i Kaunertal z OpenStreetMap, co daje zaniżone wartości); liczby wyciągów i tras z map tras obejmują wyciągi szkoleniowe i taśmy.",
-    "en": "23424c8e"
-  },
-  "index-swiss-snow": {
-    "text": "Większość szwajcarskich ośrodków nie podaje grubości śniegu: jest ona mierzona na najbliższych stacjach SLF (na otwartym terenie, nie na trasach), więc może się różnić od tego, co podałby ośrodek. W ośrodkach fińskich grubość w dolinie to naturalny śnieg na najbliższej stacji pogodowej FMI, a nie grubość na trasach.",
-    "en": "0e1211ab"
-  },
-  "index-area-counts": {
-    "text": "Liczby tras ośrodków z SalzburgerLand i Trentino to rozmiar terenu, a nie wartości z raportu; Livigno pokazuje tylko wyciągi. Większość ośrodków w Vorarlbergu, Styrii oraz Górnej i Dolnej Austrii ma tylko mapę tras: wyciągi i trasy, bez grubości śniegu.",
-    "en": "a5bf6d39"
+  "index-values": {
+    "text": "Łączna długość tras w km to wielkość ośrodka, zwykle podawana przez sam ośrodek; otwarte km są sumowane z długości tras. Gdy ośrodek nie podaje grubości śniegu, może ona pochodzić z najbliższej stacji pomiarowej, położonej na otwartym terenie, nie na trasach. Jak liczymy każdą wartość: <a href=\"about.html\">O danych</a>.",
+    "en": "be46f10e"
   },
   "Data sources": "Źródła danych",
+  "Where the data comes from: the resorts' own reports and the services that publish them, each with what it gives and what it lacks.": "Skąd pochodzą dane: z raportów samych ośrodków i z serwisów, które je publikują; przy każdym źródle, co daje, a czego brakuje.",
   "Contact: miron [at] liftradar.eu": "Kontakt: miron [at] liftradar.eu",
   "GitHub": "GitHub",
   "Main": "Główna",
@@ -320,8 +309,8 @@
   },
   "Each resort is one point, which marks the area, not a lift station. Its region is the one that point lies in, so an area spanning a border is listed under one side.": "Każdy ośrodek to jeden punkt, który oznacza teren, a nie stację wyciągu. Jego region to ten, w którym leży ten punkt, więc teren na granicy jest przypisany do jednej strony.",
   "about-map-outlines": {
-    "text": "Na mapie obrys i znacznik ośrodka pochodzą z jego wyciągów i tras w OpenSkiData, przebudowywanych co tydzień: znacznik stoi w punkcie ośrodka, jeśli leży on w jego terenie, a w przeciwnym razie przy najbliższej dolnej stacji. Obrys ma 921 z 933 ośrodków, pozostałe mają tylko znacznik. Gdy sąsiednie ośrodki dzielą połączony teren, podział między nimi jest przybliżony. Po przybliżeniu mapa pokazuje trasy i wyciągi.",
-    "en": "2bd684f0"
+    "text": "Na mapie obrys i znacznik ośrodka pochodzą z jego wyciągów i tras w OpenSkiData, przebudowywanych co tydzień: znacznik stoi w punkcie ośrodka, jeśli leży on w jego terenie, a w przeciwnym razie przy najbliższej dolnej stacji. Obrys ma prawie każdy ośrodek, nieliczne pozostałe mają tylko znacznik. Gdy sąsiednie ośrodki dzielą połączony teren, podział między nimi jest przybliżony. Po przybliżeniu mapa pokazuje trasy i wyciągi.",
+    "en": "209e0145"
   },
   "Data has been collected since 24 October 2026, and nothing earlier exists. Resort pages show the key numbers of the last 365 days.": "Dane są zbierane od 24 października 2026 i wcześniejszych nie ma. Strony ośrodków pokazują najważniejsze liczby z ostatnich 365 dni.",
   "<code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>: it's <code>open</code>, <code>closed</code> or <code>no_report</code>.": "<code>null</code> oznacza, że źródło nie publikuje danej wartości. <code>status</code> nigdy nie jest <code>null</code>: to <code>open</code>, <code>closed</code> lub <code>no_report</code>.",
@@ -418,6 +407,7 @@
     "text": "Grupy ośrodków, które podajemy osobno, według id: tereny narciarskie połączone wyciągami i trasami (<code>linked</code>, np. Les 3 Vallées) oraz karnety lub regiony, których ośrodki nie są połączone (<code>region</code>, np. Dolomiti Superski), każda z nazwą, stroną i członkami jako <code>&lt;country&gt;/&lt;id&gt;</code> (<a href=\"/schema/groups.schema.json\">schemat</a>).",
     "en": "fdaf689d"
   },
+  "Every source the data comes from: its name, links, what it gives and what it lacks, in English (<a href=\"/schema/sources.schema.json\">schema</a>).": "Każde źródło, z którego pochodzą dane: jego nazwa, linki, co daje i czego mu brakuje, po angielsku (<a href=\"/schema/sources.schema.json\">schemat</a>).",
   "api-ski-map": {
     "text": "Wyciągi, trasy i ośrodki z OpenSkiData w kafelkach mapy (XYZ, zoom 10), każdy z ośrodkiem z naszej listy, jeśli taki ma (<a href=\"/ski/v1/tile.schema.json\">schemat</a>), oraz obrys i punkt każdego ośrodka na mapie. Wersja i liczby są w <code>meta.json</code>. Przebudowywane co tydzień, na licencji <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL</a>: dane z OpenSkiData, © współtwórcy OpenStreetMap.",
     "en": "1d22b59b"
@@ -653,5 +643,64 @@
   "Ski resort data as free JSON, with no key and no sign-up: the status, open lifts and slopes, snow and history of every resort, and an MCP server.": "Dane ośrodków narciarskich jako darmowy JSON, bez klucza i rejestracji: stan, otwarte wyciągi i trasy, śnieg i historia każdego ośrodka, do tego serwer MCP.",
   "Where LiftRadar's data comes from: the resorts' own reports, regional websites and APIs, country by country, and what each source gives.": "Skąd pochodzą dane LiftRadar: raporty samych ośrodków, strony regionalne i API, kraj po kraju, oraz co daje każde źródło.",
   "LiftRadar's privacy policy: no accounts, ads, analytics or cookies. Your favourite resorts and settings stay on your device.": "Polityka prywatności LiftRadar: bez kont, reklam, statystyk i ciasteczek. Ulubione ośrodki i ustawienia zostają na Twoim urządzeniu.",
-  "A ski resort in 3D: its lifts and slopes on the terrain, with today's status from the resort's own report.": "Ośrodek narciarski w 3D: wyciągi i trasy na terenie, z dzisiejszym stanem z raportu ośrodka."
+  "A ski resort in 3D: its lifts and slopes on the terrain, with today's status from the resort's own report.": "Ośrodek narciarski w 3D: wyciągi i trasy na terenie, z dzisiejszym stanem z raportu ośrodka.",
+  "Compare": "Porównaj",
+  "Compare the first four →": "Porównaj pierwsze cztery →",
+  "Compare them side by side →": "Porównaj je obok siebie →",
+  "Compare resorts – LiftRadar": "Porównanie ośrodków – LiftRadar",
+  "Compare ski resorts side by side: what's open today, lifts and slopes, elevations, steepness and the season so far.": "Porównaj ośrodki narciarskie obok siebie: co jest dziś otwarte, wyciągi i trasy, wysokości, nachylenie i dotychczasowy sezon.",
+  "north": "północ",
+  "north-east": "północny wschód",
+  "east": "wschód",
+  "south-east": "południowy wschód",
+  "south": "południe",
+  "south-west": "południowy zachód",
+  "west": "zachód",
+  "north-west": "północny zachód",
+  "Gentle (under 15%)": "Łagodne (poniżej 15%)",
+  "Moderate (15–25%)": "Umiarkowane (15–25%)",
+  "Steep (25–40%)": "Strome (25–40%)",
+  "Very steep (40% and over)": "Bardzo strome (40% i więcej)",
+  "Snow in the valley": "Śnieg w dolinie",
+  "Last snowfall": "Ostatni opad",
+  "From the valley to the top": "Od doliny po szczyt",
+  "Lowest lift station": "Najniższa stacja wyciągu",
+  "Highest lift station": "Najwyższa stacja wyciągu",
+  "Lowest slope": "Najniższy punkt tras",
+  "Highest slope": "Najwyższy punkt tras",
+  "Slopes' median elevation": "Mediana wysokości tras",
+  "Half of the slopes' kilometres lie above it.": "Połowa kilometrów tras leży wyżej.",
+  "Slopes' mean elevation": "Średnia wysokość tras",
+  "Slopes above 2000 m": "Trasy powyżej 2000 m",
+  "Their share of the slopes' kilometres: higher slopes keep their snow longer.": "Ich udział w kilometrach tras: wyżej położone trasy dłużej trzymają śnieg.",
+  "Kilometres of slopes at this elevation": "Kilometry tras na tej wysokości",
+  "North-facing slopes": "Trasy o wystawie północnej",
+  "Their share of the slopes' kilometres: north-facing slopes get less sun and keep their snow longer.": "Ich udział w kilometrach tras: stoki północne mają mniej słońca i dłużej trzymają śnieg.",
+  "Slopes face mostly": "Wystawa tras głównie na",
+  "Steepness": "Nachylenie",
+  "Median gradient": "Mediana nachylenia",
+  "Over 100 m stretches; half of the slopes' kilometres are steeper.": "Na odcinkach 100 m; połowa kilometrów tras jest bardziej stroma.",
+  "Steepest tenth": "Najbardziej strome 10%",
+  "A tenth of the slopes' kilometres are steeper than this.": "Jedna dziesiąta kilometrów tras jest bardziej stroma.",
+  "Steepest 100 m": "Najbardziej strome 100 m",
+  "On the map, which can be off on a short stretch.": "Według mapy, która na krótkim odcinku może się mylić.",
+  "Share of the slopes' kilometres": "Udział w kilometrach tras",
+  "Median gradient of these slopes, by their colour on the map": "Mediana nachylenia tych tras, według ich koloru na mapie",
+  "First day open": "Pierwszy dzień otwarcia",
+  "Days open": "Dni otwarte",
+  "Most lifts open": "Najwięcej otwartych wyciągów",
+  "Where": "Gdzie",
+  "Ski area or pass": "Teren lub karnet",
+  "Distance from {name}": "Odległość od {name}",
+  "In a straight line": "W linii prostej",
+  "Slopes {low}–{high} m, median {median} m": "Trasy {low}–{high} m, mediana {median} m",
+  "Lifts {low}–{high} m": "Wyciągi {low}–{high} m",
+  "Remove {name}": "Usuń {name}",
+  "Remove": "Usuń",
+  "Add a resort": "Dodaj ośrodek",
+  "Up to {n} resorts: remove one to add another.": "Do {n} ośrodków: usuń jeden, żeby dodać inny.",
+  "The elevations, aspects and steepness are measured on OpenSkiData's map (© OpenStreetMap contributors) and can differ from the resort's own figures. The best value of a row is in bold where more is plainly better.": "Wysokości, wystawa i nachylenie są zmierzone na mapie OpenSkiData (© współtwórcy OpenStreetMap) i mogą różnić się od danych ośrodka. Najlepsza wartość w wierszu jest pogrubiona tam, gdzie więcej znaczy wyraźnie lepiej.",
+  "Pick two or more resorts to compare them side by side.": "Wybierz dwa lub więcej ośrodków, żeby porównać je obok siebie.",
+  "Compare resorts": "Porównanie ośrodków",
+  "Up to {n} resorts side by side: today's numbers, the size of the area, its elevation and steepness, and the season so far.": "Do {n} ośrodków obok siebie: dzisiejsze liczby, wielkość terenu, wysokość i nachylenie oraz dotychczasowy sezon."
 }

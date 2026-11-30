@@ -1,0 +1,216 @@
+/* The resort comparison's own styles (compare.html), after style.css and resort.css, whose header, cards, status
+   badge, meters and difficulty squares it shares. */
+
+#page {
+  display: grid;
+  gap: 16px;
+}
+/* On the sky, not a card: in the text's colour, as --muted is too faint there in dark mode. */
+.resort-head .meta {
+  color: var(--fg);
+}
+
+/* Adding a resort: a search with its matches under it, and suggestions as chips. */
+.picker {
+  display: grid;
+  gap: 12px;
+}
+.picker .search {
+  position: relative;
+  max-width: 420px;
+}
+.picker input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.picker .matches {
+  position: absolute;
+  z-index: 5;
+  inset: 44px 0 auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.picker .matches button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.picker .matches button:hover,
+.picker .matches button:focus-visible {
+  background: var(--row-hover);
+}
+.picker .matches .muted {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+.picker .matches li.muted {
+  padding: 8px 10px;
+}
+.picker .ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.picker .pill.add {
+  height: 30px;
+  background: var(--chip);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+/* The table: a column per resort, the values' names in a first column that stays put while it scrolls sideways. */
+.table-scroll {
+  overflow-x: auto;
+  margin: 0 -20px;
+  padding: 0 20px;
+}
+table.compare {
+  width: 100%;
+  min-width: calc(11rem + var(--columns) * 9.5rem);
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+table.compare th,
+table.compare td {
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+table.compare tbody th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 11rem;
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 500;
+}
+table.compare th[title] {
+  cursor: help;
+}
+table.compare thead th {
+  vertical-align: bottom;
+  border-bottom: 2px solid var(--line);
+}
+table.compare thead .corner {
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+}
+table.compare .resort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.05rem;
+}
+table.compare .resort a {
+  color: var(--fg);
+  font-weight: 700;
+}
+table.compare .remove {
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--chip);
+  color: var(--fg);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+table.compare tr.section th {
+  padding-top: 20px;
+  border-bottom: 0;
+  color: var(--fg);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+table.compare td.best {
+  font-weight: 700;
+  color: var(--open);
+}
+table.compare td .meter {
+  margin-top: 4px;
+}
+table.compare .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+table.compare .status-badge .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* The slopes' and lifts' elevations on one scale: the slopes a bar with their median, the lifts a line beside it. */
+.profile svg {
+  display: block;
+  overflow: visible;
+}
+.profile .grid {
+  stroke: var(--line);
+}
+.profile .tick {
+  fill: var(--muted);
+  font-size: 10px;
+}
+.profile .runs {
+  fill: var(--accent);
+  opacity: 0.85;
+}
+.profile .median {
+  stroke: var(--bg);
+  stroke-width: 2.5;
+}
+.profile .lifts {
+  stroke: var(--fg);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.compare-card .note {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 560px) {
+  table.compare {
+    min-width: calc(8rem + var(--columns) * 8rem);
+    font-size: 0.9rem;
+  }
+  table.compare tbody th[scope="row"] {
+    width: 8rem;
+  }
+}

@@ -176,7 +176,7 @@ function header(r) {
       el(
         "div",
         { class: "head-main" },
-        el("div", { class: "title" }, el("h1", {}, r.name), favoriteButton(r)),
+        el("div", { class: "title" }, el("h1", {}, r.name), favoriteButton(r), compareLink(r)),
         el(
           "div",
           { class: "facts" },

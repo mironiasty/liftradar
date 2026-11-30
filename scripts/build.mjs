@@ -140,6 +140,10 @@ rewrite([...html(), ...scripts], (text) => text.replace(pageLink, "$1$4"));
 const left = [...html(), ...scripts].filter((path) => pageLinkLeft(readFileSync(path, "utf8")));
 if (left.length) throw new Error(`Links to .html pages left in ${left.join(", ")}: add the page to PAGES`);
 
+// The lists that follow the data, in every language (scripts/lists.mjs): the sources described (json/sources.json) in
+// sources.html, the countries in index.html. Without them the pages lack them, so the site doesn't go out.
+node("lists.mjs", out);
+
 // Scripts keep their top-level names (esbuild leaves them alone when not bundling): the pages share them from
 // common.js. A failure here only costs a few kilobytes: the unminified files stay valid.
 optional("Minifying", () => {

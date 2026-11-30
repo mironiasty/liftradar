@@ -44,6 +44,20 @@ h1 {
   width: 24px;
   height: 24px;
 }
+/* Compare the resort with others (compare.html), after its star. */
+.title .compare-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--fg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
 .resort-head p {
   margin: 0;
   max-width: 70ch;

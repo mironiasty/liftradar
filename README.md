@@ -3,8 +3,7 @@
 # liftradar
 
 The website of [liftradar.eu](https://liftradar.eu): which ski resorts are open, and how much of each (lifts, slopes,
-snow, avalanche danger), in Austria, Switzerland, Italy, France, Germany, Czechia, Slovakia, Poland, Finland, Norway,
-Spain, Slovenia, Andorra and Bulgaria. The data comes from the resorts' own reports and the regional snow reports,
+snow, avalanche danger), across Europe: the countries are listed on the site. The data comes from the resorts' own reports and the regional snow reports,
 twice a day, about 08:40 and 13:40 CET. It's not an official source: check the resort's own site before you go.
 
 The site is in English, German, French, Italian and Polish.

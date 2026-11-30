@@ -120,3 +120,10 @@
   font-size: clamp(1.7rem, 7vw, 2.8rem);
   white-space: nowrap;
 }
+
+/* Under the resorts: the first four of them side by side (compare.html). */
+.group-members .compare-members {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 600;
+}

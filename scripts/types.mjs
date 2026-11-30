@@ -16,6 +16,7 @@ const SCHEMAS = {
   "schema/stats.schema.json": "types/stats.d.ts",
   "schema/resort-details.schema.json": "types/resort-details.d.ts",
   "schema/groups.schema.json": "types/groups.d.ts",
+  "schema/sources.schema.json": "types/sources.d.ts",
   "schema/resort-weather.schema.json": "types/resort-weather.d.ts",
   "ski-tiles/ski-tile.schema.json": "types/ski-tile.d.ts",
 };
