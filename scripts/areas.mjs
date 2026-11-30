@@ -16,7 +16,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { escaped, prefix, translator } from "./countries.mjs";
-import { drawer, embedded, reader, SITE, sampleReader } from "./prerender.mjs";
+import { checkFailed, drawer, embedded, reader, SITE, sampleReader, tolerant } from "./prerender.mjs";
 import { languages, translatePage } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -145,10 +145,16 @@ export async function writeAreaPages(out, dir, { sample: made = false, seen = {}
   const read = made ? sampleReader() : reader(/** @type {string} */ (dir));
   const ids = Object.keys(read("json/groups.json")?.groups ?? {});
   let written = 0;
-  for (const { language, strings } of [{ language: "en", strings: {} }, ...languages()]) {
+  const count = { failed: 0 };
+  const all = [{ language: "en", strings: {} }, ...languages()];
+  for (const { language, strings } of all) {
     const draw = drawer(template(language, strings, seen[language]), read);
     for (const id of ids) {
-      const html = await areaPage(id, language, strings, { draw, seen: seen[language] });
+      const html = await tolerant(
+        `${language}/area/${id}`,
+        () => areaPage(id, language, strings, { draw, seen: seen[language] }),
+        count,
+      );
       if (!html) {
         console.warn(`No page for the area ${id}`);
         continue;
@@ -161,6 +167,7 @@ export async function writeAreaPages(out, dir, { sample: made = false, seen = {}
       written++;
     }
   }
+  checkFailed("area", count.failed, ids.length * all.length);
   return written;
 }
 

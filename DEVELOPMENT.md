@@ -257,6 +257,10 @@ browser as before. What runs at build time can't wait for a click or a map: `map
 dropped, and `render()` resolves once everything else is drawn. The drawn HTML has inline styles (`--c` and the
 like), as the scripts make it: `npm run check` validates the sample pages (and the translated ones, whose English is
 validated as it is) with `scripts/drawn.htmlvalidate.json`, which allows them. About 40 s for the 4,660 pages; `npm run dev` builds a page as it's asked for.
+A resort whose file can't be read, or whose page's scripts throw, goes without a page (a warning in the build's log;
+the 404 page guesses it), so that one unusual report doesn't stop the deploy, and `json/` with it; more than 5% of
+the pages failing (`tolerant()` and `checkFailed()` in `prerender.mjs`) is a bug in the scripts, and stops the build.
+The area pages the same.
 
 Each linked ski area and pass (`json/groups.json`) has one too, at `/area/<id>` (`/pl/area/sella-ronda`):
 `scripts/areas.mjs` builds them the same way from `web/area.html`, drawn by `assets/area.js`, with their head (the
