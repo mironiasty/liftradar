@@ -324,7 +324,13 @@ once a day; its own vector tiles may not be used directly.
 - `ski/v1/elevations.json` (experimental): `data_time`, and `resorts`, `{"<country>/<id>": {"bottom": [lon, lat,
   elevation], "top": […]}}`, the lowest and highest point of the resort's lifts (`lr`, disused and abandoned ones
   and rack railways left out), from OpenSkiData's elevations. liftradar-fetcher reads it every run, for the details' `bottom` and
-  `top` and the weather forecast's points.
+  `top` and the weather forecast's points (only those two). With them, `lifts` and `runs` (`lift_links.profiles`): the
+  same lifts, and the resort's downhill runs drawn as lines (not those made from route relations), each by elevation
+  along their full lines, weighed by length along the slope: `min` and `max` (`[lon, lat, elevation]`), `median` (half
+  of the km lie above it) and `mean` (m), `km`, `km_by_band` (km in each 500 m band, by its lower bound: `"1500"`
+  is 1500–1999 m) and, for the runs, `km_by_aspect` (km facing `n`, `ne`, … `nw`: the way a stretch descends,
+  left out when it drops less than 3%). Bands and aspects under 50 m are left out; a resort without elevations on
+  either has no entry for it. For the resort page and comparing resorts; not read by the site yet.
 - `ski/v1/resorts.geojson`: a feature per liftradar resort with lifts there, `id` `<country>/<id>`:
   its outline (the geometry), `point` (`[lon, lat]`, its marker), and `lifts`, `runs` (downhill),
   `km` (of downhill runs drawn as lines) and `areas` (the OpenSkiData areas' names) as OpenSkiData
