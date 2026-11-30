@@ -93,8 +93,15 @@ Translations with `noindex` (still partly in English) are left out, and so are t
 
 Each page's `<head>` has a `description` and Open Graph tags, for the card a link shows on social media and in
 chats; the translations get theirs from `i18n/<language>.json`, and `og:url` follows the canonical. Crawlers don't
-run scripts, so `area?g=…` and `resort?r=…` show the site's card, not the resort's; the country pages and the
-resorts' and areas' own pages ([Resort pages](#resort-pages)) have their own texts, with the site's image. The image,
+run scripts, so `area?g=…` and `resort?r=…` (which send the visitor on) show the site's card; the country pages and the
+resorts' and areas' own pages ([Resort pages](#resort-pages)) have their own texts. Each resort's own pages also have
+an image of their own, `og/<country>/<id>.png`: `scripts/og.mjs` draws it on deploy, before the pages, in the site
+image's look, with the resort's name, region and country, and its size (lifts, km of slopes, its lowest and highest
+lift from the ski tiles' elevations), in English for every language, with SVG to PNG by
+[resvg](https://github.com/thx/resvg-js) and the Inter font (both npm packages, only in the build; about 20 s for the
+932 images). Nothing of today goes in it: social networks and chats keep an image for days, so today's numbers are in
+`og:description`; an image that doesn't change isn't uploaded again on deploy. Without it (the build goes on if it
+fails, and `npm run dev` doesn't draw them) a page has the site's image. The site's image,
 `assets/og.png` (1200×630, also the README's header), is drawn in `scripts/og-image.svg`; after changing it:
 
 ```bash

@@ -107,6 +107,10 @@ export function checkFailed(kind, failed, total) {
   }
 }
 
+// A resort's preview image (og.mjs) on the site, for its pages' og:image.
+/** @param {{ country: string, id: string }} r */
+export const imagePath = (r) => `/og/${r.country}/${r.id}.png`;
+
 // Data for <script type="application/json">: no "</script>" inside.
 export const embedded = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
 

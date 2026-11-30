@@ -13,11 +13,11 @@
 //
 // The site links to these pages (resortPage() in common.js), and the sitemap lists them.
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { countryPaths, escaped, prefix, translator } from "./countries.mjs";
-import { checkFailed, drawer, embedded, reader, SITE, sampleReader, tolerant } from "./prerender.mjs";
+import { checkFailed, drawer, embedded, imagePath, reader, SITE, sampleReader, tolerant } from "./prerender.mjs";
 import { languages, translatePage } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -44,9 +44,15 @@ const ADDRESS = /^\/(?:([a-z]{2})\/)?resort\/([a-z]{2})\/([a-z0-9][a-z0-9-]*)(?:
  * The page in the language for the resort r (its file, json/<country>/<id>.json), with its details and forecast
  * files (or null), drawn by draw (drawer()).
  * @param {any} r @param {string} language @param {Record<string, any>} strings
- * @param {{ draw: import("./prerender.mjs").Draw, details?: any, weather?: any, seen?: any }} options
+ * image: the resort's own preview image (og.mjs), when the build drew it; else the site's.
+ * @param {{ draw: import("./prerender.mjs").Draw, details?: any, weather?: any, seen?: any, image?: boolean }} options
  */
-export async function resortPage(r, language, strings, { draw, details = null, weather = null, seen = null }) {
+export async function resortPage(
+  r,
+  language,
+  strings,
+  { draw, details = null, weather = null, seen = null, image = false },
+) {
   const t = translator(language, strings, seen);
   const url = (l) => `${SITE}${resortPagePath(l, r)}`;
   const country = new Intl.DisplayNames([language], { type: "region" }).of(r.country.toUpperCase());
@@ -149,6 +155,12 @@ export async function resortPage(r, language, strings, { draw, details = null, w
     .replace(/<meta (?:name="description"|property="og:(?:title|description)") content="[^"]*">\n/g, "")
     .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n/g, "")
     .replace('<script src="/assets/lang.js">', `${head}\n<script src="/assets/lang.js">`);
+  // Its own preview image: the resort's name, place and size (og.mjs), the same in every language.
+  if (image) {
+    html = html
+      .replace(/(<meta property="og:image" content=")[^"]*"/, `$1${SITE}${imagePath(r)}"`)
+      .replace(/(<meta property="og:image:alt" content=")[^"]*"/, `$1${escaped(`${r.name} – LiftRadar`)}"`);
+  }
   // The language menu goes to this resort's page in each language.
   for (const l of ALL()) {
     html = html.replace(
@@ -216,7 +228,8 @@ export async function writeResortPages(out, dir, { sample: made = false, seen = 
       continue;
     }
     for (const { language, strings, draw } of all) {
-      const options = { draw, details: files.details, weather: files.weather, seen: seen[language] };
+      const image = Boolean(out) && existsSync(join(out, imagePath({ country, id })));
+      const options = { draw, details: files.details, weather: files.weather, seen: seen[language], image };
       const html = await tolerant(
         `${language}/${country}/${id}`,
         () => resortPage(files.r, language, strings, options),
