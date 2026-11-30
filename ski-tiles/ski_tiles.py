@@ -1,6 +1,6 @@
 """Cut OpenSkiData's lifts, runs and ski areas into static tiles, for liftradar's map and other apps.
 
-Writes `<out>/v1/10/{x}/{y}.json` (XYZ tiles at zoom 10, only those with a lift or a downhill run),
+Writes `<out>/v1/10/{x}/{y}.json` (XYZ tiles at zoom 10, only those with lifts, runs or ski areas),
 `<out>/v1/resorts.geojson` (each liftradar resort's outline and map point, made from its lifts
 and runs), `<out>/v1/meta.json` and `<out>/v1/tile.schema.json`. Each lift and run gets the
 liftradar resort it belongs to (`lr`, "<country>/<id>"), when there is one (ski_resorts.py), and
@@ -363,10 +363,6 @@ def build(args) -> dict:
         shutil.rmtree(new)
     digest = hashlib.sha256()
     sizes = []
-    # The areas count is of every tile, OpenSkiData's as it was, for check(); the tiles written are those with a lift
-    # or a downhill run: the rest (a cross-country trail far from any resort, say) were a third of the files.
-    area_count = len({a for t in tiles.values() for a in t["areas"]})
-    tiles = {t: tile for t, tile in tiles.items() if useful(tile)}
     for (x, y), tile in sorted(tiles.items()):
         index = {a: n for n, a in enumerate(tile["areas"])}
         body = {
@@ -403,7 +399,7 @@ def build(args) -> dict:
         "tiles": len(tiles),
         "lifts": len(lifts),
         "runs": len(runs),
-        "areas": area_count,
+        "areas": len({a for t in tiles.values() for a in t["areas"]}),
         "lifts_lr": len(lift_lr),
         "runs_lr": len(run_lr),
         "resorts_lr": len(features),
@@ -439,12 +435,6 @@ def build(args) -> dict:
         f"max {sizes[-1]}, total {sum(sizes) / 1e6:.1f} MB; resorts.geojson {len(resorts_text) / 1e6:.2f} MB"
     )
     return meta
-
-
-def useful(tile: dict) -> bool:
-    """A tile worth a file: with a lift, or a downhill run. Without one, it's only cross-country, ski-touring or
-    sledging trails and areas' edges: the site's static files are limited (Cloudflare: 20,000)."""
-    return bool(tile["lifts"]) or any("downhill" in (run.get("uses") or []) for run, _ in tile["runs"])
 
 
 HARDER = ["novice", "easy", "intermediate", "advanced", "expert"]

@@ -359,9 +359,8 @@ once a day; its own vector tiles may not be used directly.
   has them, which may differ from the resort's own counts; `links`, when the outline has several parts,
   the stretches of its lifts outside it that join two of them (`[[lon, lat], …]` each), which the map
   draws in the area's colour until the lifts show, so a cable car across a valley doesn't leave two patches.
-- `ski/v1/10/{x}/{y}.json`: XYZ tiles at zoom 10 (about 25–40 km), only those with a lift or a downhill
-  run (a 404 means none: a tile with only cross-country, ski-touring or sledging trails isn't written, as those were a
-  third of the files, and the site is limited to 20,000). `areas`: the OpenSkiData areas touching the tile (`name`, `lr`: the liftradar
+- `ski/v1/10/{x}/{y}.json`: XYZ tiles at zoom 10 (about 25–40 km), only those with something in them
+  (a 404 means nothing). `areas`: the OpenSkiData areas touching the tile (`name`, `lr`: the liftradar
   resort most of its lifts belong to, `osm`, `wd`, `p`: a point in it, `outline`). `lifts`: all but
   proposed, planned and under construction (disused and abandoned ones stay, for old tracks), with
   `type`, `name`, `ref`, `status`, `capacity`, `duration`, `occupancy`, `heating`, `bubble`, `tunnel`, `osm`,

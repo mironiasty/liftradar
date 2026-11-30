@@ -116,7 +116,7 @@
         "tags": ["Pistes and lifts"],
         "operationId": "getSkiTile",
         "summary": "Map tile of lifts, pistes and ski areas",
-        "description": "The lifts, pistes and ski areas of OpenSkiData in one XYZ map tile at zoom 10, each with its resort here when it has one. Only tiles with a lift or a downhill piste exist (404 for the rest). Pages and apps may add `?b=<build>` from `meta.json`, as tiles are cached for a week.",
+        "description": "The lifts, pistes and ski areas of OpenSkiData in one XYZ map tile at zoom 10, each with its resort here when it has one. Only tiles with ski data exist. Pages and apps may add `?b=<build>` from `meta.json`, as tiles are cached for a week.",
         "parameters": [
           {
             "name": "x",
