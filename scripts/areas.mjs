@@ -72,7 +72,7 @@ export async function areaPage(id, language, strings, { draw, seen = null }) {
   const kind = group.kind === "linked" ? t("Linked ski area") : t("Ski region");
   const listed = facts.filter(Boolean).join(", ");
   const description = [
-    `${group.name}, ${kind}: ${t("{n} resorts", { n: group.members.length })}.`,
+    `${group.name} (${language === "de" ? kind : kind.toLocaleLowerCase(language)}): ${t("{n} resorts", { n: group.members.length })}.`,
     listed && `${listed}.`,
     `${t("Updated {time}", { time: time.format(new Date(generated_at)) })}.`,
   ]
