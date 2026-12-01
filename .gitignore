@@ -15,6 +15,8 @@ node_modules/
 .wrangler/
 # The built site (scripts/build.mjs), and the resort images it keeps for the next build
 /_site
+# The ski tiles' Worker's folder (ski-tiles/wrangler.jsonc)
+/_tiles
 /.cache
 # Claude Code, per machine: other sessions' worktrees, dev server configs, local settings
 /.claude/worktrees/
