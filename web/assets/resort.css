@@ -31,11 +31,19 @@ h1 {
   align-items: center;
   gap: 6px 12px;
 }
+/* The name, with the favourite and compare pills on the right (under it when there's no room). */
 .title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 10px 16px;
   margin-bottom: 4px;
+}
+.title .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 /* The other names it's searched by, under the name. */
 .aliases {
@@ -43,26 +51,16 @@ h1 {
   color: var(--muted);
   font-size: 0.9rem;
 }
-.title button.fav {
-  padding: 6px;
-}
-.title button.fav svg {
-  width: 24px;
-  height: 24px;
-}
-/* Compare the resort with others (compare.html), after its star. */
-.title .compare-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-left: 6px;
-  padding: 3px 11px;
+/* The star as a pill: its outline in the accent as compareLink()'s arrows, gold once it's a favourite or under the pointer. */
+.title button.fav.pill {
+  padding: 0 15px 0 12px;
   border-radius: 999px;
-  background: var(--chip);
+  background: var(--bg);
   color: var(--fg);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
+}
+.title button.fav.pill:hover svg,
+.title button.fav.pill[aria-pressed="true"] svg {
+  color: var(--star);
 }
 .resort-head p {
   margin: 0;

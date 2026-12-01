@@ -135,14 +135,18 @@ function setFavoriteButton(button, on) {
   button.setAttribute("aria-pressed", String(on));
   button.setAttribute("aria-label", label);
   button.title = label;
+  const text = button.querySelector(".fav-label");
+  if (text) text.textContent = on ? t("In favourites") : t("Add to favourites");
 }
 // A star that adds the resort to the favourites, or removes it; every star of the resort on the page follows.
-/** @param {{ country: string, id: string }} r */
-function favoriteButton(r) {
-  const button = el("button", { type: "button", class: "fav", "data-key": resortKey(r) });
+// With `labelled`, a pill with the star and what it does, as the resort page's head has it beside compareLink().
+/** @param {{ country: string, id: string }} r @param {boolean} [labelled] */
+function favoriteButton(r, labelled = false) {
+  const button = el("button", { type: "button", class: labelled ? "fav pill" : "fav", "data-key": resortKey(r) });
   button.innerHTML =
     '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.8" stroke-linejoin="round">' +
     '<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
+  if (labelled) button.append(el("span", { class: "fav-label" }));
   setFavoriteButton(button, isFavorite(r));
   button.addEventListener("click", () => toggleFavorite(r));
   return button;
@@ -167,11 +171,12 @@ const comparePage = (keys) => `compare.html?r=${keys.join(",")}`;
 // A link to compare the resort with others: the comparison starts with it, and suggests the rest.
 /** @param {{ country: string, id: string }} r */
 function compareLink(r) {
-  const link = el("a", { class: "compare-link", href: comparePage([resortKey(r)]) });
+  const link = el("a", { class: "pill compare-link", href: comparePage([resortKey(r)]) });
+  // Two arrows meeting: one to the right above, one to the left below.
   link.innerHTML =
-    '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"' +
-    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/>' +
-    '<rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>';
+    '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor"' +
+    ' stroke-width="1.5" stroke-linejoin="round"><path d="M2 5h7.5V2l5 5-5 5V9H2z"/>' +
+    '<path d="M22 15h-7.5v-3l-5 5 5 5v-3H22z"/></svg>';
   link.append(t("Compare"));
   return link;
 }
