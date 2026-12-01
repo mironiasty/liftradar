@@ -412,6 +412,13 @@ th {
   border-radius: 2px;
   background: var(--c);
 }
+/* Black slopes stay black in dark mode, as on the slope maps: a light edge keeps them (and the others) apart from the
+   card. */
+@media (prefers-color-scheme: dark) {
+  .diff {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 55%);
+  }
+}
 /* The lift's or slope's number on the resort's map, before its name. */
 .ref {
   display: inline-block;

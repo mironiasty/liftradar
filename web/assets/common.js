@@ -217,6 +217,9 @@ function pair(a, b, unit = "") {
   return missing(a) && missing(b) ? "–" : `${dash(a)}/${dash(b)}${unit}`;
 }
 
+// Black slopes' colour: black in both themes, as on the slope maps (resort.css edges the squares in dark mode).
+const SLOPE_BLACK = "#111";
+
 const STATUS_LABELS = { open: t("open"), closed: t("closed"), no_report: t("no report") };
 const capitalized = (text) => text[0].toUpperCase() + text.slice(1);
 

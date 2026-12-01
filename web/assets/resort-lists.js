@@ -49,7 +49,7 @@ function liftIcon(type) {
 const DIFFICULTIES = {
   easy: [t("Easy"), "#2a6fdb"],
   intermediate: [t("Intermediate"), "#d62828"],
-  difficult: [t("Difficult"), "var(--fg)"],
+  difficult: [t("Difficult"), SLOPE_BLACK],
   ski_route: [t("Ski routes"), "#f2b705"],
   other: [t("Other"), "var(--muted)"],
 };
@@ -59,7 +59,7 @@ const SLOPE_COLOURS = {
   green: [t("Green"), "#2e9e3f"],
   blue: [t("Blue"), "#2a6fdb"],
   red: [t("Red"), "#d62828"],
-  black: [t("Black"), "var(--fg)"],
+  black: [t("Black"), SLOPE_BLACK],
   yellow: [t("Yellow"), "#f2b705"],
   orange: [t("Orange"), "#f07c0c"],
 };
