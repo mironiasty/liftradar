@@ -1,0 +1,14 @@
+// Cloudflare: a Worker serving only the ski tiles, at tiles.liftradar.eu/ski/v1/ (DEVELOPMENT.md "Ski tiles"), with
+// its own 20,000 files, apart from the site's. No script: every address is a file, and a missing tile is a 404.
+// ski.yml deploys it after each build, from a folder with ski/ and ski-tiles/_headers (--assets: the directory here is
+// relative to this file). The domain is attached in Cloudflare (Workers & Pages → liftradar-tiles → Settings → Domains
+// & Routes → Custom domain), not here: deploys leave it as it is.
+{
+  "name": "liftradar-tiles",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true, // liftradar-tiles.liftradar.workers.dev, to check a deploy
+  "assets": {
+    "directory": "../_tiles",
+    "not_found_handling": "none"
+  }
+}

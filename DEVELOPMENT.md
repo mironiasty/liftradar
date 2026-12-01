@@ -332,7 +332,11 @@ and apps use the tiles to recognise lifts in a GPS track (TrailRider). They aren
 `.github/workflows/ski.yml` builds them on Mondays at 03:00 UTC (started by the Cloudflare Worker
 `liftradar-trigger`, in liftradar-fetcher's `deploy/trigger/`, as GitHub's own schedule skips runs),
 and when the scripts or their fixes change, with `ski-tiles/ski_tiles.py`, and publishes one archive,
-`ski.tar.gz`, on the release `ski-latest`; every deploy unpacks it into the site. The build id is a
+`ski.tar.gz`, on the release `ski-latest`; every deploy unpacks it into the site. Each run also deploys them to
+their own Worker, `liftradar-tiles` (`ski-tiles/wrangler.jsonc`, its headers in `ski-tiles/_headers`), at
+`https://tiles.liftradar.eu/ski/v1/`, with its own 20,000 files apart from the site's: the site will read them there,
+with `/ski/` on liftradar.eu sending older apps on. The
+domain is attached in Cloudflare by hand (Workers & Pages → liftradar-tiles → Settings → Domains & Routes). The build id is a
 hash of the files, so a week without changes publishes nothing. OpenSkiData may be downloaded at most
 once a day; its own vector tiles may not be used directly.
 
