@@ -8,6 +8,10 @@ export type Id = string
 export type Country = string
 export type Name = string
 /**
+ * Other names people search for the resort by: its villages, sectors and mountains, the pass or brand it's sold under, former names, its name in another language. Not the names of the groups it's in (json/groups.json). A search should look in them as in the name; empty when it has none.
+ */
+export type Aliases = string[]
+/**
  * State or canton, e.g. Tirol, Valais
  */
 export type Region = (string | null)
@@ -97,6 +101,7 @@ $schema: $Schema
 id: Id
 country: Country
 name: Name
+aliases: Aliases
 region: Region
 location: (Location | null)
 website: Website

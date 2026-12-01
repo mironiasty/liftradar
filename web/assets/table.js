@@ -18,10 +18,15 @@ const favoriteCards = document.getElementById("fav-cards");
 const compareFavorites = /** @type {HTMLAnchorElement} */ (document.getElementById("compare-favs"));
 let rows = [];
 const values = new Map();
-// What the search looks in, by row: the resort's name and those of its linked ski area and ski region (from
-// json/groups.json), so "3 Vallées" or "Dolomiti Superski" finds their resorts. Folded, as the query is.
+// What the search looks in for each row (resortSearchText: the name, the aliases and the groups' names), so
+// "planai", "3 Vallées" or "Dolomiti Superski" finds their resorts. Folded, as the query is.
 /** @type {Map<HTMLElement, string>} */
 const searchText = new Map();
+// Each row's resort, and the line under its name that shows the alias a search found it by.
+/** @type {Map<HTMLElement, IndexResort>} */
+const resortOf = new Map();
+/** @type {Map<HTMLElement, HTMLElement>} */
+const aliasLines = new Map();
 // The order rows start in, and leave out of the address: the most open slopes first.
 const DEFAULT_KEY = "slopes_open",
   DEFAULT_ASCENDING = false;
@@ -82,6 +87,8 @@ function nameCell(r) {
     el("span", { class: "status-pill status-badge", "data-status": status }, label),
   );
   if (status !== "open") text.append(el("div", { class: "sub-line status-line" }, label));
+  // The alias a search found it by (filter()).
+  text.append(el("div", { class: "sub-line alias-line", hidden: "" }));
   return el(
     "td",
     {},
@@ -170,6 +177,13 @@ function filter() {
     if (matches) totals[v.status] = (totals[v.status] ?? 0) + 1;
     tr.hidden = !matches || (shownStatuses.size > 0 && !shownStatuses.has(v.status));
     if (!tr.hidden) shown++;
+    const line = aliasLines.get(tr);
+    const r = resortOf.get(tr);
+    const alias = !tr.hidden && r ? matchedAlias(r, query) : null;
+    if (line) {
+      line.hidden = !alias;
+      line.textContent = alias ? t("also known as {alias}", { alias }) : "";
+    }
   }
   for (const [status, node] of statusCounts) node.textContent = String(totals[status] ?? 0);
   searchClear.hidden = !search.value;
@@ -400,7 +414,7 @@ async function miniMap(resorts) {
 // The gondolas under the table's head till the rows come.
 const tableLoader = liftLoader();
 document.querySelector("table")?.after(tableLoader);
-// Without the groups, the search looks only in the names.
+// Without the groups, the search looks only in the names and aliases.
 Promise.all([loadIndex(), loadGroups().catch(() => ({}))])
   .then(([index, groups]) => {
     document.getElementById("updated").textContent = updatedText(index);
@@ -409,8 +423,9 @@ Promise.all([loadIndex(), loadGroups().catch(() => ({}))])
     rows = index.resorts.map((r) => {
       const tr = row(r);
       values.set(tr, sortValues(r));
-      const groupNames = [r.linked_area, r.ski_region].map((id) => (id && groups[id]?.name) || "");
-      searchText.set(tr, fold([r.name, ...groupNames].join("\n")));
+      searchText.set(tr, resortSearchText(r, groups));
+      resortOf.set(tr, r);
+      aliasLines.set(tr, /** @type {HTMLElement} */ (tr.querySelector(".alias-line")));
       return tr;
     });
     const savedSort = saved.get("sort") ?? "";

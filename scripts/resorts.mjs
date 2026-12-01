@@ -105,6 +105,8 @@ export async function resortPage(
         "@type": "SkiResort",
         "@id": `${url(language)}#resort`,
         name: r.name,
+        // The other names it's searched by (villages, sectors, former names), so a search for one finds the page.
+        ...(r.aliases?.length ? { alternateName: r.aliases } : {}),
         url: r.website ?? url(language),
         description,
         ...(r.location

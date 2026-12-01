@@ -32,7 +32,10 @@ const FILES = {
         ...resort("at", "hintertux", "Hintertuxer Gletscher", "Tirol", "open", 47.06, 11.66, 65, 16),
         ski_region: "zillertal",
       },
-      resort("pl", "kotelnica", "Kotelnica Białczańska", "Małopolska", "closed", 49.4, 20.1, null, 0),
+      {
+        ...resort("pl", "kotelnica", "Kotelnica Białczańska", "Małopolska", "closed", 49.4, 20.1, null, 0),
+        aliases: ["Białka Tatrzańska"],
+      },
       { ...resort("fr", "tignes", "Tignes", null, "no_report", 45.47, 6.9, null, null), linked_area: "espace-killy" },
     ],
   },
@@ -166,6 +169,16 @@ test("search_resorts: names without case or accents, and regions", async () => {
   assert.deepEqual(ids(await call("search_resorts", { name: "bialczanska" })), ["kotelnica"]);
   assert.deepEqual(ids(await call("search_resorts", { name: "tirol", sort: "name" })), ["hintertux", "soelden"]);
   assert.equal((await call("search_resorts", { name: "nowhere" })).data.matches, 0);
+});
+
+test("search_resorts: by another name it goes by (aliases), which it says", async () => {
+  const { data } = await call("search_resorts", { name: "bialka" });
+  assert.deepEqual(
+    data.resorts.map((r) => [r.id, r.matched_alias]),
+    [["kotelnica", "Białka Tatrzańska"]],
+  );
+  const byName = await call("search_resorts", { name: "kotelnica" });
+  assert.equal(byName.data.resorts[0].matched_alias, undefined);
 });
 
 test("search_resorts: by the name of its linked ski area or ski region (json/groups.json)", async () => {

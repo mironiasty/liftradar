@@ -255,7 +255,7 @@ word `resort` isn't translated): `scripts/resorts.mjs` builds them on deploy, af
 `json/`. Each has its own head: the title and description (the resort, its region and country, its status and
 today's numbers, when it was checked), its canonical address, language alternates and `x-default`, a `<base>` (the
 page's relative links as from its language's folder), the language menu's links to the resort in each language, and
-JSON-LD (`SkiResort` and breadcrumbs).
+JSON-LD (`SkiResort`, with the resort's `aliases` as its `alternateName`, and breadcrumbs).
 
 The page itself is drawn by its own scripts (`assets/resort*.js`, `common.js`), run in Node on a DOM of the page
 ([linkedom](https://github.com/WebReflection/linkedom), only in the build: the pages load no npm package), with
@@ -299,9 +299,10 @@ of its own (both in the run's summary), while liftradar.eu keeps serving the dep
 alone (`assets.run_worker_first`); every other address is served from the files as before, without it. Its
 tools read the same files through the assets binding (`env.ASSETS`), so they always match the site:
 
-- `search_resorts`: `json/index.json`, filtered by country, status, name (also its region's, and its linked ski
-  area's and ski region's from `json/groups.json`, as the site's search), snow, open lifts or distance from a
-  point, and sorted.
+- `search_resorts`: `json/index.json`, filtered by country, status, name (also its `aliases`, its region's, and its
+  linked ski area's and ski region's from `json/groups.json`, as the site's search: `resortSearchText` in
+  `common.js`), snow, open lifts or distance from a point, and sorted. A resort found by an alias alone says which
+  (`matched_alias`).
 - `get_resort`: `json/<country>/<id>.json`.
 - `get_resort_lifts`: `json/<country>/<id>.details.json` (only resorts whose source lists every lift and slope),
   with its fields copied one by one, so that the tool's output stays the same when that file changes:
