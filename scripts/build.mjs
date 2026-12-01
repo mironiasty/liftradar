@@ -115,9 +115,11 @@ for (const file of readdirSync(web)) {
   cpSync(join(web, file), join(out, file), { recursive: true });
 }
 for (const part of DATA_PARTS) cpSync(join(data, part), join(out, part), { recursive: true, dereference: true });
-// Without the ski tiles (not built yet, or GitHub failing) the site goes out without /ski/, which apps handle.
+// The ski tiles, only for the build to read (their elevations, for the country pages and the resort images): they're
+// served from their own Worker (DEVELOPMENT.md "Ski tiles"), so they're taken out again below. Without them (not built
+// yet, or GitHub failing) those pages go without the elevations.
 if (existsSync(join(data, "ski"))) cpSync(join(data, "ski"), join(out, "ski"), { recursive: true, dereference: true });
-else console.warn(`No ski/ in ${data}: the site goes out without the ski tiles`);
+else console.warn(`No ski/ in ${data}: the pages go without the ski tiles' elevations`);
 
 // The 3D engine (DEVELOPMENT.md "3D engine"), into /engine/<tag>/: the pinned one copied when it's unpacked here already,
 // else downloaded. Without it, 3d.html shows the diorama it falls back to.
@@ -144,6 +146,8 @@ node("resorts.mjs", out);
 node("areas.mjs", out);
 // After the translated pages, the country pages and the ski tiles: it lists them (DEVELOPMENT.md "Sitemap").
 node("sitemap.mjs", out);
+// Read: the tiles are at tiles.liftradar.eu, and /ski/ sends there (web/_redirects).
+rmSync(join(out, "ski"), { recursive: true, force: true });
 
 const scripts = files(join(out, "assets"), (f) => f.endsWith(".js"));
 rewrite([...html(), ...scripts], (text) => text.replace(pageLink, "$1$4"));

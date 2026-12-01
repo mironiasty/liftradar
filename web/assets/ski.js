@@ -1,9 +1,8 @@
 // Shared by the map and the resort page: each resort's outline and map point, and the pistes and
-// lifts drawn over the map, from the ski tiles (/ski/v1/, built weekly from OpenSkiData by
+// lifts drawn over the map, from the ski tiles (SKI_URL in common.js, built weekly from OpenSkiData by
 // .github/workflows/ski.yml; DEVELOPMENT.md "Ski tiles"). Without them (not built yet, or locally) the
 // pages show the resorts at their location, without outlines, pistes or lifts.
 
-const SKI_URL = "/ski/v1";
 const SKI_ATTRIBUTION =
   '<a href="https://openskimap.org">OpenSkiData</a> (ODbL, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors)';
 // How the maps draw the tiles, here and in the apps: colours, layers and what decides them (DEVELOPMENT.md "Ski map

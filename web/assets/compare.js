@@ -60,8 +60,8 @@ async function json(url) {
 /** @returns {Promise<Record<string, Elevations>>} */
 async function loadElevations() {
   try {
-    const meta = await json("/ski/v1/meta.json");
-    const data = meta && (await (await fetch(`/ski/v1/${meta.elevations}?b=${meta.build}`)).json());
+    const meta = await json(`${SKI_URL}/meta.json`);
+    const data = meta && (await (await fetch(`${SKI_URL}/${meta.elevations}?b=${meta.build}`)).json());
     return data?.resorts ?? {};
   } catch {
     return {};

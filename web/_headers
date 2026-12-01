@@ -8,16 +8,7 @@
   Access-Control-Allow-Origin: *
 /openapi.json
   Access-Control-Allow-Origin: *
-/ski/*
-  Access-Control-Allow-Origin: *
-# Ski tiles change at most weekly, and the pages and apps add ?b=<build> from meta.json, which
-# they check more often. (Rules that match the same path add up, so each path gets one Cache-Control.)
-/ski/v1/10/*
-  Cache-Control: public, max-age=604800
-/ski/v1/resorts.geojson
-  Cache-Control: public, max-age=604800
-/ski/v1/meta.json
-  Cache-Control: public, max-age=3600
+# The ski tiles' headers are in ski-tiles/_headers, on their own Worker.
 # The pages' scripts and styles: their links carry ?v=<commit> (pages.yml, which fails on a link without it),
 # so a new version has a new address. The rest of /assets/ (ski-style.json, the images) keeps the default.
 /assets/*.js
