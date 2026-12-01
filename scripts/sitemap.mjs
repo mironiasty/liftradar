@@ -17,7 +17,7 @@ const SITE = "https://liftradar.eu";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // index.html is the home page, "/"; the resort page is listed per resort, the area page per group, the
 // country page per country.
-const PAGES = ["index", "map", "stats", "compare", "about", "api", "sources", "privacy"];
+const PAGES = ["index", "today", "map", "stats", "compare", "about", "api", "sources", "privacy"];
 
 const out = process.argv[2];
 if (!out) {

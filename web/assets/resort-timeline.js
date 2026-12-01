@@ -23,12 +23,20 @@ const TIMELINE_ROWS = 8;
 /**
  * A row. `title` is the event in words: the summary's latest event, and the row's tooltip. The row shows it short:
  * `label` as text, or the `change` of open lifts and slopes, a `list` change or `snow` with icons; then the open
- * numbers of `state`, with what reached the season's most in `best` in bold.
- * @typedef {{ day: string, kind: "open"|"closed"|"high"|"snow"|"list"|"minor", title: string, label?: string,
+ * numbers of `state`, with what reached the season's most in `best` in bold. `what` is the event without words, for
+ * the day's news (scripts/changes.mjs, which runs these rules at build time): `kind` is how much the row stands out.
+ * @typedef {{ day: string, kind: "open"|"closed"|"high"|"snow"|"list"|"minor", what: TimelineWhat, title: string,
+ *   label?: string,
  *   change?: TimelineChange, state?: TimelineDay, best?: { lifts: boolean, slopes: boolean },
  *   list?: { what: "lifts"|"slopes", from: number, to: number }, snow?: number }} TimelineEvent
  */
 /** @typedef {{ lifts: number, slopes: number }} TimelineChange */
+/**
+ * tracked: open on its first day in the history; season: opened for the season; reopen: open again; closed: closed
+ * after an open day; closed_day: closed for one day between open days; change: more or fewer open; list: the lift or
+ * slope list changed; snow: fresh snow.
+ * @typedef {"tracked"|"season"|"reopen"|"closed"|"closed_day"|"change"|"list"|"snow"} TimelineWhat
+ */
 
 // How open a run is, to pick a day's run: open before closed, then lifts, then slopes.
 /** @param {TimelineDay} d */
@@ -160,13 +168,13 @@ function timelineEvents(days) {
   const changed = (kind, d, change, best) => {
     const title = changeTitle(change);
     if (!title) return false;
-    add({ day: d.day, kind, title, change, state: d, best });
+    add({ day: d.day, kind, what: "change", title, change, state: d, best });
     return true;
   };
   // A row in words, with the open numbers when it's open.
-  /** @param {TimelineEvent["kind"]} kind @param {TimelineDay} d @param {string} label */
-  const said = (kind, d, label) =>
-    add({ day: d.day, kind, title: label, label, state: d.status === "open" ? d : undefined });
+  /** @param {TimelineEvent["kind"]} kind @param {TimelineWhat} what @param {TimelineDay} d @param {string} label */
+  const said = (kind, what, d, label) =>
+    add({ day: d.day, kind, what, title: label, label, state: d.status === "open" ? d : undefined });
 
   let maxLifts = -1;
   let maxSlopes = -1;
@@ -182,7 +190,7 @@ function timelineEvents(days) {
           d.lifts_total > prev.lifts_total
             ? t("The lift list grew from {from} to {to}", values)
             : t("The lift list shrank from {from} to {to}", values);
-        add({ day: d.day, kind: "list", title, list: { what: "lifts", ...values } });
+        add({ day: d.day, kind: "list", what: "list", title, list: { what: "lifts", ...values } });
       }
       if (prev.slopes_total !== null && d.slopes_total !== null && prev.slopes_total !== d.slopes_total) {
         const values = { from: prev.slopes_total, to: d.slopes_total };
@@ -190,7 +198,7 @@ function timelineEvents(days) {
           d.slopes_total > prev.slopes_total
             ? t("The slope list grew from {from} to {to}", values)
             : t("The slope list shrank from {from} to {to}", values);
-        add({ day: d.day, kind: "list", title, list: { what: "slopes", ...values } });
+        add({ day: d.day, kind: "list", what: "list", title, list: { what: "slopes", ...values } });
       }
     }
     if (d.status === "open") {
@@ -198,16 +206,12 @@ function timelineEvents(days) {
       const slopesHigh = maxSlopes >= 0 && d.slopes_open !== null && d.slopes_open > maxSlopes;
       const best = { lifts: liftsHigh, slopes: slopesHigh };
       if (!prev) {
-        said("open", d, t("Already open when we started tracking it"));
+        said("open", "tracked", d, t("Already open when we started tracking it"));
       } else if (prev.status !== "open") {
         // Reopening after one closed day is a small change, unless it's a new high.
-        if (days[i - 2]?.status === "open" && !liftsHigh && !slopesHigh) said("minor", d, t("Open again"));
-        else
-          said(
-            liftsHigh || slopesHigh ? "high" : "open",
-            d,
-            maxLifts < 0 ? t("Opened for the season") : t("Open again"),
-          );
+        if (days[i - 2]?.status === "open" && !liftsHigh && !slopesHigh) said("minor", "reopen", d, t("Open again"));
+        else if (maxLifts < 0) said(liftsHigh || slopesHigh ? "high" : "open", "season", d, t("Opened for the season"));
+        else said(liftsHigh || slopesHigh ? "high" : "open", "reopen", d, t("Open again"));
       } else if (!(liftsHigh || slopesHigh) || !changed("high", d, timelineChange(d, prev), best)) {
         changed("minor", d, timelineChange(d, prev));
       }
@@ -215,12 +219,18 @@ function timelineEvents(days) {
       maxSlopes = Math.max(maxSlopes, d.slopes_open ?? 0);
     } else if (prev?.status === "open") {
       // One closed day between open days: minor. The last day can't tell yet, so it counts as closed.
-      if (next?.status === "open") said("minor", d, t("Closed for a day"));
-      else said("closed", d, t("Closed|resort"));
+      if (next?.status === "open") said("minor", "closed_day", d, t("Closed for a day"));
+      else said("closed", "closed", d, t("Closed|resort"));
     }
     // Fresh snow, once per value: sources keep the last snowfall for days.
     if (d.fresh >= TIMELINE_SNOW_CM && d.fresh !== lastSnow) {
-      snow.push({ day: d.day, kind: "snow", title: t("{n} cm of fresh snow", { n: d.fresh }), snow: d.fresh });
+      snow.push({
+        day: d.day,
+        kind: "snow",
+        what: "snow",
+        title: t("{n} cm of fresh snow", { n: d.fresh }),
+        snow: d.fresh,
+      });
     }
     lastSnow = d.fresh;
   });

@@ -66,6 +66,8 @@ const html = () => [
   ...files(out, (f) => statSync(join(out, f)).isDirectory()).flatMap((dir) => files(dir, (f) => f.endsWith(".html"))),
   ...[out, ...files(out, (f) => /^[a-z]{2}$/.test(f))].flatMap((dir) => htmlUnder(join(dir, "resort"))),
   ...files(out, (f) => /^[a-z]{2}$/.test(f)).flatMap((dir) => htmlUnder(join(dir, "area"))),
+  // Each day's page of the Today page (changes.mjs), changes/<day>.html: English's are one folder down already.
+  ...files(out, (f) => /^[a-z]{2}$/.test(f)).flatMap((dir) => files(join(dir, "changes"), (f) => f.endsWith(".html"))),
 ];
 const rewrite = (paths, change) => {
   for (const path of paths) writeFileSync(path, change(readFileSync(path, "utf8")));
@@ -129,6 +131,9 @@ optional("The 3D engine", () => node("engine.mjs", out));
 
 // Before the asset links are versioned: these pages have the same links.
 node("translate.mjs", out);
+// The Today page's day files and each day's page (DEVELOPMENT.md "Today page"), from the history files and the
+// translated today.html.
+node("changes.mjs", out);
 // Each country's page in each language, from the data's index (DEVELOPMENT.md "Country pages").
 node("countries.mjs", out);
 // Each resort's page in each language, at /resort/<country>/<id> (DEVELOPMENT.md "Resort pages"), and each ski

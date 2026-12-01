@@ -6,7 +6,7 @@
 // --data: where json/, history/, schema/ and ski/ are (the data branch); web/ when left out, where DEVELOPMENT.md
 //         "Running locally" links them.
 // Each request reads the files again, so an edit shows on reload. /de/, /fr/, /it/ and /pl/ are translated as they're
-// asked for, from i18n/, the country pages and the resorts' own pages built (scripts/countries.mjs, resorts.mjs). As on Cloudflare, /about serves about.html, and a missing file 404.html. Only this computer
+// asked for, from i18n/, the Today page's day files and pages made (scripts/changes.mjs), the country pages and the resorts' own pages built (scripts/countries.mjs, resorts.mjs). As on Cloudflare, /about serves about.html, and a missing file 404.html. Only this computer
 // can reach it. The 3D engine is unpacked first when it isn't here yet.
 
 import { execFileSync } from "node:child_process";
@@ -16,6 +16,7 @@ import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { areaPageFor } from "./areas.mjs";
+import { CHANGES_DIR, changesFile, dayPage, dayPageAddress } from "./changes.mjs";
 import { countryPageFor, countryPaths } from "./countries.mjs";
 import { resortPageFor } from "./resorts.mjs";
 import { languages, PAGES, translatePage } from "./translate.mjs";
@@ -65,6 +66,24 @@ function file(base, path) {
 // The body and type for an address, or null.
 async function find(path) {
   const top = path.split("/")[1];
+  // The Today page's day files, worked out from the data as the build does (changes.mjs).
+  if (path.startsWith(`/${CHANGES_DIR}/`)) {
+    const body = changesFile(path.slice(CHANGES_DIR.length + 2), data);
+    return body && { body, type: TYPES[".json"] };
+  }
+  // A day's page (/changes/2026-11-26, /pl/changes/2026-11-26): today.html at the day's address.
+  const day = dayPageAddress(path);
+  if (day) {
+    const [language, date] = day;
+    const strings = languages().find((l) => l.language === language)?.strings;
+    if (language !== "en" && !strings) return null;
+    const html =
+      language === "en"
+        ? readFileSync(join(web, "today.html"), "utf8")
+        : translatePage("today.html", language, strings);
+    const all = ["en", ...languages().map((l) => l.language)];
+    return { body: dayPage(html, language, date, all), type: TYPES[".html"] };
+  }
   if (DATA_PARTS.includes(top)) {
     const found = file(data, path);
     return found && { body: readFileSync(found), type: TYPES[extname(found)] };
