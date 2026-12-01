@@ -14,7 +14,8 @@ and the short way to run it, is in the [README](README.md).
     report is `json/<country>/<resort>.json`, with the experimental `.details.json` (every lift and slope) and
     `.weather.json` beside it, for the resort page.
   - `history/<country>/<resort>.json`: the resort page's graphs and its "Change history" timeline
-    (`assets/resort-timeline.js`, worked out day by day); `json/stats.json`: `stats.html`; `json/groups.json`: the
+    (`assets/resort-timeline.js`, worked out day by day), and the Today page's news (see [Today page](#today-page));
+    `json/stats.json`: `stats.html`; `json/groups.json`: the
     resort page's group cards and the area pages; `json/sources.json`: the sources described on `sources.html`
     (see [Sources page](#sources-page)).
   - `archive/` (every run's report) and `logs/` (each run's log) are on the branch but not served by the site.
@@ -31,6 +32,8 @@ and the short way to run it, is in the [README](README.md).
   `/area/<group>` (built the same way; `area.html?g=<group>` sends the visitor there: a linked ski area or a pass from `json/groups.json`: its totals, its
   resorts ranked and on the map, its lifts and slopes, and its season so far, summed from the members' files),
   each country's page (`/austria`, `/de/oesterreich`…, a country at a glance; see [Country pages](#country-pages)),
+  `/today` (`today.html`: what changed since the day before in every resort, and `/changes/<day>` for each earlier day;
+  see [Today page](#today-page)),
   `compare.html?r=<country>/<resort>,…` (two to four resorts side by side, `assets/compare.js`, drawn in the browser
   only: today's numbers from `json/index.json`, then each resort's file and history and the ski tiles' `elevations.json`
   for its lifts by type, slopes by difficulty, elevations, steepness and season so far; linked from the resort page's
@@ -291,6 +294,30 @@ read gets no page (a warning in the build). `INDEXED` in `resorts.mjs` and `area
 To check a change before it goes out: run "Deploy site" (`pages.yml`) by hand on the branch, with "preview": the version is
 uploaded to Cloudflare without being deployed, at <https://preview-liftradar.liftradar.workers.dev> and an address
 of its own (both in the run's summary), while liftradar.eu keeps serving the deployed one.
+
+## Today page
+
+`/today` (`today.html`, `assets/today.js`) is the day's news: which resorts opened for the season, opened again or
+closed, where more or fewer lifts and slopes are open, where fresh snow fell and which resorts are new in the data,
+with the day's totals, filtered by country, region and favourites. `/changes/<day>` (`/pl/changes/2026-11-26`) is the
+same page for each day of the season, with links to the day before and after and a date input.
+
+- **The day's files**: `scripts/changes.mjs` works them out at the build, after the translated pages, from every
+  `history/<country>/<resort>.json` and `json/index.json`, with the rules of the resort page's "Change history":
+  it runs `assets/resort-timeline.js` in Node (`timelineDays()`, `timelineEvents()`; each event's `what` says what
+  happened, without words), so both pages say the same. A day is Vienna's calendar day, each resort's run with the
+  most open; the 08:40 run writes the day and the 13:40 one writes it again. An event the morning's run alone didn't
+  give has `pm` (the page marks it 13:40). It writes `experimental/changes/<day>.json` (the day's events, and its
+  totals by region against the day before) and `experimental/changes/days.json` (the days there are, the latest
+  last). **Experimental**: only this page reads them, they may change, and they aren't in `api.html`,
+  `openapi.json` or `schema/`; their types are in `assets/today.js`.
+- **The pages**: the same script writes `changes/<day>.html` in each language from the translated `today.html`,
+  with the day's canonical address, alternates and language menu, and a `<base>` (its relative links as from the
+  language's folder); `today.js` reads the day from the address. `/today` and the day pages are drawn in the
+  browser; only `/today` is in the sitemap. `npm run dev` makes both the files and the pages as they're asked for
+  (`changesFile()`, `dayPage()`).
+- Per-lift news ("lift by lift" and each lift's history on the resort page) needs the lifts' history from the
+  fetcher first: see `docs/changes-page-plan.md`.
 
 ## MCP
 
