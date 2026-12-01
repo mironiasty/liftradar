@@ -334,7 +334,7 @@ and when the scripts or their fixes change, with `ski-tiles/ski_tiles.py`, and p
 `ski.tar.gz`, on the release `ski-latest`; every deploy unpacks it into the site. Each run also deploys them to
 their own Worker, `liftradar-tiles` (`ski-tiles/wrangler.jsonc`, its headers in `ski-tiles/_headers`), at
 `https://tiles.liftradar.eu/ski/v1/`, with its own 20,000 files apart from the site's: the site will read them there,
-with `/ski/` on liftradar.eu sending older apps on (the plan: `tiles.liftradar.eu` in the project's plans). The
+with `/ski/` on liftradar.eu sending older apps on. The
 domain is attached in Cloudflare by hand (Workers & Pages → liftradar-tiles → Settings → Domains & Routes). The build id is a
 hash of the files, so a week without changes publishes nothing. OpenSkiData may be downloaded at most
 once a day; its own vector tiles may not be used directly.
