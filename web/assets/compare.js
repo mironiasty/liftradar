@@ -119,7 +119,7 @@ const LIFT_TYPES = {
 const DIFFICULTIES = {
   easy: [t("Easy"), "#2a6fdb"],
   intermediate: [t("Intermediate"), "#d62828"],
-  difficult: [t("Difficult"), "var(--fg)"],
+  difficult: [t("Difficult"), SLOPE_BLACK],
   ski_route: [t("Ski routes"), "#f2b705"],
   other: [t("Other"), "var(--muted)"],
 };
@@ -525,9 +525,26 @@ function sections(columns) {
               : "–",
           value: (c) => (c.report?.website ? 1 : null),
         },
+        {
+          label: t("Sources"),
+          cell: (c) => (c.r ? sourceLinks(c.r) : "–"),
+          title: t("Where the resort's data comes from; more on the Data sources page"),
+        },
       ],
     ],
   ];
+}
+
+// A resort's sources, each site once by its name (current conditions first, then the resort's fixed information),
+// with Fnugg's credit where its terms ask for one.
+/** @param {IndexResort} r */
+function sourceLinks(r) {
+  /** @type {Map<string, SourceRef>} */
+  const pages = new Map([...r.source_details.conditions, ...r.source_details.resort_info].map((ref) => [ref.url, ref]));
+  const links = [...pages.values()].map((ref) =>
+    el("a", { href: ref.url, rel: "nofollow" }, new URL(ref.url).hostname.replace(/^www\./, "")),
+  );
+  return el("div", { class: "sources" }, ...links.flatMap((link, i) => (i ? [", ", link] : [link])), fnuggCredit(r));
 }
 
 // The run and lift elevations of every resort on one scale: a bar from its lowest to its highest slope, a line at
@@ -616,7 +633,7 @@ function table(columns, keys) {
     body.push(
       el("tr", { class: "section" }, el("th", { scope: "rowgroup", colspan: String(columns.length + 1) }, title)),
     );
-    for (const row of shown) {
+    for (const [n, row] of shown.entries()) {
       const values = columns.map((c) => (row.value ? row.value(c) : null));
       const known = values.filter(present);
       const best =
@@ -628,7 +645,8 @@ function table(columns, keys) {
       body.push(
         el(
           "tr",
-          {},
+          // Every other row of a section a shade darker, to follow a line across.
+          n % 2 ? { class: "alt" } : {},
           el("th", { scope: "row", ...(row.title ? { title: row.title } : {}) }, row.label),
           ...columns.map((c, i) =>
             el("td", best !== null && values[i] === best ? { class: "best" } : {}, ...[row.cell(c)].flat()),
@@ -637,16 +655,19 @@ function table(columns, keys) {
       );
     }
   }
-  return el(
-    "div",
-    { class: "table-scroll" },
-    el(
-      "table",
-      { class: "compare", style: `--columns:${columns.length}` },
-      el("thead", {}, head),
-      el("tbody", {}, ...body),
-    ),
+  const tableEl = el(
+    "table",
+    { class: "compare", style: `--columns:${columns.length}` },
+    el("thead", {}, head),
+    el("tbody", {}, ...body),
   );
+  const scroll = el("div", { class: "table-scroll" }, tableEl);
+  // The resorts' names stay at the top while the page scrolls. That needs the table to have no scroll box of its own,
+  // so one too narrow for its columns (a phone) scrolls in a box as high as the window, its head stuck at that box's top.
+  new ResizeObserver(() => scroll.classList.toggle("scrolls", tableEl.offsetWidth > scroll.clientWidth + 1)).observe(
+    scroll,
+  );
+  return scroll;
 }
 
 // Resorts to add: the favourites, the resorts of the first one's ski area and pass, and the nearest to it.

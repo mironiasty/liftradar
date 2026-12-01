@@ -16,7 +16,7 @@ const LIFT_TYPES = {
 const DIFFICULTIES = {
   easy: [t("Easy"), "#2a6fdb"],
   intermediate: [t("Intermediate"), "#d62828"],
-  difficult: [t("Difficult"), "var(--fg)"],
+  difficult: [t("Difficult"), SLOPE_BLACK],
   ski_route: [t("Ski routes"), "#f2b705"],
   other: [t("Other"), "var(--muted)"],
 };
