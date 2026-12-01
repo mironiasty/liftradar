@@ -92,7 +92,10 @@ async function showLost() {
 
   const input = /** @type {HTMLInputElement} */ (document.querySelector("#lost-query"));
   const results = /** @type {HTMLElement} */ (document.querySelector(".lost-results"));
-  const searchable = resorts.map((r) => ({ r, text: fold(`${r.name} ${r.region ?? ""} ${countryName(r.country)}`) }));
+  const searchable = resorts.map((r) => ({
+    r,
+    text: `${resortSearchText(r)}\n${fold(`${r.region ?? ""} ${countryName(r.country)}`)}`,
+  }));
   /** @type {IndexResort[]} */
   let shown = [];
   input.addEventListener("input", () => {

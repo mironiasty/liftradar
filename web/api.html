@@ -95,7 +95,7 @@
   <pre><code>https://liftradar.eu/mcp</code></pre>
   <p data-i18n="api-mcp">For AI assistants, the same data is an <a href="https://modelcontextprotocol.io">MCP</a> server, with no key:
     add the address above as a remote server (Streamable HTTP) in Claude, Cursor or any other MCP client. Its tools find
-    resorts by country, status, snow, open lifts or distance from a point, and read one resort's report, its lifts and
+    resorts by name (or another name they go by), country, status, snow, open lifts or distance from a point, and read one resort's report, its lifts and
     slopes one by one, its history and the daily stats.</p>
   <pre><code>claude mcp add --transport http liftradar https://liftradar.eu/mcp</code></pre>
 
@@ -169,6 +169,9 @@ GET https://tiles.liftradar.eu/ski/v1/meta.json</code></pre>
       (<code>les-3-vallees</code>), and <code>ski_region</code> that of the pass or region it shares without a link
       (<code>dolomiti-superski</code>); look them up in <a href="#groups"><code>json/groups.json</code></a>. Both are left
       out for a resort that isn't in such a group.</li>
+    <li data-i18n="api-aliases"><code>aliases</code> lists the other names people search a resort by: its villages, sectors and
+      former names (<code>Planai</code> for Schladming). Search them as you search <code>name</code>, as this site and
+      <code>search_resorts</code> do; it's <code>[]</code> when there are none.</li>
     <li data-i18n>Times are ISO 8601 with the Central European offset (+01:00, +02:00 in summer). <code>condition</code> is in the source's language.</li>
   </ul>
   <p data-i18n>What the numbers mean, and where they can mislead, is on <a href="about.html">About the data</a>.</p>

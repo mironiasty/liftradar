@@ -708,7 +708,9 @@ function picker(resorts, keys, groups) {
     }
     const found = resorts
       .filter((r) => !keys.includes(resortKey(r)))
-      .filter((r) => fold(`${r.name} ${r.region ?? ""} ${countryName(r.country)}`).includes(query))
+      .filter((r) =>
+        `${resortSearchText(r, groups)}\n${fold(`${r.region ?? ""} ${countryName(r.country)}`)}`.includes(query),
+      )
       .sort((a, b) => Number(!fold(a.name).startsWith(query)) - Number(!fold(b.name).startsWith(query)))
       .slice(0, 8);
     list.replaceChildren(
@@ -719,7 +721,11 @@ function picker(resorts, keys, groups) {
               { type: "button" },
               el("span", { class: "flag", "data-country": r.country, "aria-hidden": "true" }),
               r.name,
-              el("span", { class: "muted" }, [r.region, countryName(r.country)].filter(Boolean).join(", ")),
+              el(
+                "span",
+                { class: "muted" },
+                [matchedAlias(r, query), r.region, countryName(r.country)].filter(Boolean).join(", "),
+              ),
             );
             button.addEventListener("click", () => add(r));
             return el("li", {}, button);

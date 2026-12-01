@@ -478,6 +478,13 @@ th .sub button + button::before {
   font-size: 0.8rem;
   margin-top: 2px;
 }
+/* The alias a search found the resort by (table.js). */
+.alias-line {
+  font-style: italic;
+}
+.alias-line[hidden] {
+  display: none;
+}
 .sub-line .flag {
   width: 15px;
   height: 10px;

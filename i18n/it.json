@@ -364,8 +364,8 @@
   "For code generators and API tools, every file is described in <a href=\"/openapi.json\">OpenAPI 3.1</a>.": "Per i generatori di codice e gli strumenti per API, ogni file è descritto in <a href=\"/openapi.json\">OpenAPI 3.1</a>.",
   "Only the addresses on this page, and the MCP server's tools, are a stable API. The site's pages also read other files, which can change or disappear at any time, without notice.": "Solo gli indirizzi di questa pagina e gli strumenti del server MCP sono un’API stabile. Le pagine del sito leggono anche altri file, che possono cambiare o sparire in qualsiasi momento, senza preavviso.",
   "api-mcp": {
-    "text": "Per gli assistenti IA, gli stessi dati sono un server <a href=\"https://modelcontextprotocol.io\">MCP</a>, senza chiave: aggiungi l’indirizzo qui sopra come server remoto (Streamable HTTP) in Claude, Cursor o qualsiasi altro client MCP. I suoi strumenti trovano i comprensori per paese, stato, neve, impianti aperti o distanza da un punto, e leggono il bollettino di un comprensorio, i suoi impianti e piste uno per uno, la sua cronologia e le statistiche giornaliere.",
-    "en": "18437498"
+    "text": "Per gli assistenti IA, gli stessi dati sono un server <a href=\"https://modelcontextprotocol.io\">MCP</a>, senza chiave: aggiungi l’indirizzo qui sopra come server remoto (Streamable HTTP) in Claude, Cursor o qualsiasi altro client MCP. I suoi strumenti trovano i comprensori per nome (o un altro nome con cui sono noti), paese, stato, neve, impianti aperti o distanza da un punto, e leggono il bollettino di un comprensorio, i suoi impianti e piste uno per uno, la sua cronologia e le statistiche giornaliere.",
+    "en": "782b5c77"
   },
   "API – LiftRadar": "API – LiftRadar",
   "api-intro": {
@@ -495,6 +495,10 @@
   "api-linked-area": {
     "text": "<code>linked_area</code> è l'id del comprensorio che una località condivide con altre, collegato da impianti e piste (<code>les-3-vallees</code>), e <code>ski_region</code> quello dello skipass o della regione che condivide senza collegamento (<code>dolomiti-superski</code>); si trovano in <a href=\"#groups\"><code>json/groups.json</code></a>. Per una località fuori da questi gruppi entrambi mancano.",
     "en": "a94b88b9"
+  },
+  "api-aliases": {
+    "text": "<code>aliases</code> elenca gli altri nomi con cui si cerca un comprensorio: i suoi paesi, settori e nomi precedenti (<code>Planai</code> per Schladming). Cercali come cerchi in <code>name</code>, come fanno questo sito e <code>search_resorts</code>; è <code>[]</code> quando non ce ne sono.",
+    "en": "a27a3493"
   },
   "Closed or in preparation": "Chiuso o in preparazione",
   "Status not known": "Stato sconosciuto",
@@ -679,5 +683,7 @@
   "The elevations, aspects and steepness are measured on OpenSkiData's map (© OpenStreetMap contributors) and can differ from the resort's own figures. The best value of a row is in bold where more is plainly better.": "Quote, esposizioni e pendenze sono misurate sulla mappa di OpenSkiData (© contributori di OpenStreetMap) e possono differire dai dati del comprensorio. Il valore migliore di una riga è in grassetto dove di più è chiaramente meglio.",
   "Pick two or more resorts to compare them side by side.": "Scegli due o più comprensori per confrontarli fianco a fianco.",
   "Compare resorts": "Confronta comprensori",
-  "Up to {n} resorts side by side: today's numbers, the size of the area, its elevation and steepness, and the season so far.": "Fino a {n} comprensori fianco a fianco: i numeri di oggi, la grandezza del comprensorio, quota e pendenza, e la stagione finora."
+  "Up to {n} resorts side by side: today's numbers, the size of the area, its elevation and steepness, and the season so far.": "Fino a {n} comprensori fianco a fianco: i numeri di oggi, la grandezza del comprensorio, quota e pendenza, e la stagione finora.",
+  "also known as {alias}": "detto anche {alias}",
+  "Also known as {names}": "Detto anche {names}"
 }

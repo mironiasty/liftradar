@@ -371,8 +371,8 @@
   "For code generators and API tools, every file is described in <a href=\"/openapi.json\">OpenAPI 3.1</a>.": "Dla generatorów kodu i narzędzi do API każdy plik jest opisany w <a href=\"/openapi.json\">OpenAPI 3.1</a>.",
   "Only the addresses on this page, and the MCP server's tools, are a stable API. The site's pages also read other files, which can change or disappear at any time, without notice.": "Stabilnym API są tylko adresy z tej strony i narzędzia serwera MCP. Strony serwisu czytają też inne pliki, które mogą się zmienić lub zniknąć w każdej chwili, bez uprzedzenia.",
   "api-mcp": {
-    "text": "Dla asystentów AI te same dane są dostępne jako serwer <a href=\"https://modelcontextprotocol.io\">MCP</a>, bez klucza: dodaj powyższy adres jako serwer zdalny (Streamable HTTP) w Claude, Cursor lub innym kliencie MCP. Jego narzędzia wyszukują ośrodki według kraju, statusu, śniegu, otwartych wyciągów lub odległości od punktu oraz odczytują raport ośrodka, jego wyciągi i trasy pojedynczo, jego historię i dzienne statystyki.",
-    "en": "18437498"
+    "text": "Dla asystentów AI te same dane są dostępne jako serwer <a href=\"https://modelcontextprotocol.io\">MCP</a>, bez klucza: dodaj powyższy adres jako serwer zdalny (Streamable HTTP) w Claude, Cursor lub innym kliencie MCP. Jego narzędzia wyszukują ośrodki według nazwy (także innej, pod którą są znane), kraju, statusu, śniegu, otwartych wyciągów lub odległości od punktu oraz odczytują raport ośrodka, jego wyciągi i trasy pojedynczo, jego historię i dzienne statystyki.",
+    "en": "782b5c77"
   },
   "API – LiftRadar": "API – LiftRadar",
   "api-intro": {
@@ -504,6 +504,10 @@
   "api-linked-area": {
     "text": "<code>linked_area</code> to id terenu narciarskiego, który ośrodek dzieli z innymi, połączonego wyciągami i trasami (<code>les-3-vallees</code>), a <code>ski_region</code> to id karnetu lub regionu, który dzieli z nimi bez połączenia (<code>dolomiti-superski</code>); szczegóły są w <a href=\"#groups\"><code>json/groups.json</code></a>. Ośrodek spoza takiej grupy nie ma tych pól.",
     "en": "a94b88b9"
+  },
+  "api-aliases": {
+    "text": "<code>aliases</code> to inne nazwy, pod którymi szuka się ośrodka: jego miejscowości, sektory i dawne nazwy (<code>Planai</code> dla Schladming). Przeszukuj je tak jak <code>name</code>, jak robi to ta strona i <code>search_resorts</code>; gdy ich nie ma, to <code>[]</code>.",
+    "en": "a27a3493"
   },
   "Closed or in preparation": "Zamknięte lub w przygotowaniu",
   "Status not known": "Stan nieznany",
@@ -702,5 +706,7 @@
   "The elevations, aspects and steepness are measured on OpenSkiData's map (© OpenStreetMap contributors) and can differ from the resort's own figures. The best value of a row is in bold where more is plainly better.": "Wysokości, wystawa i nachylenie są zmierzone na mapie OpenSkiData (© współtwórcy OpenStreetMap) i mogą różnić się od danych ośrodka. Najlepsza wartość w wierszu jest pogrubiona tam, gdzie więcej znaczy wyraźnie lepiej.",
   "Pick two or more resorts to compare them side by side.": "Wybierz dwa lub więcej ośrodków, żeby porównać je obok siebie.",
   "Compare resorts": "Porównanie ośrodków",
-  "Up to {n} resorts side by side: today's numbers, the size of the area, its elevation and steepness, and the season so far.": "Do {n} ośrodków obok siebie: dzisiejsze liczby, wielkość terenu, wysokość i nachylenie oraz dotychczasowy sezon."
+  "Up to {n} resorts side by side: today's numbers, the size of the area, its elevation and steepness, and the season so far.": "Do {n} ośrodków obok siebie: dzisiejsze liczby, wielkość terenu, wysokość i nachylenie oraz dotychczasowy sezon.",
+  "also known as {alias}": "znany też jako {alias}",
+  "Also known as {names}": "Znany też jako {names}"
 }

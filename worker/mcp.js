@@ -108,7 +108,7 @@ function createServer(env, origin) {
           .min(2)
           .optional()
           .describe(
-            "Part of the resort's name or region, or of its linked ski area or ski region (e.g. Dolomiti Superski), any case, accents optional",
+            "Part of the resort's name, of another name it goes by (a village, sector or former name: Planai finds Schladming), of its region, or of its linked ski area or ski region (e.g. Dolomiti Superski); any case, accents optional",
           ),
         min_snow_cm: z.number().min(0).optional().describe("Minimum snow depth on the mountain, in cm"),
         min_lifts_open: z.number().int().min(0).optional(),
@@ -128,13 +128,23 @@ function createServer(env, origin) {
     async ({ country, status, name, min_snow_cm, min_lifts_open, near, sort, limit }) => {
       const index = /** @type {Index} */ (await read("/json/index.json"));
       const words = name && fold(name);
-      // As the site's search (web/assets/table.js): the names of its linked ski area and ski region too, so
-      // "3 Vallées" finds their resorts. Without groups.json, only the resort's own names.
+      // As the site's search (resortSearchText in web/assets/common.js): its aliases and the names of its linked ski
+      // area and ski region too, so "planai" finds Schladming and "3 Vallées" its resorts. Without groups.json, only the
+      // resort's own names.
       const file = /** @type {Groups | null} */ (words ? await read("/json/groups.json").catch(() => null) : null);
       const groups = file?.groups ?? {};
       /** @param {IndexResort} r */
       const searched = (r) =>
-        [r.name, r.region, ...[r.linked_area, r.ski_region].map((id) => id && groups[id]?.name)].join("\n");
+        [
+          r.name,
+          ...(r.aliases ?? []),
+          r.region,
+          ...[r.linked_area, r.ski_region].map((id) => id && groups[id]?.name),
+        ].join("\n");
+      // The alias a name search found the resort by, when its name doesn't match.
+      /** @param {IndexResort} r */
+      const matchedAlias = (r) =>
+        words && !fold(r.name).includes(words) ? (r.aliases ?? []).find((a) => fold(a).includes(words)) : undefined;
       let found = index.resorts
         .filter((r) => !country || r.country === country)
         .filter((r) => !status || r.status === status)
@@ -168,6 +178,7 @@ function createServer(env, origin) {
           country: r.country,
           id: r.id,
           name: r.name,
+          ...(matchedAlias(r) && { matched_alias: matchedAlias(r) }),
           region: r.region,
           status: r.status,
           ...(km !== null && { distance_km: Math.round(km * 10) / 10 }),

@@ -191,6 +191,23 @@ const fold = (text) =>
     .toLowerCase()
     .replace(/[łøđßæœıħþ]/g, (c) => LETTERS[c]);
 
+// What a search looks in for a resort, folded: its name, the other names it's searched by (`aliases`: villages,
+// sectors, former names) and the names of its groups (linked ski area, ski region; without `groups`, not those). The
+// MCP server's search_resorts looks in the same (worker/mcp.js).
+/** @param {IndexResort} r @param {Record<string, { name: string }>} [groups] */
+const resortSearchText = (r, groups = {}) =>
+  fold(
+    [r.name, ...(r.aliases ?? []), ...[r.linked_area, r.ski_region].map((id) => (id && groups[id]?.name) || "")].join(
+      "\n",
+    ),
+  );
+
+// The alias a search found the resort by, when its name doesn't match: shown with the result, so "planai" finding
+// Schladming makes sense. `query` is folded.
+/** @param {IndexResort} r @param {string} query */
+const matchedAlias = (r, query) =>
+  query && !fold(r.name).includes(query) ? ((r.aliases ?? []).find((a) => fold(a).includes(query)) ?? null) : null;
+
 /** @template T @param {T} v @returns {v is NonNullable<T>} */
 const present = (v) => v !== null && v !== undefined;
 const dash = (value, unit = "") => (value === null || value === undefined ? "–" : `${value}${unit}`);
