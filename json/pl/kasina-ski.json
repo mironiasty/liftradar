@@ -11,8 +11,8 @@
   "website": "https://kasinaski.pl",
   "ski_region": "grupa-pingwina",
   "status": "open",
-  "fetched_at": "2026-12-01T08:40:40.222538+01:00",
-  "status_from": null,
+  "fetched_at": "2026-12-01T13:40:40.303828+01:00",
+  "status_from": "2026-11-29T13:40:44.111515+01:00",
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -62,7 +62,6 @@
     }
   },
   "lifts_updated_at": null,
-  "details": "json/pl/kasina-ski.details.json",
   "avalanche": null,
   "sources": [
     "https://kasinaski.pl/"
@@ -76,5 +75,7 @@
     ],
     "resort_info": []
   },
-  "errors": []
+  "errors": [
+    "status: ValueError: no slope table (layout changed?)"
+  ]
 }

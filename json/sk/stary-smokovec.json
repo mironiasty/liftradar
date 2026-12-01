@@ -11,7 +11,7 @@
   "website": "https://www.vt.sk",
   "ski_region": "tatry-mountain-resorts",
   "status": "closed",
-  "fetched_at": "2026-12-01T08:40:40.224931+01:00",
+  "fetched_at": "2026-12-01T13:40:40.306498+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,14 +26,22 @@
     "total": 3
   },
   "slopes": {
-    "open": null,
-    "total": null,
-    "open_km": null,
+    "open": 0,
+    "total": 3,
+    "open_km": 0.0,
     "total_km": 2
   },
   "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 3,
+      "open_km": 0.0,
+      "total_km": 4
+    }
+  },
   "lifts_updated_at": null,
+  "details": "json/sk/stary-smokovec.details.json",
   "avalanche": null,
   "sources": [
     "https://www.vt.sk/",

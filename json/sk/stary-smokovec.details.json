@@ -2,11 +2,48 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "stary-smokovec",
   "country": "sk",
-  "fetched_at": "2026-12-01T08:40:40.224931+01:00",
+  "fetched_at": "2026-12-01T13:40:40.306498+01:00",
   "updated_at": null,
-  "source": null,
-  "lifts": null,
-  "slopes": null,
+  "source": "https://www.vt.sk/",
+  "lifts": [],
+  "slopes": [
+    {
+      "id": "slope-hrebienok-stary-smokovec",
+      "ref": null,
+      "name": "Hrebienok - Starý Smokovec",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 2350,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-jakubkova-luka",
+      "ref": null,
+      "name": "Jakubková lúka",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 950,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-jakubkova-luka-ii",
+      "ref": null,
+      "name": "Jakubková lúka II",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 75,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    }
+  ],
   "bottom": {
     "lat": 49.1381,
     "lon": 20.21405,

@@ -1,0 +1,121 @@
+{
+  "time": "2026-12-01T13:43:23+01:00",
+  "resorts": [
+    {
+      "id": "nesselwaengle-im-tannheimer-tal",
+      "country": "at",
+      "status": "no_report",
+      "status_from": "2026-11-11T11:32:29.236521+01:00",
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Nesselw%C3%A4ngle%20im%20Tannheimer%20Tal_2547'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "niederthai",
+      "country": "at",
+      "status": "no_report",
+      "status_from": "2026-11-11T11:32:30.478387+01:00",
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Niederthai_89'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "rangger-koepfl",
+      "country": "at",
+      "status": "no_report",
+      "status_from": "2026-11-23T08:41:38.649397+01:00",
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Rangger%20K%C3%B6pfl_2555'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "corno-alle-scale",
+      "country": "it",
+      "status": "no_report",
+      "status_from": null,
+      "errors": [
+        "live: ReadTimeout: "
+      ]
+    },
+    {
+      "id": "harrachov",
+      "country": "cz",
+      "status": "open",
+      "status_from": "2026-12-01T08:40:40.221648+01:00",
+      "errors": [
+        "status: ReadTimeout: "
+      ]
+    },
+    {
+      "id": "cerny-dul",
+      "country": "cz",
+      "status": "closed",
+      "status_from": "2026-12-01T08:40:40.221762+01:00",
+      "errors": [
+        "status: ReadTimeout: "
+      ]
+    },
+    {
+      "id": "telnice",
+      "country": "cz",
+      "status": "no_report",
+      "status_from": "2026-11-26T08:40:39.162499+01:00",
+      "errors": [
+        "status: ReadTimeout: "
+      ]
+    },
+    {
+      "id": "szwajcaria-baltowska",
+      "country": "pl",
+      "status": "no_report",
+      "status_from": "2026-11-29T08:40:44.402579+01:00",
+      "errors": [
+        "status: ValueError: unknown state 'start 4 grudnia' (layout changed?)"
+      ]
+    },
+    {
+      "id": "kasina-ski",
+      "country": "pl",
+      "status": "open",
+      "status_from": "2026-11-29T13:40:44.111515+01:00",
+      "errors": [
+        "status: ValueError: no slope table (layout changed?)"
+      ]
+    },
+    {
+      "id": "salla",
+      "country": "fi",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://ski.salla.fi/aukioloajat-talvi/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      ]
+    },
+    {
+      "id": "todtnauberg",
+      "country": "de",
+      "status": "no_report",
+      "status_from": "2026-11-27T08:40:39.056808+01:00",
+      "errors": [
+        "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.skilifte-todtnauberg.de/aktuelles-2'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      ]
+    },
+    {
+      "id": "golte",
+      "country": "si",
+      "status": "no_report",
+      "status_from": "2026-11-11T16:22:47.960389+01:00",
+      "errors": [
+        "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.golte.si/zima/smucanje/proge/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      ]
+    }
+  ],
+  "warnings": [
+    "ankogel-mallnitz: not on the Kärnten list (no recent report, or renamed: Ankogel / Mallnitz)",
+    "koralpe: not on the Kärnten list (no recent report, or renamed: Koralpe)",
+    "baqueira-beret: status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.baqueira.es/bb-content/headless/spotlio/baqueira'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403; listed with its size only",
+    "vestvatn: open before its opening day (2027-01-02): closed",
+    "vitosha: status: HTTPStatusError: Client error '404 Not Found' for url 'https://skivitosha.com/information/liftsslopes'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404; listed with its size only",
+    "weather: ReadTimeout for 50 points"
+  ]
+}

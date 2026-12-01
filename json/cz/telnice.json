@@ -9,9 +9,9 @@
     "lon": 13.9578
   },
   "website": "https://www.ceskehory.cz/ski-areal/telnice.html",
-  "status": "closed",
-  "fetched_at": "2026-12-01T08:40:40.221975+01:00",
-  "status_from": null,
+  "status": "no_report",
+  "fetched_at": "2026-12-01T13:40:40.303247+01:00",
+  "status_from": "2026-11-26T08:40:39.162499+01:00",
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -25,9 +25,9 @@
     "total": 5
   },
   "slopes": {
-    "open": 0,
+    "open": null,
     "total": 8,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 7
   },
   "lifts_by_type": {
@@ -42,38 +42,32 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": null,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 4
     },
     "intermediate": {
-      "open": 0,
+      "open": null,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 3
     },
     "difficult": {
-      "open": 0,
+      "open": null,
       "total": 1,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 1
     }
   },
   "lifts_updated_at": null,
-  "details": "json/cz/telnice.details.json",
   "avalanche": null,
-  "sources": [
-    "https://www.kudyznudy.cz/"
-  ],
+  "sources": [],
   "source_details": {
-    "conditions": [
-      {
-        "url": "https://www.kudyznudy.cz/",
-        "attribution_required": null
-      }
-    ],
+    "conditions": [],
     "resort_info": []
   },
-  "errors": []
+  "errors": [
+    "status: ReadTimeout: "
+  ]
 }

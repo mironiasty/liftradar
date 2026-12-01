@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "val-gardena",
   "country": "it",
-  "fetched_at": "2026-12-01T08:40:40.219771+01:00",
-  "updated_at": "2026-11-30T19:00:46.247605+01:00",
+  "fetched_at": "2026-12-01T13:40:40.301001+01:00",
+  "updated_at": "2026-12-01T13:00:08.482552+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -473,7 +473,7 @@
       "ref": null,
       "name": "Plan da Tieja",
       "type": "drag_lift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 200,
       "capacity_per_hour": null,
@@ -515,7 +515,7 @@
       "ref": null,
       "name": "Puntea",
       "type": "drag_lift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 380,
       "capacity_per_hour": null,
@@ -1702,7 +1702,7 @@
       "name": "Plan Da Tieja",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 300,
       "map_length_m": 210,
       "map_bottom_m": 1468,
@@ -1750,7 +1750,7 @@
       "name": "Puntea 1",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 400,
       "map_length_m": 380,
       "map_bottom_m": 1635,
@@ -1762,7 +1762,7 @@
       "name": "Puntea 2",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 400,
       "map_length_m": 390,
       "map_bottom_m": 1633,
@@ -2045,18 +2045,6 @@
       "map_top_m": 1658
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:4_216098",
-      "ref": null,
-      "name": "Val Setus",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 400,
-      "map_length_m": 660,
-      "map_bottom_m": 2119,
-      "map_top_m": 2252
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:4_216219",
       "ref": null,
       "name": "Val Setus",
@@ -2067,6 +2055,18 @@
       "map_length_m": 370,
       "map_bottom_m": 2235,
       "map_top_m": 2284
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:4_216098",
+      "ref": null,
+      "name": "Val Setus",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 400,
+      "map_length_m": 660,
+      "map_bottom_m": 2119,
+      "map_top_m": 2252
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:4_216220",

@@ -9,9 +9,9 @@
     "lon": 7.9421
   },
   "website": "https://www.skilifte-todtnauberg.de",
-  "status": "closed",
-  "fetched_at": "2026-12-01T08:40:40.225926+01:00",
-  "status_from": null,
+  "status": "no_report",
+  "fetched_at": "2026-12-01T13:40:40.307501+01:00",
+  "status_from": "2026-11-27T08:40:39.056808+01:00",
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -42,19 +42,20 @@
   },
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
-  "details": "json/de/todtnauberg.details.json",
   "avalanche": null,
   "sources": [
     "https://www.skilifte-todtnauberg.de/"
   ],
   "source_details": {
-    "conditions": [
+    "conditions": [],
+    "resort_info": [
       {
         "url": "https://www.skilifte-todtnauberg.de/",
         "attribution_required": null
       }
-    ],
-    "resort_info": []
+    ]
   },
-  "errors": []
+  "errors": [
+    "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.skilifte-todtnauberg.de/aktuelles-2'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+  ]
 }

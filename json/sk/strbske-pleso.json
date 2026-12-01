@@ -11,7 +11,7 @@
   "website": "https://www.vt.sk",
   "ski_region": "tatry-mountain-resorts",
   "status": "closed",
-  "fetched_at": "2026-12-01T08:40:40.224917+01:00",
+  "fetched_at": "2026-12-01T13:40:40.306480+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,14 +26,28 @@
     "total": 8
   },
   "slopes": {
-    "open": null,
-    "total": null,
-    "open_km": null,
+    "open": 0,
+    "total": 12,
+    "open_km": 0.0,
     "total_km": 8
   },
   "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 7,
+      "open_km": 0.0,
+      "total_km": 4
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 5,
+      "open_km": 0.0,
+      "total_km": 6
+    }
+  },
   "lifts_updated_at": null,
+  "details": "json/sk/strbske-pleso.details.json",
   "avalanche": {
     "region_id": "SK-02",
     "region": "Vysoké Tatry - západ",
