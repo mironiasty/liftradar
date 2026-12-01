@@ -363,8 +363,8 @@
   "For code generators and API tools, every file is described in <a href=\"/openapi.json\">OpenAPI 3.1</a>.": "Für Codegeneratoren und API-Werkzeuge ist jede Datei in <a href=\"/openapi.json\">OpenAPI 3.1</a> beschrieben.",
   "Only the addresses on this page, and the MCP server's tools, are a stable API. The site's pages also read other files, which can change or disappear at any time, without notice.": "Nur die Adressen auf dieser Seite und die Werkzeuge des MCP-Servers sind eine stabile API. Die Seiten der Website lesen auch andere Dateien, die sich jederzeit ohne Ankündigung ändern oder wegfallen können.",
   "api-mcp": {
-    "text": "Für KI-Assistenten gibt es dieselben Daten als <a href=\"https://modelcontextprotocol.io\">MCP</a>-Server, ohne Schlüssel: Fügen Sie die Adresse oben in Claude, Cursor oder einem anderen MCP-Client als Remote-Server (Streamable HTTP) hinzu. Seine Werkzeuge finden Skigebiete nach Land, Status, Schnee, offenen Liften oder Entfernung von einem Punkt und lesen den Bericht eines Skigebiets, seine Lifte und Pisten einzeln, seinen Verlauf und die täglichen Statistiken.",
-    "en": "18437498"
+    "text": "Für KI-Assistenten gibt es dieselben Daten als <a href=\"https://modelcontextprotocol.io\">MCP</a>-Server, ohne Schlüssel: Fügen Sie die Adresse oben in Claude, Cursor oder einem anderen MCP-Client als Remote-Server (Streamable HTTP) hinzu. Seine Werkzeuge finden Skigebiete nach Namen (auch anderen Namen, unter denen sie bekannt sind), Land, Status, Schnee, offenen Liften oder Entfernung von einem Punkt und lesen den Bericht eines Skigebiets, seine Lifte und Pisten einzeln, seinen Verlauf und die täglichen Statistiken.",
+    "en": "782b5c77"
   },
   "API – LiftRadar": "API – LiftRadar",
   "api-intro": {
@@ -494,6 +494,10 @@
   "api-linked-area": {
     "text": "<code>linked_area</code> ist die id des Skigebiets, das ein Resort mit anderen teilt, durch Lifte und Pisten verbunden (<code>les-3-vallees</code>), und <code>ski_region</code> die des Skipasses oder der Region, die es ohne Verbindung mit ihnen teilt (<code>dolomiti-superski</code>); nachzuschlagen in <a href=\"#groups\"><code>json/groups.json</code></a>. Gehört ein Resort zu keiner solchen Gruppe, fehlen beide Felder.",
     "en": "a94b88b9"
+  },
+  "api-aliases": {
+    "text": "<code>aliases</code> listet die anderen Namen, unter denen ein Skigebiet gesucht wird: seine Orte, Sektoren und früheren Namen (<code>Planai</code> für Schladming). Durchsuchen Sie sie wie <code>name</code>, wie diese Seite und <code>search_resorts</code> es tun; ohne weitere Namen ist es <code>[]</code>.",
+    "en": "a27a3493"
   },
   "Closed or in preparation": "Geschlossen oder in Vorbereitung",
   "Status not known": "Status unbekannt",
@@ -678,5 +682,7 @@
   "The elevations, aspects and steepness are measured on OpenSkiData's map (© OpenStreetMap contributors) and can differ from the resort's own figures. The best value of a row is in bold where more is plainly better.": "Höhen, Ausrichtung und Steilheit sind auf der Karte von OpenSkiData gemessen (© OpenStreetMap-Mitwirkende) und können von den Angaben des Skigebiets abweichen. Der beste Wert einer Zeile ist fett, wo mehr eindeutig besser ist.",
   "Pick two or more resorts to compare them side by side.": "Wähle zwei oder mehr Skigebiete, um sie nebeneinander zu vergleichen.",
   "Compare resorts": "Skigebiete vergleichen",
-  "Up to {n} resorts side by side: today's numbers, the size of the area, its elevation and steepness, and the season so far.": "Bis zu {n} Skigebiete nebeneinander: die Zahlen von heute, die Größe des Gebiets, Höhenlage und Steilheit und die bisherige Saison."
+  "Up to {n} resorts side by side: today's numbers, the size of the area, its elevation and steepness, and the season so far.": "Bis zu {n} Skigebiete nebeneinander: die Zahlen von heute, die Größe des Gebiets, Höhenlage und Steilheit und die bisherige Saison.",
+  "also known as {alias}": "auch {alias}",
+  "Also known as {names}": "Auch bekannt als {names}"
 }

@@ -177,6 +177,10 @@ function header(r) {
         "div",
         { class: "head-main" },
         el("div", { class: "title" }, el("h1", {}, r.name), favoriteButton(r), compareLink(r)),
+        // The other names it's searched by: a search for "Planai" that found Schladming says why.
+        r.aliases?.length
+          ? el("p", { class: "aliases" }, t("Also known as {names}", { names: r.aliases.join(" · ") }))
+          : "",
         el(
           "div",
           { class: "facts" },
