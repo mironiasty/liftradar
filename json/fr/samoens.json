@@ -11,7 +11,7 @@
   "website": "https://www.grand-massif.com",
   "linked_area": "grand-massif",
   "status": "no_report",
-  "fetched_at": "2026-11-30T13:40:48.070666+01:00",
+  "fetched_at": "2026-12-01T08:40:40.223113+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -31,8 +31,44 @@
     "open_km": null,
     "total_km": null
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "lifts_by_type": {
+    "carpet": {
+      "open": 0,
+      "total": 1
+    },
+    "chairlift": {
+      "open": 0,
+      "total": 4
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 5
+    },
+    "gondola": {
+      "open": 0,
+      "total": 2
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": null,
+      "total": 18,
+      "open_km": null,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": null,
+      "total": 10,
+      "open_km": null,
+      "total_km": null
+    },
+    "difficult": {
+      "open": null,
+      "total": 5,
+      "open_km": null,
+      "total_km": null
+    }
+  },
   "lifts_updated_at": null,
   "avalanche": {
     "region_id": "FR-01",
@@ -54,13 +90,12 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-11-29T16:00:00+01:00",
-    "valid_from": "2026-11-29T16:00:00+01:00",
-    "valid_until": "2026-11-30T18:00:00+01:00"
+    "published_at": "2026-11-30T16:00:00+01:00",
+    "valid_from": "2026-11-30T16:00:00+01:00",
+    "valid_until": "2026-12-01T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
     "https://meteofrance.com/"
   ],
   "source_details": {
@@ -74,12 +109,7 @@
         "attribution_required": null
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.skiinfo.fr/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

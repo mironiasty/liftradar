@@ -11,7 +11,7 @@
   "website": "https://www.livigno.eu",
   "ski_region": "alta-valtellina",
   "status": "open",
-  "fetched_at": "2026-11-30T13:40:48.065031+01:00",
+  "fetched_at": "2026-12-01T08:40:40.220247+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -22,8 +22,8 @@
     "stations": []
   },
   "lifts": {
-    "open": 3,
-    "total": 3
+    "open": 16,
+    "total": 31
   },
   "slopes": {
     "open": null,
@@ -32,22 +32,61 @@
     "total_km": 115
   },
   "lifts_by_type": {
+    "chairlift": {
+      "open": 7,
+      "total": 14
+    },
+    "drag_lift": {
+      "open": 5,
+      "total": 11
+    },
     "gondola": {
-      "open": 3,
-      "total": 3
+      "open": 4,
+      "total": 6
     }
   },
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
   "details": "json/it/livigno.details.json",
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "IT-25-SO-03",
+    "region": "RETICHE ORIENTALI",
+    "danger_level": 2,
+    "danger": "moderate",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 2200,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2200,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [
+      "wind_slab",
+      "persistent_weak_layers"
+    ],
+    "published_at": "2026-11-30T17:00:00+01:00",
+    "valid_from": "2026-12-01T00:00:00+01:00",
+    "valid_until": "2026-12-02T00:00:00+01:00"
+  },
   "sources": [
-    "https://www.livigno.eu/"
+    "https://www.livigno.eu/",
+    "https://bollettini.aineva.it/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.livigno.eu/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://bollettini.aineva.it/",
         "attribution_required": null
       }
     ],

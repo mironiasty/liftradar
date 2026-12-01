@@ -11,7 +11,7 @@
   "website": "https://www.alpecimbra.it",
   "ski_region": "skirama",
   "status": "closed",
-  "fetched_at": "2026-11-30T13:40:48.064671+01:00",
+  "fetched_at": "2026-12-01T08:40:40.220064+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -66,15 +66,37 @@
     }
   },
   "lifts_updated_at": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "IT-32-TN-06",
+    "region": "Folgaria - Lavarone",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-11-30T17:09:33+01:00",
+    "valid_from": "2026-11-30T17:00:00+01:00",
+    "valid_until": "2026-12-01T17:00:00+01:00"
+  },
   "sources": [
     "https://www.visittrentino.info/",
-    "https://www.skiinfo.fr/"
+    "https://www.skiinfo.fr/",
+    "https://avalanche.report/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.visittrentino.info/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://avalanche.report/",
         "attribution_required": null
       }
     ],

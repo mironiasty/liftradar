@@ -10,7 +10,7 @@
   },
   "website": "https://www.madesimo.eu",
   "status": "open",
-  "fetched_at": "2026-11-30T13:40:48.065849+01:00",
+  "fetched_at": "2026-12-01T08:40:40.220736+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -74,11 +74,38 @@
   },
   "lifts_updated_at": null,
   "details": "json/it/madesimo.details.json",
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "IT-25-SO-01",
+    "region": "RETICHE OCCIDENTALI",
+    "danger_level": 2,
+    "danger": "moderate",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 2200,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2200,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [
+      "wind_slab",
+      "persistent_weak_layers"
+    ],
+    "published_at": "2026-11-30T17:00:00+01:00",
+    "valid_from": "2026-12-01T00:00:00+01:00",
+    "valid_until": "2026-12-02T00:00:00+01:00"
+  },
   "sources": [
     "https://www.intermaps.com/",
     "https://www.skiareavalchiavenna.it/",
-    "https://www.madesimo.eu/"
+    "https://www.madesimo.eu/",
+    "https://bollettini.aineva.it/"
   ],
   "source_details": {
     "conditions": [
@@ -88,6 +115,10 @@
       },
       {
         "url": "https://www.skiareavalchiavenna.it/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://bollettini.aineva.it/",
         "attribution_required": null
       }
     ],

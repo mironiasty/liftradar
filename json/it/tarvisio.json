@@ -9,8 +9,8 @@
     "lon": 13.5784
   },
   "website": "https://www.turismofvg.it/en/mountain365/ski-area-tarvisio",
-  "status": "closed",
-  "fetched_at": "2026-11-30T13:40:48.065722+01:00",
+  "status": "no_report",
+  "fetched_at": "2026-12-01T08:40:40.220654+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -20,68 +20,22 @@
     "condition": null,
     "stations": []
   },
-  "lifts": {
-    "open": 0,
-    "total": 13
-  },
+  "lifts": null,
   "slopes": {
-    "open": 0,
+    "open": null,
     "total": 25,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 24
   },
-  "lifts_by_type": {
-    "carpet": {
-      "open": 0,
-      "total": 3
-    },
-    "chairlift": {
-      "open": 0,
-      "total": 8
-    },
-    "drag_lift": {
-      "open": 0,
-      "total": 1
-    },
-    "gondola": {
-      "open": 0,
-      "total": 1
-    }
-  },
-  "slopes_by_difficulty": {
-    "easy": {
-      "open": 0,
-      "total": 11,
-      "open_km": 0.0,
-      "total_km": 8
-    },
-    "intermediate": {
-      "open": 0,
-      "total": 5,
-      "open_km": 0.0,
-      "total_km": 8
-    },
-    "difficult": {
-      "open": 0,
-      "total": 9,
-      "open_km": 0.0,
-      "total_km": null
-    }
-  },
-  "lifts_updated_at": "2026-11-16T16:27:27+01:00",
-  "details": "json/it/tarvisio.details.json",
+  "lifts_by_type": null,
+  "slopes_by_difficulty": null,
+  "lifts_updated_at": null,
   "avalanche": null,
   "sources": [
-    "https://www.intermaps.com/",
     "https://www.skiinfo.fr/"
   ],
   "source_details": {
-    "conditions": [
-      {
-        "url": "https://www.intermaps.com/",
-        "attribution_required": null
-      }
-    ],
+    "conditions": [],
     "resort_info": [
       {
         "url": "https://www.skiinfo.fr/",

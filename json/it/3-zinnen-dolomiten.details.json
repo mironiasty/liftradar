@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "3-zinnen-dolomiten",
   "country": "it",
-  "fetched_at": "2026-11-30T13:40:48.064204+01:00",
-  "updated_at": "2026-11-28T09:20:13.250169+01:00",
+  "fetched_at": "2026-12-01T08:40:40.219830+01:00",
+  "updated_at": "2026-11-30T17:20:22.854173+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -385,20 +385,6 @@
       "map_top_m": 1624
     },
     {
-      "id": "urn:odhactivitypoi:dss:lift:7_561",
-      "ref": null,
-      "name": "Waldheim",
-      "type": "carpet",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:lift:7_560",
       "ref": null,
       "name": "Waldheim",
@@ -413,11 +399,25 @@
       "map_top_m": 1392
     },
     {
+      "id": "urn:odhactivitypoi:dss:lift:7_561",
+      "ref": null,
+      "name": "Waldheim",
+      "type": "carpet",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "urn:odhactivitypoi:dss:lift:7_540",
       "ref": null,
       "name": "Wiese",
       "type": "carpet",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
@@ -746,7 +746,7 @@
       "name": "Holzriese I",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 667,
       "map_length_m": 560,
       "map_bottom_m": 1732,
@@ -1149,18 +1149,6 @@
       "map_top_m": 1957
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:7_183151",
-      "ref": null,
-      "name": "Sonnleiten",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1100,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:7_183150",
       "ref": null,
       "name": "Sonnleiten",
@@ -1168,6 +1156,18 @@
       "colour": null,
       "status": "closed",
       "length_m": 1400,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:7_183151",
+      "ref": null,
+      "name": "Sonnleiten",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1100,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -1238,7 +1238,7 @@
       "name": "Trainingspiste Porzen",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1433,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1353,18 +1353,6 @@
       "map_top_m": 1606
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:7_28554915",
-      "ref": null,
-      "name": "Variante Family Drei Zinnen",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 630,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:7_301103",
       "ref": null,
       "name": "Variante Family Drei Zinnen",
@@ -1372,6 +1360,18 @@
       "colour": null,
       "status": "open",
       "length_m": 600,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:7_28554915",
+      "ref": null,
+      "name": "Variante Family Drei Zinnen",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 630,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -1454,7 +1454,7 @@
       "name": "Wiese",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,

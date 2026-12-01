@@ -9,8 +9,9 @@
     "lon": 11.4515
   },
   "website": "https://jochgrimm.com",
-  "status": "no_report",
-  "fetched_at": "2026-11-30T13:40:48.064903+01:00",
+  "ski_region": "dolomiti-superski",
+  "status": "closed",
+  "fetched_at": "2026-12-01T08:40:40.219855+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -22,17 +23,40 @@
   },
   "lifts": {
     "open": 0,
-    "total": 5
+    "total": 4
   },
   "slopes": {
-    "open": null,
-    "total": 5,
-    "open_km": null,
+    "open": 0,
+    "total": 7,
+    "open_km": 0.0,
     "total_km": 7
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": "2026-10-21T17:21:47.357000+02:00",
+  "lifts_by_type": {
+    "chairlift": {
+      "open": 0,
+      "total": 2
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 2
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 4,
+      "open_km": 0.0,
+      "total_km": 3
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 3,
+      "open_km": 0.0,
+      "total_km": 4
+    }
+  },
+  "lifts_updated_at": "2026-11-24T21:20:13.308529+01:00",
+  "details": "json/it/jochgrimm.details.json",
   "avalanche": {
     "region_id": "IT-32-BZ-17",
     "region": "Dolomites of Fiemme North",
@@ -47,12 +71,13 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-11-29T17:00:00+01:00",
-    "valid_from": "2026-11-29T17:00:00+01:00",
-    "valid_until": "2026-11-30T17:00:00+01:00"
+    "published_at": "2026-11-30T17:09:33+01:00",
+    "valid_from": "2026-11-30T17:00:00+01:00",
+    "valid_until": "2026-12-01T17:00:00+01:00"
   },
   "sources": [
     "https://opendatahub.com/",
+    "https://www.dolomitisuperski.com/",
     "https://oclini.com/",
     "https://avalanche.report/"
   ],
@@ -60,6 +85,10 @@
     "conditions": [
       {
         "url": "https://opendatahub.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://www.dolomitisuperski.com/",
         "attribution_required": null
       },
       {
