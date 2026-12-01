@@ -1,0 +1,3 @@
+# Redirects on Cloudflare (DEVELOPMENT.md "Ski tiles"): the ski tiles moved to their own Worker, and apps
+# released before the move still ask here.
+/ski/* https://tiles.liftradar.eu/ski/:splat 302

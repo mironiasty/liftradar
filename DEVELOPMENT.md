@@ -42,7 +42,7 @@ and the short way to run it, is in the [README](README.md).
   (the pages, `assets/`, `.well-known/`, `_headers`, `robots.txt`, `openapi.json`), at the address it has there:
   `about.html` and `assets/…` below are `web/about.html` and `web/assets/…` in the repo.
   The ski-area outlines, the resorts' points and the pistes and lifts on the map come from the ski
-  tiles at `/ski/`, built weekly and not kept in git; see [Ski tiles](#ski-tiles).
+  tiles at `https://tiles.liftradar.eu/ski/`, built weekly and not kept in git; see [Ski tiles](#ski-tiles).
   `assets/mini-map-light.webp`, `mini-map-dark.webp` and `mini-map.svg` are the shaded relief
   and country borders of the small map in the table page's header, drawn by
   `scripts/mini_map.py` from Terrain Tiles and Natural Earth (see the script); the page adds the
@@ -326,17 +326,19 @@ npx @modelcontextprotocol/inspector   # then connect to http://localhost:8787/mc
 
 ## Ski tiles
 
-`/ski/` has the lifts, pistes and ski areas of [OpenSkiData](https://openskidata.org) cut into static
-tiles, and each resort's outline and map point. The map and resort pages draw them (`assets/ski.js`),
+`https://tiles.liftradar.eu/ski/` has the lifts, pistes and ski areas of [OpenSkiData](https://openskidata.org) cut
+into static tiles, and each resort's outline and map point. The map and resort pages draw them (`assets/ski.js`, from
+`SKI_URL` in `assets/common.js`: `/ski/v1` on localhost, where `npm run dev` serves them with the data),
 and apps use the tiles to recognise lifts in a GPS track (TrailRider). They aren't in git:
 `.github/workflows/ski.yml` builds them on Mondays at 03:00 UTC (started by the Cloudflare Worker
 `liftradar-trigger`, in liftradar-fetcher's `deploy/trigger/`, as GitHub's own schedule skips runs),
 and when the scripts or their fixes change, with `ski-tiles/ski_tiles.py`, and publishes one archive,
-`ski.tar.gz`, on the release `ski-latest`; every deploy unpacks it into the site. Each run also deploys them to
-their own Worker, `liftradar-tiles` (`ski-tiles/wrangler.jsonc`, its headers in `ski-tiles/_headers`), at
-`https://tiles.liftradar.eu/ski/v1/`, with its own 20,000 files apart from the site's: the site will read them there,
-with `/ski/` on liftradar.eu sending older apps on. The
-domain is attached in Cloudflare by hand (Workers & Pages → liftradar-tiles → Settings → Domains & Routes). The build id is a
+`ski.tar.gz`, on the release `ski-latest`. They're served from a Worker of their own, `liftradar-tiles`
+(`ski-tiles/wrangler.jsonc`, their headers in `ski-tiles/_headers`), which `ski.yml` deploys after each build, so they
+don't count against the site's 20,000 files; its domain is attached in Cloudflare by hand (Workers & Pages →
+liftradar-tiles → Settings → Domains & Routes). Each site deploy unpacks the archive too, only for the build to read (the
+elevations of the country pages and the resort images), and leaves it out of the site: `/ski/` on liftradar.eu redirects
+to `tiles.liftradar.eu/ski/` (`web/_redirects`), for apps released before the move. The build id is a
 hash of the files, so a week without changes publishes nothing. OpenSkiData may be downloaded at most
 once a day; its own vector tiles may not be used directly.
 
@@ -453,7 +455,7 @@ ln -sfn ../../osd/ski web/   # git-ignored, like the data links
 ```
 
 Without `ski/`, the pages show the markers at the resorts' locations, without outlines, pistes or
-lifts.
+lifts. `npm run preview` (the built site) has no `ski/`: there the pages read `/ski/v1` on localhost and find none.
 
 Lifts, pistes and ski areas: data from OpenSkiData / OpenSkiMap.org, © OpenStreetMap contributors (ODbL),
 Skimap.org, Who's On First, © Mapterhorn. The tiles are a derived database under the

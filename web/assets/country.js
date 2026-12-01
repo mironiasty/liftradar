@@ -111,8 +111,8 @@ function tiles(resorts) {
 /** @returns {Promise<Map<string, [number, number]>>} */
 async function loadElevations() {
   try {
-    const meta = await (await fetch("/ski/v1/meta.json", { cache: "no-cache" })).json();
-    const data = await (await fetch(`/ski/v1/${meta.elevations}?b=${meta.build}`)).json();
+    const meta = await (await fetch(`${SKI_URL}/meta.json`, { cache: "no-cache" })).json();
+    const data = await (await fetch(`${SKI_URL}/${meta.elevations}?b=${meta.build}`)).json();
     /** @type {Record<string, { bottom?: number[], top?: number[] }>} */
     const resorts = data.resorts;
     // Entries without bottom and top (a lift's own, keyed by more than the resort) are left out.

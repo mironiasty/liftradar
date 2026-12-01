@@ -20,6 +20,12 @@ const DATE_LOCALE = LANG === "en" ? "de-AT" : LANG;
 // Absolute: the translated pages are one level down, and share the assets and data.
 const INDEX_URL = "/json/index.json";
 
+// The ski tiles (DEVELOPMENT.md "Ski tiles"): on a Worker of their own, or locally where npm run dev serves them with
+// the data (npm run preview has none). liftradar.eu/ski/ sends older apps there.
+const SKI_URL = ["localhost", "127.0.0.1"].includes(location.hostname)
+  ? "/ski/v1"
+  : "https://tiles.liftradar.eu/ski/v1";
+
 /** @returns {Promise<Index>} */
 async function loadIndex() {
   const response = await fetch(INDEX_URL, { cache: "no-cache" });

@@ -112,6 +112,7 @@
       }
     },
     "/ski/v1/10/{x}/{y}.json": {
+      "servers": [{ "url": "https://tiles.liftradar.eu", "description": "The ski tiles' own server; liftradar.eu/ski/ redirects there." }],
       "get": {
         "tags": ["Pistes and lifts"],
         "operationId": "getSkiTile",
@@ -147,6 +148,7 @@
       }
     },
     "/ski/v1/resorts.geojson": {
+      "servers": [{ "url": "https://tiles.liftradar.eu", "description": "The ski tiles' own server; liftradar.eu/ski/ redirects there." }],
       "get": {
         "tags": ["Pistes and lifts"],
         "operationId": "getSkiResortShapes",
@@ -163,6 +165,7 @@
       }
     },
     "/ski/v1/meta.json": {
+      "servers": [{ "url": "https://tiles.liftradar.eu", "description": "The ski tiles' own server; liftradar.eu/ski/ redirects there." }],
       "get": {
         "tags": ["Pistes and lifts"],
         "operationId": "getSkiMeta",
