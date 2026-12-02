@@ -238,6 +238,93 @@ function timelineEvents(days) {
   return [...events, ...snow].sort((a, b) => a.day.localeCompare(b.day));
 }
 
+/**
+ * A lift on one day: `open` when any run of the day had it open (as a resort's day), else its status after the day's
+ * last run; `opened` the time of the day's first run that had it open.
+ * @typedef {{ status: "open"|"closed"|"preparation", opened: string|null }} LiftDay
+ * @typedef {{ lift: LiftHistoryLift, days: Map<string, LiftDay> }} LiftDays
+ */
+
+// Each lift's days, from the resort's lift history (history/<country>/<id>.lifts.json) and its runs' times (the
+// history file's): a day for each day with a run, from the lift's first status to the run that last listed it. A
+// status holds until it changes; a change is at the run that saw it, so a lift open the evening before and closed
+// at the morning's run was closed all day. A change's time is its run's, or (filled in from the data branch's
+// history) a few minutes after it: it counts at the last run before.
+/** @param {LiftHistory} history @param {string[]} runTimes @returns {LiftDays[]} */
+// biome-ignore lint/correctness/noUnusedVariables: scripts/changes.mjs runs it
+function liftDays(history, runTimes) {
+  /** @type {Map<string, string>} the day's first run */
+  const firstRun = new Map();
+  for (const time of runTimes) {
+    const day = VIENNA_DAY.format(new Date(time));
+    const kept = firstRun.get(day);
+    if (!kept || Date.parse(time) < Date.parse(kept)) firstRun.set(day, time);
+  }
+  const days = [...firstRun.keys()].sort();
+  const runs = runTimes.map((t) => [Date.parse(t), t]).sort((a, b) => Number(a[0]) - Number(b[0]));
+  // The run a change was seen in: the last at or before it.
+  const runOf = (/** @type {string} */ at) => {
+    const ms = Date.parse(at);
+    let found = at;
+    for (const [time, text] of runs) {
+      if (Number(time) > ms) break;
+      found = String(text);
+    }
+    return found;
+  };
+  /** @type {Map<string, { time: string, day: string, status: LiftDay["status"] }[]>} */
+  const changes = new Map(history.lifts.map((l) => [l.id, []]));
+  const { time, lift, status } = history.changes;
+  time.forEach((at, i) => {
+    const run = runOf(at);
+    changes.get(lift[i])?.push({ time: run, day: VIENNA_DAY.format(new Date(run)), status: status[i] });
+  });
+  return history.lifts.map((l) => {
+    const list = changes.get(l.id) ?? [];
+    const gone = l.last_seen ? VIENNA_DAY.format(new Date(l.last_seen)) : null;
+    /** @type {Map<string, LiftDay>} */
+    const out = new Map();
+    /** @type {LiftDay["status"] | null} */
+    let current = null;
+    let k = 0;
+    for (const day of days) {
+      if (!list.length || day < list[0].day || (gone && day > gone)) continue;
+      const run = /** @type {string} */ (firstRun.get(day));
+      // Open since the day before, and no change before the day's first run.
+      const first = list[k]?.day === day ? list[k] : null;
+      /** @type {string|null} */
+      let opened = current === "open" && (!first || Date.parse(first.time) > Date.parse(run)) ? run : null;
+      for (; k < list.length && list[k].day <= day; k++) {
+        current = list[k].status;
+        if (current === "open") opened ??= list[k].time;
+      }
+      if (current) out.set(day, { status: opened ? "open" : current, opened });
+    }
+    return { lift: l, days: out };
+  });
+}
+
+// The lifts that started and stopped each day: started when open and not the day before, stopped the other way. A
+// lift's first day is how it was found, not a change.
+/** @param {LiftDays[]} lifts
+ * @returns {{ day: string, lift: LiftHistoryLift, what: "started"|"stopped", opened: string|null }[]} oldest first */
+// biome-ignore lint/correctness/noUnusedVariables: scripts/changes.mjs runs it
+function liftEvents(lifts) {
+  /** @type {{ day: string, lift: LiftHistoryLift, what: "started"|"stopped", opened: string|null }[]} */
+  const events = [];
+  for (const { lift, days } of lifts) {
+    /** @type {LiftDay | null} */
+    let prev = null;
+    for (const [day, d] of days) {
+      const open = d.status === "open";
+      if (prev && open !== (prev.status === "open"))
+        events.push({ day, lift, what: open ? "started" : "stopped", opened: d.opened });
+      prev = d;
+    }
+  }
+  return events.sort((a, b) => a.day.localeCompare(b.day));
+}
+
 /** @param {string} day YYYY-MM-DD */
 const timelineDate = (day) =>
   dateFormat(LANG === "en" ? "en-GB" : DATE_LOCALE, { day: "numeric", month: "short", timeZone: "UTC" }).format(

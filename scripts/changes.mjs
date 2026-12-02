@@ -13,7 +13,8 @@
 //
 // A day is Vienna's calendar day, each resort's run with the most open (as in the change history): the 08:40 run writes
 // the day and the 13:40 one writes it again, so a day's entries can change in the afternoon. An entry the morning's
-// run didn't have yet has `pm`.
+// run didn't have yet has `pm`. Where a resort has its lift history (history/<c>/<id>.lifts.json), an entry with
+// `what: "lifts"` lists the lifts that started and stopped that day.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -25,12 +26,13 @@ export const CHANGES_DIR = "experimental/changes";
 
 /**
  * The rules of the change history, from resort-timeline.js: its words aren't used here, so t() gives the English.
- * @returns {{ timelineDays: (runs: any) => any[], timelineEvents: (days: any[]) => any[], VIENNA_DAY: Intl.DateTimeFormat }}
+ * @returns {{ timelineDays: (runs: any) => any[], timelineEvents: (days: any[]) => any[], VIENNA_DAY: Intl.DateTimeFormat,
+ *   liftDays: (history: any, runTimes: string[]) => any[], liftEvents: (lifts: any[]) => any[] }}
  */
 function timelineRules() {
   const source = readFileSync(join(root, "web", "assets", "resort-timeline.js"), "utf8");
   const context = { t: (/** @type {string} */ text) => text, LANG: "en", LIFT_ICONS: { gondola: "" } };
-  return runInNewContext(`${source}; ({ timelineDays, timelineEvents, VIENNA_DAY })`, context);
+  return runInNewContext(`${source}; ({ timelineDays, timelineEvents, VIENNA_DAY, liftDays, liftEvents })`, context);
 }
 
 /** @param {string} dir */
@@ -44,7 +46,7 @@ const pair = (open, total) => (open === null && total === null ? null : [open, t
  * @param {string} dir
  */
 export function changes(dir) {
-  const { timelineDays, timelineEvents, VIENNA_DAY } = timelineRules();
+  const { timelineDays, timelineEvents, VIENNA_DAY, liftDays, liftEvents } = timelineRules();
   const dayOf = (/** @type {string} */ time) => VIENNA_DAY.format(new Date(time));
   /** @type {{ resorts: { country: string, id: string, region: string | null }[] }} */
   const index = readJson(dir, "json", "index.json");
@@ -55,7 +57,7 @@ export function changes(dir) {
   for (const country of readdirSync(join(dir, "history"))) {
     if (!statSync(join(dir, "history", country)).isDirectory()) continue;
     for (const file of readdirSync(join(dir, "history", country))) {
-      if (!file.endsWith(".json")) continue;
+      if (!file.endsWith(".json") || file.endsWith(".lifts.json")) continue;
       const id = file.slice(0, -5);
       const r = listed.get(`${country}/${id}`);
       // A resort no longer listed (a village merged into its area) has no page to link to.
@@ -71,7 +73,18 @@ export function changes(dir) {
       if (!runs?.time?.length) continue;
       const runDays = runs.time.map(dayOf);
       const days = timelineDays(runs);
-      resorts.push({ c: country, id, region: r.region ?? null, runs, runDays, days, events: timelineEvents(days) });
+      // The lifts that started and stopped, where the source lists them (experimental, from 21 Nov 2026).
+      let lifts = [];
+      const liftFile = join(dir, "history", country, `${id}.lifts.json`);
+      if (existsSync(liftFile)) {
+        try {
+          lifts = liftEvents(liftDays(JSON.parse(readFileSync(liftFile, "utf8")), runs.time));
+        } catch {
+          console.warn(`changes: history/${country}/${id}.lifts.json can't be read`);
+        }
+      }
+      const events = timelineEvents(days);
+      resorts.push({ c: country, id, region: r.region ?? null, runs, runDays, days, events, lifts });
     }
   }
   const allDays = [...new Set(resorts.flatMap((r) => r.runDays))].sort();
@@ -172,6 +185,24 @@ export function changes(dir) {
         entry.since = r.days[j].day;
       }
       files.get(e.day).events.push(entry);
+    }
+
+    // The day's lifts, one entry per resort and day: [name, type] each, with the afternoon's starts marked (a lift
+    // that wasn't open at the day's first run). A stop is always in the morning's run: open at any run is open.
+    /** @type {Map<string, { started: any[], stopped: any[] }>} */
+    const liftsByDay = new Map();
+    for (const e of r.lifts) {
+      if (!liftsByDay.has(e.day)) liftsByDay.set(e.day, { started: [], stopped: [] });
+      const firstRun = r.runs.time[r.runDays.indexOf(e.day)];
+      const late = e.what === "started" && e.opened && Date.parse(e.opened) > Date.parse(firstRun);
+      liftsByDay.get(e.day)?.[e.what].push(late ? [e.lift.name, e.lift.type, 1] : [e.lift.name, e.lift.type]);
+    }
+    for (const [day, lifts] of liftsByDay) {
+      const i = byDay.get(day);
+      const d = i === undefined ? null : r.days[i];
+      const entry = { ...(d ? base(d) : { c: r.c, id: r.id }), what: "lifts", ...lifts };
+      if (lifts.started.length && lifts.started.every((l) => l[2])) entry.pm = true;
+      files.get(day)?.events.push(entry);
     }
   }
 
