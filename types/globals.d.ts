@@ -38,6 +38,9 @@ type DescribedSource = import("./sources").DescribedSource;
 type Groups = import("./groups").GroupsOfResortsListedSeparately;
 // history/<country>/<id>.json.
 type ResortHistory = import("./history").PastRunsOfOneResortForGraphs;
+// history/<country>/<id>.lifts.json (experimental): when each lift opened and closed.
+type LiftHistory = import("./lift-history").ExperimentalWhenEachLiftOfOneResortOpenedAndClosed;
+type LiftHistoryLift = import("./lift-history").LiftHistoryLift;
 // json/stats.json.
 type Stats = import("./stats").DailyTotalsPerCountryAndRegion;
 type StatsRegion = import("./stats").StatsRegion;

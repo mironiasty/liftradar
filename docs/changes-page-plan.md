@@ -15,8 +15,10 @@ at `experimental/changes/<day>.json` and `days.json` (not `changes/`, where the 
 is a copy of `today.html` per day and language, written by the build. Design:
 https://claude.ai/artifact/DNeD6inba4ZSUFgQiEaztV
 
-Left: step 1 (the fetcher's lift history), then the "Lift by lift" card on `/today` and the lift history on the
-resort page (step 5), then step 6.
+Done since (2 Dec 2026): step 1, the fetcher's lift history (liftradar-fetcher#101, with the backfill from the `data`
+branch's history), and the "Lift by lift" card and tile on `/today` (branch `today-lifts`). The lift history on the
+resort page (step 5): lift rows in "Change history" and a "Lifts this season" card (branch `resort-lifts`). Left:
+step 6.
 
 ## What the data has today
 

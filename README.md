@@ -15,7 +15,7 @@ The site is in English, German, French, Italian and Polish.
   - The [table](https://liftradar.eu/) and [map](https://liftradar.eu/map) of every resort
   - A page for each resort (its lifts and slopes, snow, weather, history) and its ski area in 3D
   - A page for each country ([Austria](https://liftradar.eu/austria)…) and for linked ski areas and passes
-  - [Today](https://liftradar.eu/today): what changed since yesterday (openings, closings, more lifts, fresh snow), and
+  - [Today](https://liftradar.eu/today): what changed since yesterday (openings, closings, more lifts, fresh snow, lift by lift), and
     each earlier day of the season
   - [Stats](https://liftradar.eu/stats) for the season so far, and [what the numbers mean](https://liftradar.eu/about)
 - **The data** (branch `data`): the JSON files the site reads, published twice a day by liftradar-fetcher, a separate

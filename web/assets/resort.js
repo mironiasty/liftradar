@@ -383,6 +383,14 @@ async function loadHistory(r) {
   return /** @type {ResortHistory} */ (await response.json()).runs;
 }
 
+// Experimental: when each lift opened and closed (history/<country>/<id>.lifts.json), where the source lists its
+// lifts; null without one.
+/** @param {Resort} r @returns {Promise<LiftHistory | null>} */
+async function loadLiftHistory(r) {
+  const response = await fetch(`/history/${r.country}/${r.id}.lifts.json`, { cache: "no-cache" });
+  return response.ok ? response.json() : null;
+}
+
 /** @param {ResortHistory["runs"]} runs @param {HTMLElement} container @param {HTMLElement} collected */
 function historyChart(runs, container, collected) {
   if (runs.time.length) {
@@ -469,6 +477,7 @@ async function render(r, { details = null, weather = null, built = false } = {})
     ? {
         side: [...page.querySelectorAll(".side > .card.group, .side > [data-part='nearby']")],
         timeline: /** @type {HTMLElement | null} */ (page.querySelector("[data-part='timeline']")),
+        lifts: /** @type {HTMLElement | null} */ (page.querySelector("[data-part='lift-season']")),
       }
     : null;
   const mapBox = el("div", { id: "map", role: "region", "aria-label": t("Map of {name}", { name: r.name }) });
@@ -482,6 +491,8 @@ async function render(r, { details = null, weather = null, built = false } = {})
   const weatherBox = el("section", { class: "card weather", hidden: "" });
   // Filled by timelineCard once the history is in.
   const timelineBox = kept?.timeline ?? el("section", { class: "card", "data-part": "timeline", hidden: "" });
+  // Filled by liftsCard once the lift history is in, where there is one.
+  const liftsBox = kept?.lifts ?? el("section", { class: "card", "data-part": "lift-season", hidden: "" });
   const main = el(
     "div",
     { class: "stack" },
@@ -491,6 +502,7 @@ async function render(r, { details = null, weather = null, built = false } = {})
     ...[stations(r.snow.stations), avalanche(r.avalanche)].filter(Boolean),
     el("section", { class: "card" }, el("h2", {}, t("Last {n} days", { n: HISTORY_DAYS })), historyBox, collected),
     timelineBox,
+    liftsBox,
   );
   page.replaceChildren(
     header(r),
@@ -532,13 +544,16 @@ async function render(r, { details = null, weather = null, built = false } = {})
   }
   const tasks = [
     weatherCard(r, weatherBox, weather).catch(() => weatherBox.remove()),
-    loadHistory(r)
-      .then((runs) => {
+    Promise.all([loadHistory(r), loadLiftHistory(r).catch(() => null)])
+      .then(([runs, lifts]) => {
         if (!PRERENDERING) historyChart(runs, historyBox, collected);
-        timelineCard(runs, timelineBox);
+        timelineCard(runs, timelineBox, lifts);
+        // In the browser only: a cell per lift and day is too much for every page's HTML by the spring.
+        if (!PRERENDERING) liftsCard(lifts, runs, liftsBox);
       })
       .catch((error) => {
         timelineBox.remove();
+        liftsBox.remove();
         historyBox.replaceChildren(el("p", { class: "empty" }, t("No history ({message}).", error)));
       }),
     ...listsDrawn.splice(0),

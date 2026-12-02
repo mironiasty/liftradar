@@ -321,3 +321,53 @@ summary:focus-visible {
     padding-left: 34px;
   }
 }
+
+/* Lift by lift: under each resort, the lifts that started (▲) and stopped (▼), with their type's icon. */
+.card.wide {
+  grid-column: 1 / -1;
+}
+.rows li.lift-row {
+  align-items: flex-start;
+}
+.lift-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 4px;
+  font-size: 0.82rem;
+}
+.lift-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+.lift-item .way {
+  font-size: 0.6rem;
+}
+.lift-item.up .way {
+  color: var(--open);
+}
+.lift-item.down .way {
+  color: var(--closed);
+}
+.lift-item.down {
+  color: var(--muted);
+}
+.lift-item .lift-icon {
+  display: inline-flex;
+  color: var(--muted);
+}
+.lift-item .lift-icon svg {
+  width: 15px;
+  height: 15px;
+}
+.lift-more {
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}

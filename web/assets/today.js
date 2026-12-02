@@ -12,10 +12,13 @@ const NEWS_ROWS = 8;
  * @typedef {[number|null, number|null] | null} OpenOf
  * @typedef {{ c: string, region: string|null, tracked: number, open: number, lifts: number, slopes: number, km: number,
  *   prev: { open: number, lifts: number, slopes: number, km: number } | null }} ChangesRegion
- * @typedef {{ c: string, id: string, what: "new"|"season"|"reopen"|"closed"|"closed_day"|"change"|"list"|"snow",
+ * A lift in a resort's "lifts" entry: its name and type, and 1 when it started in the afternoon's run.
+ * @typedef {[string, LiftHistoryLift["type"], 1?]} ChangesLift
+ * @typedef {{ c: string, id: string,
+ *   what: "new"|"season"|"reopen"|"closed"|"closed_day"|"change"|"list"|"snow"|"lifts",
  *   lifts?: OpenOf, slopes?: OpenOf, km?: number|null, pm?: boolean, change?: { lifts: number, slopes: number },
  *   best?: { lifts: boolean, slopes: boolean }, cm?: number, since?: string, open?: boolean,
- *   before?: { lifts: OpenOf, slopes: OpenOf } }} ChangesEvent
+ *   before?: { lifts: OpenOf, slopes: OpenOf }, started?: ChangesLift[], stopped?: ChangesLift[] }} ChangesEvent
  * @typedef {{ day: string, prev: string|null, next: string|null, updated: string, runs: number,
  *   regions: ChangesRegion[], events: ChangesEvent[] }} ChangesDay
  */
@@ -173,6 +176,37 @@ function sinceNote(e) {
   return e.since === file.prev ? t("open yesterday only") : t("open since {date}", { date: shortDate(e.since) });
 }
 
+// A resort's lifts that started or stopped, each with its type's icon; the first LIFTS_SHOWN, then "+3".
+const LIFTS_SHOWN = 6;
+/** @param {ChangesEvent} e */
+function liftLine(e) {
+  const lifts = [
+    ...(e.started ?? []).map((l) => /** @type {const} */ ([l, "up"])),
+    ...(e.stopped ?? []).map((l) => /** @type {const} */ ([l, "down"])),
+  ];
+  const item = (/** @type {readonly [ChangesLift, "up"|"down"]} */ [[name, type, late], way]) =>
+    el(
+      "span",
+      {
+        class: `lift-item ${way}`,
+        title: `${way === "up" ? t("Started") : t("Stopped")}: ${name} (${LIFT_TYPE[type] ?? type})${
+          late ? `, ${t("In the afternoon's read (about 13:40)")}` : ""
+        }`,
+      },
+      el("span", { class: "way", "aria-hidden": "true" }, way === "up" ? "▲" : "▼"),
+      liftIcon(type),
+      name,
+    );
+  const line = el("span", { class: "lift-items" }, ...lifts.slice(0, LIFTS_SHOWN).map(item));
+  const rest = lifts.slice(LIFTS_SHOWN);
+  if (rest.length) {
+    const more = el("button", { class: "lift-more", type: "button" }, `+${rest.length}`);
+    more.addEventListener("click", () => more.replaceWith(...rest.map(item)));
+    line.append(more);
+  }
+  return line;
+}
+
 // The day's totals, in tiles: open resorts and lifts against the day before, openings and closings, the most snow.
 /** @param {string} region @param {ChangesEvent[]} events */
 function tiles(region, events) {
@@ -188,6 +222,9 @@ function tiles(region, events) {
   const closed = events.filter((e) => e.what === "closed" || e.what === "closed_day").length;
   const snow = events.filter((e) => e.what === "snow").sort((a, b) => (b.cm ?? 0) - (a.cm ?? 0))[0];
   const snowAt = snow && resorts.get(`${snow.c}/${snow.id}`);
+  const liftEntries = events.filter((e) => e.what === "lifts");
+  const liftSum = (/** @type {"started"|"stopped"} */ key) =>
+    liftEntries.reduce((a, e) => a + (e[key]?.length ?? 0), 0);
   const list = [
     // The favourites' totals aren't in the day's file, only their events.
     ...(onlyFavourites
@@ -216,6 +253,20 @@ function tiles(region, events) {
       ],
       t("Season openings: {n}", { n: events.filter((e) => e.what === "season").length }),
     ),
+    // Only where the source lists its lifts: not every resort.
+    ...(liftEntries.length
+      ? [
+          tile(
+            t("Lifts started / stopped"),
+            [
+              el("span", { class: "up" }, number.format(liftSum("started"))),
+              el("span", { class: "slash" }, " / "),
+              el("span", { class: "down" }, number.format(liftSum("stopped"))),
+            ],
+            t("in {n} resorts, lift by lift", { n: number.format(liftEntries.length) }),
+          ),
+        ]
+      : []),
     tile(
       t("Most fresh snow"),
       snow ? `${snow.cm} cm` : "–",
@@ -301,6 +352,21 @@ function render() {
           : "",
       ]),
     );
+  // Lift by lift: the resorts with the most lifts that started or stopped first.
+  const liftsChanged = (/** @type {ChangesEvent} */ e) => (e.started?.length ?? 0) + (e.stopped?.length ?? 0);
+  const lifts = of("lifts")
+    .sort((a, b) => liftsChanged(b) - liftsChanged(a))
+    .map((e) => {
+      const chips = [];
+      if (e.started?.length)
+        chips.push(el("span", { class: "chip up", title: t("Started") }, `+${e.started.length}`, icon("lifts", 14)));
+      if (e.stopped?.length)
+        chips.push(el("span", { class: "chip down", title: t("Stopped") }, `−${e.stopped.length}`, icon("lifts", 14)));
+      const item = row(e, "", chips);
+      item.classList.add("lift-row");
+      item.querySelector(".name")?.append(liftLine(e));
+      return item;
+    });
   const added = of("new").map((e) =>
     row(e, e.open ? t("open on its first day") : "", e.open ? [openChip(e.lifts, "lifts")] : []),
   );
@@ -312,6 +378,7 @@ function render() {
     section(t("Closed"), "down", closed),
     section(t("More open"), "up", more),
     section(t("Less open"), "down", fewer),
+    section(t("Lift by lift"), "lifts", lifts, "wide"),
     section(t("New in LiftRadar"), "new", added),
   ].filter((card) => card !== null);
   newsNode.replaceChildren(
