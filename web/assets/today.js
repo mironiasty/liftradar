@@ -33,8 +33,10 @@ const updatedNode = /** @type {HTMLElement} */ (document.getElementById("updated
 closeOnOutside(/** @type {HTMLDetailsElement} */ (document.querySelector(".updated-menu")));
 
 const saved = new URLSearchParams(location.search);
+// Set by the build (scripts/changes.mjs), which draws each day's page with prerender().
+const PRERENDERING = Boolean(window.PRERENDER);
 // The day in the address: /changes/2026-11-26 (or ?d=, as the dev server's page has it too); none at /today.
-const askedDay = location.pathname.match(/\/changes\/(\d{4}-\d\d-\d\d)/)?.[1] ?? saved.get("d");
+let askedDay = location.pathname.match(/\/changes\/(\d{4}-\d\d-\d\d)/)?.[1] ?? saved.get("d");
 let country = "";
 let onlyFavourites = saved.get("fav") === "1";
 /** @type {Map<string, IndexResort>} */
@@ -289,7 +291,7 @@ function render() {
   if (country) params.set("country", country);
   if (region) params.set("region", region);
   if (onlyFavourites) params.set("fav", "1");
-  history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : ""));
+  if (!PRERENDERING) history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : ""));
   // The day links keep the filters.
   const query = [...params].filter(([key]) => key !== "d");
   const suffix = query.length ? `?${new URLSearchParams(query)}` : "";
@@ -439,7 +441,7 @@ function describe(isToday) {
   const date = longDate(file.day);
   const title = isToday ? t("Today on the slopes") : t("Changes on {date}", { date });
   /** @type {HTMLElement} */ (document.getElementById("title")).textContent = title;
-  if (!isToday) document.title = `${title} – LiftRadar`;
+  document.title = isToday ? t("Today – LiftRadar") : `${title} – LiftRadar`;
   const tracked = file.regions.reduce((a, r) => a + r.tracked, 0);
   /** @type {HTMLElement} */ (document.getElementById("lede")).textContent = isToday
     ? t("{date}: what changed since yesterday, across {n} resorts", {
@@ -463,38 +465,81 @@ function describe(isToday) {
 
 /** @type {string | undefined} */
 let latest;
-newsNode.replaceChildren(liftLoader({ small: true }));
-Promise.all([loadIndex(), loadJson(`${CHANGES_URL}/days.json`)])
-  .then(async ([index, /** @type {{ days: string[], latest: string|null }} */ list]) => {
-    resorts = new Map(index.resorts.map((r) => [resortKey(r), r]));
-    latest = list.latest ?? undefined;
-    const day = askedDay ?? latest;
-    if (!day || !list.days.includes(day)) {
-      newsNode.replaceChildren(
-        el(
-          "section",
-          { class: "card empty" },
-          el("p", {}, t("We have no data for this day.")),
-          el("a", { class: "pill", href: "today.html" }, t("Today")),
-        ),
-      );
-      updatedNode.textContent = "";
-      return;
-    }
-    file = await loadJson(`${CHANGES_URL}/${day}.json`);
-    dayInput.min = list.days[0];
-    dayInput.max = list.days.at(-1) ?? "";
-    dayInput.value = day;
-    dayInput.addEventListener("change", () => {
-      const to = dayInput.value;
-      if (!to || !list.days.includes(to) || to === day) return;
-      location.href = `${to === latest ? "today.html" : dayPage(to)}${location.search.replace(/[?&]d=[^&]*/, "")}`;
-    });
-    describe(day === latest && day === viennaToday());
-    fillFilters();
-  })
-  .catch((error) => {
+
+// Draws the day asked for (askedDay), or the latest. Over a page the build drew already (main[data-built]), the same
+// again, with what works only in a browser: the filters in the address, favourites, the day input.
+function start() {
+  if (document.querySelector("main")?.dataset.built === undefined)
+    newsNode.replaceChildren(liftLoader({ small: true }));
+  return Promise.all([loadIndex(), loadJson(`${CHANGES_URL}/days.json`)]).then(async ([index, list]) => {
+    await show(index, list);
+  });
+}
+
+/** @param {Index} index @param {{ days: string[], latest: string|null }} list */
+async function show(index, list) {
+  resorts = new Map(index.resorts.map((r) => [resortKey(r), r]));
+  latest = list.latest ?? undefined;
+  const day = askedDay ?? latest;
+  if (!day || !list.days.includes(day)) {
+    newsNode.replaceChildren(
+      el(
+        "section",
+        { class: "card empty" },
+        el("p", {}, t("We have no data for this day.")),
+        el("a", { class: "pill", href: "today.html" }, t("Today")),
+      ),
+    );
+    updatedNode.textContent = "";
+    return;
+  }
+  file = await loadJson(`${CHANGES_URL}/${day}.json`);
+  // As attributes too: they're in the HTML the build writes.
+  dayInput.setAttribute("min", list.days[0]);
+  dayInput.setAttribute("max", list.days.at(-1) ?? "");
+  dayInput.setAttribute("value", day);
+  dayInput.value = day;
+  dayInput.addEventListener("change", () => {
+    const to = dayInput.value;
+    if (!to || !list.days.includes(to) || to === day) return;
+    location.href = `${to === latest ? "today.html" : dayPage(to)}${location.search.replace(/[?&]d=[^&]*/, "")}`;
+  });
+  describe(day === latest && day === viennaToday());
+  fillFilters();
+}
+
+// The day's numbers in a sentence, for its page's description: "12 resorts opened, 3 closed, 2 with fresh snow".
+function summary() {
+  const count = (/** @type {ChangesEvent["what"][]} */ ...whats) =>
+    file.events.filter((e) => whats.includes(e.what)).length;
+  return t("{opened} resorts opened, {closed} closed, {snow} with fresh snow.", {
+    opened: count("season", "reopen"),
+    closed: count("closed", "closed_day"),
+    snow: count("snow"),
+  });
+}
+
+// The page of a day at build time (scripts/changes.mjs): the inside of <main> as HTML, its title and description;
+// null without the day.
+/** @param {string} day */
+// biome-ignore lint/correctness/noUnusedVariables: scripts/changes.mjs calls it
+async function prerender(day) {
+  askedDay = day;
+  file = /** @type {any} */ (null);
+  await start();
+  if (!file) return null;
+  const lede = /** @type {HTMLElement} */ (document.getElementById("lede")).textContent;
+  return {
+    html: /** @type {HTMLElement} */ (document.querySelector("main")).innerHTML,
+    title: document.title,
+    description: `${lede}: ${summary()}`,
+  };
+}
+
+if (!PRERENDERING) {
+  start().catch((error) => {
     newsNode.replaceChildren();
     updatedNode.textContent = t("Could not load the data ({message})", error);
     updatedNode.parentElement?.classList.add("failed");
   });
+}

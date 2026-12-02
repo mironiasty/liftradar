@@ -474,10 +474,12 @@ async function seasonCharts(code, container) {
 async function draw(code) {
   page.replaceChildren(liftLoader());
   // Without the groups, only their card is missing (as on the home page).
-  const [index, groups, elevations] = await Promise.all([
+  // Without the groups or the recent changes, only their card is missing (as on the home page).
+  const [index, groups, elevations, recent] = await Promise.all([
     loadIndex(),
     loadGroups().catch(() => ({})),
     loadElevations(),
+    loadRecent([code]).catch(() => null),
   ]);
   const resorts = index.resorts.filter((r) => r.country === code);
   if (!resorts.length) {
@@ -505,6 +507,14 @@ async function draw(code) {
           numbers(resorts, elevations),
         ].filter((card) => card !== null),
         regionsCard(code, resorts),
+        ...[
+          recent &&
+            recentCard(recent.events.filter(notable), new Map(resorts.map((r) => [resortKey(r), r])), {
+              link: `today.html?${new URLSearchParams({ country: code })}`,
+              linkText: t("Every change in {country} →", { country: countryName(code) }),
+              feed: `/changes/${code}.xml`,
+            }),
+        ].filter((card) => card !== null && card !== undefined),
         el("section", { class: "card" }, el("h2", {}, t("This season")), chartsBox),
       ),
       el(

@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createContext, runInContext } from "node:vm";
 import { parseHTML } from "linkedom";
+import { CHANGES_DIR, changesFile } from "./changes.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const SITE = "https://liftradar.eu";
@@ -78,7 +79,13 @@ export function reader(dir) {
     let value = null;
     try {
       value = JSON.parse(readFileSync(join(dir, path), "utf8"));
-    } catch {}
+    } catch {
+      // The data branch has no day files: the build writes them (changes.mjs), the dev server makes them.
+      if (path.startsWith(`${CHANGES_DIR}/`)) {
+        const text = changesFile(path.slice(CHANGES_DIR.length + 1), dir);
+        value = text === null ? null : JSON.parse(text);
+      }
+    }
     if (SHARED.has(path) || path.startsWith("ski/v1/elevations")) shared.set(path, value);
     return value;
   };

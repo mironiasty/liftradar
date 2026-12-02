@@ -20,19 +20,35 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
+import { checkFailed, drawer, reader } from "./prerender.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const CHANGES_DIR = "experimental/changes";
 
+// How many days the recent changes (country and area pages) and the feeds have.
+const RECENT_DAYS = 7;
+const FEED_DAYS = 14;
+const SITE = "https://liftradar.eu";
+
+// As t() in common.js, in English: the text before "|", its {names} filled in.
+const english = (/** @type {string} */ text, /** @type {Record<string, any>} */ values = {}) =>
+  text.split("|")[0].replace(/\{(\w+)\}/g, (_, name) => String(values[name]));
+
 /**
- * The rules of the change history, from resort-timeline.js: its words aren't used here, so t() gives the English.
+ * The rules of the change history, from resort-timeline.js, and the news in words (changes.js), in English.
  * @returns {{ timelineDays: (runs: any) => any[], timelineEvents: (days: any[]) => any[], VIENNA_DAY: Intl.DateTimeFormat,
- *   liftDays: (history: any, runTimes: string[]) => any[], liftEvents: (lifts: any[]) => any[] }}
+ *   liftDays: (history: any, runTimes: string[]) => any[], liftEvents: (lifts: any[]) => any[],
+ *   changeText: (e: any, shownLifts?: number) => string }}
  */
 function timelineRules() {
-  const source = readFileSync(join(root, "web", "assets", "resort-timeline.js"), "utf8");
-  const context = { t: (/** @type {string} */ text) => text, LANG: "en", LIFT_ICONS: { gondola: "" } };
-  return runInNewContext(`${source}; ({ timelineDays, timelineEvents, VIENNA_DAY, liftDays, liftEvents })`, context);
+  const source = ["resort-timeline.js", "changes.js"]
+    .map((file) => readFileSync(join(root, "web", "assets", file), "utf8"))
+    .join(";\n");
+  const context = { t: english, LANG: "en", LIFT_ICONS: { gondola: "" } };
+  return runInNewContext(
+    `${source}; ({ timelineDays, timelineEvents, VIENNA_DAY, liftDays, liftEvents, changeText })`,
+    context,
+  );
 }
 
 /** @param {string} dir */
@@ -240,15 +256,136 @@ const daysFile = (/** @type {string[]} */ days) => ({ experimental: true, days, 
 export function writeChanges(out) {
   const { days, files } = changes(out);
   const dir = join(out, CHANGES_DIR);
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(join(dir, "recent"), { recursive: true });
   for (const [day, file] of files) writeFileSync(join(dir, `${day}.json`), `${JSON.stringify(file)}\n`);
   writeFileSync(join(dir, "days.json"), `${JSON.stringify(daysFile(days))}\n`);
+  const index = readJson(out, "json", "index.json");
+  for (const [country, file] of recent(days, files)) {
+    writeFileSync(join(dir, "recent", `${country}.json`), `${JSON.stringify(file)}\n`);
+  }
+  // The feeds, next to the day pages: /changes/at.xml.
+  mkdirSync(join(out, "changes"), { recursive: true });
+  for (const [country, xml] of feeds(days, files, index)) writeFileSync(join(out, "changes", `${country}.xml`), xml);
   return days;
+}
+
+/**
+ * Each country's changes of its last RECENT_DAYS days, newest first, for its page and its ski areas' (changes.js):
+ * experimental/changes/recent/<country>.json.
+ * @param {string[]} days @param {Map<string, any>} files
+ */
+export function recent(days, files) {
+  const last = days.slice(-RECENT_DAYS).reverse();
+  /** @type {Map<string, any>} */
+  const out = new Map();
+  for (const day of last) {
+    for (const e of files.get(day).events) {
+      if (!out.has(e.c)) out.set(e.c, { experimental: true, country: e.c, days: last, events: [] });
+      out.get(e.c).events.push({ day, ...e });
+    }
+  }
+  return out;
+}
+
+const xmlText = (/** @type {string} */ text) =>
+  String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+// The order a day's entries are listed in the feed: the bigger news first.
+const FEED_ORDER = ["season", "reopen", "closed", "closed_day", "snow", "new", "change", "lifts", "list"];
+
+/**
+ * Each country's Atom feed, in English (changes/<country>.xml): an entry per day of its last FEED_DAYS with changes,
+ * listing them; the afternoon's run updates the day's entry.
+ * @param {string[]} days @param {Map<string, any>} files @param {{ resorts: any[] }} index
+ */
+export function feeds(days, files, index) {
+  const { changeText } = timelineRules();
+  const names = new Map(index.resorts.map((r) => [`${r.country}/${r.id}`, r.name]));
+  const countryName = new Intl.DisplayNames(["en"], { type: "region" });
+  const longDay = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  // Every country with resorts has its feed, the page links to it: without changes lately, with no entry.
+  /** @type {Map<string, string[]>} */
+  const entries = new Map(index.resorts.map((r) => [r.country, []]));
+  /** @type {Map<string, string>} */
+  const updated = new Map();
+  const lastUpdate = days.length ? files.get(days.at(-1)).updated : new Date().toISOString();
+  for (const day of days.slice(-FEED_DAYS).reverse()) {
+    const file = files.get(day);
+    /** @type {Map<string, any[]>} */
+    const byCountry = new Map();
+    for (const e of file.events) byCountry.set(e.c, [...(byCountry.get(e.c) ?? []), e]);
+    for (const [c, events] of byCountry) {
+      const country = countryName.of(c.toUpperCase()) ?? c;
+      const date = longDay.format(new Date(`${day}T12:00:00Z`));
+      events.sort((a, b) => FEED_ORDER.indexOf(a.what) - FEED_ORDER.indexOf(b.what));
+      const items = events
+        .map((e) => {
+          const name = names.get(`${e.c}/${e.id}`) ?? e.id;
+          return `<li><a href="${SITE}/resort/${e.c}/${e.id}">${xmlText(name)}</a>: ${xmlText(changeText(e, 10))}</li>`;
+        })
+        .join("");
+      const opened = events.filter((e) => e.what === "season" || e.what === "reopen").length;
+      const closed = events.filter((e) => e.what === "closed" || e.what === "closed_day").length;
+      const summary = [
+        opened && `${opened} opened`,
+        closed && `${closed} closed`,
+        `${events.length} change${events.length === 1 ? "" : "s"}`,
+      ]
+        .filter(Boolean)
+        .join(", ");
+      const link = `${SITE}/changes/${day}?country=${c}`;
+      if (!updated.has(c)) updated.set(c, file.updated);
+      entries.set(c, [
+        ...(entries.get(c) ?? []),
+        [
+          "  <entry>",
+          `    <title>${xmlText(`${country}, ${date}: ${summary}`)}</title>`,
+          `    <id>tag:liftradar.eu,2026:changes/${c}/${day}</id>`,
+          `    <link rel="alternate" type="text/html" href="${xmlText(link)}"/>`,
+          `    <updated>${new Date(file.updated).toISOString()}</updated>`,
+          `    <content type="html">${xmlText(`<ul>${items}</ul>`)}</content>`,
+          "  </entry>",
+        ].join("\n"),
+      ]);
+    }
+  }
+  /** @type {Map<string, string>} */
+  const out = new Map();
+  for (const [c, list] of entries) {
+    const country = countryName.of(c.toUpperCase()) ?? c;
+    out.set(
+      c,
+      [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom">',
+        `  <title>${xmlText(`LiftRadar: ${country}, day by day`)}</title>`,
+        `  <subtitle>${xmlText(`What changed at the ski resorts of ${country}: openings, closings, more lifts, fresh snow.`)}</subtitle>`,
+        `  <id>tag:liftradar.eu,2026:changes/${c}</id>`,
+        `  <link rel="self" type="application/atom+xml" href="${SITE}/changes/${c}.xml"/>`,
+        `  <link rel="alternate" type="text/html" href="${SITE}/today?country=${c}"/>`,
+        `  <updated>${new Date(updated.get(c) ?? lastUpdate).toISOString()}</updated>`,
+        "  <author><name>LiftRadar</name></author>",
+        ...list,
+        "</feed>",
+        "",
+      ].join("\n"),
+    );
+  }
+  return out;
 }
 
 // For the dev server: the days, worked out again when the data's index changes.
 /** @type {{ dir: string, time: number, value: ReturnType<typeof changes> } | null} */
 let cached = null;
+/**
+ * A country's feed (changes/at.xml) from the data in dir, or null.
+ * @param {string} country @param {string} dir
+ */
+export function feedFile(country, dir) {
+  changesFile("days.json", dir);
+  const { days, files } = /** @type {NonNullable<typeof cached>} */ (cached).value;
+  return feeds(days, files, readJson(dir, "json", "index.json")).get(country) ?? null;
+}
+
 /**
  * The file at a path under CHANGES_DIR (days.json, 2026-11-26.json) from the data in dir, as JSON text, or null.
  * @param {string} name @param {string} dir
@@ -258,6 +395,11 @@ export function changesFile(name, dir) {
   if (cached?.dir !== dir || cached.time !== time) cached = { dir, time, value: changes(dir) };
   const { days, files } = cached.value;
   if (name === "days.json") return JSON.stringify(daysFile(days));
+  const country = name.match(/^recent\/([a-z]{2})\.json$/)?.[1];
+  if (country) {
+    const file = recent(days, files).get(country);
+    return file ? JSON.stringify(file) : null;
+  }
   const file = files.get(name.replace(/\.json$/, ""));
   return file ? JSON.stringify(file) : null;
 }
@@ -276,14 +418,60 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     "en",
     ...readdirSync(out).filter((f) => /^[a-z]{2}$/.test(f) && existsSync(join(out, f, "today.html"))),
   ];
+  // Each drawn by today.js as in a browser (prerender.mjs), for search engines and a page that shows at once; a page
+  // that fails to draw goes out as it is, drawn in the browser.
+  const read = reader(out);
+  let failed = 0;
   for (const language of languages) {
     const folder = language === "en" ? out : join(out, language);
     const html = readFileSync(join(folder, "today.html"), "utf8");
+    const draw = drawer(html, read);
+    const prefix = language === "en" ? "" : `/${language}`;
+    /** @param {string} page @param {string} path @param {string} day */
+    const drawn = async (page, path, day) => {
+      try {
+        const result = await draw(path, day);
+        return result ? builtPage(page, result) : page;
+      } catch (error) {
+        failed++;
+        console.warn(`changes: ${path} not drawn: ${error instanceof Error ? error.message : error}`);
+        return page;
+      }
+    };
     mkdirSync(join(folder, "changes"), { recursive: true });
-    for (const day of days)
-      writeFileSync(join(folder, "changes", `${day}.html`), dayPage(html, language, day, languages));
+    for (const day of days) {
+      const page = await drawn(dayPage(html, language, day, languages), `${prefix}/changes/${day}`, day);
+      writeFileSync(join(folder, "changes", `${day}.html`), page);
+    }
+    const latest = days.at(-1);
+    if (latest) writeFileSync(join(folder, "today.html"), await drawn(html, `${prefix}/today`, latest));
   }
+  // Many failing is a bug in today.js: stop, as the other pages do (prerender.mjs).
+  checkFailed("day", failed, days.length * languages.length);
   console.log(`Changes: ${days.length} days, ${days[0]} to ${days.at(-1)}, pages in ${languages.length} languages`);
+}
+
+// Hoisted, as the command above runs before the rest of the file is read.
+/** @param {string} text */
+function htmlText(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+// A page with what today.js drew (its prerender()): the inside of <main>, marked data-built, its title and description.
+/** @param {string} page @param {{ html: string, title: string, description: string }} drawn */
+export function builtPage(page, { html, title, description }) {
+  return page
+    .replace(/<main([^>]*)>[\s\S]*<\/main>/, (_, attributes) => `<main${attributes} data-built>${html}</main>`)
+    .replace(/<title[^>]*>[^<]*<\/title>/, `<title>${htmlText(title)}</title>`)
+    .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${htmlText(title)}"`)
+    .replace(
+      /(<meta (?:name="description"|property="og:description") content=")[^"]*"/g,
+      `$1${htmlText(description)}"`,
+    );
 }
 
 // A day's page in a language, from today.html (translated): the same page at /changes/<day> (/pl/changes/<day>), with

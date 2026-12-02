@@ -503,6 +503,8 @@ async function draw(id) {
     index.resorts.filter((r) => group.members.includes(resortKey(r))).map((r) => [resortKey(r), r]),
   );
   const members = [...resorts.values()];
+  // The members' changes of the last days; without them, no card.
+  const recent = await loadRecent([...new Set(members.map((r) => r.country))]).catch(() => null);
   // The members' own reports: their lifts by type and slopes by difficulty. A missing one is left out.
   /** @type {Map<string, Resort>} */
   const reports = new Map(
@@ -528,6 +530,14 @@ async function draw(id) {
         { class: "stack" },
         tiles(group, members),
         memberCard(group, resorts),
+        ...[
+          recent &&
+            recentCard(
+              recent.events.filter((e) => e.what !== "list"),
+              resorts,
+              { link: "today.html", linkText: t("Every resort's changes today →") },
+            ),
+        ].filter((card) => card !== null && card !== undefined),
         ...[breakdown(reports)].filter((card) => card !== null),
         el("section", { class: "card" }, el("h2", {}, t("This season")), chartsBox),
       ),

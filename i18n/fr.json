@@ -365,9 +365,11 @@
   "For code generators and API tools, every file is described in <a href=\"/openapi.json\">OpenAPI 3.1</a>.": "Pour les générateurs de code et les outils d’API, chaque fichier est décrit en <a href=\"/openapi.json\">OpenAPI 3.1</a>.",
   "Only the addresses on this page, and the MCP server's tools, are a stable API. The site's pages also read other files, which can change or disappear at any time, without notice.": "Seules les adresses de cette page et les outils du serveur MCP forment une API stable. Les pages du site lisent aussi d’autres fichiers, qui peuvent changer ou disparaître à tout moment, sans préavis.",
   "api-mcp": {
-    "text": "Pour les assistants IA, les mêmes données sont disponibles en serveur <a href=\"https://modelcontextprotocol.io\">MCP</a>, sans clé : ajoutez l’adresse ci-dessus comme serveur distant (Streamable HTTP) dans Claude, Cursor ou tout autre client MCP. Ses outils trouvent les stations par nom (ou un autre nom sous lequel elles sont connues), pays, statut, neige, remontées ouvertes ou distance d’un point, et lisent le bulletin d’une station, ses remontées et pistes une par une, son historique et les statistiques quotidiennes.",
-    "en": "782b5c77"
+    "text": "Pour les assistants IA, les mêmes données sont disponibles en serveur <a href=\"https://modelcontextprotocol.io\">MCP</a>, sans clé : ajoutez l’adresse ci-dessus comme serveur distant (Streamable HTTP) dans Claude, Cursor ou tout autre client MCP. Ses outils trouvent les stations par nom (ou un autre nom sous lequel elles sont connues), pays, statut, neige, remontées ouvertes ou distance d’un point, et lisent le bulletin d’une station, ses remontées et pistes une par une, son historique (remontée par remontée, là où la source les liste), les statistiques quotidiennes et ce qui a changé un jour donné (expérimental).",
+    "en": "bdec6b09"
   },
+  "Feeds": "Flux",
+  "Each country's changes day by day, as an Atom feed in English: an entry per day, updated by the afternoon's read.": "Les changements de chaque pays jour par jour, en flux Atom en anglais : une entrée par jour, mise à jour par le relevé de l’après-midi.",
   "API – LiftRadar": "API – LiftRadar",
   "api-intro": {
     "text": "Toutes les données sont librement accessibles en JSON, sans clé ni inscription : de simples fichiers sur <code>https://liftradar.eu</code>, lisibles depuis n’importe quel site (CORS autorise toutes les origines). Le format est défini par le JSON Schema de chaque fichier.",
@@ -715,6 +717,12 @@
   "Lifts started / stopped": "Remontées ouvertes / fermées",
   "in {n} resorts, lift by lift": "dans {n} stations, remontée par remontée",
   "Lift by lift": "Remontée par remontée",
+  "{opened} resorts opened, {closed} closed, {snow} with fresh snow.": "Ouvertes : {opened}, fermées : {closed}, avec de la neige fraîche : {snow}.",
+  "Latest changes": "Derniers changements",
+  "Every change in {country} →": "Tous les changements en {country} →",
+  "Every resort's changes today →": "Les changements de toutes les stations aujourd’hui →",
+  "Atom feed": "Flux Atom",
+  "{names} and {n} more": "{names} et {n} autres",
   "Lifts this season": "Remontées cette saison",
   "{open} of {total} lifts open on {date}": "{open} remontées sur {total} ouvertes le {date}",
   "Days open: {n}": "Jours d'ouverture : {n}",

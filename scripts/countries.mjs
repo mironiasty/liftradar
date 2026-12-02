@@ -85,6 +85,8 @@ export async function countryPage(code, language, strings, resorts, { draw, seen
     // Before lang.js, which sends a visitor to their language's version by them.
     ...all.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`),
     `<link rel="alternate" hreflang="x-default" href="${url("en")}">`,
+    // The country's changes day by day (changes.mjs), in English.
+    `<link rel="alternate" type="application/atom+xml" title="${escaped(`LiftRadar: ${new Intl.DisplayNames(["en"], { type: "region" }).of(code.toUpperCase())}, day by day`)}" href="/changes/${code}.xml">`,
     `<script type="application/ld+json">${JSON.stringify(breadcrumbs).replaceAll("<", "\\u003c")}</script>`,
   ].join("\n");
 

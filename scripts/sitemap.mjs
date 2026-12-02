@@ -5,7 +5,8 @@
 //
 // Every page in every language, at the address Cloudflare serves (without .html): the pages themselves,
 // each resort's own page (/resort/at/soelden, resorts.mjs; not its 3D map, whose canonical address is that page),
-// each ski area's own page (/area/sella-ronda, areas.mjs, for the groups of json/groups.json) and
+// each ski area's own page (/area/sella-ronda, areas.mjs, for the groups of json/groups.json), each day's page of the
+// Today page (/changes/2026-11-28, changes.mjs) and
 // each country's page; the resort and area pages only where the build wrote them. A page version with noindex (a translation still partly in English) is left out. robots.txt points here.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -54,6 +55,16 @@ for (const language of languages) {
   for (const key of keys.filter((k) => built("resort", `${k}.html`)))
     urls.push(`${SITE}${prefix(language)}/resort/${key}`);
   for (const id of groups.filter((g) => built("area", `${g}.html`))) urls.push(`${SITE}${prefix(language)}/area/${id}`);
+  // Each day's page of the Today page (changes.mjs), as the Today page: not with noindex.
+  const days = join(out, prefix(language), "changes");
+  if (
+    !readFileSync(join(out, prefix(language), "today.html"), "utf8").includes('<meta name="robots" content="noindex">')
+  ) {
+    for (const file of existsSync(days) ? readdirSync(days).sort() : []) {
+      const day = file.match(/^(\d{4}-\d\d-\d\d)\.html$/)?.[1];
+      if (day) urls.push(`${SITE}${prefix(language)}/changes/${day}`);
+    }
+  }
 }
 
 // The country pages built (countries.mjs): those of the countries with resorts.

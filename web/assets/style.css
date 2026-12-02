@@ -921,3 +921,60 @@ button.fav:focus-visible {
 .countries a:hover {
   text-decoration: underline;
 }
+
+/* "Latest changes" on the country and area pages (changes.js): a line per change, newest first. */
+.recent {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.recent li {
+  display: flex;
+  gap: 12px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+.recent li:first-child {
+  border-top: 0;
+}
+.recent time {
+  flex: none;
+  width: 4.2em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.recent-text {
+  min-width: 0;
+}
+.recent-text a {
+  color: var(--fg);
+  font-weight: 600;
+}
+.recent-season .recent-text,
+.recent-reopen .recent-text {
+  color: var(--open);
+}
+.recent-closed .recent-text {
+  color: var(--closed);
+}
+.recent-season .recent-text a,
+.recent-reopen .recent-text a,
+.recent-closed .recent-text a {
+  color: var(--fg);
+}
+.recent-more {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.recent-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+}

@@ -15,6 +15,7 @@ import { z } from "zod";
 /** @typedef {import("../types/stats").DailyTotalsPerCountryAndRegion} Stats */
 /** @typedef {import("../types/groups").GroupsOfResortsListedSeparately} Groups */
 /** @typedef {import("../types/resort-details").ExperimentalEveryLiftAndSlopeOfOneResort} Details */
+/** @typedef {import("../types/lift-history").ExperimentalWhenEachLiftOfOneResortOpenedAndClosed} LiftHistory */
 
 const INSTRUCTIONS = `LiftRadar: the status of ski resorts across Europe, from the resorts' own reports, updated twice a day \
 (about 08:40 and 13:40 CET). null means the source doesn't publish the value; status is open, closed or \
@@ -284,7 +285,9 @@ function createServer(env, origin) {
       title: "One ski resort's history",
       description:
         "The key numbers of one resort over the last days, one row per run (twice a day): status, open and total " +
-        "lifts and slopes, open km and snow depths. Collected since 24 October 2026.",
+        "lifts and slopes, open km and snow depths. Collected since 24 October 2026. Where its source lists the " +
+        "lifts one by one (since 21 November 2026), lift_changes has each lift's openings and closings in those " +
+        "days: its status when first listed, then each change.",
       inputSchema: {
         country,
         id: resortId,
@@ -311,7 +314,112 @@ function createServer(env, origin) {
           fresh_cm: runs.fresh_cm[i],
         }))
         .filter((row) => Date.parse(row.time) >= since);
-      return json({ country, id, name: history.name, runs: rows });
+      // Experimental: each lift's changes, where the source lists them.
+      const lifts = /** @type {LiftHistory | null} */ (
+        await read(`/history/${country}/${id}.lifts.json`).catch(() => null)
+      );
+      const byId = new Map((lifts?.lifts ?? []).map((l) => [l.id, l]));
+      const liftChanges = lifts
+        ? lifts.changes.time
+            .map((time, i) => {
+              const lift = byId.get(lifts.changes.lift[i]);
+              return {
+                time,
+                lift: lift?.name ?? lifts.changes.lift[i],
+                ref: lift?.ref ?? null,
+                type: lift?.type ?? null,
+                status: lifts.changes.status[i],
+              };
+            })
+            .filter((row) => Date.parse(row.time) >= since)
+        : undefined;
+      return json({ country, id, name: history.name, runs: rows, ...(liftChanges && { lift_changes: liftChanges }) });
+    },
+  );
+
+  server.registerTool(
+    "get_changes",
+    {
+      title: "What changed on a day",
+      description:
+        "Experimental: what changed at the resorts on one day (Vienna's calendar day) against the day before, as on " +
+        "https://liftradar.eu/today: what is season (opened for the season), reopen, closed, closed_day (closed for " +
+        "a day between open days), change (more or fewer open lifts and slopes: change, and best when it's the " +
+        "season's most), list (the resort lists more or fewer lifts or slopes), snow (cm of fresh snow, from 10 cm), " +
+        "new (new in LiftRadar) or lifts (the lifts that started and stopped, where the source lists them one by " +
+        "one). lifts and slopes are [open, total] that day; afternoon marks what only the afternoon's read showed. With the day's totals per region against the day " +
+        "before. The latest day when no day is given; days lists them all.",
+      inputSchema: {
+        day: z
+          .string()
+          .regex(/^\d{4}-\d\d-\d\d$/)
+          .optional()
+          .describe("YYYY-MM-DD; the latest day when left out"),
+        country: country.optional(),
+        region: z.string().optional().describe("Region name as in search_resorts, e.g. Tirol"),
+        what: z
+          .array(z.enum(["new", "season", "reopen", "closed", "closed_day", "change", "list", "snow", "lifts"]))
+          .optional()
+          .describe("Only these kinds of change"),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ day, country, region, what }) => {
+      const list = /** @type {{ days: string[], latest: string | null } | null} */ (
+        await read("/experimental/changes/days.json")
+      );
+      const wanted = day ?? list?.latest;
+      if (!list || !wanted || !list.days.includes(wanted)) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: /** @type {const} */ ("text"),
+              text: `No changes for ${wanted ?? "any day"}. Days with changes: ${list?.days[0] ?? "none"} to ${list?.latest ?? "none"}.`,
+            },
+          ],
+        };
+      }
+      const [file, index] = await Promise.all([
+        read(`/experimental/changes/${wanted}.json`),
+        /** @type {Promise<Index>} */ (read("/json/index.json")),
+      ]);
+      const resorts = new Map(index.resorts.map((r) => [`${r.country}/${r.id}`, r]));
+      const inRegion = (/** @type {string | null | undefined} */ name) =>
+        !region || name?.toLowerCase() === region.toLowerCase();
+      /** @type {any[]} */
+      const events = file.events.flatMap((/** @type {any} */ e) => {
+        const r = resorts.get(`${e.c}/${e.id}`);
+        if (!r || (country && e.c !== country) || !inRegion(r.region) || (what && !what.includes(e.what))) return [];
+        const { c, id, pm, started, stopped, ...rest } = e;
+        const lifts = (/** @type {[string, string, 1?][]} */ list) =>
+          list.map(([name, type, late]) => ({ name, type, ...(late && { afternoon: true }) }));
+        return [
+          {
+            country: c,
+            id,
+            name: r.name,
+            region: r.region,
+            ...rest,
+            ...(started && { started: lifts(started), stopped: lifts(stopped) }),
+            ...(pm && { afternoon: true }),
+            page: `${SITE}/resort/${c}/${id}`,
+          },
+        ];
+      });
+      return json({
+        experimental: true,
+        day: file.day,
+        prev: file.prev,
+        next: file.next,
+        updated: file.updated,
+        runs: file.runs,
+        regions: file.regions
+          .filter((/** @type {any} */ r) => (!country || r.c === country) && inRegion(r.region))
+          .map(({ c, ...r }) => ({ country: c, ...r })),
+        events,
+        page: `${SITE}/changes/${file.day}`,
+      });
     },
   );
 
