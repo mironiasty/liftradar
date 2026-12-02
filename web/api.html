@@ -86,6 +86,7 @@
     other files, which can change or disappear at any time, without notice.</p>
   <ul class="toc">
     <li><a href="#mcp">MCP</a></li>
+    <li><a href="#feeds" data-i18n>Feeds</a></li>
     <li><a href="#resorts" data-i18n>All resorts</a></li>
     <li><a href="#resort" data-i18n>One resort</a></li>
     <li><a href="#history" data-i18n>History</a></li>
@@ -100,8 +101,13 @@
   <p data-i18n="api-mcp">For AI assistants, the same data is an <a href="https://modelcontextprotocol.io">MCP</a> server, with no key:
     add the address above as a remote server (Streamable HTTP) in Claude, Cursor or any other MCP client. Its tools find
     resorts by name (or another name they go by), country, status, snow, open lifts or distance from a point, and read one resort's report, its lifts and
-    slopes one by one, its history and the daily stats.</p>
+    slopes one by one, its history (lift by lift, where the source lists them), the daily stats, and what changed on any
+    day (experimental).</p>
   <pre><code>claude mcp add --transport http liftradar https://liftradar.eu/mcp</code></pre>
+
+  <h2 id="feeds" data-i18n>Feeds</h2>
+  <pre><code>https://liftradar.eu/changes/at.xml</code></pre>
+  <p data-i18n>Each country's changes day by day, as an Atom feed in English: an entry per day, updated by the afternoon's read.</p>
 
   <h2 id="resorts" data-i18n>All resorts</h2>
   <pre><code>GET https://liftradar.eu/json/index.json</code></pre>

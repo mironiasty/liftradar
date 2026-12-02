@@ -8,17 +8,24 @@ Two features that share one idea, *what changed since the day before*:
 2. **Lift history**: when each lift of a resort opened and closed, back to the first details file on the `data`
    branch, shown on the resort page next to its "Change history".
 
-## Status (1 Dec 2026)
+## Status (2 Dec 2026)
 
-Done, on branch `today-page` (DEVELOPMENT.md "Today page"): steps 2–4 for everything but the lifts. The day files are
-at `experimental/changes/<day>.json` and `days.json` (not `changes/`, where the day pages are), and `/changes/<day>`
-is a copy of `today.html` per day and language, written by the build. Design:
-https://claude.ai/artifact/DNeD6inba4ZSUFgQiEaztV
+Done:
 
-Done since (2 Dec 2026): step 1, the fetcher's lift history (liftradar-fetcher#101, with the backfill from the `data`
-branch's history), and the "Lift by lift" card and tile on `/today` (branch `today-lifts`). The lift history on the
-resort page (step 5): lift rows in "Change history" and a "Lifts this season" card (branch `resort-lifts`). Left:
-step 6.
+- Steps 2–4: `/today` and `/changes/<day>` (#155). The day files are at `experimental/changes/<day>.json` and
+  `days.json` (not `changes/`, where the day pages are), and `/changes/<day>` is a copy of `today.html` per day and
+  language, written by the build. Design: https://claude.ai/artifact/DNeD6inba4ZSUFgQiEaztV
+- Step 1: the fetcher's lift history (liftradar-fetcher#101), filled in from the `data` branch's history by the
+  first fetch run after it (2 Dec, 08:00 UTC).
+- Step 5: "Lift by lift" on `/today` (#156), lift rows in the resort page's change history and a "Lifts this season"
+  card (#157).
+- Step 6: the MCP tool `get_changes` and `lift_changes` in `get_resort_history`, an Atom feed per
+  country (`changes/<country>.xml`), "Latest changes" on the country and area pages (from
+  `experimental/changes/recent/<country>.json`), and every day's page drawn at build time and in the sitemap (branch
+  `changes-feeds`).
+
+Left: making the day files a public API (a schema, `api.html`), once the format has settled; a map of the day's
+changes.
 
 ## What the data has today
 

@@ -110,6 +110,66 @@ const FILES = {
       fresh_cm: [null, null, null],
     },
   },
+  "/history/at/soelden.lifts.json": {
+    id: "soelden",
+    country: "at",
+    lifts: [
+      {
+        id: "l1",
+        ref: null,
+        name: "Gaislachkoglbahn",
+        type: "gondola",
+        first_seen: iso(now - 10 * DAY),
+        last_seen: null,
+      },
+    ],
+    changes: { time: [iso(now - 10 * DAY), iso(now - 2 * DAY)], lift: ["l1", "l1"], status: ["closed", "open"] },
+  },
+  "/experimental/changes/days.json": { experimental: true, days: ["2026-11-19", "2026-11-20"], latest: "2026-11-20" },
+  "/experimental/changes/2026-11-20.json": {
+    experimental: true,
+    day: "2026-11-20",
+    prev: "2026-11-19",
+    next: null,
+    updated: "2026-11-20T13:40:00+01:00",
+    runs: 2,
+    regions: [
+      {
+        c: "at",
+        region: "Tirol",
+        tracked: 2,
+        open: 2,
+        lifts: 28,
+        slopes: 28,
+        km: 56,
+        prev: { open: 2, lifts: 20, slopes: 20, km: 40 },
+      },
+      { c: "pl", region: "Małopolska", tracked: 1, open: 0, lifts: 0, slopes: 0, km: 0, prev: null },
+    ],
+    events: [
+      {
+        c: "at",
+        id: "soelden",
+        what: "change",
+        lifts: [12, 20],
+        slopes: [12, 30],
+        km: 24,
+        change: { lifts: 4, slopes: 4 },
+      },
+      { c: "at", id: "hintertux", what: "snow", lifts: [16, 20], slopes: [16, 30], km: 32, cm: 25, pm: true },
+      {
+        c: "at",
+        id: "soelden",
+        what: "lifts",
+        lifts: [12, 20],
+        slopes: [12, 30],
+        km: 24,
+        started: [["Gaislachkoglbahn", "gondola", 1]],
+        stopped: [],
+      },
+      { c: "pl", id: "kotelnica", what: "closed", lifts: [0, 20], slopes: [0, 30], km: 0 },
+    ],
+  },
   "/json/stats.json": {
     generated_at: iso(now),
     days: ["2026-11-18", "2026-11-19", "2026-11-20"],
@@ -247,6 +307,44 @@ test("get_resort_history: only the runs of the last days", async () => {
     [8, 12],
   );
   assert.ok((await call("get_resort_history", { country: "at", id: "nowhere" })).error);
+});
+
+test("get_resort_history: each lift's changes in those days, where there's a lift history", async () => {
+  const { data } = await call("get_resort_history", { country: "at", id: "soelden", days: 3 });
+  assert.deepEqual(
+    data.lift_changes.map((c) => [c.lift, c.type, c.status]),
+    [["Gaislachkoglbahn", "gondola", "open"]],
+  );
+  const none = await call("get_resort_history", { country: "at", id: "soelden", days: 30 });
+  assert.equal(none.data.lift_changes.length, 2);
+});
+
+test("get_changes: the latest day, by country, region and kind, with names and pages", async () => {
+  const all = await call("get_changes");
+  assert.equal(all.data.day, "2026-11-20");
+  assert.equal(all.data.events.length, 4);
+  const tirol = await call("get_changes", { region: "TIROL", what: ["snow", "lifts"] });
+  assert.deepEqual(
+    tirol.data.events.map((e) => [e.id, e.what, e.name]),
+    [
+      ["hintertux", "snow", "Hintertuxer Gletscher"],
+      ["soelden", "lifts", "Sölden"],
+    ],
+  );
+  assert.equal(tirol.data.events[0].afternoon, true);
+  assert.deepEqual(tirol.data.events[1].started, [{ name: "Gaislachkoglbahn", type: "gondola", afternoon: true }]);
+  assert.deepEqual(
+    tirol.data.regions.map((r) => r.region),
+    ["Tirol"],
+  );
+  const pl = await call("get_changes", { country: "pl", day: "2026-11-20" });
+  assert.deepEqual(
+    pl.data.events.map((e) => e.what),
+    ["closed"],
+  );
+  const missing = await call("get_changes", { day: "2026-10-01" });
+  assert.ok(missing.error);
+  assert.match(missing.text, /2026-11-19 to 2026-11-20/);
 });
 
 test("get_stats: the last days, by country and region (any case)", async () => {

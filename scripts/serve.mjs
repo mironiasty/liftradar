@@ -16,7 +16,7 @@ import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { areaPageFor } from "./areas.mjs";
-import { CHANGES_DIR, changesFile, dayPage, dayPageAddress } from "./changes.mjs";
+import { CHANGES_DIR, changesFile, dayPage, dayPageAddress, feedFile } from "./changes.mjs";
 import { countryPageFor, countryPaths } from "./countries.mjs";
 import { resortPageFor } from "./resorts.mjs";
 import { languages, PAGES, translatePage } from "./translate.mjs";
@@ -72,6 +72,11 @@ async function find(path) {
     return body && { body, type: TYPES[".json"] };
   }
   // A day's page (/changes/2026-11-26, /pl/changes/2026-11-26): today.html at the day's address.
+  const feed = path.match(/^\/changes\/([a-z]{2})\.xml$/)?.[1];
+  if (feed) {
+    const body = feedFile(feed, data);
+    return body && { body, type: "application/atom+xml; charset=utf-8" };
+  }
   const day = dayPageAddress(path);
   if (day) {
     const [language, date] = day;

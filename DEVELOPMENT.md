@@ -82,7 +82,8 @@ is installed or updated, and then opens those links in the app without asking. A
 
 `scripts/sitemap.mjs` writes `sitemap.xml` on deploy, from the site as it goes out: every page in every language,
 each resort's own page (`/resort/<country>/<id>`; not its 3D map, whose canonical address is the resort's page), and each group's
-own page (`/area/<id>`), at the addresses without `.html`, the resort and area pages only where the build wrote them.
+own page (`/area/<id>`), each day's page of the Today page (`/changes/<day>`), at the addresses without `.html`, the
+resort and area pages only where the build wrote them.
 Translations with `noindex` (still partly in English) are left out, and so are the resort and area pages built from them. `robots.txt` points to it; Cloudflare adds its own lines to it.
 
 ## Social preview
@@ -314,13 +315,23 @@ same page for each day of the season, with links to the day before and after and
   most open; the 08:40 run writes the day and the 13:40 one writes it again. An event the morning's run alone didn't
   give has `pm` (the page marks it 13:40). It writes `experimental/changes/<day>.json` (the day's events, and its
   totals by region against the day before) and `experimental/changes/days.json` (the days there are, the latest
-  last). **Experimental**: only this page reads them, they may change, and they aren't in `api.html`,
-  `openapi.json` or `schema/`; their types are in `assets/today.js`.
+  last), and for each country `experimental/changes/recent/<country>.json` (its entries of the last 7 days, newest
+  first, each with its `day`), which the country and area pages read for their "Latest changes" card
+  (`assets/changes.js`, which also puts each entry in words: `changeText()`). **Experimental**: only the site and
+  the MCP server's `get_changes` read them, they may change, and they aren't in `api.html`, `openapi.json` or
+  `schema/`; their types are in `assets/today.js` and `assets/changes.js`.
+- **Feeds**: each country's changes are an Atom feed in English, `changes/<country>.xml` (`feeds()`): an entry per day
+  of the last 14 with changes, its id the country and day, so the afternoon's run updates the day's entry rather than
+  adding one. The country pages name it in their `<head>` and in "Latest changes"; `api.html` ("Feeds") lists it.
 - **The pages**: the same script writes `changes/<day>.html` in each language from the translated `today.html`,
   with the day's canonical address, alternates and language menu, and a `<base>` (its relative links as from the
-  language's folder); `today.js` reads the day from the address. `/today` and the day pages are drawn in the
-  browser; only `/today` is in the sitemap. `npm run dev` makes both the files and the pages as they're asked for
-  (`changesFile()`, `dayPage()`).
+  language's folder); `today.js` reads the day from the address. Each is drawn at build time as the resort pages
+  are (`today.js`'s `prerender(day)`, run on a DOM by `prerender.mjs`): the day's news, its own title and a
+  description with the day's numbers are in the HTML, `<main data-built>`, and in the browser `today.js` draws the
+  same again over it, with the filters in the address. `/today` is the latest day's page, drawn the same. A page that
+  fails to draw goes out as it is, drawn in the browser (many failing stop the build). Every day's page is in the
+  sitemap. `npm run dev` makes the files, the feeds and the pages as they're asked for (`changesFile()`,
+  `feedFile()`, `dayPage()`), the pages drawn in the browser only.
 - **Lift by lift**: where the fetcher publishes a resort's lift history (`history/<country>/<resort>.lifts.json`,
   experimental, from the details files since 21 November 2026), the day's file also has an entry per resort with
   `what: "lifts"`: the lifts that `started` (open on the day, not the day before) and `stopped`, each `[name, type]`,
@@ -345,8 +356,13 @@ tools read the same files through the assets binding (`env.ASSETS`), so they alw
 - `get_resort_lifts`: `json/<country>/<id>.details.json` (only resorts whose source lists every lift and slope),
   with its fields copied one by one, so that the tool's output stays the same when that file changes:
   `api.html` doesn't list the file, so only the tool is stable.
-- `get_resort_history`: `history/<country>/<id>.json`, as rows, for the last days.
+- `get_resort_history`: `history/<country>/<id>.json`, as rows, for the last days, and where there's one, the lift
+  history (`history/<country>/<id>.lifts.json`) as `lift_changes`: each lift's status when first listed and each
+  change, in those days.
 - `get_stats`: `json/stats.json`, for a country or region and the last days.
+- `get_changes`: a day's file of the Today page (`experimental/changes/<day>.json`, the latest by default; see
+  [Today page](#today-page)), for a country, region or kind of change, with each resort's name and page. Experimental,
+  as the file: the tool says so.
 
 Unlike the pages, it uses npm packages (`dependencies` in `package.json`: the MCP SDK, zod, and
 `@cfworker/json-schema`, as Workers can't run the SDK's default validator), which wrangler bundles at the deploy.
