@@ -1,0 +1,464 @@
+// The home page (home.html, a draft): a search that stays at hand, what's new on the slopes today (from the build's
+// day files, experimental/changes/, see DEVELOPMENT.md "Today page"), shortcuts to the map, the comparison and the
+// stats, and the countries at a glance (json/index.json, with json/stats.json for each one's season so far).
+
+const CHANGES_URL = "/experimental/changes";
+// Resorts the search shows; the rest are in the table.
+const RESULTS = 8;
+// Countries with a big card; the others are a row of links under them.
+const BIG_COUNTRIES = 8;
+// Days in the sparklines.
+const SPARK_DAYS = 30;
+// News rows shown.
+const NEWS_ROWS = 8;
+// Rows of one kind (openings, snow…) at most.
+const NEWS_PER_KIND = 4;
+
+const search = /** @type {HTMLInputElement} */ (document.getElementById("search"));
+const results = /** @type {HTMLUListElement} */ (document.getElementById("results"));
+const combo = /** @type {HTMLElement} */ (search.closest(".search"));
+const finder = /** @type {HTMLElement} */ (document.getElementById("finder"));
+
+/** @type {IndexResort[]} */
+let resorts = [];
+/** @type {Map<IndexResort, string>} */
+const searchTexts = new Map();
+/** @type {Map<string, IndexResort>} */
+const byKey = new Map();
+
+const flag = (/** @type {string} */ code) => el("span", { class: "flag", "data-country": code, "aria-hidden": "true" });
+const dot = (/** @type {IndexResort} */ r) => el("span", { class: "dot", "data-status": statusKey(r) });
+const number = (/** @type {number} */ n, digits = 0) =>
+  n.toLocaleString(DATE_LOCALE, { maximumFractionDigits: digits });
+
+// ---- Search: a list under the box, resorts and countries, by the keyboard too. ----
+
+let active = -1;
+
+/** @param {string} query folded */
+function matches(query) {
+  if (!query) return [];
+  const score = (/** @type {IndexResort} */ r) => {
+    const name = fold(r.name);
+    // The name's start first, then a word's start in it, then anywhere (aliases, groups); open resorts first.
+    const where = name.startsWith(query) ? 0 : name.includes(` ${query}`) ? 1 : name.includes(query) ? 2 : 3;
+    return where * 10 + (statusKey(r) === "open" ? 0 : 1);
+  };
+  return resorts
+    .filter((r) => searchTexts.get(r)?.includes(query))
+    .map((r) => ({ r, s: score(r) }))
+    .sort((a, b) => a.s - b.s || a.r.name.localeCompare(b.r.name, LANG))
+    .map(({ r }) => r);
+}
+
+function showResults() {
+  const raw = search.value.trim();
+  const query = fold(raw);
+  results.replaceChildren();
+  active = -1;
+  if (!query) {
+    results.hidden = true;
+    return;
+  }
+  const countries = Object.keys(COUNTRY_SLUGS).filter((c) => fold(countryName(c)).startsWith(query));
+  const found = matches(query);
+  for (const c of countries) {
+    results.append(
+      el(
+        "li",
+        { class: "opt" },
+        el(
+          "a",
+          { href: countryPagePath(c) },
+          flag(c),
+          el("span", { class: "r-name" }, countryName(c)),
+          el("span", { class: "r-meta" }, t("Country page")),
+        ),
+      ),
+    );
+  }
+  for (const r of found.slice(0, RESULTS)) {
+    const alias = matchedAlias(r, query);
+    results.append(
+      el(
+        "li",
+        { class: "opt" },
+        el(
+          "a",
+          { href: resortPage(r) },
+          dot(r),
+          el("span", { class: "r-name" }, r.name, ...(alias ? [el("small", { class: "r-alias" }, alias)] : [])),
+          el("span", { class: "r-meta" }, flag(r.country), r.region ?? countryName(r.country)),
+          el("span", { class: "r-lifts" }, statusKey(r) === "open" ? pair(r.lifts?.open, r.lifts?.total) : ""),
+        ),
+      ),
+    );
+  }
+  if (!countries.length && !found.length) results.append(el("li", { class: "r-empty" }, t("No resorts match.")));
+  if (found.length) {
+    results.append(
+      el(
+        "li",
+        { class: "opt r-all" },
+        el(
+          "a",
+          { href: `./?${new URLSearchParams({ q: raw })}#results` },
+          found.length > RESULTS
+            ? t("Show all {n} in the table →", { n: found.length })
+            : t("In the table, with more filters →"),
+        ),
+      ),
+    );
+  }
+  results.hidden = false;
+}
+
+/** @param {number} step */
+function move(step) {
+  const options = [...results.querySelectorAll("li.opt")];
+  if (!options.length) return;
+  options[active]?.classList.remove("active");
+  active = (active + step + options.length) % options.length;
+  options[active].classList.add("active");
+  options[active].scrollIntoView({ block: "nearest" });
+}
+
+search.addEventListener("input", showResults);
+search.addEventListener("focus", showResults);
+search.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    move(event.key === "ArrowDown" ? 1 : -1);
+  } else if (event.key === "Enter") {
+    // The row chosen with the arrows; else the one result there is; else the table with the search.
+    const options = /** @type {HTMLAnchorElement[]} */ ([...results.querySelectorAll("li.opt a")]);
+    const found = options.filter((a) => !a.closest(".r-all"));
+    const query = search.value.trim();
+    if (active >= 0 && options[active]) location.href = options[active].href;
+    else if (found.length === 1) location.href = found[0].href;
+    else if (query) location.href = `./?${new URLSearchParams({ q: query })}#results`;
+  } else if (event.key === "Escape") {
+    search.value = "";
+    showResults();
+    search.blur();
+  }
+});
+document.addEventListener("click", (event) => {
+  if (!combo.contains(/** @type {Node} */ (event.target))) {
+    results.hidden = true;
+  }
+});
+// "/" anywhere puts the cursor in the search, as on many sites.
+document.addEventListener("keydown", (event) => {
+  const target = /** @type {HTMLElement} */ (event.target);
+  if (event.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) {
+    event.preventDefault();
+    search.focus();
+  }
+});
+// The bar gets a background once it sticks to the top.
+new IntersectionObserver(([entry]) => finder.classList.toggle("stuck", entry.intersectionRatio < 1), {
+  threshold: [1],
+  rootMargin: "-1px 0px 0px 0px",
+}).observe(finder);
+
+// ---- Sparklines ----
+
+/** @param {SVGSVGElement} svg @param {number[]} values */
+function spark(svg, values) {
+  if (values.length < 2) return;
+  const w = 100;
+  const h = 28;
+  const max = Math.max(1, ...values);
+  const points = values.map((v, i) => [(i / (values.length - 1)) * w, h - 2 - (v / max) * (h - 4)]);
+  const line = points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.innerHTML = `<polygon points="0,${h} ${line} ${w},${h}" class="area"/><polyline points="${line}" class="line"/>`;
+}
+
+/** @param {any} stats json/stats.json @returns {Map<string, number[]>} open resorts by country, and "" for all */
+function openByCountry(stats) {
+  /** @type {Map<string, number[]>} */
+  const sums = new Map();
+  for (const region of stats.regions) {
+    for (const key of [region.country, ""]) {
+      const sum = sums.get(key) ?? new Array(stats.days.length).fill(0);
+      region.open.forEach((/** @type {number} */ v, /** @type {number} */ i) => {
+        sum[i] += v;
+      });
+      sums.set(key, sum);
+    }
+  }
+  for (const [key, values] of sums) sums.set(key, values.slice(-SPARK_DAYS));
+  return sums;
+}
+
+// ---- Today ----
+
+const NEWS_ORDER = ["season", "reopen", "snow", "new", "change", "closed"];
+
+/** @param {number} value @param {number} before @param {number} [digits] */
+function delta(value, before, digits = 0) {
+  const d = Math.round((value - before) * 10 ** digits) / 10 ** digits;
+  if (!d) return el("span", { class: "delta" }, "±0");
+  return el("span", { class: `delta ${d > 0 ? "up" : "down"}` }, `${d > 0 ? "+" : "−"}${number(Math.abs(d), digits)}`);
+}
+
+/** @param {any} day the day's file */
+function showToday(day) {
+  const sum = (/** @type {(r: any) => number} */ f) => day.regions.reduce((a, r) => a + f(r), 0);
+  const open = sum((r) => r.open);
+  const tracked = sum((r) => r.tracked);
+  const lifts = sum((r) => r.lifts);
+  const km = sum((r) => r.km);
+  /** @type {RecentChange[]} */
+  const events = day.events;
+  const openings = events.filter((e) => e.what === "season" || e.what === "reopen").length;
+  const snow = events.filter((e) => e.what === "snow").sort((a, b) => (b.cm ?? 0) - (a.cm ?? 0))[0];
+  const snowResort = snow && byKey.get(`${snow.c}/${snow.id}`);
+  document.getElementById("today-day").textContent = dateFormat(LANG === "en" ? "en-GB" : DATE_LOCALE, {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${day.day}T12:00:00Z`));
+  document.getElementById("today-tiles").append(
+    tile(
+      t("Open resorts"),
+      [
+        number(open),
+        delta(
+          open,
+          sum((r) => r.prev.open),
+        ),
+      ],
+      t("of {n} we follow", { n: tracked }),
+    ),
+    tile(t("Open lifts"), [
+      number(lifts),
+      delta(
+        lifts,
+        sum((r) => r.prev.lifts),
+      ),
+    ]),
+    tile(t("Open slopes"), [
+      `${number(km)} km`,
+      delta(
+        km,
+        sum((r) => r.prev.km),
+      ),
+    ]),
+    tile(t("Opened today"), number(openings), t("for the season or again")),
+    snow && snowResort
+      ? tile(t("Most fresh snow"), `${snow.cm} cm`, el("a", { href: resortPage(snowResort) }, snowResort.name))
+      : tile(t("Most fresh snow"), "–", t("No fresh snow reported")),
+  );
+  const notableEvents = events
+    .filter((e) => notable(e) && byKey.has(`${e.c}/${e.id}`))
+    .sort(
+      (a, b) =>
+        NEWS_ORDER.indexOf(a.what) - NEWS_ORDER.indexOf(b.what) ||
+        Math.abs(b.change?.lifts ?? 0) - Math.abs(a.change?.lifts ?? 0),
+    );
+  // At most a few of a kind, so a day of many openings still shows the snow and the closings.
+  /** @type {Record<string, number>} */
+  const kinds = {};
+  const shown = notableEvents
+    .filter((e) => {
+      kinds[e.what] = (kinds[e.what] ?? 0) + 1;
+      return kinds[e.what] <= NEWS_PER_KIND;
+    })
+    .slice(0, NEWS_ROWS);
+  const news = /** @type {HTMLElement} */ (document.getElementById("news"));
+  news.append(
+    ...shown.map((e) => {
+      const r = /** @type {IndexResort} */ (byKey.get(`${e.c}/${e.id}`));
+      return el(
+        "li",
+        { class: `news-${e.what}` },
+        el("span", { class: "news-kind" }, kindIcon(e.what)),
+        el(
+          "span",
+          { class: "news-text" },
+          el("a", { href: resortPage(r) }, r.name),
+          el("span", { class: "news-what" }, el("span", { class: "news-flag" }, flag(r.country)), changeText(e)),
+        ),
+        el("span", { class: "news-where" }, flag(r.country), r.region ?? ""),
+        el(
+          "span",
+          { class: "news-lifts" },
+          e.lifts && present(e.lifts[0]) ? `${pair(e.lifts[0], e.lifts[1])} ${t("lifts")}` : "",
+        ),
+      );
+    }),
+  );
+  if (events.length > shown.length)
+    news.append(
+      el(
+        "li",
+        { class: "news-more" },
+        el("a", { href: "today.html" }, t("{n} more changes today →", { n: events.length - shown.length })),
+      ),
+    );
+  if (!notableEvents.length)
+    news.append(el("li", { class: "news-empty muted" }, t("A quiet day: nothing opened or closed.")));
+}
+
+/** @param {string} what */
+function kindIcon(what) {
+  const span = el("span", { "aria-hidden": "true" });
+  const paths = {
+    season: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    reopen: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>',
+    snow: '<path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/>',
+    new: '<path d="M12 5v14M5 12h14"/>',
+    change: '<path d="M4 17 10 11l4 4 6-7"/>',
+    closed: '<path d="M6 6l12 12M18 6 6 18"/>',
+  };
+  span.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${paths[what] ?? paths.change}</svg>`;
+  return span;
+}
+
+// ---- Countries ----
+
+/** @param {Map<string, number[]>} sparks */
+function showCountries(sparks) {
+  /** @type {Map<string, IndexResort[]>} */
+  const groups = new Map();
+  for (const r of resorts) groups.set(r.country, [...(groups.get(r.country) ?? []), r]);
+  const ordered = [...groups].sort((a, b) => b[1].length - a[1].length);
+  const cards = /** @type {HTMLElement} */ (document.getElementById("country-cards"));
+  for (const [code, list] of ordered.slice(0, BIG_COUNTRIES)) {
+    const totals = openTotals(list);
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.classList.add("spark");
+    svg.setAttribute("aria-hidden", "true");
+    spark(svg, sparks.get(code) ?? []);
+    cards.append(
+      el(
+        "a",
+        { class: "country-card", href: countryPagePath(code) },
+        el("span", { class: "cc-head" }, flag(code), el("b", {}, countryName(code))),
+        el(
+          "span",
+          { class: "cc-open" },
+          el("b", {}, String(totals.open)),
+          el("span", { class: "slash" }, ` / ${list.length}`),
+          el("span", { class: "muted" }, ` ${t("open|count")}`),
+        ),
+        meter(totals.open, list.length),
+        el(
+          "span",
+          { class: "cc-numbers muted" },
+          totals.kmOpen
+            ? t("{lifts} lifts · {km} km of slopes", { lifts: number(totals.liftsOpen), km: number(totals.kmOpen) })
+            : t("{lifts} lifts · {slopes} slopes", {
+                lifts: number(totals.liftsOpen),
+                slopes: number(totals.slopesOpen),
+              }),
+        ),
+        svg,
+      ),
+    );
+  }
+  document
+    .getElementById("country-chips")
+    .append(
+      ...ordered
+        .slice(BIG_COUNTRIES)
+        .map(([code, list]) =>
+          el(
+            "li",
+            {},
+            el(
+              "a",
+              { class: "pill", href: countryPagePath(code) },
+              flag(code),
+              countryName(code),
+              el("span", { class: "muted" }, `${openTotals(list).open}/${list.length}`),
+            ),
+          ),
+        ),
+    );
+}
+
+// ---- Favourites and the comparison ----
+
+function showFavorites() {
+  const keys = favorites().filter((key) => byKey.has(key));
+  const section = /** @type {HTMLElement} */ (document.getElementById("favorites"));
+  section.hidden = !keys.length;
+  document.getElementById("fav-row").replaceChildren(
+    ...keys.map((key) => {
+      const r = /** @type {IndexResort} */ (byKey.get(key));
+      return el(
+        "a",
+        { class: "fav", href: resortPage(r) },
+        dot(r),
+        el("b", {}, r.name),
+        el(
+          "span",
+          { class: "muted" },
+          statusKey(r) === "open"
+            ? `${pair(r.lifts?.open, r.lifts?.total)} ${t("lifts")}`
+            : STATUS_LABELS[statusKey(r)],
+        ),
+      );
+    }),
+  );
+  // The comparison starts with the favourites, else with the two biggest open ski areas.
+  const pick =
+    keys.length >= 2
+      ? keys.slice(0, 4).map((k) => /** @type {IndexResort} */ (byKey.get(k)))
+      : resorts
+          .filter((r) => statusKey(r) === "open")
+          .sort((a, b) => (b.slopes?.open_km ?? 0) - (a.slopes?.open_km ?? 0))
+          .slice(0, 2);
+  const card = /** @type {HTMLAnchorElement} */ (document.getElementById("compare-card"));
+  if (pick.length >= 2) {
+    card.href = comparePage(pick.map(resortKey));
+    document
+      .getElementById("compare-suggest")
+      .replaceChildren(
+        keys.length >= 2 ? t("Your favourites") : t("For example"),
+        ": ",
+        el("b", {}, pick.map((r) => r.name).join(" vs ")),
+      );
+  }
+}
+onFavoritesChange(showFavorites);
+
+// ---- Loading ----
+
+async function loadJson(/** @type {string} */ url) {
+  const response = await fetch(url, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  return response.json();
+}
+
+Promise.all([loadIndex(), loadGroups().catch(() => ({}))]).then(async ([index, groups]) => {
+  resorts = index.resorts;
+  for (const r of resorts) {
+    searchTexts.set(r, resortSearchText(r, groups));
+    byKey.set(resortKey(r), r);
+  }
+  document.getElementById("updated-row").append(updatedPill(index));
+  document.getElementById("all-table").textContent = t("All {n} resorts in one table →", { n: number(resorts.length) });
+  if (search.value) showResults();
+  showFavorites();
+  miniMap(resorts).catch(() => {});
+  const stats = await loadJson("/json/stats.json").catch(() => null);
+  const sparks = stats ? openByCountry(stats) : new Map();
+  showCountries(sparks);
+  spark(
+    /** @type {SVGSVGElement} */ (/** @type {unknown} */ (document.getElementById("europe-spark"))),
+    sparks.get("") ?? [],
+  );
+  const days = await loadJson(`${CHANGES_URL}/days.json`).catch(() => null);
+  const latest = days?.days.at(-1);
+  const day = latest ? await loadJson(`${CHANGES_URL}/${latest}.json`).catch(() => null) : null;
+  const today = /** @type {HTMLElement} */ (document.querySelector(".today"));
+  if (day) showToday(day);
+  else today.hidden = true;
+});

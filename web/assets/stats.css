@@ -4,8 +4,10 @@ main {
   margin: 0 auto;
   padding: 32px 16px;
 }
-h1.page {
+.title-row {
   margin: 20px 0 4px;
+}
+h1.page {
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -44,9 +46,6 @@ summary:focus-visible,
 svg:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-.tools .updated-menu {
-  margin-left: auto;
 }
 
 /* Cards: one measure each, never two scales on one plot. */

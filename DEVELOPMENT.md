@@ -28,7 +28,8 @@ and the short way to run it, is in the [README](README.md).
     stop at that date, and they have no history. Ski Arlberg's three areas became one resort
     on 7 November 2026, `json/at/ski-arlberg.json`, before their season opened: the old files
     (`st-anton-am-arlberg`, `lech-zuers`, `warth-schroecken`) are gone.
-- **Website** (branch `main`, this): `index.html` (table), `map.html` (map),
+- **Website** (branch `main`, this): `index.html` (table, with its "More filters": see [Table filters](#table-filters)),
+  `home.html` (a draft of the new home page, not yet linked: see [Home page draft](#home-page-draft)), `map.html` (map),
   `/resort/<country>/<resort>` (one resort: all its data, its area on the map and
   its history, as graphs and as a timeline of what changed; a page built for each resort, see
   [Resort pages](#resort-pages); the old `resort.html?r=<country>/<resort>` sends the visitor there),
@@ -64,6 +65,35 @@ from `json/index.json`, and searches them). Cloudflare redirects `about.html` to
 the links to the pages without `.html`, so search engines don't reach them through a redirect. Every page but
 `404.html` has a canonical address on liftradar.eu (the resort and area pages have theirs from the build; the 3D page's is its resort's page, set by `canonicalTo()`, so it isn't indexed as a page of its own), so the copy on
 workers.dev and the addresses with filters aren't taken for duplicates.
+
+## Table filters
+
+The table (`index.html`, `assets/table.js`) filters by name, country, region and status, and under "More filters" by a
+slider with two handles for each of: the ski area's size (km of slopes), all its lifts, its open lifts, its open km of
+slopes, the snow on the mountain, the fresh snow, its highest point and its vertical drop. The sliders are the map's
+(`.range` in `style.css`, the same as the map's sizes in `assets/map.js` and the apps' filters): they go by uneven steps,
+the last one "no upper limit", and a resort without the value is left out while its filter is set. The highest point
+and the vertical drop are its highest and lowest lift or slope from the ski tiles' `elevations.json` (see
+[Ski tiles](#ski-tiles)), loaded after the table; without the tiles, those two filters leave nothing. Each filter
+is kept in the address as the map keeps its sizes, by the same names for the same values (`km` and `lifts` are the
+whole area's; `km_open`, `lifts_open`, `snow`, `fresh`, `top` and `drop` are the table's), from-to with either end
+left out: `?km=100-&lifts=-30&status=open`. The filters set show as chips over the table, each with its ×. With
+`#filters` the panel opens; with `#results` (the home page's quick searches and its search's Enter) the page starts at
+the toolbar, past the intro and the map.
+
+## Home page draft
+
+`home.html` (`assets/home.js`, `assets/home.css`) is a draft of a new first page, at `/home` in each language and
+not linked from the site yet (`noindex`, not in the sitemap): `/` is still the table. It has a search that stays at
+the top of the window as the page scrolls (the resorts by their names, aliases and groups as the table's, and the
+countries, to their pages; Enter opens the table with the search at its results, or the one result there is), quick
+searches (the table with its filters set), the day's news from the Today page's latest day file
+(`experimental/changes/<day>.json`, see [Today page](#today-page)): its totals against the day before and a few of
+its notable events (`notable()` in `assets/changes.js`, at most four of a kind), the map, the comparison (the
+visitor's favourites, else the two biggest open areas) and the stats, and the biggest countries (each one's open
+resorts, lifts and km, and its open resorts over the last 30 days from `json/stats.json`). On a phone it shows less:
+fewer news rows and tiles, and the countries as rows without graphs. Both it and the table draw the small map with
+`miniMap()` in `assets/common.js`.
 
 ## App links
 

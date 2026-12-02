@@ -37,6 +37,251 @@ let country = "";
 const shownStatuses = new Set();
 // Each status chip's count element, by status.
 const statusCounts = new Map();
+// "More filters": a slider with two handles for each value, as the map's sizes (map.js) and the apps' filters. Kept in
+// the address as the map keeps its sizes, by the same names for the same values (lifts and km are the whole area's):
+// km=60-, lifts=-20, snow=50-100 (either end left out when open). A resort that doesn't give a value is left out while its
+// filter is set. The highest point and vertical drop are the ski tiles' (elevations.json: its lowest and highest
+// lift or slope, DEVELOPMENT.md "Ski tiles").
+/**
+ * @typedef {{ param: string, label: string, unit: string, steps: number[],
+ *   get: (r: IndexResort) => number | null | undefined }} Advanced
+ */
+/** @type {Record<string, { bottom?: number[], top?: number[] }>} */
+let elevations = {};
+const elevation = (/** @type {IndexResort} */ r, /** @type {"top" | "bottom"} */ end) =>
+  elevations[resortKey(r)]?.[end]?.[2] ?? null;
+// The sliders go by these steps rather than evenly (most resorts are small, and most snow depths low), and their
+// last place is "no upper limit".
+/** @type {Advanced[]} */
+const ADVANCED = [
+  {
+    param: "km",
+    label: t("Ski area size"),
+    unit: "km",
+    steps: [0, 5, 10, 20, 40, 60, 100, 150, 200, 300],
+    get: (r) => r.slopes?.total_km,
+  },
+  {
+    param: "lifts",
+    label: t("All lifts"),
+    unit: "",
+    steps: [0, 3, 5, 10, 15, 20, 30, 40, 60],
+    get: (r) => r.lifts?.total,
+  },
+  {
+    param: "lifts_open",
+    label: t("Open lifts"),
+    unit: "",
+    steps: [0, 1, 3, 5, 10, 15, 20, 30, 40, 60],
+    get: (r) => r.lifts?.open,
+  },
+  {
+    param: "km_open",
+    label: t("Open slopes"),
+    unit: "km",
+    steps: [0, 5, 10, 20, 40, 60, 100, 150, 200],
+    get: (r) => r.slopes?.open_km,
+  },
+  {
+    param: "snow",
+    label: t("Snow on the mountain"),
+    unit: "cm",
+    steps: [0, 10, 20, 50, 80, 100, 150, 200, 300],
+    get: (r) => r.snow.mountain_cm,
+  },
+  {
+    param: "fresh",
+    label: t("Fresh snow"),
+    unit: "cm",
+    steps: [0, 1, 5, 10, 20, 30, 50],
+    get: (r) => r.snow.fresh_cm,
+  },
+  {
+    param: "top",
+    label: t("Highest point"),
+    unit: "m",
+    steps: [0, 1000, 1500, 2000, 2500, 3000, 3500],
+    get: (r) => elevation(r, "top"),
+  },
+  {
+    param: "drop",
+    label: t("Vertical drop"),
+    unit: "m",
+    steps: [0, 300, 500, 800, 1000, 1500, 2000],
+    get: (r) => {
+      const top = elevation(r, "top");
+      const bottom = elevation(r, "bottom");
+      return top !== null && bottom !== null ? top - bottom : null;
+    },
+  },
+];
+// Each slider's places [from, to], by param; a filter not set has none.
+/** @type {Map<string, [number, number]>} */
+const chosenAdvanced = new Map();
+const moreToggle = /** @type {HTMLButtonElement} */ (document.getElementById("more-toggle"));
+const morePanel = /** @type {HTMLElement} */ (document.getElementById("more-filters"));
+const filtersCount = /** @type {HTMLElement} */ (document.getElementById("filters-count"));
+const showResults = /** @type {HTMLButtonElement} */ (document.getElementById("show-results"));
+// Each filter's way to show its value again (after "Clear" or a chip's ×).
+/** @type {(() => void)[]} */
+const advancedUpdates = [];
+
+/** @param {IndexResort} r */
+function matchesAdvanced(r) {
+  for (const f of ADVANCED) {
+    const range = chosenAdvanced.get(f.param);
+    if (!range) continue;
+    const v = f.get(r);
+    const [low, high] = range;
+    if (!present(v) || v < f.steps[low] || (high < f.steps.length && v > f.steps[high])) return false;
+  }
+  return true;
+}
+
+// "any", "50+ cm", "≤ 100 cm" or "50–100 cm".
+/** @param {Advanced} f @param {[number, number]} [range] */
+function rangeText(f, [low, high] = [0, f.steps.length]) {
+  const n = (/** @type {number} */ i) => f.steps[i].toLocaleString(DATE_LOCALE);
+  const unit = f.unit ? ` ${f.unit}` : "";
+  if (high === f.steps.length) return low ? `${n(low)}+${unit}` : t("any");
+  return low ? `${n(low)}–${n(high)}${unit}` : `≤ ${n(high)}${unit}`;
+}
+
+// A range from the address: "50-", "-100", "50-100", or a bare "50" (from 50); null when it isn't on the steps.
+/** @param {Advanced} f @param {string | null} text @returns {[number, number] | null} */
+function readRange(f, text) {
+  if (!text) return null;
+  const [from, to] = text.includes("-") ? text.split("-") : [text, ""];
+  const low = from ? f.steps.indexOf(Number(from)) : 0;
+  const high = to ? f.steps.indexOf(Number(to)) : f.steps.length;
+  return low >= 0 && high > low && (low > 0 || high < f.steps.length) ? [low, high] : null;
+}
+
+/** @param {Advanced} f @param {[number, number]} range */
+const writeRange = (f, [low, high]) => `${low ? f.steps[low] : ""}-${high < f.steps.length ? f.steps[high] : ""}`;
+
+/** @param {Advanced} f */
+function slider(f) {
+  const output = el("output", {});
+  const range = el("div", { class: "range" });
+  const handle = (/** @type {string} */ name) =>
+    /** @type {HTMLInputElement} */ (
+      el("input", { type: "range", min: "0", max: String(f.steps.length), step: "1", "aria-label": name })
+    );
+  const low = handle(t("{name}, from", { name: f.label }));
+  const high = handle(t("{name}, up to", { name: f.label }));
+  range.append(low, high);
+  const show = () => {
+    const [from, to] = chosenAdvanced.get(f.param) ?? [0, f.steps.length];
+    low.value = String(from);
+    high.value = String(to);
+    output.textContent = rangeText(f, [from, to]);
+    output.classList.toggle("on", chosenAdvanced.has(f.param));
+    range.style.setProperty("--low", `${(100 * from) / f.steps.length}%`);
+    range.style.setProperty("--high", `${(100 * to) / f.steps.length}%`);
+    // At the right end, the lower handle on top, so the two can be told apart.
+    low.style.zIndex = from >= f.steps.length - 1 ? "2" : "";
+  };
+  // The handles never cross: the one moved stops one step short of the other.
+  const read = (/** @type {HTMLInputElement} */ moved) => {
+    let [from, to] = [Number(low.value), Number(high.value)];
+    if (from >= to && moved === high) to = from + 1;
+    else if (from >= to) from = to - 1;
+    from = Math.max(0, from);
+    to = Math.min(f.steps.length, to);
+    if (from === 0 && to === f.steps.length) chosenAdvanced.delete(f.param);
+    else chosenAdvanced.set(f.param, [from, to]);
+    show();
+    filter();
+  };
+  low.addEventListener("input", () => read(low));
+  high.addEventListener("input", () => read(high));
+  advancedUpdates.push(show);
+  show();
+  return el(
+    "div",
+    { class: "size" },
+    el("div", { class: "size-head" }, el("span", {}, f.label), output),
+    range,
+    el(
+      "div",
+      { class: "range-ends", "aria-hidden": "true" },
+      el("span", {}, `${f.steps[0]}`),
+      el("span", {}, `${f.steps.at(-1)?.toLocaleString(DATE_LOCALE)}+`),
+    ),
+  );
+}
+
+function fillAdvanced() {
+  for (const f of ADVANCED) {
+    const range = readRange(f, saved.get(f.param));
+    if (range) chosenAdvanced.set(f.param, range);
+  }
+  const grid = /** @type {HTMLElement} */ (document.getElementById("filter-grid"));
+  grid.append(...ADVANCED.map(slider));
+  document.getElementById("clear-filters")?.addEventListener("click", clearAdvanced);
+  const open = (/** @type {boolean} */ on) => {
+    morePanel.hidden = !on;
+    moreToggle.setAttribute("aria-expanded", String(on));
+    moreToggle.setAttribute("aria-pressed", String(on));
+  };
+  moreToggle.addEventListener("click", () => open(morePanel.hidden === true));
+  // "Show N resorts": closes the panel and goes to the results (a phone's screen is all panel while it's open).
+  showResults.addEventListener("click", () => {
+    open(false);
+    document.querySelector(".tools")?.scrollIntoView({ block: "start" });
+  });
+  // Open when asked for (the home page's "Filters"); a quick search shows its filters as chips instead, and the
+  // results right away. Either way the page starts at the toolbar, past the intro and the map.
+  const fromHash = () => {
+    if (location.hash === "#filters") open(true);
+    if (location.hash !== "#filters" && location.hash !== "#results") return;
+    // Not where the browser left this page last time: at the toolbar.
+    history.scrollRestoration = "manual";
+    document.querySelector(".tools")?.scrollIntoView({ block: "start" });
+  };
+  open(false);
+  fromHash();
+  addEventListener("hashchange", fromHash);
+}
+
+// The filters set, as chips over the table: each says what it keeps, and its × clears it.
+function showActiveFilters() {
+  const box = /** @type {HTMLElement} */ (document.getElementById("active-filters"));
+  const chip = (/** @type {string} */ text, /** @type {() => void} */ clear) => {
+    const node = el(
+      "button",
+      { type: "button", class: "chip active-filter", "aria-label": t("Remove filter: {name}", { name: text }) },
+      text,
+      el("span", { "aria-hidden": "true" }, "×"),
+    );
+    node.addEventListener("click", () => {
+      clear();
+      for (const update of advancedUpdates) update();
+      filter();
+    });
+    return node;
+  };
+  const chips = ADVANCED.filter((f) => chosenAdvanced.has(f.param)).map((f) =>
+    chip(`${f.label}: ${rangeText(f, chosenAdvanced.get(f.param))}`, () => chosenAdvanced.delete(f.param)),
+  );
+  box.replaceChildren(...chips);
+  box.hidden = !chips.length;
+}
+
+function clearAdvanced() {
+  chosenAdvanced.clear();
+  for (const update of advancedUpdates) update();
+  filter();
+}
+
+// The ski tiles' elevations, for the highest point and the vertical drop; none without the tiles.
+async function loadElevations() {
+  const meta = await (await fetch(`${SKI_URL}/meta.json`)).json();
+  const data = await (await fetch(`${SKI_URL}/${meta.elevations}?b=${meta.build}`)).json();
+  elevations = data.resorts ?? {};
+}
+
 // Every resort by its key ("at/soelden"), for the favourites' cards.
 /** @type {Map<string, IndexResort>} */
 const byKey = new Map();
@@ -173,7 +418,8 @@ function filter() {
     const matches =
       (searchText.get(tr) ?? "").includes(query) &&
       (!country || v.country === country) &&
-      (!region || v.regionName === region);
+      (!region || v.regionName === region) &&
+      matchesAdvanced(/** @type {IndexResort} */ (resortOf.get(tr)));
     if (matches) totals[v.status] = (totals[v.status] ?? 0) + 1;
     tr.hidden = !matches || (shownStatuses.size > 0 && !shownStatuses.has(v.status));
     if (!tr.hidden) shown++;
@@ -187,9 +433,14 @@ function filter() {
   }
   for (const [status, node] of statusCounts) node.textContent = String(totals[status] ?? 0);
   searchClear.hidden = !search.value;
-  const filtered = query || country || region || shownStatuses.size;
+  const advanced = chosenAdvanced.size;
+  filtersCount.hidden = !advanced;
+  showActiveFilters();
+  filtersCount.textContent = String(advanced);
+  const filtered = query || country || region || shownStatuses.size || advanced;
   const n = rows.length;
   count.textContent = filtered ? t("{shown} of {n} resorts", { shown, n }) : t("{n} resorts", { n });
+  showResults.textContent = t("Show {n} resorts", { n: shown });
   empty.hidden = shown > 0;
   // fnugg's credit, with its data: all countries, or Norway.
   fnuggCreditLine.hidden = Boolean(country) && country !== "no";
@@ -207,6 +458,10 @@ function saveState() {
   if (country) params.set("country", country);
   if (regionSelect.value) params.set("region", regionSelect.value);
   if (shownStatuses.size) params.set("status", [...shownStatuses].join(","));
+  for (const f of ADVANCED) {
+    const range = chosenAdvanced.get(f.param);
+    if (range) params.set(f.param, writeRange(f, range));
+  }
   if (key !== DEFAULT_KEY || ascending !== DEFAULT_ASCENDING) params.set("sort", (ascending ? "" : "-") + key);
   const query = params.toString() ? `?${params}` : "";
   history.replaceState(null, "", location.pathname + query + location.hash);
@@ -271,6 +526,7 @@ function fillFilters(resorts) {
     regionSelect.value = "";
     shownStatuses.clear();
     for (const chip of statusGroup.children) chip.setAttribute("aria-pressed", "false");
+    clearAdvanced();
     chooseCountry("");
   });
   search.value = saved.get("q") ?? "";
@@ -380,37 +636,6 @@ onFavoritesChange(() => {
   if (byKey.size) showFavorites();
 });
 
-// The small map in the header: country borders from assets/mini-map.svg (see scripts/mini_map.py) and every
-// resort as a dot in its status colour; the tile links to map.html.
-/** @param {IndexResort[]} resorts */
-async function miniMap(resorts) {
-  const response = await fetch("/assets/mini-map.svg");
-  if (!response.ok) return;
-  const box = document.getElementById("mini-map");
-  box.innerHTML = await response.text();
-  const svg = box.querySelector("svg");
-  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-  svg.setAttribute("aria-hidden", "true");
-  const { west, north, k, scale } = Object.fromEntries(
-    Object.entries(svg.dataset).map(([key, value]) => [key, Number(value)]),
-  );
-  const countries = new Set(resorts.map((r) => r.country));
-  for (const path of svg.querySelectorAll("path"))
-    path.classList.toggle("covered", countries.has(path.dataset.country));
-  // Open resorts last, so they are drawn on top.
-  const order = { open: 2, closed: 1 };
-  const located = resorts.filter((r) => r.location).sort((a, b) => (order[a.status] ?? 0) - (order[b.status] ?? 0));
-  for (const r of located) {
-    const { lon, lat } = /** @type {NonNullable<IndexResort["location"]>} */ (r.location);
-    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    dot.setAttribute("cx", ((lon - west) * k * scale).toFixed(1));
-    dot.setAttribute("cy", ((north - lat) * scale).toFixed(1));
-    dot.setAttribute("r", "7");
-    dot.style.fill = STATUS_COLORS[statusKey(r)];
-    svg.append(dot);
-  }
-}
-
 // The gondolas under the table's head till the rows come.
 const tableLoader = liftLoader();
 document.querySelector("table")?.after(tableLoader);
@@ -433,7 +658,11 @@ Promise.all([loadIndex(), loadGroups().catch(() => ({}))])
       key = savedSort.replace(/^-/, "");
       ascending = !savedSort.startsWith("-");
     }
+    fillAdvanced();
     fillFilters(index.resorts);
+    loadElevations()
+      .then(filter)
+      .catch(() => {});
     sort();
     filter();
     miniMap(index.resorts).catch(() => {});

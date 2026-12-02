@@ -46,7 +46,7 @@ function header(code, resorts, index) {
     "header",
     { class: "resort-head" },
     backLink(),
-    el("h1", {}, flag, countryName(code)),
+    el("div", { class: "title-row" }, el("h1", {}, flag, countryName(code)), updatedPill(index)),
     // The same sentence as the page's description (countries.mjs).
     el(
       "p",
@@ -61,7 +61,6 @@ function header(code, resorts, index) {
       { class: "facts" },
       el("span", {}, t("{n} resorts", { n: resorts.length })),
       regions ? el("span", {}, t("{n} regions", { n: regions })) : "",
-      updatedPill(index),
     ),
   );
 }
