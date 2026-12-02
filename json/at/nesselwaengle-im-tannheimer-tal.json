@@ -15,8 +15,8 @@
   },
   "website": "https://www.tannheimertal.com",
   "status": "no_report",
-  "fetched_at": "2026-12-02T09:03:02.255954+01:00",
-  "status_from": "2026-11-11T11:32:29.236521+01:00",
+  "fetched_at": "2026-12-02T13:43:14.271694+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -25,19 +25,16 @@
     "condition": null,
     "stations": []
   },
-  "lifts": {
-    "open": 0,
-    "total": 5
-  },
+  "lifts": null,
   "slopes": {
     "open": null,
-    "total": 6,
+    "total": null,
     "open_km": null,
     "total_km": 13
   },
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
-  "lifts_updated_at": "2026-08-20T11:45:00+02:00",
+  "lifts_updated_at": null,
   "avalanche": {
     "region_id": "AT-07-01",
     "region": "Allgäu Alps East",
@@ -65,11 +62,16 @@
     "valid_until": "2026-12-02T17:00:00+01:00"
   },
   "sources": [
+    "https://www.snowcard.tirol.at/",
     "https://www.skiresort.com/",
     "https://avalanche.report/"
   ],
   "source_details": {
     "conditions": [
+      {
+        "url": "https://www.snowcard.tirol.at/",
+        "attribution_required": null
+      },
       {
         "url": "https://avalanche.report/",
         "attribution_required": null
@@ -82,7 +84,5 @@
       }
     ]
   },
-  "errors": [
-    "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Nesselw%C3%A4ngle%20im%20Tannheimer%20Tal_2547'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
-  ]
+  "errors": []
 }

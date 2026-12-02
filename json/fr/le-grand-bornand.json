@@ -14,15 +14,48 @@
   "website": "https://www.legrandbornand.com",
   "ski_region": "aravis",
   "status": "closed",
-  "fetched_at": "2026-12-02T09:00:52.681915+01:00",
+  "fetched_at": "2026-12-02T13:40:46.357628+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
     "fresh_cm": null,
-    "last_snowfall": null,
+    "last_snowfall": "2026-11-23",
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "VILLAGE",
+        "elevation_m": 1000,
+        "depth_cm": 0,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "CHINAILLON",
+        "elevation_m": 1300,
+        "depth_cm": 20,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "De printemps"
+      },
+      {
+        "name": "LES PLANS",
+        "elevation_m": 1150,
+        "depth_cm": 30,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "De printemps"
+      },
+      {
+        "name": "MONT-LACHAT",
+        "elevation_m": 2100,
+        "depth_cm": 145,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "De printemps"
+      }
+    ]
   },
   "lifts": {
     "open": 0,
@@ -73,6 +106,7 @@
     }
   },
   "lifts_updated_at": null,
+  "details": "json/fr/le-grand-bornand.details.json",
   "avalanche": null,
   "sources": [
     "https://www.lumiplan.com/",

@@ -2,11 +2,89 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "kasina-ski",
   "country": "pl",
-  "fetched_at": "2026-12-02T09:00:52.672853+01:00",
+  "fetched_at": "2026-12-02T13:40:46.348451+01:00",
   "updated_at": null,
-  "source": null,
-  "lifts": null,
-  "slopes": null,
+  "source": "https://kasinaski.pl/",
+  "lifts": [
+    {
+      "id": "87",
+      "ref": null,
+      "name": "Kolej linowa",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "88",
+      "ref": null,
+      "name": "Wyciąg taśmowy",
+      "type": "carpet",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    }
+  ],
+  "slopes": [
+    {
+      "id": "83",
+      "ref": null,
+      "name": "Trasa niebieska",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 1450,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "84",
+      "ref": null,
+      "name": "Trasa czerwona",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1000,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "85",
+      "ref": null,
+      "name": "Trasa czarna",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "closed",
+      "length_m": 350,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "86",
+      "ref": null,
+      "name": "Polana Pingwina",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 90,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    }
+  ],
   "bottom": {
     "lat": 49.71954,
     "lon": 20.15166,
