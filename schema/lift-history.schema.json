@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://liftradar.eu/schema/lift-history.schema.json",
+  "$defs": {
+    "LiftHistoryChanges": {
+      "additionalProperties": false,
+      "description": "One list per value with an entry per change, oldest first: a lift's status when first listed, then each change.",
+      "properties": {
+        "time": {
+          "items": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "title": "Time",
+          "type": "array"
+        },
+        "lift": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Lift",
+          "type": "array"
+        },
+        "status": {
+          "items": {
+            "enum": [
+              "open",
+              "closed",
+              "preparation"
+            ],
+            "type": "string"
+          },
+          "title": "Status",
+          "type": "array"
+        }
+      },
+      "required": [
+        "time",
+        "lift",
+        "status"
+      ],
+      "title": "LiftHistoryChanges",
+      "type": "object"
+    },
+    "LiftHistoryLift": {
+      "additionalProperties": false,
+      "description": "One lift as its source last listed it, and when it was listed.",
+      "properties": {
+        "id": {
+          "description": "As in the details file: the source's id, or one made from the name",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "gondola",
+            "cable_car",
+            "chairlift",
+            "drag_lift",
+            "carpet",
+            "funicular",
+            "other"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "first_seen": {
+          "description": "The first run that listed it",
+          "format": "date-time",
+          "title": "First Seen",
+          "type": "string"
+        },
+        "last_seen": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The last run that listed it; null while it's listed",
+          "title": "Last Seen"
+        }
+      },
+      "required": [
+        "id",
+        "ref",
+        "name",
+        "type",
+        "first_seen",
+        "last_seen"
+      ],
+      "title": "LiftHistoryLift",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Experimental: each lift's openings and closings over the current and the previous season, from the runs whose\nsource listed the lifts (from 21 November 2026); built from the archive.",
+  "properties": {
+    "$schema": {
+      "const": "https://liftradar.eu/schema/lift-history.schema.json",
+      "default": "https://liftradar.eu/schema/lift-history.schema.json",
+      "title": "$Schema",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "country": {
+      "pattern": "^[a-z]{2}$",
+      "title": "Country",
+      "type": "string"
+    },
+    "lifts": {
+      "items": {
+        "$ref": "#/$defs/LiftHistoryLift"
+      },
+      "title": "Lifts",
+      "type": "array"
+    },
+    "changes": {
+      "$ref": "#/$defs/LiftHistoryChanges"
+    }
+  },
+  "required": [
+    "$schema",
+    "id",
+    "country",
+    "lifts",
+    "changes"
+  ],
+  "title": "Experimental: when each lift of one resort opened and closed",
+  "type": "object",
+  "x-experimental": true
+}

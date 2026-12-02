@@ -3,14 +3,19 @@
   "id": "sella-nevea",
   "country": "it",
   "name": "Sella Nevea",
+  "aliases": [
+    "Chiusaforte",
+    "Canin",
+    "Kanin - Sella Nevea"
+  ],
   "region": "Friuli Venezia Giulia",
   "location": {
     "lat": 46.3895,
     "lon": 13.4741
   },
   "website": "https://www.turismofvg.it/en/mountain365/ski-area-sella-nevea",
-  "status": "no_report",
-  "fetched_at": "2026-12-01T13:40:40.301932+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-02T09:00:52.668471+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -22,29 +27,66 @@
   },
   "lifts": {
     "open": 0,
-    "total": 3
+    "total": 4
   },
   "slopes": {
-    "open": null,
-    "total": null,
-    "open_km": null,
+    "open": 0,
+    "total": 12,
+    "open_km": 0.0,
     "total_km": 11
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "lifts_by_type": {
+    "cable_car": {
+      "open": 0,
+      "total": 1
+    },
+    "carpet": {
+      "open": 0,
+      "total": 1
+    },
+    "chairlift": {
+      "open": 0,
+      "total": 1
+    },
+    "gondola": {
+      "open": 0,
+      "total": 1
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 5,
+      "open_km": 0.0,
+      "total_km": 3
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 4,
+      "open_km": 0.0,
+      "total_km": 6
+    },
+    "difficult": {
+      "open": 0,
+      "total": 3,
+      "open_km": 0.0,
+      "total_km": 2
+    }
+  },
   "lifts_updated_at": null,
+  "details": "json/it/sella-nevea.details.json",
   "avalanche": null,
   "sources": [
     "https://www.turismofvg.it/"
   ],
   "source_details": {
-    "conditions": [],
-    "resort_info": [
+    "conditions": [
       {
         "url": "https://www.turismofvg.it/",
         "attribution_required": null
       }
-    ]
+    ],
+    "resort_info": []
   },
   "errors": []
 }

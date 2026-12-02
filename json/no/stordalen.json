@@ -3,6 +3,10 @@
   "id": "stordalen",
   "country": "no",
   "name": "Stordalen Skisenter",
+  "aliases": [
+    "Stordalen Fjellstove",
+    "Masfjorden"
+  ],
   "region": "Vestland",
   "location": {
     "lat": 60.9504,
@@ -10,7 +14,7 @@
   },
   "website": "https://www.stordalenskisenter.no",
   "status": "no_report",
-  "fetched_at": "2026-12-01T13:40:40.308891+01:00",
+  "fetched_at": "2026-12-02T09:00:52.690139+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -58,22 +62,20 @@
   "avalanche": {
     "region_id": "NO-3031",
     "region": "Voss",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "low",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
-    "problems": [
-      "wet_snow"
-    ],
-    "published_at": "2026-11-30T15:46:09+01:00",
-    "valid_from": "2026-12-01T00:00:00+01:00",
-    "valid_until": "2026-12-01T23:59:59+01:00"
+    "problems": [],
+    "published_at": "2026-12-01T15:30:01+01:00",
+    "valid_from": "2026-12-02T00:00:00+01:00",
+    "valid_until": "2026-12-02T23:59:59+01:00"
   },
   "sources": [
     "https://fnugg.no/stordalen/",

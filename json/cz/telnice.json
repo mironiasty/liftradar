@@ -3,15 +3,20 @@
   "id": "telnice",
   "country": "cz",
   "name": "Telnice",
+  "aliases": [
+    "Ski areál Telnice",
+    "Zadní Telnice",
+    "Krušné hory"
+  ],
   "region": "Ústecký kraj",
   "location": {
     "lat": 50.733,
     "lon": 13.9578
   },
   "website": "https://www.ceskehory.cz/ski-areal/telnice.html",
-  "status": "no_report",
-  "fetched_at": "2026-12-01T13:40:40.303247+01:00",
-  "status_from": "2026-11-26T08:40:39.162499+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-02T09:00:52.672175+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -25,9 +30,9 @@
     "total": 5
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 8,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 7
   },
   "lifts_by_type": {
@@ -42,32 +47,38 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
+      "open": 0,
       "total": 5,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 4
     },
     "intermediate": {
-      "open": null,
+      "open": 0,
       "total": 2,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 3
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 1
     }
   },
   "lifts_updated_at": null,
+  "details": "json/cz/telnice.details.json",
   "avalanche": null,
-  "sources": [],
+  "sources": [
+    "https://www.kudyznudy.cz/"
+  ],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://www.kudyznudy.cz/",
+        "attribution_required": null
+      }
+    ],
     "resort_info": []
   },
-  "errors": [
-    "status: ReadTimeout: "
-  ]
+  "errors": []
 }

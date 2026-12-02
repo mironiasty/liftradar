@@ -3,6 +3,9 @@
   "id": "rinerhorn",
   "country": "ch",
   "name": "Rinerhorn (Davos)",
+  "aliases": [
+    "Davos Glaris"
+  ],
   "region": "Graubünden",
   "location": {
     "lat": 46.7416,
@@ -11,7 +14,7 @@
   "website": "https://www.davosklostersmountains.ch",
   "ski_region": "davos-klosters",
   "status": "closed",
-  "fetched_at": "2026-12-01T13:40:40.300945+01:00",
+  "fetched_at": "2026-12-02T09:00:52.667165+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -23,7 +26,7 @@
       {
         "name": "Bärentälli (SLF)",
         "elevation_m": 2558,
-        "depth_cm": 33,
+        "depth_cm": 31,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -31,7 +34,7 @@
       {
         "name": "Matta Frauenkirch (SLF)",
         "elevation_m": 1655,
-        "depth_cm": 18,
+        "depth_cm": 16,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -89,11 +92,11 @@
   "avalanche": {
     "region_id": "CH-5231",
     "region": "Albulatal",
-    "danger_level": 3,
-    "danger": "considerable",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "considerable",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
@@ -102,9 +105,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-11-30T17:00:00+01:00",
-    "valid_from": "2026-11-30T17:00:00+01:00",
-    "valid_until": "2026-12-01T17:00:00+01:00"
+    "published_at": "2026-12-01T17:00:00+01:00",
+    "valid_from": "2026-12-01T17:00:00+01:00",
+    "valid_until": "2026-12-02T17:00:00+01:00"
   },
   "sources": [
     "https://www.davos.ch/",

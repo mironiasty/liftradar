@@ -3,6 +3,10 @@
   "id": "hochwang",
   "country": "ch",
   "name": "Hochwang",
+  "aliases": [
+    "St. Peter-Pagig",
+    "Schanfigg"
+  ],
   "region": "Graubünden",
   "location": {
     "lat": 46.8403,
@@ -10,11 +14,11 @@
   },
   "website": "https://arosalenzerheide.swiss",
   "status": "no_report",
-  "fetched_at": "2026-12-01T13:40:40.300378+01:00",
+  "fetched_at": "2026-12-02T09:00:52.665941+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 38,
-    "valley_cm": 23,
+    "mountain_cm": 36,
+    "valley_cm": 22,
     "fresh_cm": 0,
     "last_snowfall": null,
     "condition": null,
@@ -22,7 +26,7 @@
       {
         "name": "Hanengretji (SLF)",
         "elevation_m": 2455,
-        "depth_cm": 38,
+        "depth_cm": 36,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -30,7 +34,7 @@
       {
         "name": "Arosa (SLF)",
         "elevation_m": 1845,
-        "depth_cm": 23,
+        "depth_cm": 22,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -81,11 +85,11 @@
   "avalanche": {
     "region_id": "CH-5122",
     "region": "Schanfigg",
-    "danger_level": 3,
-    "danger": "considerable",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "considerable",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
@@ -94,9 +98,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-11-30T17:00:00+01:00",
-    "valid_from": "2026-11-30T17:00:00+01:00",
-    "valid_until": "2026-12-01T17:00:00+01:00"
+    "published_at": "2026-12-01T17:00:00+01:00",
+    "valid_from": "2026-12-01T17:00:00+01:00",
+    "valid_until": "2026-12-02T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",

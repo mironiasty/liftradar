@@ -3,6 +3,12 @@
   "id": "dreilaendereck",
   "country": "at",
   "name": "Dreiländereck - Arnoldstein",
+  "aliases": [
+    "Dreiländereck",
+    "Arnoldstein",
+    "Seltschach",
+    "Peč"
+  ],
   "region": "Kärnten",
   "location": {
     "lat": 46.5321,
@@ -10,7 +16,7 @@
   },
   "website": "https://www.3laendereck.at",
   "status": "closed",
-  "fetched_at": "2026-12-01T13:42:42.367325+01:00",
+  "fetched_at": "2026-12-02T09:02:25.651335+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,16 +32,46 @@
   },
   "slopes": {
     "open": 0,
-    "total": 12,
+    "total": 11,
     "open_km": 0.0,
     "total_km": 14
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": "2026-12-01T12:45:38+01:00",
+  "lifts_by_type": {
+    "chairlift": {
+      "open": 0,
+      "total": 1
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 6
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 6,
+      "open_km": 0.0,
+      "total_km": 5
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 3,
+      "open_km": 0.0,
+      "total_km": 8
+    },
+    "difficult": {
+      "open": 0,
+      "total": 2,
+      "open_km": 0.0,
+      "total_km": 2
+    }
+  },
+  "lifts_updated_at": "2026-12-02T05:15:35+01:00",
+  "details": "json/at/dreilaendereck.details.json",
   "avalanche": null,
   "sources": [
     "https://www.kaernten.at/",
+    "https://www.intermaps.com/",
     "https://www.skiresort.com/",
     "https://www.3laendereck.at/"
   ],
@@ -43,6 +79,10 @@
     "conditions": [
       {
         "url": "https://www.kaernten.at/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://www.intermaps.com/",
         "attribution_required": null
       }
     ],

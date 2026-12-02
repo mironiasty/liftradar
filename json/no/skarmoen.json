@@ -3,6 +3,10 @@
   "id": "skarmoen",
   "country": "no",
   "name": "Skarmoen Alpinpark Bodø",
+  "aliases": [
+    "Skarmoen",
+    "Bodø"
+  ],
   "region": "Nordland",
   "location": {
     "lat": 67.323,
@@ -10,7 +14,7 @@
   },
   "website": "https://skarmoenalpinpark.no/",
   "status": "no_report",
-  "fetched_at": "2026-12-01T13:40:40.308925+01:00",
+  "fetched_at": "2026-12-02T09:00:52.690204+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -54,22 +58,23 @@
   "avalanche": {
     "region_id": "NO-3016",
     "region": "Salten",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wet_snow"
+      "wet_snow",
+      "wind_slab"
     ],
-    "published_at": "2026-11-30T15:46:09+01:00",
-    "valid_from": "2026-12-01T00:00:00+01:00",
-    "valid_until": "2026-12-01T23:59:59+01:00"
+    "published_at": "2026-12-01T15:30:00+01:00",
+    "valid_from": "2026-12-02T00:00:00+01:00",
+    "valid_until": "2026-12-02T23:59:59+01:00"
   },
   "sources": [
     "https://fnugg.no/skarmoen-alpinpark/",

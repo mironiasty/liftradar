@@ -3,14 +3,18 @@
   "id": "forni-di-sopra",
   "country": "it",
   "name": "Forni di Sopra",
+  "aliases": [
+    "Varmost",
+    "Dolomiti Friulane"
+  ],
   "region": "Friuli Venezia Giulia",
   "location": {
     "lat": 46.4202,
     "lon": 12.5856
   },
   "website": "https://www.fornidisopra.it",
-  "status": "no_report",
-  "fetched_at": "2026-12-01T13:40:40.301956+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-02T09:00:52.668501+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -22,31 +26,65 @@
   },
   "lifts": {
     "open": 0,
-    "total": 5
+    "total": 8
   },
   "slopes": {
-    "open": null,
-    "total": null,
-    "open_km": null,
+    "open": 0,
+    "total": 14,
+    "open_km": 0.0,
     "total_km": 13
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "lifts_by_type": {
+    "carpet": {
+      "open": 0,
+      "total": 3
+    },
+    "chairlift": {
+      "open": 0,
+      "total": 4
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 1
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 4,
+      "open_km": 0.0,
+      "total_km": 2
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 9,
+      "open_km": 0.0,
+      "total_km": 11
+    },
+    "difficult": {
+      "open": 0,
+      "total": 1,
+      "open_km": 0.0,
+      "total_km": 1
+    }
+  },
   "lifts_updated_at": null,
+  "details": "json/it/forni-di-sopra.details.json",
   "avalanche": null,
   "sources": [
-    "https://www.skiresort.com/",
-    "https://www.turismofvg.it/"
+    "https://www.turismofvg.it/",
+    "https://www.skiresort.com/"
   ],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://www.turismofvg.it/",
+        "attribution_required": null
+      }
+    ],
     "resort_info": [
       {
         "url": "https://www.skiresort.com/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://www.turismofvg.it/",
         "attribution_required": null
       }
     ]

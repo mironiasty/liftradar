@@ -3,6 +3,7 @@
   "id": "notre-dame-de-bellecombe",
   "country": "fr",
   "name": "Notre-Dame-de-Bellecombe",
+  "aliases": [],
   "region": "Savoie",
   "location": {
     "lat": 45.8084,
@@ -11,7 +12,7 @@
   "website": "https://www.notredamedebellecombe.com",
   "linked_area": "espace-diamant",
   "status": "closed",
-  "fetched_at": "2026-12-01T13:40:40.304187+01:00",
+  "fetched_at": "2026-12-02T09:00:52.681612+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -62,42 +63,14 @@
     }
   },
   "lifts_updated_at": null,
-  "avalanche": {
-    "region_id": "FR-05",
-    "region": "Beaufortain",
-    "danger_level": 2,
-    "danger": "moderate",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 1800,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 1800,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-11-30T16:00:00+01:00",
-    "valid_from": "2026-11-30T16:00:00+01:00",
-    "valid_until": "2026-12-01T18:00:00+01:00"
-  },
+  "avalanche": null,
   "sources": [
-    "https://www.lumiplan.com/",
-    "https://meteofrance.com/"
+    "https://www.lumiplan.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

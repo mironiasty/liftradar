@@ -3,6 +3,10 @@
   "id": "ostruzna",
   "country": "cz",
   "name": "Ostružná",
+  "aliases": [
+    "Ski areál Jonas Park Ostružná",
+    "Jeseníky"
+  ],
   "region": "Olomoucký kraj",
   "location": {
     "lat": 50.1912,
@@ -10,7 +14,7 @@
   },
   "website": "https://www.ostruzna.cz",
   "status": "closed",
-  "fetched_at": "2026-12-01T13:40:40.303297+01:00",
+  "fetched_at": "2026-12-02T09:00:52.672263+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -52,36 +56,14 @@
   },
   "lifts_updated_at": null,
   "details": "json/cz/ostruzna.details.json",
-  "avalanche": {
-    "region_id": "CZ-06",
-    "region": "Jeseníky",
-    "danger_level": null,
-    "danger": null,
-    "ratings": [
-      {
-        "level": "no_rating",
-        "lower_bound": null,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-01T08:48:02+01:00",
-    "valid_from": "2026-12-01T08:48:02+01:00",
-    "valid_until": "2026-12-02T08:48:02+01:00"
-  },
+  "avalanche": null,
   "sources": [
-    "https://www.kudyznudy.cz/",
-    "https://www.horskasluzba.cz/"
+    "https://www.kudyznudy.cz/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.kudyznudy.cz/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://www.horskasluzba.cz/",
         "attribution_required": null
       }
     ],

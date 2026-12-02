@@ -86,6 +86,15 @@
           "title": "Name",
           "type": "string"
         },
+        "aliases": {
+          "description": "Other names people search for the resort by: its villages, sectors and mountains, the pass or brand it's sold under, former names, its name in another language. Not the names of the groups it's in (json/groups.json). A search should look in them as in the name; empty when it has none.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
         "region": {
           "anyOf": [
             {
@@ -188,6 +197,7 @@
         "id",
         "country",
         "name",
+        "aliases",
         "region",
         "location",
         "status",

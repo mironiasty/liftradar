@@ -3,6 +3,13 @@
   "id": "alta-badia",
   "country": "it",
   "name": "Alta Badia",
+  "aliases": [
+    "Corvara",
+    "Colfosco",
+    "La Villa",
+    "San Cassiano",
+    "Badia"
+  ],
   "region": "Südtirol",
   "location": {
     "lat": 46.5496,
@@ -12,7 +19,7 @@
   "linked_area": "sella-ronda",
   "ski_region": "dolomiti-superski",
   "status": "open",
-  "fetched_at": "2026-12-01T13:40:40.300993+01:00",
+  "fetched_at": "2026-12-02T09:00:52.667258+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 45,
@@ -87,7 +94,7 @@
       "total_km": 6
     }
   },
-  "lifts_updated_at": "2026-11-30T13:20:16.336025+01:00",
+  "lifts_updated_at": "2026-12-01T16:00:23.749818+01:00",
   "details": "json/it/alta-badia.details.json",
   "avalanche": {
     "region_id": "IT-32-BZ-18-02",
@@ -109,12 +116,12 @@
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "wind_slab"
     ],
-    "published_at": "2026-11-30T17:09:33+01:00",
-    "valid_from": "2026-11-30T17:00:00+01:00",
-    "valid_until": "2026-12-01T17:00:00+01:00"
+    "published_at": "2026-12-01T17:00:00+01:00",
+    "valid_from": "2026-12-01T17:00:00+01:00",
+    "valid_until": "2026-12-02T17:00:00+01:00"
   },
   "sources": [
     "https://opendatahub.com/",

@@ -3,6 +3,11 @@
   "id": "la-bresse-hohneck",
   "country": "fr",
   "name": "La Bresse-Hohneck",
+  "aliases": [
+    "La Bresse",
+    "Hohneck",
+    "Massif des Vosges"
+  ],
   "region": "Vosges",
   "location": {
     "lat": 48.0365,
@@ -10,15 +15,32 @@
   },
   "website": "https://labresse.labellemontagne.com",
   "status": "closed",
-  "fetched_at": "2026-12-01T13:40:40.304845+01:00",
+  "fetched_at": "2026-12-02T09:00:52.682802+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
     "fresh_cm": null,
-    "last_snowfall": null,
+    "last_snowfall": "2026-03-15",
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "Station",
+        "elevation_m": 900,
+        "depth_cm": 15,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Douce"
+      },
+      {
+        "name": "Sommet",
+        "elevation_m": 1350,
+        "depth_cm": 15,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Douce"
+      }
+    ]
   },
   "lifts": {
     "open": 0,
@@ -65,6 +87,7 @@
     }
   },
   "lifts_updated_at": null,
+  "details": "json/fr/la-bresse-hohneck.details.json",
   "avalanche": null,
   "sources": [
     "https://www.lumiplan.com/",

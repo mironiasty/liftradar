@@ -3,6 +3,11 @@
   "id": "sappada",
   "country": "it",
   "name": "Sappada",
+  "aliases": [
+    "Plodn",
+    "Forni Avoltri",
+    "Dolomiti"
+  ],
   "region": "Friuli Venezia Giulia",
   "location": {
     "lat": 46.5655,
@@ -10,7 +15,7 @@
   },
   "website": "https://www.sappadaski.it",
   "status": "closed",
-  "fetched_at": "2026-12-01T13:40:40.301965+01:00",
+  "fetched_at": "2026-12-02T09:00:52.668514+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -64,12 +69,16 @@
   "details": "json/it/sappada.details.json",
   "avalanche": null,
   "sources": [
+    "https://www.turismofvg.it/",
     "https://www.intermaps.com/",
-    "https://www.skiresort.com/",
-    "https://www.turismofvg.it/"
+    "https://www.skiresort.com/"
   ],
   "source_details": {
     "conditions": [
+      {
+        "url": "https://www.turismofvg.it/",
+        "attribution_required": null
+      },
       {
         "url": "https://www.intermaps.com/",
         "attribution_required": null
@@ -78,10 +87,6 @@
     "resort_info": [
       {
         "url": "https://www.skiresort.com/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://www.turismofvg.it/",
         "attribution_required": null
       }
     ]

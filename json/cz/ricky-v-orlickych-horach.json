@@ -3,31 +3,36 @@
   "id": "ricky-v-orlickych-horach",
   "country": "cz",
   "name": "Říčky v Orlických horách",
+  "aliases": [
+    "Ski centrum Říčky",
+    "Zakletý",
+    "Orlické hory"
+  ],
   "region": "Královéhradecký kraj",
   "location": {
     "lat": 50.2161,
     "lon": 16.471
   },
   "website": "https://www.skiricky.cz",
-  "status": "closed",
-  "fetched_at": "2026-12-01T13:40:40.303083+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-02T09:00:52.671861+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 100,
+    "valley_cm": 20,
+    "fresh_cm": 10,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "prachový",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 1,
     "total": 4
   },
   "slopes": {
-    "open": 0,
+    "open": 1,
     "total": 5,
-    "open_km": 0.0,
+    "open_km": 1.2,
     "total_km": 5
   },
   "lifts_by_type": {
@@ -36,7 +41,7 @@
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "drag_lift": {
@@ -52,9 +57,9 @@
       "total_km": 2
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": 1.2,
       "total_km": 2
     },
     "difficult": {

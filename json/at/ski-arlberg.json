@@ -3,70 +3,77 @@
   "id": "ski-arlberg",
   "country": "at",
   "name": "Ski Arlberg (St. Anton, Lech Zürs, Warth-Schröcken)",
+  "aliases": [
+    "St. Anton am Arlberg",
+    "Lech Zürs",
+    "Warth-Schröcken",
+    "St. Christoph",
+    "Stuben"
+  ],
   "region": "Tirol",
   "location": {
     "lat": 47.1306,
     "lon": 10.1958
   },
   "website": "https://www.skiarlberg.at",
-  "status": "closed",
-  "fetched_at": "2026-12-01T13:40:40.296301+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-02T09:00:52.662269+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 100,
+    "valley_cm": 35,
     "fresh_cm": null,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "Pulver",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 30,
     "total": 85
   },
   "slopes": {
-    "open": 0,
+    "open": 27,
     "total": 203,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 293
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 18,
       "total": 43
     },
     "drag_lift": {
-      "open": 0,
+      "open": 4,
       "total": 25
     },
     "gondola": {
-      "open": 0,
+      "open": 8,
       "total": 17
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 20,
       "total": 76,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 124
     },
     "intermediate": {
-      "open": 0,
+      "open": 5,
       "total": 55,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 78
     },
     "difficult": {
-      "open": 0,
+      "open": 2,
       "total": 18,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 26
     },
     "ski_route": {
       "open": 0,
       "total": 54,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 66
     }
   },

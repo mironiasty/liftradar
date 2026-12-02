@@ -3,32 +3,37 @@
   "id": "nassfeld",
   "country": "at",
   "name": "Nassfeld",
+  "aliases": [
+    "Nassfeld-Pressegger See",
+    "Hermagor",
+    "Sonnleitn"
+  ],
   "region": "Kärnten",
   "location": {
     "lat": 46.5639,
     "lon": 13.2745
   },
   "website": "https://www.nassfeld.at",
-  "status": "closed",
-  "fetched_at": "2026-12-01T13:42:41.129974+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-02T09:02:24.334936+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 30,
+    "valley_cm": 15,
     "fresh_cm": null,
-    "last_snowfall": null,
+    "last_snowfall": "2026-11-26",
     "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 1,
     "total": 29
   },
   "slopes": {
-    "open": 0,
+    "open": 1,
     "total": 40,
-    "open_km": 0.0,
-    "total_km": null
+    "open_km": null,
+    "total_km": 110
   },
   "lifts_by_type": {
     "carpet": {
@@ -44,7 +49,7 @@
       "total": 8
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 6
     }
   },
@@ -56,9 +61,9 @@
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 26,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
@@ -68,7 +73,7 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-11-30T13:32:57+01:00",
+  "lifts_updated_at": "2026-12-02T08:56:39+01:00",
   "details": "json/at/nassfeld.details.json",
   "avalanche": null,
   "sources": [

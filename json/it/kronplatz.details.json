@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "kronplatz",
   "country": "it",
-  "fetched_at": "2026-12-01T13:40:40.300978+01:00",
-  "updated_at": "2026-12-01T13:23:15.067315+01:00",
+  "fetched_at": "2026-12-02T09:00:52.667243+01:00",
+  "updated_at": "2026-12-01T17:21:08.215782+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -305,7 +305,7 @@
       "ref": null,
       "name": "Pichl Gsies",
       "type": "drag_lift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
@@ -714,7 +714,7 @@
       "name": "Hintna Riese",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 480,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -930,7 +930,7 @@
       "name": "Puregg",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 681,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -942,7 +942,7 @@
       "name": "Rara 31",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 911,
       "map_length_m": 40,
       "map_bottom_m": 1735,
@@ -961,18 +961,6 @@
       "map_top_m": 1852
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:2_11016427",
-      "ref": null,
-      "name": "Ried",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 300,
-      "map_length_m": 5960,
-      "map_bottom_m": 950,
-      "map_top_m": 1934
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:2_3297",
       "ref": null,
       "name": "Ried",
@@ -980,6 +968,18 @@
       "colour": null,
       "status": "closed",
       "length_m": 7000,
+      "map_length_m": 5960,
+      "map_bottom_m": 950,
+      "map_top_m": 1934
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:2_11016427",
+      "ref": null,
+      "name": "Ried",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 300,
       "map_length_m": 360,
       "map_bottom_m": 952,
       "map_top_m": 1020
@@ -1093,18 +1093,6 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:2_3279",
-      "ref": null,
-      "name": "Trasse",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "open",
-      "length_m": 1300,
-      "map_length_m": 520,
-      "map_bottom_m": 1907,
-      "map_top_m": 2068
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:2_1778593535",
       "ref": null,
       "name": "Trasse",
@@ -1112,6 +1100,18 @@
       "colour": null,
       "status": "open",
       "length_m": 600,
+      "map_length_m": 520,
+      "map_bottom_m": 1907,
+      "map_top_m": 2068
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:2_3279",
+      "ref": null,
+      "name": "Trasse",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "open",
+      "length_m": 1300,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -1141,7 +1141,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:2_404586813",
+      "id": "urn:odhactivitypoi:dss:slope:2_1763650880",
       "ref": null,
       "name": "Verbindung St. Vigil",
       "difficulty": "easy",
@@ -1153,7 +1153,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:2_1763650880",
+      "id": "urn:odhactivitypoi:dss:slope:2_404586813",
       "ref": null,
       "name": "Verbindung St. Vigil",
       "difficulty": "easy",

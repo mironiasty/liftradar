@@ -3,48 +3,53 @@
   "id": "plesivec",
   "country": "cz",
   "name": "Plešivec - Abertamy",
+  "aliases": [
+    "Skiareál Plešivec",
+    "Abertamy",
+    "Krušné hory"
+  ],
   "region": "Karlovarský kraj",
   "location": {
     "lat": 50.3687,
     "lon": 12.8183
   },
   "website": "https://www.plesivec.cz",
-  "status": "closed",
-  "fetched_at": "2026-12-01T13:40:40.303256+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-02T09:00:52.672193+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 100,
+    "valley_cm": 80,
+    "fresh_cm": 5,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "technický",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 4,
     "total": 7
   },
   "slopes": {
-    "open": 0,
+    "open": 4,
     "total": 15,
-    "open_km": 0.0,
+    "open_km": 0.2,
     "total_km": 9
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 3,
       "total": 4
     },
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 3
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 4,
       "total": 11,
-      "open_km": 0.0,
+      "open_km": 0.2,
       "total_km": 4
     },
     "difficult": {

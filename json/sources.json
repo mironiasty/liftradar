@@ -120,7 +120,7 @@
           "links": [
             "https://opendatahub.com"
           ],
-          "description": "Live status of every lift and slope of the Dolomiti Superski areas, as [Dolomiti Superski](https://www.dolomitisuperski.com) publishes it (CC0), and the South Tyrol snow report (lifts, slopes, snow measuring points) from the province's tourism database.",
+          "description": "Live status of every lift and slope of the Dolomiti Superski areas, as [Dolomiti Superski](https://www.dolomitisuperski.com) publishes it (CC0), and the South Tyrol snow report (lifts, slopes, snow measuring points) and live status of each lift from the province's tourism database (LTS, CC0).",
           "caveat": null
         },
         {
@@ -130,6 +130,14 @@
           ],
           "description": "Every lift and slope of the Aosta Valley areas (and Alagna), with snow depth, from the regional tourism board.",
           "caveat": null
+        },
+        {
+          "name": "Friuli Venezia Giulia Infoneve",
+          "links": [
+            "https://www.turismofvg.it/montagna/infoneve"
+          ],
+          "description": "Every lift and slope of Friuli Venezia Giulia's ski areas (Tarvisio, Sella Nevea, Zoncolan, Forni di Sopra, Sappada, Piancavallo), with slope length and difficulty and the season's opening day, from PromoTurismoFVG, the regional agency that runs their lifts. A current slope map of the same area (Intermaps) takes over its counts.",
+          "caveat": "No report time, no snow depth."
         },
         {
           "name": "Trentino snow bulletin",
@@ -212,9 +220,11 @@
             "https://doganaccia2000.it/impianti-e-piste/",
             "https://cornoallescale.org/stato/",
             "https://www.ilgransasso.it/piste-e-impianti/",
-            "https://www.skilagorai.it/it/inverno/skiarea/impianti-e-piste/"
+            "https://www.skilagorai.it/it/inverno/skiarea/impianti-e-piste/",
+            "https://pila.it/tempo-reale/apertura-piste-impianti/",
+            "https://valmalencoskiresort.com/sciare/piste-impianti-valmalenco/"
           ],
-          "description": "The status pages of resorts whose regional report is out of date before the season, or that have none: Roccaraso, Madesimo, Courmayeur, Klausberg, Schwemmalm (Meran's tourism board), Artesina, Piani di Bobbio, San Domenico, Alpe di Mera, Maniva, Monte Alpet, Campitello Matese, Lizzola, Pescasseroli, Doganaccia, Corno alle Scale and Campo Imperatore. Every lift (and, except Monte Alpet and Lizzola, every slope) with its state, which decides whether the resort is open; snow and the area's size stay the regional report's. Only Maniva, Alpe di Mera and Courmayeur give the report's time. SkiLagorai: only how many lifts and slopes are open.",
+          "description": "The status pages of resorts whose regional report is out of date before the season, or that have none: Roccaraso, Madesimo, Courmayeur, Klausberg, Schwemmalm (Meran's tourism board), Artesina, Piani di Bobbio, San Domenico, Alpe di Mera, Maniva, Monte Alpet, Campitello Matese, Lizzola, Pescasseroli, Doganaccia, Corno alle Scale, Campo Imperatore, Pila and Valmalenco (its page shows feratel's data). Every lift (and, except Monte Alpet and Lizzola, every slope) with its state, which decides whether the resort is open; snow and the area's size stay the regional report's. Only Maniva, Alpe di Mera, Courmayeur, Pila and Valmalenco give the report's time. SkiLagorai: only how many lifts and slopes are open.",
           "caveat": null
         },
         {
@@ -299,7 +309,7 @@
         {
           "name": "Polish ski areas' own pages",
           "links": [],
-          "description": "The lift and slope states on the sites of Czarna Góra, Karpacz Ski Arena, Ski Arena Szrenica, Pilsko, Wierchomla, Laskowa-Kamionna, Czarny Groń, Cieńków, Soszów, Nowa Osada, Kiczera Ski, Czarnów-Ski, Szwajcaria Bałtowska and Kasina Ski, and Master Ski's opening hours page (the slopes and lifts it says are open). Only Czarna Góra, Karpacz and Master Ski date their conditions. Some list only their slopes; their lift totals and, where the page gives no lengths, their slope km are the area's size.",
+          "description": "The lift and slope states on the sites of Czarna Góra, Karpacz Ski Arena, Ski Arena Szrenica, Pilsko, Wierchomla, Laskowa-Kamionna, Czarny Groń, Cieńków, Soszów, Nowa Osada, Kiczera Ski, Czarnów-Ski, Szwajcaria Bałtowska, Kasina Ski and Małe Ciche, and Master Ski's opening hours page (the slopes and lifts it says are open). Only Czarna Góra, Karpacz and Master Ski date their conditions. Some list only their slopes; their lift totals and, where the page gives no lengths, their slope km are the area's size.",
           "caveat": null
         },
         {
@@ -489,7 +499,7 @@
         {
           "name": "Size only: Italian areas",
           "links": [],
-          "description": "Lift and slope totals and km of 50 Italian areas (Bardonecchia, Roccaraso, Artesina and smaller ones): from OnTheSnow, or the resort's own site; km otherwise skiresort.com's. 13 of them (Roccaraso, Artesina, Piani di Bobbio and smaller ones) are open or closed by their own live list (above); the others have no live status yet.",
+          "description": "Lift and slope totals and km of 50 Italian areas (Bardonecchia, Roccaraso, Artesina and smaller ones): from OnTheSnow, or the resort's own site; km otherwise skiresort.com's. 14 of them (Roccaraso, Artesina, Piani di Bobbio, Valmalenco and smaller ones) are open or closed by their own live list (above); the others have no live status yet.",
           "caveat": null
         },
         {
@@ -529,7 +539,7 @@
           "links": [
             "https://www.intermaps.com"
           ],
-          "description": "Live status of every lift and slope, with lift types and slope difficulties, for the bigger Austrian areas (the only source for most resorts in Vorarlberg, Styria, Upper and Lower Austria), for Tirol areas whose Snow Card report can lag behind (Axamer Lizum, Berwang, Ehrwald, Galtür, Hochzeiger, Kössen, Maurach, Vent) and for Andermatt Sedrun Disentis, the Friuli Venezia Giulia areas, Madesimo, Schöneben-Haideralm and the German areas with a current map (Winterberg, Postwiese - Neuastenberg, Altastenberg and Sahnehang, which share Winterberg's map and each take their own lift and slope numbers on it, Sudelfeld, Brauneck, Spitzingsee, Großer Arber, Ofterschwang, Bolsterlang, Fichtelberg, Zugspitze, Garmisch-Classic, Feldberg, Hohenbogen). Avoriaz gets its part of the Portes du Soleil's map: the items whose names match its lifts and slopes in [OpenSkiData](https://openskidata.org) (29 of its 35 lifts, 34 of its 56 slopes).",
+          "description": "Live status of every lift and slope, with lift types and slope difficulties, for the bigger Austrian areas (the only source for most resorts in Vorarlberg, Styria, Upper and Lower Austria), for Tirol areas whose Snow Card report can lag behind (Axamer Lizum, Berwang, Ehrwald, Galtür, Hochzeiger, Kössen, Maurach, Vent) and for Andermatt Sedrun Disentis, the Friuli Venezia Giulia areas (while their maps are current), Madesimo, Schöneben-Haideralm and the German areas with a current map (Winterberg, Postwiese - Neuastenberg, Altastenberg and Sahnehang, which share Winterberg's map and each take their own lift and slope numbers on it, Sudelfeld, Brauneck, Spitzingsee, Großer Arber, Ofterschwang, Bolsterlang, Fichtelberg, Zugspitze, Garmisch-Classic, Feldberg, Hohenbogen). Avoriaz gets its part of the Portes du Soleil's map: the items whose names match its lifts and slopes in [OpenSkiData](https://openskidata.org) (29 of its 35 lifts, 34 of its 56 slopes).",
           "caveat": null
         },
         {

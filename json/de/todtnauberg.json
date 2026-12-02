@@ -3,15 +3,19 @@
   "id": "todtnauberg",
   "country": "de",
   "name": "Todtnauberg",
+  "aliases": [
+    "Todtnau",
+    "Schwarzwald"
+  ],
   "region": "Baden-Württemberg",
   "location": {
     "lat": 47.8517,
     "lon": 7.9421
   },
   "website": "https://www.skilifte-todtnauberg.de",
-  "status": "no_report",
-  "fetched_at": "2026-12-01T13:40:40.307501+01:00",
-  "status_from": "2026-11-27T08:40:39.056808+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-02T09:00:52.687687+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -42,20 +46,19 @@
   },
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
+  "details": "json/de/todtnauberg.details.json",
   "avalanche": null,
   "sources": [
     "https://www.skilifte-todtnauberg.de/"
   ],
   "source_details": {
-    "conditions": [],
-    "resort_info": [
+    "conditions": [
       {
         "url": "https://www.skilifte-todtnauberg.de/",
         "attribution_required": null
       }
-    ]
+    ],
+    "resort_info": []
   },
-  "errors": [
-    "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.skilifte-todtnauberg.de/aktuelles-2'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
-  ]
+  "errors": []
 }

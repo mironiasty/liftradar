@@ -3,14 +3,19 @@
   "id": "male-ciche",
   "country": "pl",
   "name": "Małe Ciche",
+  "aliases": [
+    "Stacja Narciarska Małe Ciche",
+    "Poronin",
+    "Tatry Super Ski"
+  ],
   "region": "Małopolskie",
   "location": {
     "lat": 49.3049,
     "lon": 20.0835
   },
-  "website": "https://visitmalopolska.pl/en/obiekt/-/poi/stacja-narciarska-male-ciche",
-  "status": "no_report",
-  "fetched_at": "2026-12-01T13:40:40.303909+01:00",
+  "website": "https://maleciche.com",
+  "status": "closed",
+  "fetched_at": "2026-12-02T09:00:52.672867+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -25,33 +30,48 @@
     "total": 6
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 6,
     "open_km": null,
     "total_km": 4
   },
-  "lifts_by_type": null,
+  "lifts_by_type": {
+    "carpet": {
+      "open": 0,
+      "total": 2
+    },
+    "chairlift": {
+      "open": 0,
+      "total": 2
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 2
+    }
+  },
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
+  "details": "json/pl/male-ciche.details.json",
   "avalanche": null,
   "sources": [
-    "https://visitmalopolska.pl/",
-    "https://openskimap.org/",
-    "https://psnit.pl/"
+    "https://maleciche.com/",
+    "https://psnit.pl/",
+    "https://openskimap.org/"
   ],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://maleciche.com/",
+        "attribution_required": null
+      }
+    ],
     "resort_info": [
       {
-        "url": "https://visitmalopolska.pl/",
+        "url": "https://psnit.pl/",
         "attribution_required": null
       },
       {
         "url": "https://openskimap.org/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://psnit.pl/",
         "attribution_required": null
       }
     ]

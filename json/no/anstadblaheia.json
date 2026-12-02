@@ -3,6 +3,11 @@
   "id": "anstadblaheia",
   "country": "no",
   "name": "Ånstadblåheia Alpinsenter",
+  "aliases": [
+    "Ånstadblåheia",
+    "Sortland",
+    "Vesterålen"
+  ],
   "region": "Nordland",
   "location": {
     "lat": 68.7089,
@@ -10,7 +15,7 @@
   },
   "website": "https://www.sortland-alpinklubb.no",
   "status": "no_report",
-  "fetched_at": "2026-12-01T13:40:40.308974+01:00",
+  "fetched_at": "2026-12-02T09:00:52.690296+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -54,20 +59,22 @@
   "avalanche": {
     "region_id": "NO-3014",
     "region": "Lofoten og Vesterålen",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-11-30T15:46:08+01:00",
-    "valid_from": "2026-12-01T00:00:00+01:00",
-    "valid_until": "2026-12-01T23:59:59+01:00"
+    "problems": [
+      "wind_slab"
+    ],
+    "published_at": "2026-12-01T15:30:00+01:00",
+    "valid_from": "2026-12-02T00:00:00+01:00",
+    "valid_until": "2026-12-02T23:59:59+01:00"
   },
   "sources": [
     "https://fnugg.no/aanstadblaaheia/",
