@@ -318,7 +318,8 @@ function updatedText(index) {
   return t("Updated {time}", { time: formatted });
 }
 
-// When the data was read, as the pill over the home page's table: clicked, it says when we read the reports.
+// When the data was read, as a pill (the same on every page but the map: beside the title where there is one, see
+// .title-row in style.css): clicked, it says when we read the reports.
 /** @param {Index} index */
 function updatedPill(index) {
   const clock = el("span", { class: "clock", "aria-hidden": "true" });

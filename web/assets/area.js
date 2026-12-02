@@ -117,14 +117,13 @@ function header(group, members, index) {
     "header",
     { class: "resort-head" },
     backLink(),
-    el("h1", {}, group.name),
+    el("div", { class: "title-row" }, el("h1", {}, group.name), updatedPill(index)),
     el(
       "div",
       { class: "facts" },
       el("span", { class: "kind" }, kind),
       el("span", {}, t("{n} resorts", { n: group.members.length })),
       el("span", {}, ...places(members)),
-      updatedPill(index),
     ),
     el(
       "p",

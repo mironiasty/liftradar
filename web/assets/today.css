@@ -4,8 +4,10 @@ main {
   margin: 0 auto;
   padding: 32px 16px;
 }
-h1.page {
+.title-row {
   margin: 20px 0 4px;
+}
+h1.page {
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -77,9 +79,6 @@ input:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-.updated-row {
-  margin-top: 12px;
 }
 
 /* The day's totals. */
