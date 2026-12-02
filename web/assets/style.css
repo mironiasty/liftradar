@@ -384,7 +384,7 @@ a.brand:focus-visible,
   position: relative;
 }
 /* A page's title with the update time's pill at its right (Today, Stats, a country's and an area's page; the home
-   page's draft has its own, .hero-head): the pill's one place on the pages with a title. Under the title, still
+   page's draft too): the pill's one place on the pages with a title. Under the title, still
    at the right, where there's no room. */
 .title-row {
   display: flex;
@@ -401,6 +401,7 @@ a.brand:focus-visible,
   margin-left: auto;
 }
 .updated-menu summary {
+  white-space: nowrap;
   cursor: pointer;
   list-style: none;
 }
