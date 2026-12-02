@@ -718,6 +718,10 @@ tr:hover a.name {
   .status-pill {
     display: inline-flex;
   }
+  /* Below the name and the pill: beside them, the name's zero basis would let it squeeze the name to nothing. */
+  .alias-line {
+    flex-basis: 100%;
+  }
   tr[hidden] {
     display: none;
   }
