@@ -449,7 +449,8 @@ function describe(isToday) {
         n: number.format(tracked),
       })
     : t("What changed since the day before, across {n} resorts", { n: number.format(tracked) });
-  const time = viennaTime(file.updated);
+  // The time alone: the title and the line under it already say the day.
+  const time = viennaTime(file.updated, { hour: "2-digit", minute: "2-digit" });
   updatedNode.textContent =
     isToday && file.runs < 2
       ? t("Updated {time}: the morning's read; the afternoon's comes at about 13:40", { time })
