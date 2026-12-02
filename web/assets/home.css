@@ -17,10 +17,31 @@ body {
   overflow-x: clip;
 }
 /* The update time's pill, under the title as on the other pages' narrow screens. */
+/* The centred title with the update time's pill at the right, as on the other pages (.title-row in style.css): on
+   its line where there's room, under it at the right where there isn't. */
+.hero-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px 16px;
+}
+.hero-head .hero-title {
+  grid-column: 2;
+  margin: 0;
+}
 .updated-row {
   display: flex;
-  justify-content: center;
-  margin-top: 10px;
+  grid-column: 3;
+  justify-content: flex-end;
+}
+@media (max-width: 1100px) {
+  .hero-head {
+    grid-template-columns: 1fr;
+  }
+  .hero-head .hero-title,
+  .updated-row {
+    grid-column: 1;
+  }
 }
 /* Quick searches under the box: the table with filters set. */
 .presets {
