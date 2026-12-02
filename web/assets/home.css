@@ -16,15 +16,11 @@ h2 {
 body {
   overflow-x: clip;
 }
-.head-end {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  font-size: 0.85rem;
-}
-.head-end .more {
-  font-size: 1rem;
+/* The update time's pill, under the title as on the other pages' narrow screens. */
+.updated-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
 }
 /* Quick searches under the box: the table with filters set. */
 .presets {
@@ -594,7 +590,6 @@ section {
     margin-top: 12px;
   }
   .hero-sub,
-  .head-end .more,
   .news-where,
   #today-tiles .tile:nth-child(4),
   .news li:nth-child(n + 6):not(.news-more),

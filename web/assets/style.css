@@ -383,8 +383,9 @@ a.brand:focus-visible,
 .updated-menu {
   position: relative;
 }
-/* A page's title with the update time's pill at its right (Today, Stats, a country's and an area's page): the
-   pill's one place on the pages with a title. Under the title where there's no room. */
+/* A page's title with the update time's pill at its right (Today, Stats, a country's and an area's page; the home
+   page's draft has it under its centred title): the pill's one place on the pages with a title. Under the title on
+   narrow screens. */
 .title-row {
   display: flex;
   flex-wrap: wrap;
@@ -394,6 +395,13 @@ a.brand:focus-visible,
 }
 .title-row > h1 {
   margin: 0;
+}
+/* Narrow screens: always under the title, whether or not it would fit beside a short one. */
+@media (max-width: 760px) {
+  .title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 .updated-menu summary {
   cursor: pointer;
