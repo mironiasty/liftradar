@@ -1163,3 +1163,127 @@ a.external::after {
     display: none;
   }
 }
+
+/* Change history: a day's lifts that started (▲) and stopped (▼), under its other rows. */
+.timeline .tl-lifts {
+  --c: var(--open-line);
+}
+.timeline .tl-lifts::after {
+  left: 1px;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+}
+.tl-lift-names {
+  font-size: 0.85rem;
+}
+.tl-lift {
+  white-space: nowrap;
+  color: var(--fg);
+}
+.tl-lift.tl-down {
+  color: var(--muted);
+}
+.tl-way {
+  margin-right: 3px;
+  font-size: 0.6rem;
+}
+.tl-lift.tl-up .tl-way {
+  color: var(--open);
+}
+.tl-lift.tl-down .tl-way {
+  color: var(--closed);
+}
+
+/* Lifts this season (resort-timeline.js): a row per lift, a cell per day. */
+.ls-days {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 4px calc(min(38%, 210px) + 12px);
+  margin-right: calc(9.5em + 12px);
+  font-size: 0.75rem;
+}
+.lift-season {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+}
+.lift-season li {
+  display: grid;
+  grid-template-columns: min(38%, 210px) 1fr 9.5em;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+.lift-season li:first-child {
+  border-top: 0;
+}
+.ls-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ls-name > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ls-name .lift-icon {
+  flex: none;
+  color: var(--muted);
+}
+.ls-name .lift-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.ls-is-open .ls-name {
+  font-weight: 600;
+}
+.ls-strip {
+  display: grid;
+  gap: 2px;
+  height: 14px;
+}
+.ls-strip > span {
+  border-radius: 2px;
+  background: var(--none-bg);
+}
+.ls-strip > .ls-open {
+  background: var(--open);
+}
+.ls-strip > .ls-closed {
+  background: var(--none-line);
+}
+.ls-strip > .ls-preparation {
+  background: var(--warn);
+  opacity: 0.5;
+}
+.ls-note {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+.ls-is-open .ls-note {
+  color: var(--open);
+}
+.ls-note small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+@media (max-width: 560px) {
+  .ls-days {
+    display: none;
+  }
+  .lift-season li {
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+  }
+  .ls-strip {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

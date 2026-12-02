@@ -251,7 +251,6 @@ function timelineEvents(days) {
 // at the morning's run was closed all day. A change's time is its run's, or (filled in from the data branch's
 // history) a few minutes after it: it counts at the last run before.
 /** @param {LiftHistory} history @param {string[]} runTimes @returns {LiftDays[]} */
-// biome-ignore lint/correctness/noUnusedVariables: scripts/changes.mjs runs it
 function liftDays(history, runTimes) {
   /** @type {Map<string, string>} the day's first run */
   const firstRun = new Map();
@@ -308,7 +307,6 @@ function liftDays(history, runTimes) {
 // lift's first day is how it was found, not a change.
 /** @param {LiftDays[]} lifts
  * @returns {{ day: string, lift: LiftHistoryLift, what: "started"|"stopped", opened: string|null }[]} oldest first */
-// biome-ignore lint/correctness/noUnusedVariables: scripts/changes.mjs runs it
 function liftEvents(lifts) {
   /** @type {{ day: string, lift: LiftHistoryLift, what: "started"|"stopped", opened: string|null }[]} */
   const events = [];
@@ -402,23 +400,82 @@ function timelineRow(e) {
   );
 }
 
+// Lifts shown in "Lifts this season" before "Show all".
+const LIFT_SEASON_ROWS = 12;
+// Lift names shown in a day's lift row; the rest as "+3" (the row's tooltip, and the lifts card, have them all).
+const TIMELINE_LIFTS = 5;
+/** @typedef {ReturnType<typeof liftEvents>[number]} LiftEvent */
+
+// A day's lifts that started and stopped: "+3 [lift] −1 [lift]  ▲ Giggijoch ▲ Gaislachkogl I ▼ Hainbachlift".
+/** @param {string} day @param {LiftEvent[]} events */
+function liftRow(day, events) {
+  const started = events.filter((e) => e.what === "started");
+  const stopped = events.filter((e) => e.what === "stopped");
+  const main = [];
+  if (started.length) main.push(el("span", { class: "tl-chip tl-up" }, `+${started.length}`, timelineIcon("lifts")));
+  if (stopped.length) main.push(el("span", { class: "tl-chip tl-down" }, `−${stopped.length}`, timelineIcon("lifts")));
+  const names = (/** @type {LiftEvent[]} */ list) => list.map((e) => e.lift.name).join(", ");
+  const words = [
+    started.length ? `${t("Started")}: ${names(started)}` : "",
+    stopped.length ? `${t("Stopped")}: ${names(stopped)}` : "",
+  ]
+    .filter(Boolean)
+    .join("; ");
+  const items = [...started, ...stopped];
+  const shown = items
+    .slice(0, TIMELINE_LIFTS)
+    .map((e) =>
+      el(
+        "span",
+        { class: `tl-lift ${e.what === "started" ? "tl-up" : "tl-down"}` },
+        el("span", { class: "tl-way" }, e.what === "started" ? "▲" : "▼"),
+        e.lift.name,
+      ),
+    );
+  if (items.length > TIMELINE_LIFTS) shown.push(el("span", { class: "tl-lift" }, `+${items.length - TIMELINE_LIFTS}`));
+  return el(
+    "li",
+    { class: "tl-lifts", title: words },
+    el("time", { datetime: day }, timelineDate(day)),
+    el("span", { class: "tl-main", "aria-hidden": "true" }, ...main),
+    el("span", { class: "tl-state tl-lift-names", "aria-hidden": "true" }, ...shown),
+    el("span", { class: "tl-words" }, words),
+  );
+}
+
 // Fills the card with the season's events, newest first, folded under its heading; hides it when there are none.
-/** @param {ResortHistory["runs"]} runs @param {HTMLElement} card */
+// With the resort's lift history, each day's lifts that started and stopped go under the day's other rows.
+/** @param {ResortHistory["runs"]} runs @param {HTMLElement} card @param {LiftHistory | null} [lifts] */
 // biome-ignore lint/correctness/noUnusedVariables: resort.js uses it
-function timelineCard(runs, card) {
+function timelineCard(runs, card, lifts = null) {
   const events = timelineEvents(timelineDays(runs)).reverse();
-  if (!events.length) return card.remove();
-  const list = el("ol", { class: "timeline" }, ...events.slice(0, TIMELINE_ROWS).map(timelineRow));
-  const rest = events.slice(TIMELINE_ROWS);
+  /** @type {Map<string, LiftEvent[]>} */
+  const liftsByDay = new Map();
+  for (const e of lifts ? liftEvents(liftDays(lifts, runs.time)) : []) {
+    liftsByDay.set(e.day, [...(liftsByDay.get(e.day) ?? []), e]);
+  }
+  if (!events.length && !liftsByDay.size) return card.remove();
+  // The rows, newest day first: the day's events, then its lifts.
+  /** @type {(() => HTMLElement)[]} */
+  const rows = [];
+  const days = [...new Set([...events.map((e) => e.day), ...liftsByDay.keys()])].sort().reverse();
+  for (const day of days) {
+    for (const e of events.filter((x) => x.day === day)) rows.push(() => timelineRow(e));
+    const dayLifts = liftsByDay.get(day);
+    if (dayLifts) rows.push(() => liftRow(day, dayLifts));
+  }
+  const list = el("ol", { class: "timeline" }, ...rows.slice(0, TIMELINE_ROWS).map((row) => row()));
+  const rest = rows.slice(TIMELINE_ROWS);
   const more = rest.length
-    ? el("button", { class: "tl-more", type: "button" }, t("Show all ({n})", { n: events.length }))
+    ? el("button", { class: "tl-more", type: "button" }, t("Show all ({n})", { n: rows.length }))
     : "";
   if (more) {
     more.addEventListener("click", () => {
-      list.append(...rest.map(timelineRow));
+      list.append(...rest.map((row) => row()));
       more.remove();
     });
   }
+  const latest = events[0] ?? null;
   // Closed by default: a heading to click, with the latest event beside it.
   const chevron = el("span", { class: "tl-chevron", "aria-hidden": "true" });
   chevron.innerHTML =
@@ -432,7 +489,7 @@ function timelineCard(runs, card) {
         "summary",
         {},
         el("h2", {}, t("Change history")),
-        el("span", { class: "meta tl-latest" }, `${timelineDate(events[0].day)}: ${events[0].title}`),
+        latest ? el("span", { class: "meta tl-latest" }, `${timelineDate(latest.day)}: ${latest.title}`) : "",
         chevron,
       ),
       list,
@@ -441,6 +498,102 @@ function timelineCard(runs, card) {
         "p",
         { class: "meta", style: "margin:10px 0 0" },
         t("Each day against the day before, from our reads twice a day: of the day's two, the one with more open."),
+      ),
+    ),
+  );
+  card.hidden = false;
+}
+
+// "Lifts this season": a row per lift with a cell per day (open, closed, in preparation, not listed), how long
+// it's been open or closed, and its days open; folded under its heading like the change history. Removed without a
+// lift history.
+/** @param {LiftHistory | null} history @param {ResortHistory["runs"]} runs @param {HTMLElement} card */
+// biome-ignore lint/correctness/noUnusedVariables: resort.js uses it
+function liftsCard(history, runs, card) {
+  const lifts = history ? liftDays(history, runs.time).filter((l) => l.days.size) : [];
+  if (!lifts.length) return card.remove();
+  const days = [...new Set(lifts.flatMap((l) => [...l.days.keys()]))].sort();
+  const last = /** @type {string} */ (days.at(-1));
+  const words = { open: t("open"), closed: t("closed"), preparation: t("in preparation") };
+  const rows = lifts.map(({ lift, days: byDay }) => {
+    const now = byDay.get(last);
+    const open = [...byDay.values()].filter((d) => d.status === "open").length;
+    // Since when it's been as it is now (open, or not).
+    let since = last;
+    if (now) {
+      for (const day of [...byDay.keys()].reverse()) {
+        const d = /** @type {LiftDay} */ (byDay.get(day));
+        if ((d.status === "open") !== (now.status === "open")) break;
+        since = day;
+      }
+    }
+    const note = !now
+      ? t("no longer listed")
+      : now.status === "open"
+        ? t("open since {date}", { date: timelineDate(since) })
+        : t("closed since {date}", { date: timelineDate(since) });
+    const cells = days.map((day) => {
+      const d = byDay.get(day);
+      return el("span", {
+        class: `ls-${d?.status ?? "none"}`,
+        title: `${timelineDate(day)}: ${d ? words[d.status] : t("not listed")}`,
+      });
+    });
+    return el(
+      "li",
+      { class: now?.status === "open" ? "ls-is-open" : "" },
+      el("span", { class: "ls-name" }, liftIcon(lift.type), el("span", {}, lift.name)),
+      el(
+        "span",
+        { class: "ls-strip", style: `grid-template-columns:repeat(${days.length},1fr)`, "aria-hidden": "true" },
+        ...cells,
+      ),
+      el("span", { class: "ls-note" }, note, el("small", {}, t("Days open: {n}", { n: open }))),
+    );
+  });
+  const season = el("ol", { class: "lift-season" }, ...rows.slice(0, LIFT_SEASON_ROWS));
+  const more =
+    rows.length > LIFT_SEASON_ROWS
+      ? el("button", { class: "tl-more", type: "button" }, t("Show all ({n})", { n: rows.length }))
+      : "";
+  if (more) {
+    more.addEventListener("click", () => {
+      season.append(...rows.slice(LIFT_SEASON_ROWS));
+      more.remove();
+    });
+  }
+  const openNow = lifts.filter((l) => l.days.get(last)?.status === "open").length;
+  const chevron = el("span", { class: "tl-chevron", "aria-hidden": "true" });
+  chevron.innerHTML =
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"' +
+    ' stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  card.replaceChildren(
+    el(
+      "details",
+      { class: "tl-box" },
+      el(
+        "summary",
+        {},
+        el("h2", {}, t("Lifts this season")),
+        el(
+          "span",
+          { class: "meta tl-latest" },
+          t("{open} of {total} lifts open on {date}", { open: openNow, total: lifts.length, date: timelineDate(last) }),
+        ),
+        chevron,
+      ),
+      el("div", { class: "ls-days meta" }, el("span", {}, timelineDate(days[0])), el("span", {}, timelineDate(last))),
+      season,
+      more,
+      el(
+        "p",
+        { class: "meta", style: "margin:10px 0 0" },
+        t(
+          "Lift by lift since {date}, from our reads twice a day: a lift is open on a day when either read had it open.",
+          {
+            date: timelineDate(days[0]),
+          },
+        ),
       ),
     ),
   );
