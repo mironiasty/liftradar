@@ -15,6 +15,9 @@ and the short way to run it, is in the [README](README.md).
     `.weather.json` beside it, for the resort page.
   - `history/<country>/<resort>.json`: the resort page's graphs and its "Change history" timeline
     (`assets/resort-timeline.js`, worked out day by day), and the Today page's news (see [Today page](#today-page));
+    the experimental `history/<country>/<resort>.lifts.json` beside it (when each lift opened and closed, where the
+    source lists its lifts) adds the lift rows to that timeline, the resort page's "Lifts this season" card (a cell
+    per lift and day, drawn in the browser only: too big for every page's HTML) and the Today page's "Lift by lift";
     `json/stats.json`: `stats.html`; `json/groups.json`: the
     resort page's group cards and the area pages; `json/sources.json`: the sources described on `sources.html`
     (see [Sources page](#sources-page)).
@@ -269,7 +272,8 @@ once, before its scripts run and without fetching the data, and link previews ha
 details and forecast, `<script type="application/json" id="resort-data">`): in the browser `resort.js` draws it again
 from them, the same, rather than reading them again, with what only works there (the map, the charts, the
 favourite's star, the back link's filters, the buttons, the forecast for the hour), and keeps the cards that needed
-more files (the groups, the resorts nearby, the change history until the history is in). `resort?r=…` (the old
+more files (the groups, the resorts nearby, the change history until the history is in, and the hidden "Lifts this
+season" card it fills then). `resort?r=…` (the old
 address, in links and bookmarks) reads the resort and sends the visitor to its page (`moveTo()` in `common.js`), with
 the rest of the query (`?tab=`, `?view=3d`); a village merged into an area goes to the area's, the `id` in its file. What runs at build time can't wait for a click or a map: `mapItemsReady(null)`, listeners are
 dropped, and `render()` resolves once everything else is drawn. The drawn HTML has inline styles (`--c` and the

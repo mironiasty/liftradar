@@ -305,6 +305,7 @@
     "en": "209e0145"
   },
   "Data has been collected since 24 October 2026, and nothing earlier exists. Resort pages show the key numbers of the last 365 days.": "Daten werden seit dem 24. Oktober 2026 erfasst, frühere gibt es nicht. Skigebietsseiten zeigen die wichtigsten Zahlen der letzten 365 Tage.",
+  "Lift by lift, where the source lists its lifts, since 21 November 2026: a lift is open on a day when either of the day's reads had it open.": "Lift für Lift, wo die Quelle ihre Lifte auflistet, seit dem 21. November 2026: Ein Lift ist an einem Tag offen, wenn ihn einer der beiden Abrufe des Tages offen zeigte.",
   "<code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>: it's <code>open</code>, <code>closed</code> or <code>no_report</code>.": "<code>null</code> bedeutet, dass die Quelle den Wert nicht veröffentlicht. <code>status</code> ist nie <code>null</code>: Es ist <code>open</code>, <code>closed</code> oder <code>no_report</code>.",
   "api-no-report": {
     "text": "Bei <code>no_report</code> ist <code>lifts.open</code> 0 und <code>slopes.open</code> <code>null</code>. Bei <code>closed</code> sind die Schneehöhen und <code>condition</code> <code>null</code>; <code>last_snowfall</code> und Messwerte der Stationen bleiben.",
@@ -713,6 +714,12 @@
   "Lifts started / stopped": "Lifte an / aus",
   "in {n} resorts, lift by lift": "in {n} Skigebieten, Lift für Lift",
   "Lift by lift": "Lift für Lift",
+  "Lifts this season": "Lifte in dieser Saison",
+  "{open} of {total} lifts open on {date}": "{open} von {total} Liften offen am {date}",
+  "Days open: {n}": "Tage offen: {n}",
+  "no longer listed": "nicht mehr gelistet",
+  "not listed": "nicht gelistet",
+  "Lift by lift since {date}, from our reads twice a day: a lift is open on a day when either read had it open.": "Lift für Lift seit {date}, aus unseren zwei Abrufen am Tag: Ein Lift ist an einem Tag offen, wenn ihn einer der beiden offen zeigte.",
   "Under 10 cm everywhere": "Überall unter 10 cm",
   "the most this season": "die meisten dieser Saison",
   "was {n}": "vorher {n}",
