@@ -1,0 +1,732 @@
+/* The home page's own styles (home.html, a draft), after style.css. */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+.muted {
+  color: var(--muted);
+}
+
+body {
+  overflow-x: clip;
+}
+.head-end {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 0.85rem;
+}
+.head-end .more {
+  font-size: 1rem;
+}
+/* Quick searches under the box: the table with filters set. */
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  color: var(--fg);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.chip:hover {
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.chip.more {
+  color: var(--accent);
+  font-weight: 600;
+}
+/* The filters' button at the end of the search box. */
+.filters-link {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--fg);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.filters-link:hover {
+  color: var(--accent);
+}
+.finder.stuck .filters-link {
+  height: 32px;
+}
+/* The question and the day in one sentence. */
+.hero {
+  margin: 28px 0 0;
+  text-align: center;
+}
+.hero-title {
+  font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  max-width: 44rem;
+  margin: 8px auto 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+/* The search: big under the question, and stuck to the top of the window as the page scrolls. */
+.finder {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  margin: 18px calc(50% - 50vw) 0;
+  padding: 10px max(16px, calc(50vw - 330px));
+  /* Only the box takes clicks: the bar's sides show the page under it. */
+  pointer-events: none;
+}
+.finder .search {
+  pointer-events: auto;
+}
+/* Stuck, the box alone stands out from the page under it: no band behind it. */
+.finder.stuck input[type="search"] {
+  box-shadow:
+    inset 0 0 0 1.5px var(--line),
+    0 6px 24px rgba(5, 20, 40, 0.35);
+}
+.search {
+  position: relative;
+}
+.search > svg {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+input[type="search"] {
+  box-sizing: border-box;
+  width: 100%;
+  height: 54px;
+  padding: 0 120px 0 48px;
+  font: inherit;
+  font-size: 1.08rem;
+  color: var(--fg);
+  background: var(--bg);
+  border: 0;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 0 0 1.5px var(--line),
+    var(--shadow);
+}
+input[type="search"]:focus {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    var(--shadow);
+}
+.finder.stuck input[type="search"] {
+  height: 44px;
+}
+#results {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  max-height: min(70vh, 480px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: 0 10px 40px rgba(20, 54, 94, 0.25);
+}
+#results a {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--fg);
+  text-decoration: none;
+}
+#results li.active a,
+#results a:hover {
+  background: var(--row-hover);
+}
+.r-name {
+  font-weight: 600;
+}
+.r-alias {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+.r-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.r-lifts {
+  min-width: 3.5em;
+  color: var(--open);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+#results .r-all a {
+  display: block;
+  color: var(--accent);
+  font-weight: 600;
+}
+.r-empty {
+  padding: 10px 12px;
+  color: var(--muted);
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* Sections. */
+section {
+  margin-top: 30px;
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+.section-head small {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.more {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.more:hover {
+  text-decoration: underline;
+}
+
+/* Favourites: a row of small cards. */
+.fav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.fav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.fav:hover {
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent),
+    var(--shadow);
+}
+
+/* Today: the totals, then the news. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.tile {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.tile .label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.tile .value {
+  margin-top: 2px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.tile .note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.tile .note a {
+  color: inherit;
+}
+.delta {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.delta.up {
+  color: var(--open);
+}
+.delta.down {
+  color: var(--closed);
+}
+.news {
+  margin: 12px 0 0;
+  padding: 6px 8px;
+  list-style: none;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.news li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+}
+.news li + li {
+  border-top: 1px solid var(--line);
+}
+.news-kind {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--chip);
+  color: var(--accent);
+}
+.news-season .news-kind,
+.news-reopen .news-kind {
+  background: var(--open-bg);
+  color: var(--open);
+}
+.news-closed .news-kind {
+  background: var(--closed-bg);
+  color: var(--closed);
+}
+/* The phone layout's flag, in place of the region column. */
+.news-flag {
+  display: none;
+}
+.news-text a {
+  color: var(--fg);
+  font-weight: 650;
+  text-decoration: none;
+}
+.news-text a:hover {
+  text-decoration: underline;
+}
+.news-what {
+  margin-left: 8px;
+  color: var(--muted);
+}
+.news-where {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.news-lifts {
+  min-width: 6em;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.news .news-more,
+.news .news-empty {
+  display: block;
+  padding: 10px;
+}
+.news-more a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Shortcuts: the map, the comparison and the stats. */
+/* A heading of its own and more room above, so the shortcuts don't read as more of the day's news. */
+.explore {
+  margin-top: 44px;
+}
+.explore h2 {
+  margin-bottom: 12px;
+}
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.shortcut-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 170px;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  color: var(--fg);
+  text-decoration: none;
+  overflow: hidden;
+}
+.shortcut-card:hover {
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    var(--shadow);
+}
+.shortcut-card b {
+  font-size: 1.05rem;
+}
+.shortcut-card .muted {
+  font-size: 0.9rem;
+}
+.shortcut-card .icon {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 6px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: var(--chip);
+  color: var(--accent);
+}
+.suggest {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+.map-card {
+  justify-content: flex-end;
+  padding: 10px;
+}
+#mini-map {
+  position: absolute;
+  inset: 0;
+  background: var(--chip) url("/assets/mini-map-light.webp") center / cover;
+  pointer-events: none;
+}
+@media (prefers-color-scheme: dark) {
+  #mini-map {
+    background-image: url("/assets/mini-map-dark.webp");
+  }
+}
+#mini-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#mini-map path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-opacity: 0.22;
+  stroke-width: 1.2;
+}
+.shortcut-label {
+  position: relative;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.spark {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin-top: auto;
+  overflow: visible;
+}
+.spark.big {
+  height: 44px;
+}
+.spark .area {
+  fill: var(--accent);
+  fill-opacity: 0.12;
+}
+.spark .line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Countries: the biggest as cards, the rest as links. */
+.country-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.country-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 18px 12px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  color: var(--fg);
+  text-decoration: none;
+}
+.country-card:hover {
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    var(--shadow);
+}
+.cc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+}
+.cc-open b {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.slash {
+  color: var(--muted);
+}
+.country-card .meter {
+  width: 100%;
+}
+.cc-numbers {
+  font-size: 0.85rem;
+}
+.country-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.country-chips .pill {
+  gap: 7px;
+}
+
+.all-table {
+  margin-top: 30px;
+  text-align: center;
+}
+.all-table .pill {
+  height: 44px;
+  padding: 0 20px;
+  font-weight: 600;
+}
+.disclaimer {
+  margin: 16px auto 0;
+  max-width: 40rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .country-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  /* Fewer quick searches, all in sight: two short rows. */
+  .presets {
+    gap: 6px;
+  }
+  .presets .extra {
+    display: none;
+  }
+  .chip {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 0.84rem;
+  }
+  /* Less on a phone: the intro, the fifth tile, the news past five rows, the shortcuts' texts and the
+     countries' graphs are on their own pages. */
+  .hero {
+    margin-top: 12px;
+  }
+  .hero-sub,
+  .head-end .more,
+  .news-where,
+  #today-tiles .tile:nth-child(4),
+  .news li:nth-child(n + 6):not(.news-more),
+  .news-lifts,
+  .shortcut-card .muted,
+  .shortcut-card .suggest,
+  .shortcut-card .spark,
+  .country-card .spark,
+  .country-card .cc-numbers {
+    display: none;
+  }
+  section {
+    margin-top: 24px;
+  }
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tile {
+    padding: 10px 14px;
+  }
+  .tile .value {
+    font-size: 1.35rem;
+  }
+  .tile .note {
+    font-size: 0.78rem;
+  }
+  .explore {
+    margin-top: 32px;
+  }
+  .shortcuts {
+    gap: 10px;
+  }
+  .shortcut-card {
+    min-height: 92px;
+    padding: 12px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .shortcut-card b {
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+  .shortcut-card .icon {
+    margin-bottom: 4px;
+  }
+  .map-card {
+    padding: 6px;
+    justify-content: flex-end;
+  }
+  .shortcut-label {
+    align-self: center;
+    padding: 3px 8px;
+  }
+  .shortcut-label b {
+    font-size: 0.78rem;
+  }
+  /* The countries as rows: name, open of all, bar. */
+  .country-cards {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 4px 14px;
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+  }
+  .country-card {
+    display: grid;
+    grid-template-columns: 1fr auto 70px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .country-card + .country-card {
+    border-top: 1px solid var(--line);
+  }
+  .country-card:hover {
+    box-shadow: none;
+  }
+  .cc-head {
+    font-size: 0.95rem;
+  }
+  .cc-open b {
+    font-size: 1.05rem;
+  }
+  .country-chips {
+    flex-wrap: nowrap;
+    margin-inline: -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .country-chips li {
+    flex: none;
+  }
+  .news li {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 2px 12px;
+  }
+  .news-kind {
+    grid-row: span 2;
+  }
+  .news-flag {
+    display: inline-flex;
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+  .news li {
+    padding: 8px 4px;
+  }
+  .news-text {
+    grid-column: 2 / 4;
+  }
+  .news-lifts {
+    min-width: 0;
+  }
+  .news-what {
+    display: block;
+    margin-left: 0;
+  }
+  #results a {
+    grid-template-columns: auto 1fr auto;
+  }
+  .r-meta {
+    grid-column: 2;
+  }
+  .r-lifts {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}

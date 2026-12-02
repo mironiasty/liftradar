@@ -708,3 +708,34 @@ function highest(resorts, value, onlyOpen = false) {
   }
   return best;
 }
+
+// The small map of every resort, in the table page's header and on the home page: country borders from
+// assets/mini-map.svg (see scripts/mini_map.py) in #mini-map, and every resort as a dot in its status colour.
+/** @param {IndexResort[]} resorts */
+async function miniMap(resorts) {
+  const response = await fetch("/assets/mini-map.svg");
+  if (!response.ok) return;
+  const box = document.getElementById("mini-map");
+  box.innerHTML = await response.text();
+  const svg = box.querySelector("svg");
+  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  svg.setAttribute("aria-hidden", "true");
+  const { west, north, k, scale } = Object.fromEntries(
+    Object.entries(svg.dataset).map(([key, value]) => [key, Number(value)]),
+  );
+  const countries = new Set(resorts.map((r) => r.country));
+  for (const path of svg.querySelectorAll("path"))
+    path.classList.toggle("covered", countries.has(path.dataset.country));
+  // Open resorts last, so they are drawn on top.
+  const order = { open: 2, closed: 1 };
+  const located = resorts.filter((r) => r.location).sort((a, b) => (order[a.status] ?? 0) - (order[b.status] ?? 0));
+  for (const r of located) {
+    const { lon, lat } = /** @type {NonNullable<IndexResort["location"]>} */ (r.location);
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("cx", ((lon - west) * k * scale).toFixed(1));
+    dot.setAttribute("cy", ((north - lat) * scale).toFixed(1));
+    dot.setAttribute("r", "7");
+    dot.style.fill = STATUS_COLORS[statusKey(r)];
+    svg.append(dot);
+  }
+}

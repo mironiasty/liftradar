@@ -338,6 +338,119 @@ summary:focus-visible {
 #count {
   margin-left: auto;
 }
+/* "More filters": a chip in the toolbar, and the panel under it. */
+.more-toggle[aria-pressed="true"] {
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  color: var(--fg);
+}
+.filters-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+.filters-count[hidden] {
+  display: none;
+}
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+.active-filters[hidden] {
+  display: none;
+}
+.active-filter {
+  background: var(--bg);
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent),
+    var(--shadow);
+  color: var(--fg);
+  font-weight: 500;
+}
+.active-filter span {
+  color: var(--muted);
+  font-size: 1.1em;
+}
+.more-filters {
+  margin-top: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: 0.9rem;
+}
+.more-filters[hidden] {
+  display: none;
+}
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px 32px;
+}
+.filter-grid .size + .size {
+  margin-top: 0;
+}
+.filter-grid .size-head {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+/* The slider's two ends, small under it. */
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+/* "Show N resorts": for a phone, where the open panel fills the screen. */
+.show-results {
+  display: none;
+  height: 40px;
+  padding: 0 18px;
+  font: inherit;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  /* Tighter on a phone, where the sliders are one under another. */
+  .filter-grid {
+    gap: 8px;
+  }
+  .range-ends {
+    display: none;
+  }
+  .show-results {
+    display: inline-flex;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+.filter-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.filter-note {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+}
 /* The chosen country's page, after the count. */
 #country-page {
   font-size: 0.9rem;

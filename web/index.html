@@ -111,8 +111,21 @@
     <select id="region" aria-label="Region"><option value="" data-i18n>All regions</option></select>
     <select id="sort" class="mobile-only" aria-label="Sort by"></select>
     <div class="chips" id="status" role="group" aria-label="Status"></div>
+    <button type="button" class="chip more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-filters">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <span data-i18n>More filters</span><span class="filters-count" id="filters-count" hidden></span>
+    </button>
     <span class="muted" id="count" aria-live="polite"></span>
     <a id="country-page" href="./" hidden></a>
+  </div>
+  <div class="active-filters" id="active-filters" hidden></div>
+  <div class="more-filters" id="more-filters" hidden>
+    <div class="filter-grid" id="filter-grid"></div>
+    <p class="filter-foot">
+      <button type="button" class="chip" id="clear-filters" data-i18n>Clear these filters</button>
+      <button type="button" class="pill show-results" id="show-results"></button>
+    </p>
+    <p class="filter-note muted" data-i18n>Elevations are measured on OpenSkiData's map of the lifts and slopes, and can differ from the resort's own figures.</p>
   </div>
   <div class="table">
   <table>
