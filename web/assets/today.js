@@ -30,7 +30,8 @@ const dayInput = /** @type {HTMLInputElement} */ (document.getElementById("day")
 const tilesNode = /** @type {HTMLElement} */ (document.getElementById("tiles"));
 const newsNode = /** @type {HTMLElement} */ (document.getElementById("news"));
 const updatedNode = /** @type {HTMLElement} */ (document.getElementById("updated"));
-closeOnOutside(/** @type {HTMLDetailsElement} */ (document.querySelector(".updated-menu")));
+const updatedMenu = /** @type {HTMLDetailsElement} */ (document.querySelector(".updated-menu"));
+closeOnOutside(updatedMenu);
 
 const saved = new URLSearchParams(location.search);
 // Set by the build (scripts/changes.mjs), which draws each day's page with prerender().
@@ -450,6 +451,8 @@ function describe(isToday) {
       })
     : t("What changed since the day before, across {n} resorts", { n: number.format(tracked) });
   // The time alone: the title and the line under it already say the day.
+  // Only today's page has the pill: an earlier day's data is done, and its title says which day.
+  updatedMenu.hidden = !isToday;
   const time = viennaTime(file.updated, { hour: "2-digit", minute: "2-digit" });
   updatedNode.textContent =
     isToday && file.runs < 2
@@ -491,7 +494,7 @@ async function show(index, list) {
         el("a", { class: "pill", href: "today.html" }, t("Today")),
       ),
     );
-    updatedNode.textContent = "";
+    updatedMenu.hidden = true;
     return;
   }
   file = await loadJson(`${CHANGES_URL}/${day}.json`);
@@ -542,5 +545,6 @@ if (!PRERENDERING) {
     newsNode.replaceChildren();
     updatedNode.textContent = t("Could not load the data ({message})", error);
     updatedNode.parentElement?.classList.add("failed");
+    updatedMenu.hidden = false;
   });
 }
