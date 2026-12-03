@@ -3,10 +3,12 @@ draw them by status. Each linked lift or run gets `item`, "<country>/<id>/<item 
 json/<country>/<id>.details.json lists it, and its id there.
 
 There's no shared id: the details come from the resorts' Intermaps slope maps and from the sources that list lifts
-and slopes one by one (infosnow, Lumiplan, ...; their ids are made from the name when the source has none), none of
-which have coordinates. An item is matched to the OpenStreetMap lines in and around its resort (within NEARBY_KM of
+and slopes one by one (infosnow, Lumiplan, ...; their ids are made from the name when the source has none), most of
+which have no coordinates. An item is matched to the OpenStreetMap lines in and around its resort (within NEARBY_KM of
 the resort's own lifts) by its number (`ref`, or the code its name starts with), its name with lift-type words left out, its lift type or
-slope difficulty and, for lifts, the length and the altitudes of its stations. The best pairs go first, each
+slope difficulty and, for lifts, the length and the altitudes of its stations, and where they are when the details
+give them (`stations`: Dolomiti Superski and South Tyrol's LTS): a line ending within STATION_M of both is the lift
+unless its section numeral differs, one further than FAR_M from both is never it. The best pairs go first, each
 lift and slope once; a slope takes every OSM segment with its name and number. A resort's own lines go to its own
 list first; a neighbour's list (whose map may show them too) only gets those still unlinked afterwards, and only
 with a known status. About 82% of the lifts and 72% of the slopes match, nearly all correctly
@@ -158,6 +160,22 @@ def metres(a: list, b: list) -> float:
     return math.hypot((a[0] - b[0]) * k, a[1] - b[1]) * 111_320
 
 
+STATION_M = 100  # both ends of an OSM lift within this of the item's stations: the same lift
+FAR_M = 1000  # an OSM lift whose nearer end is further than this from both stations: another lift
+
+
+def station_distances(item: dict, c: list) -> tuple[float, float] | None:
+    """How far an OSM lift line is from the item's stations (where the details give them): its farther end from the
+    station it's nearer to, either way round, and its nearer end from either station."""
+    stations = item.get("stations")
+    if not stations or not c:
+        return None
+    bottom, top = ([stations[k]["lon"], stations[k]["lat"]] for k in ("bottom", "top"))
+    a, b = c[0], c[-1]
+    both = min(max(metres(bottom, a), metres(top, b)), max(metres(bottom, b), metres(top, a)))
+    return both, min(metres(p, q) for p in (bottom, top) for q in (a, b))
+
+
 def lift_geometry(c: list) -> tuple[float, float | None, float | None]:
     """A lift's length along the slope, and its lowest and highest elevation (None without elevations)."""
     flat = sum(metres(a, b) for a, b in itertools.pairwise(c))
@@ -203,6 +221,16 @@ def score(item: dict, feature: dict, kind: str) -> float | None:
     s = names + (0.6 if ref else 0)
 
     if kind == "lifts":
+        # The stations (Dolomiti Superski, LTS): a line far from them is another lift whatever its name; one ending at
+        # both is the lift unless its section differs (twin lifts side by side: the name decides between them).
+        at_stations = False
+        if distances := station_distances(item, feature.get("c") or []):
+            both, nearer = distances
+            if nearer > FAR_M:
+                return None
+            if both <= STATION_M and same_numeral(core(item["name"])[1], core(feature.get("name"))[1]):
+                at_stations = True
+                s += 0.8 - both / 250
         allowed = LIFT_TYPES.get(item.get("type"))
         if allowed and feature.get("type"):
             s += 0.1 if feature["type"] in allowed else -0.4
@@ -214,7 +242,7 @@ def score(item: dict, feature: dict, kind: str) -> float | None:
             if low is not None and item.get("bottom_m") and item.get("top_m"):
                 geometry_ok = geometry_ok and abs(low - item["bottom_m"]) < 80 and abs(high - item["top_m"]) < 80
             s += 0.3 if geometry_ok else (-0.3 if not 0.5 < ratio < 2 else 0)
-        ok = (names >= 0.6 and s >= 0.8) or (ref and s >= 0.7) or (geometry_ok and names >= 0.45)
+        ok = at_stations or (names >= 0.6 and s >= 0.8) or (ref and s >= 0.7) or (geometry_ok and names >= 0.45)
     else:
         allowed = DIFFICULTIES.get(item.get("difficulty"))
         if allowed and feature.get("difficulty"):

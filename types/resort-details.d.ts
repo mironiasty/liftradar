@@ -52,6 +52,8 @@ export type MapBottomM = (number | null)
  * Its highest point (m) of its lines on the map: OpenSkiData's elevations (© OpenStreetMap contributors, ODbL), from liftradar's weekly ski tiles, where they're matched to it
  */
 export type MapTopM = (number | null)
+export type Lat = number
+export type Lon = number
 /**
  * Null as `lifts`
  */
@@ -84,8 +86,8 @@ export type MapBottomM1 = (number | null)
  * Its highest point (m) of its lines on the map: OpenSkiData's elevations (© OpenStreetMap contributors, ODbL), from liftradar's weekly ski tiles, where they're matched to it
  */
 export type MapTopM1 = (number | null)
-export type Lat = number
-export type Lon = number
+export type Lat1 = number
+export type Lon1 = number
 export type ElevationM = number
 
 /**
@@ -128,6 +130,31 @@ bottom_m: BottomM
 top_m: TopM
 map_bottom_m: MapBottomM
 map_top_m: MapTopM
+/**
+ * Where its stations are, as the source places them (Dolomiti Superski and South Tyrol's LTS, on the Open Data Hub); left out when the source's points don't fit the lift (both one point, one point for several lifts, or not as far apart as its length). The weekly ski tiles match the lift to the map by them
+ */
+stations: (DetailsStations | null)
+}
+/**
+ * A lift's valley and mountain station, where the source places them.
+ */
+export interface DetailsStations {
+bottom: StationPoint
+top: StationPoint1
+}
+/**
+ * The valley station
+ */
+export interface StationPoint {
+lat: Lat
+lon: Lon
+}
+/**
+ * The mountain station
+ */
+export interface StationPoint1 {
+lat: Lat
+lon: Lon
 }
 /**
  * One slope or ski route as the source lists it.
@@ -148,7 +175,7 @@ map_top_m: MapTopM1
  * The lowest or highest point of a resort's lifts on the map.
  */
 export interface ResortEnd {
-lat: Lat
-lon: Lon
+lat: Lat1
+lon: Lon1
 elevation_m: ElevationM
 }
