@@ -11,9 +11,10 @@
 //
 // The dev server (serve.mjs) makes the same files as they're asked for, with changesFile and dayPage.
 //
-// A day is Vienna's calendar day, each resort's run with the most open (as in the change history): the 08:40 run writes
-// the day and the 13:40 one writes it again, so a day's entries can change in the afternoon. An entry the morning's
-// run didn't have yet has `pm`. Where a resort has its lift history (history/<c>/<id>.lifts.json), an entry with
+// A day is Vienna's calendar day, each resort's run with the most open (as in the change history): the morning's runs
+// (08:20 and 09:40) write the day and the 13:40 one writes it again, so a day's entries can change in the afternoon.
+// An entry the morning's runs (before noon) didn't have yet has `pm`. A resort has no run in the history where the
+// fetcher left its report as it was (closed at 08:20, the same at 09:40), so a day can have one to three of them. Where a resort has its lift history (history/<c>/<id>.lifts.json), an entry with
 // `what: "lifts"` lists the lifts that started and stopped that day.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -29,6 +30,9 @@ export const CHANGES_DIR = "experimental/changes";
 const RECENT_DAYS = 7;
 const FEED_DAYS = 14;
 const SITE = "https://liftradar.eu";
+// The afternoon's run: at noon or later, Vienna time.
+const VIENNA_HOUR = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Vienna", hour: "numeric", hourCycle: "h23" });
+const afternoon = (/** @type {string} */ time) => Number(VIENNA_HOUR.format(new Date(time))) >= 12;
 
 // As t() in common.js, in English: the text before "|", its {names} filled in.
 const english = (/** @type {string} */ text, /** @type {Record<string, any>} */ values = {}) =>
@@ -137,11 +141,11 @@ export function changes(dir) {
       }
     }
 
-    // The events the day's first run alone gave, to mark those of the afternoon. Only for days with two runs and
-    // an event.
+    // The events the day's morning runs alone gave (before noon), to mark those of the afternoon. Only for days with
+    // an afternoon run and an event. Without a morning run (left as it was), the day before's runs: nothing yet.
     const morning = (/** @type {string} */ day) => {
-      const firstRun = r.runDays.indexOf(day);
-      const runs = Object.fromEntries(Object.entries(r.runs).map(([k, v]) => [k, v.slice(0, firstRun + 1)]));
+      const lastMorning = r.runDays.findLastIndex((d, i) => d <= day && !(d === day && afternoon(r.runs.time[i])));
+      const runs = Object.fromEntries(Object.entries(r.runs).map(([k, v]) => [k, v.slice(0, lastMorning + 1)]));
       return new Set(
         timelineEvents(timelineDays(runs))
           .filter((e) => e.day === day)
@@ -151,7 +155,7 @@ export function changes(dir) {
     /** @type {Map<string, Set<string>>} */
     const mornings = new Map();
     const pm = (/** @type {any} */ e) => {
-      if (r.runDays.filter((d) => d === e.day).length < 2) return false;
+      if (!r.runDays.some((d, i) => d === e.day && afternoon(r.runs.time[i]))) return false;
       if (!mornings.has(e.day)) mornings.set(e.day, morning(e.day));
       return !mornings.get(e.day)?.has(e.what);
     };
@@ -204,13 +208,12 @@ export function changes(dir) {
     }
 
     // The day's lifts, one entry per resort and day: [name, type] each, with the afternoon's starts marked (a lift
-    // that wasn't open at the day's first run). A stop is always in the morning's run: open at any run is open.
+    // first open in the afternoon's run). A stop is always in the morning's runs: open at any run is open.
     /** @type {Map<string, { started: any[], stopped: any[] }>} */
     const liftsByDay = new Map();
     for (const e of r.lifts) {
       if (!liftsByDay.has(e.day)) liftsByDay.set(e.day, { started: [], stopped: [] });
-      const firstRun = r.runs.time[r.runDays.indexOf(e.day)];
-      const late = e.what === "started" && e.opened && Date.parse(e.opened) > Date.parse(firstRun);
+      const late = e.what === "started" && e.opened && afternoon(e.opened);
       liftsByDay.get(e.day)?.[e.what].push(late ? [e.lift.name, e.lift.type, 1] : [e.lift.name, e.lift.type]);
     }
     for (const [day, lifts] of liftsByDay) {

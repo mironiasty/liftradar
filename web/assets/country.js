@@ -52,7 +52,7 @@ function header(code, resorts, index) {
       "p",
       { class: "intro" },
       t(
-        "{country}: {n} ski resorts, {open} of them open today. Open lifts and slopes, the records and every resort, region by region, updated twice a day.",
+        "{country}: {n} ski resorts, {open} of them open today. Open lifts and slopes, the records and every resort, region by region, updated three times a day.",
         { country: countryName(code), n: resorts.length, open: resorts.filter(isOpen).length },
       ),
     ),

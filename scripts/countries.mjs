@@ -63,7 +63,7 @@ export async function countryPage(code, language, strings, resorts, { draw, seen
   const title = `${t("{country}: ski resorts, open lifts and snow", { country })} – LiftRadar`;
   // The same sentence as under the page's heading (country.js).
   const intro = t(
-    "{country}: {n} ski resorts, {open} of them open today. Open lifts and slopes, the records and every resort, region by region, updated twice a day.",
+    "{country}: {n} ski resorts, {open} of them open today. Open lifts and slopes, the records and every resort, region by region, updated three times a day.",
     { country, n: resorts.length, open },
   );
   // Where the page is, for search results: the site, then the country.

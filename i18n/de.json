@@ -24,8 +24,8 @@
   "Show all": "Alle anzeigen",
   "How to read the numbers": "So liest du die Zahlen",
   "index-updated": {
-    "text": "Zweimal täglich aktualisiert, gegen 08:40 und 13:40 Uhr MEZ. „Geprüft“ auf der Karte und den Skigebietsseiten ist der Zeitpunkt, zu dem wir zuletzt einen Bericht gelesen haben; die letzte Änderung durch das Skigebiet kann Tage älter sein, solange nichts öffnet oder schließt, und wird nach 7 Tagen hervorgehoben.",
-    "en": "834d326b"
+    "text": "Dreimal täglich aktualisiert, gegen 08:20, 09:40 und 13:40 Uhr MEZ. „Geprüft“ auf der Karte und den Skigebietsseiten ist der Zeitpunkt, zu dem wir den gezeigten Bericht gelesen haben; die letzte Änderung durch das Skigebiet kann Tage älter sein, solange nichts öffnet oder schließt, und wird nach 7 Tagen hervorgehoben.",
+    "en": "e85a981c"
   },
   "Ski areas spanning several villages (e.g. SkiWelt, Zillertal Arena, KitzSki, Snow Space Salzburg) are listed once; their snow depths are from the village that reported last.": "Skigebiete über mehrere Orte (z. B. SkiWelt, Zillertal Arena, KitzSki, Snow Space Salzburg) erscheinen einmal; ihre Schneehöhen stammen aus dem Ort, der zuletzt gemeldet hat.",
   "index-reports": {
@@ -185,7 +185,7 @@
   "There's no such resort.": "Dieses Skigebiet gibt es nicht.",
   "Map of {name}": "Karte von {name}",
   "Last {n} days": "Letzte {n} Tage",
-  "We read the reports twice a day, at about 08:40 and 13:40 CET.": "Wir lesen die Berichte zweimal täglich, gegen 08:40 und 13:40 Uhr MEZ.",
+  "We read the reports three times a day, at about 08:20, 09:40 and 13:40 CET.": "Wir lesen die Berichte dreimal täglich, gegen 08:20, 09:40 und 13:40 Uhr MEZ.",
   "Collected since {date}.": "Erfasst seit {date}.",
   "Map of all resorts →": "Karte aller Skigebiete →",
   "Official website": "Offizielle Website",
@@ -250,9 +250,9 @@
     "en": "46873d6a"
   },
   "Not every resort has a live report. Some have no source we can read yet, or one whose terms don't allow it. We list them with their size and &ldquo;No report&rdquo;, or leave them out.": "Nicht jedes Skigebiet hat einen Live-Bericht. Für manche gibt es noch keine Quelle, die wir lesen können, oder eine, deren Bedingungen es nicht erlauben. Wir führen sie mit ihrer Größe und „Kein Bericht“ auf oder lassen sie weg.",
-  "We read every report twice a day, at about 08:40 and 13:40 CET (CEST in summer), all year. Resort pages show two times:": "Wir lesen jeden Bericht zweimal täglich, gegen 08:40 und 13:40 Uhr MEZ (im Sommer MESZ), das ganze Jahr. Skigebietsseiten zeigen zwei Zeiten:",
+  "We read every report three times a day, at about 08:20, 09:40 and 13:40 CET (CEST in summer), all year. Resort pages show two times:": "Wir lesen jeden Bericht dreimal täglich, gegen 08:20, 09:40 und 13:40 Uhr MEZ (im Sommer MESZ), das ganze Jahr. Skigebietsseiten zeigen zwei Zeiten:",
   "Checked": "Geprüft",
-  "When we last read the resort's report.": "Wann wir den Bericht des Skigebiets zuletzt gelesen haben.",
+  "When we read the report shown. Many resorts enter the day's report late: at 08:20 we keep the last one while the resort reads closed, at 09:40 while nothing changed.": "Wann wir den gezeigten Bericht gelesen haben. Viele Skigebiete tragen den Tagesbericht spät ein: Um 08:20 behalten wir den letzten, solange das Skigebiet geschlossen erscheint, um 09:40, solange sich nichts geändert hat.",
   "Resort's last change": "Letzte Änderung durch das Skigebiet",
   "When the resort last updated it. Reporting systems can refresh this daily without any number changing, and slope maps can keep it for days while the same lifts stay open.": "Wann das Skigebiet ihn zuletzt aktualisiert hat. Meldesysteme können diese Zeit täglich erneuern, ohne dass sich eine Zahl ändert, und Pistenpläne können sie tagelang behalten, während dieselben Lifte offen sind.",
   "about-stale": {
@@ -305,7 +305,7 @@
     "en": "209e0145"
   },
   "Data has been collected since 24 October 2026, and nothing earlier exists. Resort pages show the key numbers of the last 365 days.": "Daten werden seit dem 24. Oktober 2026 erfasst, frühere gibt es nicht. Skigebietsseiten zeigen die wichtigsten Zahlen der letzten 365 Tage.",
-  "Lift by lift, where the source lists its lifts, since 21 November 2026: a lift is open on a day when either of the day's reads had it open.": "Lift für Lift, wo die Quelle ihre Lifte auflistet, seit dem 21. November 2026: Ein Lift ist an einem Tag offen, wenn ihn einer der beiden Abrufe des Tages offen zeigte.",
+  "Lift by lift, where the source lists its lifts, since 21 November 2026: a lift is open on a day when any of the day's reads had it open.": "Lift für Lift, wo die Quelle ihre Lifte auflistet, seit dem 21. November 2026: Ein Lift ist an einem Tag offen, wenn ihn einer der Abrufe des Tages offen zeigte.",
   "<code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>: it's <code>open</code>, <code>closed</code> or <code>no_report</code>.": "<code>null</code> bedeutet, dass die Quelle den Wert nicht veröffentlicht. <code>status</code> ist nie <code>null</code>: Es ist <code>open</code>, <code>closed</code> oder <code>no_report</code>.",
   "api-no-report": {
     "text": "Bei <code>no_report</code> ist <code>lifts.open</code> 0 und <code>slopes.open</code> <code>null</code>. Bei <code>closed</code> sind die Schneehöhen und <code>condition</code> <code>null</code>; <code>last_snowfall</code> und Messwerte der Stationen bleiben.",
@@ -409,8 +409,8 @@
   },
   "What the numbers mean, and where they can mislead, is on <a href=\"about.html\">About the data</a>.": "Was die Zahlen bedeuten und wo sie täuschen können, steht unter <a href=\"about.html\">Über die Daten</a>.",
   "api-polling": {
-    "text": "Die Daten ändern sich zweimal täglich, gegen 08:40 und 13:40 Uhr MEZ, öfter als stündlich abzufragen bringt also nichts. Die Dateien haben ein <code>ETag</code>: Mit <code>If-None-Match</code> kostet eine unveränderte Datei nichts. Fragen oder eine Nutzung, von der wir wissen sollten: miron [at] liftradar.eu.",
-    "en": "0d1642e6"
+    "text": "Die Daten ändern sich dreimal täglich, gegen 08:20, 09:40 und 13:40 Uhr MEZ, öfter als stündlich abzufragen bringt also nichts. Die Dateien haben ein <code>ETag</code>: Mit <code>If-None-Match</code> kostet eine unveränderte Datei nichts. Fragen oder eine Nutzung, von der wir wissen sollten: miron [at] liftradar.eu.",
+    "en": "eba43c98"
   },
   "credit required": "Quellenangabe erforderlich",
   "Resort information": "Informationen zum Skigebiet",
@@ -548,7 +548,7 @@
   "highest in the area": "höchste im Gebiet",
   "{n} of these resorts": "{n} dieser Skigebiete",
   "{title}: {value} on {date}, since {start}": "{title}: {value} am {date}, seit {start}",
-  "Which ski resorts are open across Europe: lifts, slopes, snow depths and weather from the resorts' own reports, updated twice a day.": "Welche Skigebiete in Europa geöffnet sind: Lifte, Pisten, Schneehöhen und Wetter aus den Berichten der Skigebiete selbst, zweimal täglich aktualisiert.",
+  "Which ski resorts are open across Europe: lifts, slopes, snow depths and weather from the resorts' own reports, updated three times a day.": "Welche Skigebiete in Europa geöffnet sind: Lifte, Pisten, Schneehöhen und Wetter aus den Berichten der Skigebiete selbst, dreimal täglich aktualisiert.",
   "LiftRadar: a cable car cabin over snowy peaks": "LiftRadar: eine Seilbahnkabine über verschneiten Gipfeln",
   "{n} regions": {
     "one": "{n} Region",
@@ -586,9 +586,9 @@
     "one": "Auf Basis des {n} Skigebiets, das wir hier beobachten; typisch ist der Median.",
     "other": "Auf Basis der {n} Skigebiete, die wir hier beobachten; typisch ist der Median."
   },
-  "{country}: {n} ski resorts, {open} of them open today. Open lifts and slopes, the records and every resort, region by region, updated twice a day.": {
-    "one": "{country}: {n} Skigebiet, davon {open} heute geöffnet. Geöffnete Lifte und Pisten, die Rekorde und jedes Skigebiet, Region für Region, zweimal täglich aktualisiert.",
-    "other": "{country}: {n} Skigebiete, davon {open} heute geöffnet. Geöffnete Lifte und Pisten, die Rekorde und jedes Skigebiet, Region für Region, zweimal täglich aktualisiert."
+  "{country}: {n} ski resorts, {open} of them open today. Open lifts and slopes, the records and every resort, region by region, updated three times a day.": {
+    "one": "{country}: {n} Skigebiet, davon {open} heute geöffnet. Geöffnete Lifte und Pisten, die Rekorde und jedes Skigebiet, Region für Region, dreimal täglich aktualisiert.",
+    "other": "{country}: {n} Skigebiete, davon {open} heute geöffnet. Geöffnete Lifte und Pisten, die Rekorde und jedes Skigebiet, Region für Region, dreimal täglich aktualisiert."
   },
   "Resorts reaching {m} m": "Skigebiete bis {m} m und höher",
   "Show all ({n})": "Alle zeigen ({n})",
@@ -608,7 +608,7 @@
   "Closed {what}": "{what} weniger offen",
   "Closed for a day": "Einen Tag geschlossen",
   "Closed|resort": "Geschlossen",
-  "Each day against the day before, from our reads twice a day: of the day's two, the one with more open.": "Jeder Tag im Vergleich zum Vortag, aus unseren zwei Abrufen am Tag: von beiden der mit mehr geöffnet.",
+  "Each day against the day before, from our reads during the day: of the day's reads, the one with more open.": "Jeder Tag im Vergleich zum Vortag, aus unseren Abrufen am Tag: von den Abrufen des Tages der mit mehr geöffnet.",
   "Open again": "Wieder geöffnet",
   "Opened {opened}, closed {closed}": "{opened} mehr, {closed} weniger offen",
   "Opened {what}": "{what} mehr offen",
@@ -621,7 +621,7 @@
   "{list} open, the most slopes this season": "Geöffnet: {list} – so viele Pisten wie noch nie in dieser Saison",
   "{name}: open lifts, slopes and snow": "{name}: offene Lifte, Pisten und Schnee",
   "Nearby resorts": "Skigebiete in der Nähe",
-  "Map of ski resorts across Europe: which are open today, with open lifts, slopes and snow depth from the resorts' own reports, updated twice a day.": "Karte der Skigebiete in Europa: welche heute geöffnet sind, mit offenen Liften, Pisten und Schneehöhe aus den Berichten der Skigebiete, zweimal täglich aktualisiert.",
+  "Map of ski resorts across Europe: which are open today, with open lifts, slopes and snow depth from the resorts' own reports, updated three times a day.": "Karte der Skigebiete in Europa: welche heute geöffnet sind, mit offenen Liften, Pisten und Schneehöhe aus den Berichten der Skigebiete, dreimal täglich aktualisiert.",
   "The ski season in numbers: how many resorts, lifts and kilometres of slopes are open across Europe, by country and region, day by day.": "Die Skisaison in Zahlen: wie viele Skigebiete, Lifte und Pistenkilometer in Europa geöffnet sind, nach Land und Region, Tag für Tag.",
   "What LiftRadar's numbers mean: resort status, open lifts and slopes, snow depth, avalanche danger and the map, how they're read and their caveats.": "Was die Zahlen von LiftRadar bedeuten: Status, offene Lifte und Pisten, Schneehöhe, Lawinengefahr und Karte, wie sie gelesen werden und ihre Grenzen.",
   "Ski resort data as free JSON, with no key and no sign-up: the status, open lifts and slopes, snow and history of every resort, and an MCP server.": "Skigebietsdaten als kostenloses JSON, ohne Schlüssel und ohne Anmeldung: Status, offene Lifte und Pisten, Schnee und Verlauf jedes Skigebiets, dazu ein MCP-Server.",
@@ -694,7 +694,7 @@
   "Today on the slopes": "Heute auf der Piste",
   "Favourites only": "Nur Favoriten",
   "How to read this": "So liest man das",
-  "Each day against the day before, from our reads at about 08:40 and 13:40: of a day's two, the one with more open. A resort open in either counts as open.": "Jeder Tag gegen den Vortag, aus unseren Abfragen um etwa 08:40 und 13:40: von den beiden eines Tages die, in der mehr offen ist. Ein Skigebiet, das in einer davon offen ist, zählt als offen.",
+  "Each day against the day before, from our reads at about 08:20, 09:40 and 13:40: of a day's reads, the one with more open. A resort open in any counts as open.": "Jeder Tag gegen den Vortag, aus unseren Abfragen um etwa 08:20, 09:40 und 13:40: von denen eines Tages die, in der mehr offen ist. Ein Skigebiet, das in einer davon offen ist, zählt als offen.",
   "The afternoon's read can add to the day: what it added is marked 13:40.": "Die Abfrage am Nachmittag kann den Tag ergänzen: was sie hinzufügt, ist mit 13:40 markiert.",
   "A resort closed for one day between open days (weather, wind) shows as closed until it opens again the next day.": "Ein Skigebiet, das an einem Tag zwischen offenen Tagen geschlossen ist (Wetter, Wind), steht als geschlossen da, bis es am nächsten Tag wieder öffnet.",
   "Fresh snow from 10 cm, once: sources repeat the last snowfall for days.": "Neuschnee ab 10 cm, einmal: Quellen wiederholen den letzten Schneefall tagelang.",
@@ -727,7 +727,7 @@
   "Days open: {n}": "Tage offen: {n}",
   "no longer listed": "nicht mehr gelistet",
   "not listed": "nicht gelistet",
-  "Lift by lift since {date}, from our reads twice a day: a lift is open on a day when either read had it open.": "Lift für Lift seit {date}, aus unseren zwei Abrufen am Tag: Ein Lift ist an einem Tag offen, wenn ihn einer der beiden offen zeigte.",
+  "Lift by lift since {date}, from our reads during the day: a lift is open on a day when any read had it open.": "Lift für Lift seit {date}, aus unseren Abrufen am Tag: Ein Lift ist an einem Tag offen, wenn ihn einer der Abrufe offen zeigte.",
   "Under 10 cm everywhere": "Überall unter 10 cm",
   "the most this season": "die meisten dieser Saison",
   "was {n}": "vorher {n}",

@@ -497,7 +497,9 @@ function timelineCard(runs, card, lifts = null) {
       el(
         "p",
         { class: "meta", style: "margin:10px 0 0" },
-        t("Each day against the day before, from our reads twice a day: of the day's two, the one with more open."),
+        t(
+          "Each day against the day before, from our reads during the day: of the day's reads, the one with more open.",
+        ),
       ),
     ),
   );
@@ -589,7 +591,7 @@ function liftsCard(history, runs, card) {
         "p",
         { class: "meta", style: "margin:10px 0 0" },
         t(
-          "Lift by lift since {date}, from our reads twice a day: a lift is open on a day when either read had it open.",
+          "Lift by lift since {date}, from our reads during the day: a lift is open on a day when any read had it open.",
           {
             date: timelineDate(days[0]),
           },

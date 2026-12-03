@@ -4,7 +4,7 @@
 
 The website of [liftradar.eu](https://liftradar.eu): which ski resorts are open, and how much of each (lifts, slopes,
 snow, avalanche danger), across Europe: the countries are listed on the site. The data comes from the resorts' own reports and the regional snow reports,
-twice a day, about 08:40 and 13:40 CET. It's not an official source: check the resort's own site before you go.
+three times a day, about 08:20, 09:40 and 13:40 CET. It's not an official source: check the resort's own site before you go.
 
 The site is in English, German, French, Italian and Polish.
 
@@ -18,7 +18,7 @@ The site is in English, German, French, Italian and Polish.
   - [Today](https://liftradar.eu/today): what changed since yesterday (openings, closings, more lifts, fresh snow, lift by lift), and
     each earlier day of the season, with an Atom feed per country
   - [Stats](https://liftradar.eu/stats) for the season so far, and [what the numbers mean](https://liftradar.eu/about)
-- **The data** (branch `data`): the JSON files the site reads, published twice a day by liftradar-fetcher, a separate
+- **The data** (branch `data`): the JSON files the site reads, published three times a day by liftradar-fetcher, a separate
   repository that reads the sources. Every run replaces the branch.
 
 ## Using the data

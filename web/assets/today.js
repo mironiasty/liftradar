@@ -481,8 +481,10 @@ function describe(isToday) {
   // Only today's page has the pill: an earlier day's data is done, and its title says which day.
   updatedMenu.hidden = !isToday;
   const time = viennaTime(file.updated, { hour: "2-digit", minute: "2-digit" });
+  // Before the afternoon's run (13:40): the day's latest run is a morning's one.
+  const morning = Number(viennaTime(file.updated, { hour: "numeric", hourCycle: "h23" })) < 12;
   updatedNode.textContent =
-    isToday && file.runs < 2
+    isToday && morning
       ? t("Updated {time}: the morning's read; the afternoon's comes at about 13:40", { time })
       : t("Updated {time}", { time });
   for (const [id, day] of /** @type {const} */ ([
