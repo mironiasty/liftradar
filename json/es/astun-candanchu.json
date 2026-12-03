@@ -15,11 +15,11 @@
   },
   "website": "https://astuncandanchu.com",
   "status": "open",
-  "fetched_at": "2026-12-03T08:40:38.917617+01:00",
-  "status_from": null,
+  "fetched_at": "2026-12-03T13:40:46.458368+01:00",
+  "status_from": "2026-12-03T08:40:38.917617+01:00",
   "snow": {
-    "mountain_cm": 40,
-    "valley_cm": 30,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
@@ -70,7 +70,6 @@
     }
   },
   "lifts_updated_at": "2026-12-02T16:09:24+01:00",
-  "details": "json/es/astun-candanchu.details.json",
   "avalanche": null,
   "sources": [
     "https://candanchu.com/",
@@ -90,5 +89,7 @@
       }
     ]
   },
-  "errors": []
+  "errors": [
+    "status: ValueError: unknown state 'En proceso' of 'Slalom' (format changed?)"
+  ]
 }

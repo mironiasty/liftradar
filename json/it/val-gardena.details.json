@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "val-gardena",
   "country": "it",
-  "fetched_at": "2026-12-03T08:40:38.901387+01:00",
-  "updated_at": "2026-12-02T19:00:22.927084+01:00",
+  "fetched_at": "2026-12-03T13:40:46.432268+01:00",
+  "updated_at": "2026-12-03T13:00:09.344070+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -693,6 +693,20 @@
       "map_top_m": 1664
     },
     {
+      "id": "urn:odhactivitypoi:dss:lift:4_370",
+      "ref": null,
+      "name": "Tramans",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "urn:odhactivitypoi:dss:lift:4_372",
       "ref": null,
       "name": "Tschucky",
@@ -711,7 +725,7 @@
       "ref": null,
       "name": "Val",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 750,
       "capacity_per_hour": null,
@@ -1889,18 +1903,6 @@
       "map_top_m": 2453
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:4_216110",
-      "ref": null,
-      "name": "Sef",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 450,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:4_216107",
       "ref": null,
       "name": "Sef",
@@ -1911,6 +1913,18 @@
       "map_length_m": 1740,
       "map_bottom_m": 1870,
       "map_top_m": 2154
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:4_216110",
+      "ref": null,
+      "name": "Sef",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 450,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:4_612312",
@@ -2045,18 +2059,6 @@
       "map_top_m": 1658
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:4_216098",
-      "ref": null,
-      "name": "Val Setus",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 400,
-      "map_length_m": 370,
-      "map_bottom_m": 2235,
-      "map_top_m": 2284
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:4_216219",
       "ref": null,
       "name": "Val Setus",
@@ -2067,6 +2069,18 @@
       "map_length_m": 660,
       "map_bottom_m": 2119,
       "map_top_m": 2252
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:4_216098",
+      "ref": null,
+      "name": "Val Setus",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 400,
+      "map_length_m": 370,
+      "map_bottom_m": 2235,
+      "map_top_m": 2284
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:4_216220",

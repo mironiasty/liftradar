@@ -14,12 +14,12 @@
   },
   "website": "https://moosalp.ch",
   "status": "closed",
-  "fetched_at": "2026-12-03T08:40:38.900882+01:00",
-  "status_from": null,
+  "fetched_at": "2026-12-03T13:40:46.431313+01:00",
+  "status_from": "2026-12-03T08:40:38.900882+01:00",
   "snow": {
-    "mountain_cm": null,
+    "mountain_cm": 69,
     "valley_cm": null,
-    "fresh_cm": null,
+    "fresh_cm": 0,
     "last_snowfall": null,
     "condition": null,
     "stations": [
@@ -74,7 +74,6 @@
     }
   },
   "lifts_updated_at": "2026-12-02T08:51:00+01:00",
-  "details": "json/ch/moosalp.details.json",
   "avalanche": {
     "region_id": "CH-4221",
     "region": "Lower Visp valleys",
@@ -96,15 +95,10 @@
     "valid_until": "2026-12-03T17:00:00+01:00"
   },
   "sources": [
-    "https://infosnow.ch/",
     "https://www.slf.ch/en/services-and-products/slf-data-service"
   ],
   "source_details": {
     "conditions": [
-      {
-        "url": "https://infosnow.ch/",
-        "attribution_required": null
-      },
       {
         "url": "https://www.slf.ch/en/services-and-products/slf-data-service",
         "attribution_required": null
@@ -112,5 +106,7 @@
     ],
     "resort_info": []
   },
-  "errors": []
+  "errors": [
+    "infosnow: HTTPStatusError: Server error '500 Internal Server Error' for url 'https://infosnow.ch/portal/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+  ]
 }

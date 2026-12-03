@@ -15,7 +15,7 @@
   "website": "https://www.grand-massif.com",
   "linked_area": "grand-massif",
   "status": "closed",
-  "fetched_at": "2026-12-03T08:40:38.912053+01:00",
+  "fetched_at": "2026-12-03T13:40:46.448145+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -23,7 +23,24 @@
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "TETE DES SAIX",
+        "elevation_m": 2120,
+        "depth_cm": 200,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "De printemps"
+      },
+      {
+        "name": "PLATEAU DES SAIX",
+        "elevation_m": 1600,
+        "depth_cm": 50,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "De printemps"
+      }
+    ]
   },
   "lifts": {
     "open": 0,
@@ -74,6 +91,7 @@
     }
   },
   "lifts_updated_at": null,
+  "details": "json/fr/samoens.details.json",
   "avalanche": {
     "region_id": "FR-01",
     "region": "Chablais",

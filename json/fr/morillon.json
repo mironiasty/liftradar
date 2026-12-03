@@ -14,8 +14,8 @@
   },
   "website": "https://www.grand-massif.com",
   "linked_area": "grand-massif",
-  "status": "no_report",
-  "fetched_at": "2026-12-03T08:40:38.912076+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-03T13:40:46.448184+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -23,16 +23,33 @@
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "MORILLON LES ESSERTS",
+        "elevation_m": 1077,
+        "depth_cm": 0,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "SAIRON",
+        "elevation_m": 1714,
+        "depth_cm": 0,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      }
+    ]
   },
   "lifts": {
     "open": 0,
     "total": 9
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 23,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 24
   },
   "lifts_by_type": {
@@ -55,25 +72,26 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
+      "open": 0,
       "total": 16,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": null,
+      "open": 0,
       "total": 5,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 2,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
+  "details": "json/fr/morillon.details.json",
   "avalanche": {
     "region_id": "FR-01",
     "region": "Chablais",
