@@ -29,6 +29,10 @@ export type TemperatureC1 = (number | null)
 export type WeatherCode1 = (number | null)
 export type WindKmh1 = (number | null)
 /**
+ * Where the air is 0 °C, in metres above sea level; null where Open-Meteo has none (Norway, Sweden and Finland: MET Nordic's area)
+ */
+export type FreezingLevelM = (number | null)
+/**
  * The next 30 hours, from the hour of the fetch (empty in a file from before 3.12.2026)
  */
 export type Hours = WeatherHour[]
@@ -73,7 +77,7 @@ days: Days
 }
 /**
  * Deprecated: read `hours` instead. The hour of the fetch, the first of `hours` (until 3.12.2026 Open-Meteo's
- * 15-minute `current` value). Kept until the mobile app reads `hours`.
+ * 15-minute `current` value). Kept as it was until the mobile app reads `hours`.
  */
 export interface WeatherNow {
 time: Time
@@ -89,6 +93,7 @@ time: Time1
 temperature_c: TemperatureC1
 weather_code: WeatherCode1
 wind_kmh: WindKmh1
+freezing_level_m: FreezingLevelM
 }
 /**
  * One day of the forecast, local to the resort.
