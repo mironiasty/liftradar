@@ -3,7 +3,7 @@
 // in the language menu (<a hreflang>), which is remembered. A link to /pl/ always stays there.
 
 (() => {
-  const LANGUAGES = ["en", "de", "fr", "it", "pl"];
+  const LANGUAGES = ["en", "cs", "de", "fr", "it", "pl"];
   const KEY = "language";
 
   /** @type {string | null} */

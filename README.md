@@ -6,7 +6,7 @@ The website of [liftradar.eu](https://liftradar.eu): which ski resorts are open,
 snow, avalanche danger), across Europe: the countries are listed on the site. The data comes from the resorts' own reports and the regional snow reports,
 three times a day, about 08:20, 09:40 and 13:40 CET. It's not an official source: check the resort's own site before you go.
 
-The site is in English, German, French, Italian and Polish.
+The site is in English, Czech, German, French, Italian and Polish.
 
 ## What's here
 

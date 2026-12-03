@@ -5,7 +5,7 @@
 //
 // --data: where json/, history/, schema/ and ski/ are (the data branch); web/ when left out, where DEVELOPMENT.md
 //         "Running locally" links them.
-// Each request reads the files again, so an edit shows on reload. /de/, /fr/, /it/ and /pl/ are translated as they're
+// Each request reads the files again, so an edit shows on reload. /cs/, /de/, /fr/, /it/ and /pl/ are translated as they're
 // asked for, from i18n/, the Today page's day files and pages made (scripts/changes.mjs), the country pages and the resorts' own pages built (scripts/countries.mjs, resorts.mjs). As on Cloudflare, /about serves about.html, and a missing file 404.html. Only this computer
 // can reach it. The 3D engine is unpacked first when it isn't here yet.
 

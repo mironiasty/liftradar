@@ -130,7 +130,7 @@ slopes, its lowest and highest lift from the ski tiles' elevations; the words fr
 checks as the pages'), with SVG to PNG by [resvg](https://github.com/thx/resvg-js) and the Inter font (both npm
 packages, only in the build). Drawing them all takes about 95 s, so the build keeps them in a cache (`--image-cache`,
 `.cache/og` locally; `pages.yml` keeps it between deploys with `actions/cache`), each named by a hash of what it shows
-(the drawing code, the fonts and the texts): it draws only those that changed, usually a few. That's five files per resort (about 4,700), close to the 20,000 files Cloudflare takes. Nothing of today goes in it: social networks and chats keep an image for days, so today's numbers are in
+(the drawing code, the fonts and the texts): it draws only those that changed, usually a few. That's six files per resort (about 5,600), and each language adds about 2,000 files to the site (its page and image per resort, its area and day pages): the whole site is about 16,200 files in December 2026, of the 20,000 Cloudflare takes. Nothing of today goes in it: social networks and chats keep an image for days, so today's numbers are in
 `og:description`; an image that doesn't change isn't uploaded again on deploy. Without it (the build goes on if it
 fails, and `npm run dev` doesn't draw them) a page has the site's image. The site's image,
 `assets/og.png` (1200×630, also the README's header), is drawn in `scripts/og-image.svg`; after changing it:
@@ -178,7 +178,7 @@ Then, to work on the pages:
 npm run dev -- --data ../liftradar-data   # http://localhost:8000
 ```
 
-It serves `web/` as it is (`scripts/serve.mjs`): an edit shows on reload, `/de/`, `/fr/`, `/it/` and `/pl/`
+It serves `web/` as it is (`scripts/serve.mjs`): an edit shows on reload, `/cs/`, `/de/`, `/fr/`, `/it/` and `/pl/`
 translated as they're asked for, `/about` as `about.html` and missing addresses as `404.html`, as on Cloudflare.
 It unpacks the 3D engine first if it isn't here yet (see [3D engine](#3d-engine)). Without `--data` it reads
 `json/`, `history/`, `schema/` and `ski/` from `web/`, where you can link them instead (git-ignored):
@@ -230,7 +230,7 @@ part, the map's sources (OpenStreetMap, OpenSkiData, the map's libraries and ter
 
 ## Translations
 
-The site is written in English; `/de/`, `/fr/`, `/it/` and `/pl/` are generated from it on deploy by
+The site is written in English; `/cs/`, `/de/`, `/fr/`, `/it/` and `/pl/` are generated from it on deploy by
 `scripts/translate.mjs`, from `i18n/<language>.json`, which map English to each language. The data stays at the root, and isn't translated (`condition`
 is in the source's language). What can be translated:
 
@@ -260,13 +260,16 @@ language menu in the header overrides that, and the choice is remembered in `loc
 translation always stay there.
 
 Another language needs its own `i18n/<language>.json`, an entry in `LANGUAGES` in `assets/lang.js`, a link in
-the language menu of each page's header, its `hreflang` alternates, and a line in `.gitignore`; `<html lang>` then
-sets the dates, numbers and country names.
+the language menu of each page's header (and of `scripts/country.html`), its `hreflang` alternates, its flag in
+`assets/style.css` (`.lang-menu a[hreflang]`), its country slugs in `assets/countries.js`, and its paths in
+`.well-known/apple-app-site-association` once the app knows the language (`languages` in its `DeepLink.swift`: until
+then, its links would open an app that can't read them; `/cs/` isn't there yet); `<html lang>` then sets the dates, numbers and country names. Each language
+adds about 2,000 files to the site, which Cloudflare limits to 20,000 (see the resort images above).
 
 ## Country pages
 
 Each country has a page of its own in each language, at an address in that language: `/austria`, `/de/oesterreich`,
-`/fr/autriche`, `/it/austria`, `/pl/austria` (the slugs are in `assets/countries.js`, which the pages load to link to
+`/cs/rakousko`, `/fr/autriche`, `/it/austria`, `/pl/austria` (the slugs are in `assets/countries.js`, which the pages load to link to
 them and the scripts read: a new country needs its line there). `scripts/countries.mjs` builds them on deploy, after
 the translations, from `scripts/country.html` (the template, translated as the other pages) and `json/index.json`:
 each with its title and description (the country's name, how many resorts, how many open), its canonical address,
