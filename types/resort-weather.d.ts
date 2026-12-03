@@ -24,8 +24,16 @@ export type Time = string
 export type TemperatureC = (number | null)
 export type WeatherCode = (number | null)
 export type WindKmh = (number | null)
-export type Date = string
+export type Time1 = string
+export type TemperatureC1 = (number | null)
 export type WeatherCode1 = (number | null)
+export type WindKmh1 = (number | null)
+/**
+ * The next 30 hours, from the hour of the fetch (empty in a file from before 3.12.2026)
+ */
+export type Hours = WeatherHour[]
+export type Date = string
+export type WeatherCode2 = (number | null)
 export type TemperatureMaxC = (number | null)
 export type TemperatureMinC = (number | null)
 export type SnowfallCm = (number | null)
@@ -56,11 +64,16 @@ name: Name
 lat: Lat
 lon: Lon
 elevation_m: ElevationM
+/**
+ * Deprecated: the first of `hours`, the hour of the fetch
+ */
 now: (WeatherNow | null)
+hours: Hours
 days: Days
 }
 /**
- * The model's current conditions (Open-Meteo's `current`, a 15-minute value).
+ * Deprecated: read `hours` instead. The hour of the fetch, the first of `hours` (until 3.12.2026 Open-Meteo's
+ * 15-minute `current` value). Kept until the mobile app reads `hours`.
  */
 export interface WeatherNow {
 time: Time
@@ -69,11 +82,20 @@ weather_code: WeatherCode
 wind_kmh: WindKmh
 }
 /**
+ * One hour of the forecast, local to the resort: its value for the hour starting at `time`.
+ */
+export interface WeatherHour {
+time: Time1
+temperature_c: TemperatureC1
+weather_code: WeatherCode1
+wind_kmh: WindKmh1
+}
+/**
  * One day of the forecast, local to the resort.
  */
 export interface WeatherDay {
 date: Date
-weather_code: WeatherCode1
+weather_code: WeatherCode2
 temperature_max_c: TemperatureMaxC
 temperature_min_c: TemperatureMinC
 snowfall_cm: SnowfallCm

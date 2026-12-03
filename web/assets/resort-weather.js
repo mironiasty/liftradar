@@ -52,10 +52,23 @@ const forecastDate = (date, options) =>
     new Date(`${date}T12:00:00Z`),
   );
 const POINT_NAMES = { top: () => t("Top"), bottom: () => t("Bottom"), resort: () => t("Resort") };
+const HOUR_MS = 3_600_000;
+
+// The forecast for the hour we're in, from `hours` (the next 30 from the fetch's hour); a file without them (before
+// 3.12.2026, or kept from then) has only `now`, the time of its fetch. null when the hours are over.
+/** @param {WeatherPoint} point @returns {WeatherHour | WeatherNow | null} */
+function currentHour(point) {
+  const hours = point.hours ?? [];
+  if (!hours.length) return point.now;
+  const now = Date.now();
+  if (now < Date.parse(hours[0].time)) return hours[0]; // a clock behind
+  const found = hours.findLast((h) => Date.parse(h.time) <= now);
+  return found && now - Date.parse(found.time) < HOUR_MS ? found : null;
+}
 
 /** @param {WeatherPoint} point */
 function forecastDays(point) {
-  const today = point.now?.time.slice(0, 10);
+  const today = (currentHour(point) ?? point.now)?.time.slice(0, 10);
   // The days' snowfall on one scale, so a bar shows how much more one day brings than another.
   const most = Math.max(1, ...point.days.map((d) => d.snowfall_cm ?? 0));
   return el(
@@ -98,7 +111,7 @@ function forecastDays(point) {
 
 /** @param {WeatherPoint} point */
 function forecastNow(point) {
-  const now = point.now;
+  const now = currentHour(point);
   // The days' amounts as shown, added up: a day under half a centimetre shows none.
   const week = point.days.reduce(
     (sum, d) => sum + ((d.snowfall_cm ?? 0) >= 0.5 ? Math.round(d.snowfall_cm ?? 0) : 0),
