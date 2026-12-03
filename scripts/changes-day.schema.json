@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://liftradar.eu/experimental/changes/day.schema.json",
+  "title": "Changes Day",
+  "description": "A day's news of the Today page (experimental/changes/<day>.json, written by scripts/changes.mjs): what changed in every resort against the day before, and the day's totals by region. Experimental: fields may be added; an existing one keeps its meaning, and a change of format is a new file name. Readers skip an entry whose `what` they don't know.",
+  "type": "object",
+  "required": ["experimental", "day", "prev", "next", "updated", "runs", "regions", "events"],
+  "additionalProperties": false,
+  "properties": {
+    "experimental": { "const": true },
+    "day": { "$ref": "#/$defs/Day", "description": "Vienna's calendar day." },
+    "prev": { "anyOf": [{ "$ref": "#/$defs/Day" }, { "type": "null" }], "description": "The day before with a file." },
+    "next": { "anyOf": [{ "$ref": "#/$defs/Day" }, { "type": "null" }], "description": "The day after with a file." },
+    "updated": { "type": "string", "format": "date-time", "description": "The time of the day's latest run." },
+    "runs": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How many runs the day has had: 1 after the morning's (about 08:40), 2 after the afternoon's (about 13:40)."
+    },
+    "regions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ChangesRegion" },
+      "description": "The day's totals, one entry per country and region."
+    },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/ChangesEvent" } }
+  },
+  "$defs": {
+    "Day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "Country": { "type": "string", "pattern": "^[a-z]{2}$" },
+    "OpenOf": {
+      "description": "[open, total], either null when the source doesn't give it; null when it gives neither. (`tsType`, here and in ChangesLift, is for scripts/types.mjs, which doesn't read `prefixItems`.)",
+      "anyOf": [
+        {
+          "type": "array",
+          "tsType": "[number | null, number | null]",
+          "prefixItems": [
+            { "type": ["integer", "null"], "minimum": 0 },
+            { "type": ["integer", "null"], "minimum": 0 }
+          ],
+          "items": false,
+          "minItems": 2
+        },
+        { "type": "null" }
+      ]
+    },
+    "ChangesRegion": {
+      "description": "A region's totals on the day: its resorts with a run (`tracked`), the open ones, and their open lifts, slopes and km; `prev` the same on the day before, null when it had none there.",
+      "type": "object",
+      "required": ["c", "region", "tracked", "open", "lifts", "slopes", "km", "prev"],
+      "additionalProperties": false,
+      "properties": {
+        "c": { "$ref": "#/$defs/Country" },
+        "region": { "type": ["string", "null"] },
+        "tracked": { "type": "integer", "minimum": 0 },
+        "open": { "type": "integer", "minimum": 0 },
+        "lifts": { "type": "integer", "minimum": 0 },
+        "slopes": { "type": "integer", "minimum": 0 },
+        "km": { "type": "number", "minimum": 0 },
+        "prev": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": ["open", "lifts", "slopes", "km"],
+              "additionalProperties": false,
+              "properties": {
+                "open": { "type": "integer", "minimum": 0 },
+                "lifts": { "type": "integer", "minimum": 0 },
+                "slopes": { "type": "integer", "minimum": 0 },
+                "km": { "type": "number", "minimum": 0 }
+              }
+            },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "ChangesLift": {
+      "description": "A lift that started or stopped: its name and type (as in the lift history, history/<country>/<id>.lifts.json), and a third item 1 when it started only in the afternoon's run.",
+      "type": "array",
+      "tsType": "[string, string, 1?]",
+      "prefixItems": [{ "type": "string" }, { "type": "string" }, { "const": 1 }],
+      "items": false,
+      "minItems": 2
+    },
+    "ChangesEvent": {
+      "description": "What happened to a resort (`c`/`id`, its key in json/index.json) on the day. `what`: new, in the data from this day; season, opened for the season; reopen, open again; closed, closed after an open day; closed_day, closed for one day between open days; change, more or fewer open; list, the source's lift or slope list changed; snow, fresh snow (from 10 cm, once per value); lifts, the lifts that started and stopped, where the source lists them. `lifts`, `slopes` and `km` are the resort's open numbers on the day; an entry of the afternoon's run alone has `pm`.",
+      "type": "object",
+      "required": ["c", "id", "what"],
+      "additionalProperties": false,
+      "properties": {
+        "c": { "$ref": "#/$defs/Country" },
+        "id": { "type": "string" },
+        "what": {
+          "type": "string",
+          "enum": ["new", "season", "reopen", "closed", "closed_day", "change", "list", "snow", "lifts"]
+        },
+        "lifts": { "$ref": "#/$defs/OpenOf" },
+        "slopes": { "$ref": "#/$defs/OpenOf" },
+        "km": { "type": ["number", "null"], "minimum": 0 },
+        "pm": { "const": true },
+        "change": {
+          "description": "change: how many more (or, below zero, fewer) lifts and slopes are open.",
+          "type": "object",
+          "required": ["lifts", "slopes"],
+          "additionalProperties": false,
+          "properties": { "lifts": { "type": "integer" }, "slopes": { "type": "integer" } }
+        },
+        "best": {
+          "description": "change: the season's most open lifts or slopes so far.",
+          "type": "object",
+          "required": ["lifts", "slopes"],
+          "additionalProperties": false,
+          "properties": { "lifts": { "type": "boolean" }, "slopes": { "type": "boolean" } }
+        },
+        "list": {
+          "description": "list: how many lifts or slopes the source listed the day before and on the day.",
+          "type": "object",
+          "required": ["what", "from", "to"],
+          "additionalProperties": false,
+          "properties": {
+            "what": { "type": "string", "enum": ["lifts", "slopes"] },
+            "from": { "type": "integer", "minimum": 0 },
+            "to": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "cm": { "type": "number", "minimum": 0, "description": "snow: the fresh snow, in cm." },
+        "since": {
+          "$ref": "#/$defs/Day",
+          "description": "reopen: the last open day before (closed from the day after it); closed and closed_day: the first day of the open days that ended."
+        },
+        "open": { "type": "boolean", "description": "new: open on its first day." },
+        "before": {
+          "description": "closed and closed_day: the open numbers on the day before.",
+          "type": "object",
+          "required": ["lifts", "slopes"],
+          "additionalProperties": false,
+          "properties": { "lifts": { "$ref": "#/$defs/OpenOf" }, "slopes": { "$ref": "#/$defs/OpenOf" } }
+        },
+        "started": { "type": "array", "items": { "$ref": "#/$defs/ChangesLift" } },
+        "stopped": { "type": "array", "items": { "$ref": "#/$defs/ChangesLift" } }
+      }
+    }
+  }
+}

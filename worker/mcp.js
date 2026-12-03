@@ -16,6 +16,9 @@ import { z } from "zod";
 /** @typedef {import("../types/groups").GroupsOfResortsListedSeparately} Groups */
 /** @typedef {import("../types/resort-details").ExperimentalEveryLiftAndSlopeOfOneResort} Details */
 /** @typedef {import("../types/lift-history").ExperimentalWhenEachLiftOfOneResortOpenedAndClosed} LiftHistory */
+/** @typedef {import("../types/changes-day").ChangesDay} ChangesDay */
+/** @typedef {import("../types/changes-day").ChangesEvent} ChangesEvent */
+/** @typedef {import("../types/changes-days").ChangesDays} ChangesDays */
 
 const INSTRUCTIONS = `LiftRadar: the status of ski resorts across Europe, from the resorts' own reports, updated three times a day \
 (about 08:20, 09:40 and 13:40 CET). null means the source doesn't publish the value; status is open, closed or \
@@ -365,9 +368,7 @@ function createServer(env, origin) {
       annotations: READ_ONLY,
     },
     async ({ day, country, region, what }) => {
-      const list = /** @type {{ days: string[], latest: string | null } | null} */ (
-        await read("/experimental/changes/days.json")
-      );
+      const list = /** @type {ChangesDays | null} */ (await read("/experimental/changes/days.json"));
       const wanted = day ?? list?.latest;
       if (!list || !wanted || !list.days.includes(wanted)) {
         return {
@@ -381,19 +382,19 @@ function createServer(env, origin) {
         };
       }
       const [file, index] = await Promise.all([
-        read(`/experimental/changes/${wanted}.json`),
+        /** @type {Promise<ChangesDay>} */ (read(`/experimental/changes/${wanted}.json`)),
         /** @type {Promise<Index>} */ (read("/json/index.json")),
       ]);
       const resorts = new Map(index.resorts.map((r) => [`${r.country}/${r.id}`, r]));
       const inRegion = (/** @type {string | null | undefined} */ name) =>
         !region || name?.toLowerCase() === region.toLowerCase();
       /** @type {any[]} */
-      const events = file.events.flatMap((/** @type {any} */ e) => {
+      const events = file.events.flatMap((/** @type {ChangesEvent} */ e) => {
         const r = resorts.get(`${e.c}/${e.id}`);
         if (!r || (country && e.c !== country) || !inRegion(r.region) || (what && !what.includes(e.what))) return [];
         const { c, id, pm, started, stopped, ...rest } = e;
-        const lifts = (/** @type {[string, string, 1?][]} */ list) =>
-          list.map(([name, type, late]) => ({ name, type, ...(late && { afternoon: true }) }));
+        const lifts = (/** @type {import("../types/changes-day").ChangesLift[] | undefined} */ list) =>
+          (list ?? []).map(([name, type, late]) => ({ name, type, ...(late && { afternoon: true }) }));
         return [
           {
             country: c,

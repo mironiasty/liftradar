@@ -49,6 +49,13 @@ type SkiTile = import("./ski-tile").LiftradarSkiTile;
 type SkiArea = SkiTile["areas"][number];
 type SkiLift = SkiTile["lifts"][number];
 type SkiRun = SkiTile["runs"][number];
+// experimental/changes/<day>.json and days.json (experimental): the Today page's day, from scripts/changes.mjs.
+type ChangesDay = import("./changes-day").ChangesDay;
+type ChangesRegion = import("./changes-day").ChangesRegion;
+type ChangesEvent = import("./changes-day").ChangesEvent;
+type ChangesLift = import("./changes-day").ChangesLift;
+type OpenOf = import("./changes-day").OpenOf;
+type ChangesDays = import("./changes-days").ChangesDays;
 
 // The pages' own elements, looked up by id or selector, are taken to be there and of the right kind: the
 // check is for the data, and a missing element shows at once on the page.
