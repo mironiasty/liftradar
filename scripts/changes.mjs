@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // The day's news for the Today page (today.html, DEVELOPMENT.md "Today page"): for each day of the season, what changed
 // in every resort against the day before, from the resorts' history files, with the rules of the resort page's change
-// history (assets/resort-timeline.js, run here in Node), so that both say the same. Experimental: only the page reads
-// these files, and they may change; they aren't in api.html.
+// history (assets/resort-timeline.js, run here in Node), so that both say the same. Experimental: they aren't in
+// api.html. The site, the MCP server and the LiftRadar app read them: a day's file and days.json follow the JSON
+// Schemas beside this script (changes-day.schema.json, changes-days.schema.json), published next to them as
+// day.schema.json and days.schema.json, and a file that doesn't stops the build.
 //
 //   node scripts/changes.mjs <site directory>     writes <dir>/experimental/changes/<day>.json and days.json, from
 //                                                 <dir>/history/ and <dir>/json/index.json, and each day's page,
@@ -20,6 +22,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
+import { Validator } from "@cfworker/json-schema";
 import { checkFailed, drawer, reader } from "./prerender.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -252,13 +255,40 @@ export function changes(dir) {
 // days.json: the days there are, the latest last.
 const daysFile = (/** @type {string[]} */ days) => ({ experimental: true, days, latest: days.at(-1) ?? null });
 
+// The schemas of a day's file and days.json, by the name each is published at, next to them.
+const SCHEMAS = { "day.schema.json": "changes-day.schema.json", "days.schema.json": "changes-days.schema.json" };
+const schemaText = (/** @type {string} */ name) =>
+  readFileSync(join(root, "scripts", SCHEMAS[/** @type {keyof typeof SCHEMAS} */ (name)]), "utf8");
+/** @type {Map<string, Validator>} */
+const validators = new Map();
+/**
+ * The file, after checking it against its schema: throws, naming the file and what doesn't fit, when it doesn't.
+ * @template T @param {T} file @param {keyof typeof SCHEMAS} schema @param {string} name
+ */
+export function checked(file, schema, name) {
+  if (!validators.has(schema)) validators.set(schema, new Validator(JSON.parse(schemaText(schema)), "2020-12", false));
+  const result = /** @type {Validator} */ (validators.get(schema)).validate(file);
+  if (!result.valid) {
+    // The deepest errors say what doesn't fit; the others repeat it for each schema around it.
+    const errors = result.errors.slice(-3).map((e) => `${e.instanceLocation}: ${e.error}`);
+    throw new Error(`${CHANGES_DIR}/${name} doesn't match ${schema}: ${errors.join("; ")}`);
+  }
+  return file;
+}
+
 /** @param {string} out the site, with history/ and json/ */
 export function writeChanges(out) {
   const { days, files } = changes(out);
   const dir = join(out, CHANGES_DIR);
   mkdirSync(join(dir, "recent"), { recursive: true });
-  for (const [day, file] of files) writeFileSync(join(dir, `${day}.json`), `${JSON.stringify(file)}\n`);
-  writeFileSync(join(dir, "days.json"), `${JSON.stringify(daysFile(days))}\n`);
+  for (const [day, file] of files) {
+    writeFileSync(join(dir, `${day}.json`), `${JSON.stringify(checked(file, "day.schema.json", `${day}.json`))}\n`);
+  }
+  writeFileSync(
+    join(dir, "days.json"),
+    `${JSON.stringify(checked(daysFile(days), "days.schema.json", "days.json"))}\n`,
+  );
+  for (const name of Object.keys(SCHEMAS)) writeFileSync(join(dir, name), schemaText(name));
   const index = readJson(out, "json", "index.json");
   for (const [country, file] of recent(days, files)) {
     writeFileSync(join(dir, "recent", `${country}.json`), `${JSON.stringify(file)}\n`);
@@ -387,21 +417,23 @@ export function feedFile(country, dir) {
 }
 
 /**
- * The file at a path under CHANGES_DIR (days.json, 2026-11-26.json) from the data in dir, as JSON text, or null.
+ * The file at a path under CHANGES_DIR (days.json, 2026-11-26.json, day.schema.json) from the data in dir, as JSON
+ * text, or null; checked against its schema as the build does.
  * @param {string} name @param {string} dir
  */
 export function changesFile(name, dir) {
+  if (name in SCHEMAS) return schemaText(name);
   const time = statSync(join(dir, "json", "index.json")).mtimeMs;
   if (cached?.dir !== dir || cached.time !== time) cached = { dir, time, value: changes(dir) };
   const { days, files } = cached.value;
-  if (name === "days.json") return JSON.stringify(daysFile(days));
+  if (name === "days.json") return JSON.stringify(checked(daysFile(days), "days.schema.json", name));
   const country = name.match(/^recent\/([a-z]{2})\.json$/)?.[1];
   if (country) {
     const file = recent(days, files).get(country);
     return file ? JSON.stringify(file) : null;
   }
   const file = files.get(name.replace(/\.json$/, ""));
-  return file ? JSON.stringify(file) : null;
+  return file ? JSON.stringify(checked(file, "day.schema.json", name)) : null;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

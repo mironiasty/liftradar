@@ -7,21 +7,7 @@ const CHANGES_URL = "/experimental/changes";
 // Rows shown in a list before "Show all".
 const NEWS_ROWS = 8;
 
-/**
- * A day's file (scripts/changes.mjs). Experimental: only this page reads it.
- * @typedef {[number|null, number|null] | null} OpenOf
- * @typedef {{ c: string, region: string|null, tracked: number, open: number, lifts: number, slopes: number, km: number,
- *   prev: { open: number, lifts: number, slopes: number, km: number } | null }} ChangesRegion
- * A lift in a resort's "lifts" entry: its name and type, and 1 when it started in the afternoon's run.
- * @typedef {[string, LiftHistoryLift["type"], 1?]} ChangesLift
- * @typedef {{ c: string, id: string,
- *   what: "new"|"season"|"reopen"|"closed"|"closed_day"|"change"|"list"|"snow"|"lifts",
- *   lifts?: OpenOf, slopes?: OpenOf, km?: number|null, pm?: boolean, change?: { lifts: number, slopes: number },
- *   best?: { lifts: boolean, slopes: boolean }, cm?: number, since?: string, open?: boolean,
- *   before?: { lifts: OpenOf, slopes: OpenOf }, started?: ChangesLift[], stopped?: ChangesLift[] }} ChangesEvent
- * @typedef {{ day: string, prev: string|null, next: string|null, updated: string, runs: number,
- *   regions: ChangesRegion[], events: ChangesEvent[] }} ChangesDay
- */
+// The day's file and days.json: ChangesDay, ChangesEvent, … (types/globals.d.ts, from scripts/changes-day.schema.json).
 
 const countryNode = /** @type {HTMLDetailsElement} */ (document.getElementById("country"));
 const regionSelect = /** @type {HTMLSelectElement} */ (document.getElementById("region"));
@@ -507,7 +493,7 @@ function start() {
   });
 }
 
-/** @param {Index} index @param {{ days: string[], latest: string|null }} list */
+/** @param {Index} index @param {ChangesDays} list */
 async function show(index, list) {
   resorts = new Map(index.resorts.map((r) => [resortKey(r), r]));
   latest = list.latest ?? undefined;
