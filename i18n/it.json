@@ -524,6 +524,7 @@
   "Snowfall": "Nevicata",
   "Strongest gusts": "Raffiche più forti",
   "wind {speed} km/h": "vento {speed} km/h",
+  "freezing level {height} m": "zero termico a {height} m",
   "at {time}": "alle {time}",
   "Snow in 7 days": "Neve in 7 giorni",
   "Weather forecast": "Previsioni meteo",
@@ -531,8 +532,8 @@
   "Weather data by Open-Meteo.com": "Dati meteo di Open-Meteo.com",
   "Weather": "Meteo",
   "about-weather": {
-    "text": "Le pagine delle stazioni mostrano una previsione a 7 giorni di <a href=\"https://open-meteo.com/\">Open-Meteo</a>, letta con i bollettini: la previsione di un modello meteo per la parte alta e bassa della stazione, o solo per la sua posizione quando non sono note. Non è il bollettino della stazione. Anche le condizioni attuali vengono dal modello, dal momento in cui la previsione è stata letta, e i giorni sono nel fuso orario della stazione.",
-    "en": "a48c7450"
+    "text": "Le pagine delle stazioni mostrano una previsione a 7 giorni di <a href=\"https://open-meteo.com/\">Open-Meteo</a>, letta tre volte al giorno dopo le nuove corse dei modelli meteo, separatamente dai bollettini: la previsione di un modello meteo per la parte alta e bassa della stazione, o solo per la sua posizione quando non sono note. Non è il bollettino della stazione. Anche le condizioni attuali vengono dal modello, per l'ora in corso, con lo zero termico dove il modello lo fornisce (non in Norvegia, Svezia e Finlandia), e i giorni sono nel fuso orario della stazione.",
+    "en": "f6fcfe3a"
   },
   "Could not load the ski area ({message}).": "Impossibile caricare il comprensorio ({message}).",
   "No ski area given.": "Nessun comprensorio indicato.",

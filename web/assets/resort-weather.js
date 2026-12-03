@@ -131,6 +131,10 @@ function forecastNow(point) {
         [
           weatherKind(now?.weather_code ?? null)?.name,
           now && now.wind_kmh !== null ? t("wind {speed} km/h", { speed: Math.round(now.wind_kmh) }) : null,
+          // Not in `now` (a file from before `hours`), nor in Norway, Sweden and Finland (Open-Meteo has none there).
+          now && "freezing_level_m" in now && present(now.freezing_level_m)
+            ? t("freezing level {height} m", { height: now.freezing_level_m })
+            : null,
           now ? t("at {time}", { time: now.time.slice(11, 16) }) : null,
         ]
           .filter(Boolean)

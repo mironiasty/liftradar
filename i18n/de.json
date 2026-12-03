@@ -523,6 +523,7 @@
   "Snowfall": "Neuschnee",
   "Strongest gusts": "Stärkste Böen",
   "wind {speed} km/h": "Wind {speed} km/h",
+  "freezing level {height} m": "Nullgradgrenze {height} m",
   "at {time}": "um {time}",
   "Snow in 7 days": "Schnee in 7 Tagen",
   "Weather forecast": "Wetterprognose",
@@ -530,8 +531,8 @@
   "Weather data by Open-Meteo.com": "Wetterdaten von Open-Meteo.com",
   "Weather": "Wetter",
   "about-weather": {
-    "text": "Die Seiten der Skigebiete zeigen eine 7-Tage-Prognose von <a href=\"https://open-meteo.com/\">Open-Meteo</a>, gelesen mit den Berichten: die Prognose eines Wettermodells für Berg und Tal des Skigebiets, oder nur für seinen Ort, wenn diese nicht bekannt sind. Sie ist nicht der Bericht des Skigebiets. Auch die aktuellen Werte stammen vom Modell, aus der Zeit, zu der die Prognose gelesen wurde, und die Tage gelten in der Zeitzone des Skigebiets.",
-    "en": "a48c7450"
+    "text": "Die Seiten der Skigebiete zeigen eine 7-Tage-Prognose von <a href=\"https://open-meteo.com/\">Open-Meteo</a>, dreimal täglich nach den neuen Läufen der Wettermodelle gelesen, getrennt von den Berichten: die Prognose eines Wettermodells für Berg und Tal des Skigebiets, oder nur für seinen Ort, wenn diese nicht bekannt sind. Sie ist nicht der Bericht des Skigebiets. Auch die aktuellen Werte stammen vom Modell, für die laufende Stunde, mit der Nullgradgrenze, wo das Modell eine angibt (nicht in Norwegen, Schweden und Finnland), und die Tage gelten in der Zeitzone des Skigebiets.",
+    "en": "f6fcfe3a"
   },
   "Could not load the ski area ({message}).": "Skigebietsverbund konnte nicht geladen werden ({message}).",
   "No ski area given.": "Kein Skigebietsverbund angegeben.",
