@@ -30,6 +30,8 @@ type DetailsSlope = import("./resort-details").DetailsSlope;
 // json/<country>/<id>.weather.json (experimental): Open-Meteo's forecast at the resort's bottom and top.
 type ResortWeather = import("./resort-weather").ExperimentalTheWeatherForecastForOneResort;
 type WeatherPoint = import("./resort-weather").WeatherPoint;
+type WeatherHour = import("./resort-weather").WeatherHour;
+type WeatherNow = import("./resort-weather").WeatherNow;
 type WeatherDay = import("./resort-weather").WeatherDay;
 // json/sources.json: the sources, described for the sources page.
 type DescribedSources = import("./sources").TheSourcesTheDataIsBuiltFromDescribed;
