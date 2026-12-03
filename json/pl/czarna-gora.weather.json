@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-weather.schema.json",
   "id": "czarna-gora",
   "country": "pl",
-  "fetched_at": "2026-12-03T13:42:59+01:00",
+  "fetched_at": "2026-12-03T20:00:06+01:00",
   "source": "https://open-meteo.com/",
   "attribution": "Weather data by Open-Meteo.com (CC BY 4.0)",
   "points": [
@@ -12,31 +12,242 @@
       "lon": 16.82052,
       "elevation_m": 786,
       "now": {
-        "time": "2026-12-03T13:30:00+01:00",
-        "temperature_c": 1.6,
-        "weather_code": 45,
-        "wind_kmh": 0.4
+        "time": "2026-12-03T20:00:00+01:00",
+        "temperature_c": 0.3,
+        "weather_code": 56,
+        "wind_kmh": 2.7
       },
-      "hours": [],
+      "hours": [
+        {
+          "time": "2026-12-03T20:00:00+01:00",
+          "temperature_c": 0.3,
+          "weather_code": 56,
+          "wind_kmh": 2.7,
+          "freezing_level_m": 2060
+        },
+        {
+          "time": "2026-12-03T21:00:00+01:00",
+          "temperature_c": 0.2,
+          "weather_code": 51,
+          "wind_kmh": 2.5,
+          "freezing_level_m": 1960
+        },
+        {
+          "time": "2026-12-03T22:00:00+01:00",
+          "temperature_c": 0.0,
+          "weather_code": 45,
+          "wind_kmh": 2.3,
+          "freezing_level_m": 2060
+        },
+        {
+          "time": "2026-12-03T23:00:00+01:00",
+          "temperature_c": -0.0,
+          "weather_code": 45,
+          "wind_kmh": 3.3,
+          "freezing_level_m": 2330
+        },
+        {
+          "time": "2026-12-04T00:00:00+01:00",
+          "temperature_c": -0.3,
+          "weather_code": 45,
+          "wind_kmh": 3.9,
+          "freezing_level_m": 2310
+        },
+        {
+          "time": "2026-12-04T01:00:00+01:00",
+          "temperature_c": -0.6,
+          "weather_code": 45,
+          "wind_kmh": 4.7,
+          "freezing_level_m": 2210
+        },
+        {
+          "time": "2026-12-04T02:00:00+01:00",
+          "temperature_c": -0.6,
+          "weather_code": 3,
+          "wind_kmh": 3.8,
+          "freezing_level_m": 2200
+        },
+        {
+          "time": "2026-12-04T03:00:00+01:00",
+          "temperature_c": -0.6,
+          "weather_code": 3,
+          "wind_kmh": 4.2,
+          "freezing_level_m": 2170
+        },
+        {
+          "time": "2026-12-04T04:00:00+01:00",
+          "temperature_c": -1.1,
+          "weather_code": 3,
+          "wind_kmh": 2.3,
+          "freezing_level_m": 2160
+        },
+        {
+          "time": "2026-12-04T05:00:00+01:00",
+          "temperature_c": -2.2,
+          "weather_code": 2,
+          "wind_kmh": 2.3,
+          "freezing_level_m": 2120
+        },
+        {
+          "time": "2026-12-04T06:00:00+01:00",
+          "temperature_c": -2.3,
+          "weather_code": 1,
+          "wind_kmh": 4.2,
+          "freezing_level_m": 2070
+        },
+        {
+          "time": "2026-12-04T07:00:00+01:00",
+          "temperature_c": -2.1,
+          "weather_code": 1,
+          "wind_kmh": 1.1,
+          "freezing_level_m": 2020
+        },
+        {
+          "time": "2026-12-04T08:00:00+01:00",
+          "temperature_c": -2.1,
+          "weather_code": 1,
+          "wind_kmh": 1.8,
+          "freezing_level_m": 2100
+        },
+        {
+          "time": "2026-12-04T09:00:00+01:00",
+          "temperature_c": -1.4,
+          "weather_code": 1,
+          "wind_kmh": 0.0,
+          "freezing_level_m": 2170
+        },
+        {
+          "time": "2026-12-04T10:00:00+01:00",
+          "temperature_c": -0.3,
+          "weather_code": 1,
+          "wind_kmh": 3.0,
+          "freezing_level_m": 2360
+        },
+        {
+          "time": "2026-12-04T11:00:00+01:00",
+          "temperature_c": 1.2,
+          "weather_code": 1,
+          "wind_kmh": 2.1,
+          "freezing_level_m": 2360
+        },
+        {
+          "time": "2026-12-04T12:00:00+01:00",
+          "temperature_c": 1.8,
+          "weather_code": 1,
+          "wind_kmh": 2.5,
+          "freezing_level_m": 2080
+        },
+        {
+          "time": "2026-12-04T13:00:00+01:00",
+          "temperature_c": 1.9,
+          "weather_code": 1,
+          "wind_kmh": 2.0,
+          "freezing_level_m": 2000
+        },
+        {
+          "time": "2026-12-04T14:00:00+01:00",
+          "temperature_c": 1.6,
+          "weather_code": 1,
+          "wind_kmh": 1.4,
+          "freezing_level_m": 1990
+        },
+        {
+          "time": "2026-12-04T15:00:00+01:00",
+          "temperature_c": 0.7,
+          "weather_code": 2,
+          "wind_kmh": 1.8,
+          "freezing_level_m": 1880
+        },
+        {
+          "time": "2026-12-04T16:00:00+01:00",
+          "temperature_c": -0.3,
+          "weather_code": 3,
+          "wind_kmh": 1.8,
+          "freezing_level_m": 1850
+        },
+        {
+          "time": "2026-12-04T17:00:00+01:00",
+          "temperature_c": -1.3,
+          "weather_code": 3,
+          "wind_kmh": 1.5,
+          "freezing_level_m": 1820
+        },
+        {
+          "time": "2026-12-04T18:00:00+01:00",
+          "temperature_c": -2.0,
+          "weather_code": 3,
+          "wind_kmh": 1.1,
+          "freezing_level_m": 1870
+        },
+        {
+          "time": "2026-12-04T19:00:00+01:00",
+          "temperature_c": -2.6,
+          "weather_code": 2,
+          "wind_kmh": 2.1,
+          "freezing_level_m": 1790
+        },
+        {
+          "time": "2026-12-04T20:00:00+01:00",
+          "temperature_c": -3.4,
+          "weather_code": 1,
+          "wind_kmh": 2.1,
+          "freezing_level_m": 1495
+        },
+        {
+          "time": "2026-12-04T21:00:00+01:00",
+          "temperature_c": -3.8,
+          "weather_code": 1,
+          "wind_kmh": 2.8,
+          "freezing_level_m": 1030
+        },
+        {
+          "time": "2026-12-04T22:00:00+01:00",
+          "temperature_c": -4.1,
+          "weather_code": 1,
+          "wind_kmh": 3.5,
+          "freezing_level_m": 1180
+        },
+        {
+          "time": "2026-12-04T23:00:00+01:00",
+          "temperature_c": -4.3,
+          "weather_code": 1,
+          "wind_kmh": 3.9,
+          "freezing_level_m": 480
+        },
+        {
+          "time": "2026-12-05T00:00:00+01:00",
+          "temperature_c": -4.9,
+          "weather_code": 1,
+          "wind_kmh": 4.0,
+          "freezing_level_m": 440
+        },
+        {
+          "time": "2026-12-05T01:00:00+01:00",
+          "temperature_c": -4.6,
+          "weather_code": 45,
+          "wind_kmh": 4.1,
+          "freezing_level_m": 1330
+        }
+      ],
       "days": [
         {
           "date": "2026-12-03",
           "weather_code": 61,
-          "temperature_max_c": 1.6,
+          "temperature_max_c": 1.4,
           "temperature_min_c": -2.7,
           "snowfall_cm": 0.0,
-          "precipitation_mm": 0.1,
-          "wind_gusts_max_kmh": 22.3,
+          "precipitation_mm": 0.2,
+          "wind_gusts_max_kmh": 25.6,
           "sunshine_h": 0.0
         },
         {
           "date": "2026-12-04",
           "weather_code": 45,
-          "temperature_max_c": 2.0,
+          "temperature_max_c": 1.9,
           "temperature_min_c": -4.9,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
-          "wind_gusts_max_kmh": 26.6,
+          "wind_gusts_max_kmh": 29.5,
           "sunshine_h": 7.0
         },
         {
@@ -46,47 +257,47 @@
           "temperature_min_c": -4.9,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
-          "wind_gusts_max_kmh": 36.4,
-          "sunshine_h": 5.5
+          "wind_gusts_max_kmh": 28.8,
+          "sunshine_h": 6.6
         },
         {
           "date": "2026-12-06",
           "weather_code": 45,
-          "temperature_max_c": 0.5,
-          "temperature_min_c": -4.5,
+          "temperature_max_c": 0.6,
+          "temperature_min_c": -4.2,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
-          "wind_gusts_max_kmh": 20.9,
-          "sunshine_h": 7.4
+          "wind_gusts_max_kmh": 21.2,
+          "sunshine_h": 6.1
         },
         {
           "date": "2026-12-07",
-          "weather_code": 48,
-          "temperature_max_c": -3.2,
-          "temperature_min_c": -5.1,
+          "weather_code": 45,
+          "temperature_max_c": -2.9,
+          "temperature_min_c": -4.4,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
-          "wind_gusts_max_kmh": 32.4,
-          "sunshine_h": 1.1
+          "wind_gusts_max_kmh": 46.8,
+          "sunshine_h": 0.0
         },
         {
           "date": "2026-12-08",
-          "weather_code": 77,
-          "temperature_max_c": -1.2,
-          "temperature_min_c": -4.6,
-          "snowfall_cm": 2.2,
-          "precipitation_mm": 3.4,
-          "wind_gusts_max_kmh": 50.8,
-          "sunshine_h": 0.0
+          "weather_code": 3,
+          "temperature_max_c": -1.5,
+          "temperature_min_c": -4.1,
+          "snowfall_cm": 0.0,
+          "precipitation_mm": 0.0,
+          "wind_gusts_max_kmh": 60.6,
+          "sunshine_h": 3.3
         },
         {
           "date": "2026-12-09",
           "weather_code": 71,
-          "temperature_max_c": -0.0,
-          "temperature_min_c": -1.5,
-          "snowfall_cm": 6.2,
-          "precipitation_mm": 8.8,
-          "wind_gusts_max_kmh": 49.0,
+          "temperature_max_c": -2.8,
+          "temperature_min_c": -4.4,
+          "snowfall_cm": 3.9,
+          "precipitation_mm": 5.5,
+          "wind_gusts_max_kmh": 49.7,
           "sunshine_h": 0.0
         }
       ]
@@ -97,12 +308,223 @@
       "lon": 16.80703,
       "elevation_m": 1160,
       "now": {
-        "time": "2026-12-03T13:30:00+01:00",
-        "temperature_c": 0.4,
-        "weather_code": 45,
-        "wind_kmh": 7.4
+        "time": "2026-12-03T20:00:00+01:00",
+        "temperature_c": -1.1,
+        "weather_code": 51,
+        "wind_kmh": 12.2
       },
-      "hours": [],
+      "hours": [
+        {
+          "time": "2026-12-03T20:00:00+01:00",
+          "temperature_c": -1.1,
+          "weather_code": 51,
+          "wind_kmh": 12.2,
+          "freezing_level_m": 2100
+        },
+        {
+          "time": "2026-12-03T21:00:00+01:00",
+          "temperature_c": -1.2,
+          "weather_code": 45,
+          "wind_kmh": 12.7,
+          "freezing_level_m": 2000
+        },
+        {
+          "time": "2026-12-03T22:00:00+01:00",
+          "temperature_c": -1.6,
+          "weather_code": 3,
+          "wind_kmh": 13.2,
+          "freezing_level_m": 1980
+        },
+        {
+          "time": "2026-12-03T23:00:00+01:00",
+          "temperature_c": -1.7,
+          "weather_code": 3,
+          "wind_kmh": 12.3,
+          "freezing_level_m": 2260
+        },
+        {
+          "time": "2026-12-04T00:00:00+01:00",
+          "temperature_c": -2.3,
+          "weather_code": 3,
+          "wind_kmh": 13.1,
+          "freezing_level_m": 2250
+        },
+        {
+          "time": "2026-12-04T01:00:00+01:00",
+          "temperature_c": -2.6,
+          "weather_code": 3,
+          "wind_kmh": 12.1,
+          "freezing_level_m": 2180
+        },
+        {
+          "time": "2026-12-04T02:00:00+01:00",
+          "temperature_c": -2.8,
+          "weather_code": 3,
+          "wind_kmh": 10.4,
+          "freezing_level_m": 2180
+        },
+        {
+          "time": "2026-12-04T03:00:00+01:00",
+          "temperature_c": -2.5,
+          "weather_code": 3,
+          "wind_kmh": 8.8,
+          "freezing_level_m": 2180
+        },
+        {
+          "time": "2026-12-04T04:00:00+01:00",
+          "temperature_c": -2.3,
+          "weather_code": 3,
+          "wind_kmh": 8.4,
+          "freezing_level_m": 2180
+        },
+        {
+          "time": "2026-12-04T05:00:00+01:00",
+          "temperature_c": -2.5,
+          "weather_code": 2,
+          "wind_kmh": 8.7,
+          "freezing_level_m": 2140
+        },
+        {
+          "time": "2026-12-04T06:00:00+01:00",
+          "temperature_c": -2.1,
+          "weather_code": 0,
+          "wind_kmh": 9.6,
+          "freezing_level_m": 2110
+        },
+        {
+          "time": "2026-12-04T07:00:00+01:00",
+          "temperature_c": -2.0,
+          "weather_code": 0,
+          "wind_kmh": 9.6,
+          "freezing_level_m": 2040
+        },
+        {
+          "time": "2026-12-04T08:00:00+01:00",
+          "temperature_c": -1.8,
+          "weather_code": 0,
+          "wind_kmh": 9.0,
+          "freezing_level_m": 2140
+        },
+        {
+          "time": "2026-12-04T09:00:00+01:00",
+          "temperature_c": -1.1,
+          "weather_code": 0,
+          "wind_kmh": 7.7,
+          "freezing_level_m": 2160
+        },
+        {
+          "time": "2026-12-04T10:00:00+01:00",
+          "temperature_c": -0.3,
+          "weather_code": 1,
+          "wind_kmh": 6.4,
+          "freezing_level_m": 2240
+        },
+        {
+          "time": "2026-12-04T11:00:00+01:00",
+          "temperature_c": -0.1,
+          "weather_code": 1,
+          "wind_kmh": 6.6,
+          "freezing_level_m": 2200
+        },
+        {
+          "time": "2026-12-04T12:00:00+01:00",
+          "temperature_c": 0.1,
+          "weather_code": 1,
+          "wind_kmh": 6.9,
+          "freezing_level_m": 2050
+        },
+        {
+          "time": "2026-12-04T13:00:00+01:00",
+          "temperature_c": 0.2,
+          "weather_code": 1,
+          "wind_kmh": 6.4,
+          "freezing_level_m": 2020
+        },
+        {
+          "time": "2026-12-04T14:00:00+01:00",
+          "temperature_c": -0.0,
+          "weather_code": 1,
+          "wind_kmh": 6.5,
+          "freezing_level_m": 2010
+        },
+        {
+          "time": "2026-12-04T15:00:00+01:00",
+          "temperature_c": -1.1,
+          "weather_code": 2,
+          "wind_kmh": 7.6,
+          "freezing_level_m": 1920
+        },
+        {
+          "time": "2026-12-04T16:00:00+01:00",
+          "temperature_c": -2.1,
+          "weather_code": 3,
+          "wind_kmh": 8.4,
+          "freezing_level_m": 1900
+        },
+        {
+          "time": "2026-12-04T17:00:00+01:00",
+          "temperature_c": -2.3,
+          "weather_code": 3,
+          "wind_kmh": 8.5,
+          "freezing_level_m": 1850
+        },
+        {
+          "time": "2026-12-04T18:00:00+01:00",
+          "temperature_c": -2.6,
+          "weather_code": 3,
+          "wind_kmh": 8.4,
+          "freezing_level_m": 1930
+        },
+        {
+          "time": "2026-12-04T19:00:00+01:00",
+          "temperature_c": -3.1,
+          "weather_code": 2,
+          "wind_kmh": 8.3,
+          "freezing_level_m": 1860
+        },
+        {
+          "time": "2026-12-04T20:00:00+01:00",
+          "temperature_c": -4.2,
+          "weather_code": 0,
+          "wind_kmh": 8.7,
+          "freezing_level_m": 1498
+        },
+        {
+          "time": "2026-12-04T21:00:00+01:00",
+          "temperature_c": -4.6,
+          "weather_code": 1,
+          "wind_kmh": 8.6,
+          "freezing_level_m": 1165
+        },
+        {
+          "time": "2026-12-04T22:00:00+01:00",
+          "temperature_c": -5.0,
+          "weather_code": 0,
+          "wind_kmh": 9.3,
+          "freezing_level_m": 1295
+        },
+        {
+          "time": "2026-12-04T23:00:00+01:00",
+          "temperature_c": -5.3,
+          "weather_code": 0,
+          "wind_kmh": 10.1,
+          "freezing_level_m": 690
+        },
+        {
+          "time": "2026-12-05T00:00:00+01:00",
+          "temperature_c": -5.6,
+          "weather_code": 1,
+          "wind_kmh": 10.8,
+          "freezing_level_m": 680
+        },
+        {
+          "time": "2026-12-05T01:00:00+01:00",
+          "temperature_c": -5.7,
+          "weather_code": 1,
+          "wind_kmh": 10.9,
+          "freezing_level_m": 670
+        }
+      ],
       "days": [
         {
           "date": "2026-12-03",
@@ -110,68 +532,68 @@
           "temperature_max_c": 0.4,
           "temperature_min_c": -4.0,
           "snowfall_cm": 0.0,
-          "precipitation_mm": 0.2,
-          "wind_gusts_max_kmh": 38.2,
+          "precipitation_mm": 0.3,
+          "wind_gusts_max_kmh": 42.1,
           "sunshine_h": 0.0
         },
         {
           "date": "2026-12-04",
-          "weather_code": 48,
-          "temperature_max_c": 0.1,
-          "temperature_min_c": -5.8,
+          "weather_code": 3,
+          "temperature_max_c": 0.2,
+          "temperature_min_c": -5.6,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
-          "wind_gusts_max_kmh": 36.0,
+          "wind_gusts_max_kmh": 34.6,
           "sunshine_h": 7.3
         },
         {
           "date": "2026-12-05",
           "weather_code": 45,
-          "temperature_max_c": -3.3,
-          "temperature_min_c": -6.6,
+          "temperature_max_c": -1.9,
+          "temperature_min_c": -6.5,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
-          "wind_gusts_max_kmh": 37.1,
-          "sunshine_h": 5.7
+          "wind_gusts_max_kmh": 34.9,
+          "sunshine_h": 6.9
         },
         {
           "date": "2026-12-06",
           "weather_code": 45,
-          "temperature_max_c": -2.0,
-          "temperature_min_c": -6.9,
+          "temperature_max_c": -1.9,
+          "temperature_min_c": -6.6,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
-          "wind_gusts_max_kmh": 20.9,
-          "sunshine_h": 7.4
+          "wind_gusts_max_kmh": 21.2,
+          "sunshine_h": 6.1
         },
         {
           "date": "2026-12-07",
-          "weather_code": 48,
-          "temperature_max_c": -5.6,
-          "temperature_min_c": -7.5,
+          "weather_code": 45,
+          "temperature_max_c": -5.3,
+          "temperature_min_c": -6.9,
           "snowfall_cm": 0.0,
           "precipitation_mm": 0.0,
-          "wind_gusts_max_kmh": 32.4,
-          "sunshine_h": 1.1
+          "wind_gusts_max_kmh": 46.8,
+          "sunshine_h": 0.0
         },
         {
           "date": "2026-12-08",
-          "weather_code": 77,
-          "temperature_max_c": -3.6,
-          "temperature_min_c": -7.0,
-          "snowfall_cm": 2.2,
-          "precipitation_mm": 3.4,
-          "wind_gusts_max_kmh": 50.8,
-          "sunshine_h": 0.0
+          "weather_code": 3,
+          "temperature_max_c": -4.0,
+          "temperature_min_c": -6.5,
+          "snowfall_cm": 0.0,
+          "precipitation_mm": 0.0,
+          "wind_gusts_max_kmh": 60.6,
+          "sunshine_h": 3.3
         },
         {
           "date": "2026-12-09",
           "weather_code": 71,
-          "temperature_max_c": -2.5,
-          "temperature_min_c": -3.9,
-          "snowfall_cm": 6.2,
-          "precipitation_mm": 8.8,
-          "wind_gusts_max_kmh": 49.0,
+          "temperature_max_c": -5.2,
+          "temperature_min_c": -6.9,
+          "snowfall_cm": 3.9,
+          "precipitation_mm": 5.5,
+          "wind_gusts_max_kmh": 49.7,
           "sunshine_h": 0.0
         }
       ]
