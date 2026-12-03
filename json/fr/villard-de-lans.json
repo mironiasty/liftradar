@@ -15,7 +15,7 @@
   },
   "website": "https://www.villarddelans.com",
   "status": "closed",
-  "fetched_at": "2026-12-02T13:40:46.357960+01:00",
+  "fetched_at": "2026-12-03T08:40:38.912187+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -38,15 +38,37 @@
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-14",
+    "region": "Vercors",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-02T16:00:00+01:00",
+    "valid_from": "2026-12-02T16:00:00+01:00",
+    "valid_until": "2026-12-03T18:00:00+01:00"
+  },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/"
+    "https://www.skiinfo.fr/",
+    "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

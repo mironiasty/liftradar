@@ -14,7 +14,7 @@
   },
   "website": "https://www.cluses-montagnes-tourisme.com",
   "status": "no_report",
-  "fetched_at": "2026-12-02T13:40:46.360513+01:00",
+  "fetched_at": "2026-12-03T08:40:38.913928+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -37,12 +37,41 @@
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-02",
+    "region": "Aravis",
+    "danger_level": 2,
+    "danger": "moderate",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 1800,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 1800,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-02T16:00:00+01:00",
+    "valid_from": "2026-12-02T16:00:00+01:00",
+    "valid_until": "2026-12-03T18:00:00+01:00"
+  },
   "sources": [
-    "https://www.skiinfo.fr/"
+    "https://www.skiinfo.fr/",
+    "https://meteofrance.com/"
   ],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://meteofrance.com/",
+        "attribution_required": null
+      }
+    ],
     "resort_info": [
       {
         "url": "https://www.skiinfo.fr/",

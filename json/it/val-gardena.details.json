@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "val-gardena",
   "country": "it",
-  "fetched_at": "2026-12-02T13:40:46.342829+01:00",
-  "updated_at": "2026-12-01T19:00:07.276853+01:00",
+  "fetched_at": "2026-12-03T08:40:38.901387+01:00",
+  "updated_at": "2026-12-02T19:00:22.927084+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -95,7 +95,7 @@
       "ref": null,
       "name": "Cir",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 700,
       "capacity_per_hour": null,
@@ -123,7 +123,7 @@
       "ref": null,
       "name": "Città  dei Sassi",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1290,
       "capacity_per_hour": null,
@@ -151,7 +151,7 @@
       "ref": null,
       "name": "Comici 1",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 880,
       "capacity_per_hour": null,
@@ -165,7 +165,7 @@
       "ref": null,
       "name": "Comici 2",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 350,
       "capacity_per_hour": null,
@@ -291,7 +291,7 @@
       "ref": null,
       "name": "Gran Paradiso",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1030,
       "capacity_per_hour": null,
@@ -431,7 +431,7 @@
       "ref": null,
       "name": "Piz Sella",
       "type": "cable_car",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1680,
       "capacity_per_hour": null,
@@ -459,7 +459,7 @@
       "ref": null,
       "name": "Piz Seteur/Sole",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 570,
       "capacity_per_hour": null,
@@ -627,7 +627,7 @@
       "ref": null,
       "name": "Sotsaslong",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 970,
       "capacity_per_hour": null,
@@ -1109,18 +1109,6 @@
       "map_top_m": 1675
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:4_71489779",
-      "ref": null,
-      "name": "Dantercepies-Verbindung",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 20,
-      "map_length_m": 710,
-      "map_bottom_m": 2138,
-      "map_top_m": 2289
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:4_71460569",
       "ref": null,
       "name": "Dantercepies-Verbindung",
@@ -1131,6 +1119,18 @@
       "map_length_m": 710,
       "map_bottom_m": 1939,
       "map_top_m": 2120
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:4_71489779",
+      "ref": null,
+      "name": "Dantercepies-Verbindung",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 20,
+      "map_length_m": 710,
+      "map_bottom_m": 2138,
+      "map_top_m": 2289
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:4_216115",
@@ -1889,18 +1889,6 @@
       "map_top_m": 2453
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:4_216107",
-      "ref": null,
-      "name": "Sef",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 2800,
-      "map_length_m": 1740,
-      "map_bottom_m": 1870,
-      "map_top_m": 2154
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:4_216110",
       "ref": null,
       "name": "Sef",
@@ -1911,6 +1899,18 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:4_216107",
+      "ref": null,
+      "name": "Sef",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 2800,
+      "map_length_m": 1740,
+      "map_bottom_m": 1870,
+      "map_top_m": 2154
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:4_612312",
@@ -2045,18 +2045,6 @@
       "map_top_m": 1658
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:4_216219",
-      "ref": null,
-      "name": "Val Setus",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 600,
-      "map_length_m": 660,
-      "map_bottom_m": 2119,
-      "map_top_m": 2252
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:4_216098",
       "ref": null,
       "name": "Val Setus",
@@ -2067,6 +2055,18 @@
       "map_length_m": 370,
       "map_bottom_m": 2235,
       "map_top_m": 2284
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:4_216219",
+      "ref": null,
+      "name": "Val Setus",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 600,
+      "map_length_m": 660,
+      "map_bottom_m": 2119,
+      "map_top_m": 2252
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:4_216220",

@@ -13,8 +13,8 @@
     "lon": 12.9941
   },
   "website": "https://www.hochalmbahnen.at",
-  "status": "no_report",
-  "fetched_at": "2026-12-02T13:40:50.973628+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-03T08:40:42.840081+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -29,32 +29,70 @@
     "total": 10
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 15,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 33
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": "2026-10-29T15:08:00+01:00",
+  "lifts_by_type": {
+    "chairlift": {
+      "open": 0,
+      "total": 1
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 6
+    },
+    "gondola": {
+      "open": 0,
+      "total": 3
+    }
+  },
+  "slopes_by_difficulty": {
+    "ski_route": {
+      "open": 0,
+      "total": 2,
+      "open_km": 0.0,
+      "total_km": 3
+    },
+    "easy": {
+      "open": 0,
+      "total": 8,
+      "open_km": 0.0,
+      "total_km": 18
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 4,
+      "open_km": 0.0,
+      "total_km": 9
+    },
+    "difficult": {
+      "open": 0,
+      "total": 1,
+      "open_km": 0.0,
+      "total_km": 5
+    }
+  },
+  "lifts_updated_at": "2026-12-02T17:07:38+01:00",
+  "details": "json/at/rauris.details.json",
   "avalanche": null,
   "sources": [
     "https://www.salzburgerland.com/",
-    "https://www.skiinfo.fr/"
+    "https://www.intermaps.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.salzburgerland.com/",
         "attribution_required": null
-      }
-    ],
-    "resort_info": [
+      },
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.intermaps.com/",
         "attribution_required": null
       }
-    ]
+    ],
+    "resort_info": []
   },
   "errors": []
 }

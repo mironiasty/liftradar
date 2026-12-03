@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "schladming",
   "country": "at",
-  "fetched_at": "2026-12-02T13:40:46.337796+01:00",
+  "fetched_at": "2026-12-03T08:40:38.898104+01:00",
   "updated_at": null,
   "source": "https://www.schladming-dachstein.at/",
   "lifts": [
@@ -375,7 +375,7 @@
       "ref": null,
       "name": "Gipfelbahn",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 530,
       "capacity_per_hour": null,
@@ -383,20 +383,6 @@
       "top_m": null,
       "map_bottom_m": 1823,
       "map_top_m": 2004
-    },
-    {
-      "id": "lift-hofi-express-ii",
-      "ref": null,
-      "name": "Höfi-Express II",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1270,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1479,
-      "map_top_m": 1805
     },
     {
       "id": "lift-alm-6er",
@@ -439,6 +425,20 @@
       "top_m": null,
       "map_bottom_m": 1123,
       "map_top_m": 1480
+    },
+    {
+      "id": "lift-hofi-express-ii",
+      "ref": null,
+      "name": "Höfi-Express II",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1270,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1479,
+      "map_top_m": 1805
     },
     {
       "id": "lift-wollis-tellerlift",
@@ -731,6 +731,18 @@
       "map_top_m": null
     },
     {
+      "id": "slope-kraiterabfahrt",
+      "ref": null,
+      "name": "Kraiterabfahrt",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1570,
+      "map_bottom_m": 1370,
+      "map_top_m": 1730
+    },
+    {
       "id": "slope-larchkogelabfahrt",
       "ref": null,
       "name": "Lärchkogelabfahrt",
@@ -873,18 +885,6 @@
       "map_length_m": 2310,
       "map_bottom_m": 1222,
       "map_top_m": 1416
-    },
-    {
-      "id": "slope-kraiterabfahrt",
-      "ref": null,
-      "name": "Kraiterabfahrt",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1570,
-      "map_bottom_m": 1370,
-      "map_top_m": 1730
     },
     {
       "id": "slope-jagerabfahrt",

@@ -18,7 +18,7 @@
   },
   "website": "https://www.chamonix.com",
   "status": "open",
-  "fetched_at": "2026-12-02T13:40:46.357716+01:00",
+  "fetched_at": "2026-12-03T08:40:38.912035+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 300,
@@ -147,15 +147,43 @@
   },
   "lifts_updated_at": null,
   "details": "json/fr/chamonix.details.json",
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-03",
+    "region": "Mont-Blanc",
+    "danger_level": 2,
+    "danger": "moderate",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 1800,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 1800,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-02T16:00:00+01:00",
+    "valid_from": "2026-12-02T16:00:00+01:00",
+    "valid_until": "2026-12-03T18:00:00+01:00"
+  },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/"
+    "https://www.skiinfo.fr/",
+    "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],
