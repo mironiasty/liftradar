@@ -166,6 +166,33 @@ function section(title, mark, rows, extra = "") {
   );
 }
 
+// The half-width cards in two columns, split so that the taller column is as short as can be (each column keeps the
+// cards' order, the first card on the left). Heights are counted in rows, as the page is drawn at build time too,
+// with no layout to measure: a card's title and padding are about 1.3 rows, its "Show all" button 0.9. On a narrow
+// screen they're one column again, in their own order.
+/** @param {HTMLElement[]} cards @returns {HTMLElement[]} */
+function columns(cards) {
+  if (cards.length < 2) return cards;
+  const heights = cards.map(
+    (card) => 1.3 + card.querySelectorAll(".rows > li").length + (card.querySelector(".more") ? 0.9 : 0),
+  );
+  let best = 0;
+  let bestTaller = Infinity;
+  // Each bit of mask puts a card on the right; the first card stays on the left.
+  for (let mask = 0; mask < 1 << cards.length; mask += 2) {
+    const right = heights.reduce((sum, h, i) => sum + (mask & (1 << i) ? h : 0), 0);
+    const left = heights.reduce((sum, h) => sum + h, 0) - right;
+    const taller = Math.max(left, right);
+    if (taller < bestTaller - 1e-9) [best, bestTaller] = [mask, taller];
+  }
+  const sides = [el("div", { class: "column" }), el("div", { class: "column" })];
+  cards.forEach((card, i) => {
+    card.style.order = String(i);
+    sides[best & (1 << i) ? 1 : 0].append(card);
+  });
+  return [el("div", { class: "columns" }, ...sides)];
+}
+
 // "closed since 24 Nov", "closed yesterday", "open since 21 Nov", "open yesterday only".
 /** @param {ChangesEvent} e */
 function sinceNote(e) {
@@ -374,16 +401,16 @@ function render() {
     row(e, e.open ? t("open on its first day") : "", e.open ? [openChip(e.lifts, "lifts")] : []),
   );
 
-  const cards = [
+  const half = [
     season,
     section(t("Fresh snow"), "snow", snow),
     section(t("Open again"), "up", reopened),
     section(t("Closed"), "down", closed),
     section(t("More open"), "up", more),
     section(t("Less open"), "down", fewer),
-    section(t("Lift by lift"), "lifts", lifts, "wide"),
     section(t("New in LiftRadar"), "new", added),
   ].filter((card) => card !== null);
+  const cards = [...columns(half), section(t("Lift by lift"), "lifts", lifts)].filter((card) => card !== null);
   newsNode.replaceChildren(
     ...(cards.length
       ? cards

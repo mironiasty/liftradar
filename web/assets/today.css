@@ -136,13 +136,30 @@ summary:focus-visible {
   font-weight: 400;
 }
 
-/* The news: a card per kind, two to a row where there's room. */
-#news {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-  align-items: start;
+/* The news: a card per kind; the smaller ones in two columns where there's room (columns() in today.js). */
+#news,
+.columns,
+.column {
+  display: flex;
+  flex-direction: column;
   gap: 16px;
+}
+#news {
   margin-top: 16px;
+}
+.column {
+  display: contents;
+}
+@media (min-width: 920px) {
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .column {
+    display: flex;
+    min-width: 0;
+  }
 }
 .card {
   min-width: 0;
@@ -164,7 +181,6 @@ summary:focus-visible {
   color: var(--accent);
 }
 .card.highlight {
-  grid-column: 1 / -1;
   box-shadow:
     inset 0 0 0 1.5px var(--open-line),
     var(--shadow);
@@ -173,7 +189,6 @@ summary:focus-visible {
   color: var(--open);
 }
 .card.empty {
-  grid-column: 1 / -1;
   color: var(--muted);
 }
 .count {
@@ -322,9 +337,6 @@ summary:focus-visible {
 }
 
 /* Lift by lift: under each resort, the lifts that started (▲) and stopped (▼), with their type's icon. */
-.card.wide {
-  grid-column: 1 / -1;
-}
 .rows li.lift-row {
   align-items: flex-start;
 }
