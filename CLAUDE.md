@@ -18,7 +18,7 @@ the section you're changing first, and keep it up to date in the same change.
   not here.
 - `../liftradar-fetcher/CLAUDE.md` has the full checklist of what to update here after a fetcher
   change, and which fields each page reads.
-- `/de/`, `/fr/`, `/it/` and `/pl/` are generated on deploy from the English pages and `i18n/<language>.json`
+- `/cs/`, `/de/`, `/fr/`, `/it/` and `/pl/` are generated on deploy from the English pages and `i18n/<language>.json`
   (DEVELOPMENT.md "Translations"). Always edit the English, and translate in the same change: after editing text marked
   `data-i18n` or in `t("…")`, including `about.html`, `npm run check` lists what's missing in each language and the
   old entries to replace. A block over 200 characters has a name (`data-i18n="about-…"`): after editing one, `npm run
