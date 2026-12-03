@@ -17,7 +17,7 @@
   },
   "website": "https://www.serre-chevalier.com",
   "status": "closed",
-  "fetched_at": "2026-12-03T13:40:46.448416+01:00",
+  "fetched_at": "2026-12-03T19:56:57.192616+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -59,44 +59,16 @@
     }
   },
   "lifts_updated_at": null,
-  "avalanche": {
-    "region_id": "FR-13",
-    "region": "Thabor",
-    "danger_level": 2,
-    "danger": "moderate",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2800,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2800,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-02T16:00:00+01:00",
-    "valid_from": "2026-12-02T16:00:00+01:00",
-    "valid_until": "2026-12-03T18:00:00+01:00"
-  },
+  "avalanche": null,
   "sources": [
     "https://www.lumiplan.com/",
     "https://www.skiinfo.fr/",
-    "https://www.skiresort.com/",
-    "https://meteofrance.com/"
+    "https://www.skiresort.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

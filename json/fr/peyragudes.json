@@ -14,7 +14,7 @@
   },
   "website": "https://www.peyragudes.com",
   "status": "closed",
-  "fetched_at": "2026-12-03T13:40:46.448660+01:00",
+  "fetched_at": "2026-12-03T19:56:57.200518+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,48 +26,62 @@
   },
   "lifts": {
     "open": 0,
-    "total": 18
+    "total": 19
   },
   "slopes": {
     "open": 0,
-    "total": 53,
-    "open_km": null,
+    "total": 46,
+    "open_km": 0.0,
     "total_km": 60
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": null,
-  "avalanche": {
-    "region_id": "FR-68",
-    "region": "Luchonnais",
-    "danger_level": 1,
-    "danger": "low",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-02T15:00:00+01:00",
-    "valid_from": "2026-12-02T15:00:00+01:00",
-    "valid_until": "2026-12-03T18:00:00+01:00"
+  "lifts_by_type": {
+    "carpet": {
+      "open": 0,
+      "total": 3
+    },
+    "chairlift": {
+      "open": 0,
+      "total": 9
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 6
+    },
+    "gondola": {
+      "open": 0,
+      "total": 1
+    }
   },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 27,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 13,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 6,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
+  "lifts_updated_at": null,
+  "avalanche": null,
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
-    "https://meteofrance.com/"
+    "https://www.skiinfo.fr/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

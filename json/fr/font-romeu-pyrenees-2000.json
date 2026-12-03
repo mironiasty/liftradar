@@ -15,7 +15,7 @@
   },
   "website": "https://font-romeu.fr",
   "status": "open",
-  "fetched_at": "2026-12-03T13:40:46.449800+01:00",
+  "fetched_at": "2026-12-03T19:56:57.201415+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,26 +26,26 @@
     "stations": []
   },
   "lifts": {
-    "open": 24,
+    "open": 10,
     "total": 24
   },
   "slopes": {
-    "open": 41,
+    "open": 11,
     "total": 41,
     "open_km": null,
     "total_km": 43
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 4,
+      "open": 3,
       "total": 4
     },
     "chairlift": {
-      "open": 9,
+      "open": 4,
       "total": 9
     },
     "drag_lift": {
-      "open": 10,
+      "open": 2,
       "total": 10
     },
     "gondola": {
@@ -55,19 +55,19 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 26,
+      "open": 10,
       "total": 26,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 7,
+      "open": 1,
       "total": 7,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 8,
+      "open": 0,
       "total": 8,
       "open_km": null,
       "total_km": null
@@ -75,37 +75,15 @@
   },
   "lifts_updated_at": null,
   "details": "json/fr/font-romeu-pyrenees-2000.details.json",
-  "avalanche": {
-    "region_id": "FR-73",
-    "region": "Capcir-Puymorens",
-    "danger_level": 1,
-    "danger": "low",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-02T16:00:00+01:00",
-    "valid_from": "2026-12-02T16:00:00+01:00",
-    "valid_until": "2026-12-03T18:00:00+01:00"
-  },
+  "avalanche": null,
   "sources": [
     "https://www.skiinfo.fr/",
-    "https://www.altiservice.com/",
-    "https://meteofrance.com/"
+    "https://www.altiservice.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.altiservice.com/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

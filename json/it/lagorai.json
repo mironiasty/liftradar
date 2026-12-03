@@ -14,8 +14,8 @@
     "lon": 11.6885
   },
   "website": "https://www.skilagorai.it",
-  "status": "closed",
-  "fetched_at": "2026-12-03T13:40:46.433773+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-03T19:56:57.187864+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,13 +26,13 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 4
   },
   "slopes": {
-    "open": 0,
+    "open": 6,
     "total": 12,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 10
   },
   "lifts_by_type": null,
@@ -47,23 +47,23 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2500,
+        "upper_bound": 2600,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2500,
+        "lower_bound": 2600,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "wind_slab"
     ],
-    "published_at": "2026-12-02T17:00:00+01:00",
-    "valid_from": "2026-12-02T17:00:00+01:00",
-    "valid_until": "2026-12-03T17:00:00+01:00"
+    "published_at": "2026-12-03T17:50:54+01:00",
+    "valid_from": "2026-12-03T17:00:00+01:00",
+    "valid_until": "2026-12-04T17:00:00+01:00"
   },
   "sources": [
     "https://www.skilagorai.it/",

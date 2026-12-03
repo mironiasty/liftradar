@@ -15,7 +15,7 @@
   },
   "website": "https://www.turismofvg.it/en/mountain365/ski-area-tarvisio",
   "status": "closed",
-  "fetched_at": "2026-12-03T13:40:46.433501+01:00",
+  "fetched_at": "2026-12-03T19:56:57.187671+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -70,20 +70,25 @@
       "open": 0,
       "total": 10,
       "open_km": 0.0,
-      "total_km": 9
+      "total_km": null
     }
   },
-  "lifts_updated_at": null,
+  "lifts_updated_at": "2026-12-03T13:49:54+01:00",
   "details": "json/it/tarvisio.details.json",
   "avalanche": null,
   "sources": [
     "https://www.turismofvg.it/",
+    "https://www.intermaps.com/",
     "https://www.skiinfo.fr/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.turismofvg.it/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://www.intermaps.com/",
         "attribution_required": null
       }
     ],

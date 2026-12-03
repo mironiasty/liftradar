@@ -2,10 +2,52 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "hochkoenig",
   "country": "at",
-  "fetched_at": "2026-12-03T13:40:50.216603+01:00",
+  "fetched_at": "2026-12-03T19:57:00.998595+01:00",
   "updated_at": null,
   "source": "https://www.salzburgerland.com/",
   "lifts": [
+    {
+      "id": "lift-abergbahn",
+      "ref": null,
+      "name": "Abergbahn",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2110,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 826,
+      "map_top_m": 1280
+    },
+    {
+      "id": "lift-schonangerbahn",
+      "ref": null,
+      "name": "Schönangerbahn",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1220,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1070,
+      "map_top_m": 1300
+    },
+    {
+      "id": "lift-abergalmbahn",
+      "ref": null,
+      "name": "Abergalmbahn",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1750,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1267,
+      "map_top_m": 1891
+    },
     {
       "id": "lift-natrunlift",
       "ref": null,
@@ -77,34 +119,6 @@
       "map_top_m": 1160
     },
     {
-      "id": "lift-abergbahn",
-      "ref": null,
-      "name": "Abergbahn",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2110,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 826,
-      "map_top_m": 1280
-    },
-    {
-      "id": "lift-schonangerbahn",
-      "ref": null,
-      "name": "Schönangerbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1220,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1070,
-      "map_top_m": 1300
-    },
-    {
       "id": "lift-karlift",
       "ref": null,
       "name": "Karlift",
@@ -117,20 +131,6 @@
       "top_m": null,
       "map_bottom_m": 1272,
       "map_top_m": 1588
-    },
-    {
-      "id": "lift-abergalmbahn",
-      "ref": null,
-      "name": "Abergalmbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1750,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1267,
-      "map_top_m": 1891
     },
     {
       "id": "lift-schwarzeckalmbahn",
@@ -291,7 +291,7 @@
       "ref": null,
       "name": "J 6er-Sesselbahn Dachegg (Kollmannsegg,Dienten)",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1500,
       "capacity_per_hour": null,
@@ -305,7 +305,7 @@
       "ref": null,
       "name": "K Zachhofalmbahn (Wastlhöhe,Dienten)",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1560,
       "capacity_per_hour": null,
@@ -319,7 +319,7 @@
       "ref": null,
       "name": "I Liebenaulift (Kollmannsegg,Dienten)",
       "type": "carpet",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
@@ -513,6 +513,30 @@
   ],
   "slopes": [
     {
+      "id": "slope-familienabfahrt-aberg",
+      "ref": null,
+      "name": "Familienabfahrt Aberg",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 6080,
+      "map_bottom_m": 826,
+      "map_top_m": 1890
+    },
+    {
+      "id": "slope-schonanger",
+      "ref": null,
+      "name": "Schönanger",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 870,
+      "map_bottom_m": 1174,
+      "map_top_m": 1317
+    },
+    {
       "id": "slope-simmerllift-familienabfahrt",
       "ref": null,
       "name": "Simmerllift Familienabfahrt",
@@ -585,18 +609,6 @@
       "map_top_m": 1162
     },
     {
-      "id": "slope-familienabfahrt-aberg",
-      "ref": null,
-      "name": "Familienabfahrt Aberg",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 6080,
-      "map_bottom_m": 826,
-      "map_top_m": 1890
-    },
-    {
       "id": "slope-steile-viererabfahrt",
       "ref": null,
       "name": "Steile Viererabfahrt",
@@ -631,18 +643,6 @@
       "map_length_m": 750,
       "map_bottom_m": 1683,
       "map_top_m": 1889
-    },
-    {
-      "id": "slope-schonanger",
-      "ref": null,
-      "name": "Schönanger",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 870,
-      "map_bottom_m": 1174,
-      "map_top_m": 1317
     },
     {
       "id": "slope-karlift-nr-23-oberer-teil",
@@ -909,6 +909,42 @@
       "map_top_m": null
     },
     {
+      "id": "slope-13-familienabfahrt-zachhofalm-dienten",
+      "ref": null,
+      "name": "13 Familienabfahrt Zachhofalm (Dienten)",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2180,
+      "map_bottom_m": 1278,
+      "map_top_m": 1732
+    },
+    {
+      "id": "slope-13a-trassenabfahrt-zachhofalm-dienten",
+      "ref": null,
+      "name": "13a Trassenabfahrt Zachhofalm (Dienten)",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1770,
+      "map_bottom_m": 1282,
+      "map_top_m": 1732
+    },
+    {
+      "id": "slope-liebenauabfahrten-kollmannsegg-dienten",
+      "ref": null,
+      "name": "Liebenauabfahrten (Kollmannsegg,Dienten)",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-umfahrung-zachhofalm-steilhang-dienten",
       "ref": null,
       "name": "Umfahrung Zachhofalm Steilhang (Dienten)",
@@ -931,30 +967,6 @@
       "map_length_m": 3630,
       "map_bottom_m": 1134,
       "map_top_m": 1596
-    },
-    {
-      "id": "slope-13-familienabfahrt-zachhofalm-dienten",
-      "ref": null,
-      "name": "13 Familienabfahrt Zachhofalm (Dienten)",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2180,
-      "map_bottom_m": 1278,
-      "map_top_m": 1732
-    },
-    {
-      "id": "slope-13a-trassenabfahrt-zachhofalm-dienten",
-      "ref": null,
-      "name": "13a Trassenabfahrt Zachhofalm (Dienten)",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1770,
-      "map_bottom_m": 1282,
-      "map_top_m": 1732
     },
     {
       "id": "slope-14-burglalmabfahrt-wastlhohe-dienten",
@@ -1029,18 +1041,6 @@
       "map_top_m": 1180
     },
     {
-      "id": "slope-liebenauabfahrten-kollmannsegg-dienten",
-      "ref": null,
-      "name": "Liebenauabfahrten (Kollmannsegg,Dienten)",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "slope-skiweg-zachhof-babylift-zufahrt-2-dienten",
       "ref": null,
       "name": "Skiweg Zachhof-Babylift-Zufahrt 2 (Dienten)",
@@ -1063,6 +1063,18 @@
       "map_length_m": 3860,
       "map_bottom_m": 1464,
       "map_top_m": 1732
+    },
+    {
+      "id": "slope-11-dacheggabfahrten-kollmannsegg-dienten",
+      "ref": null,
+      "name": "11 Dacheggabfahrten (Kollmannsegg,Dienten)",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 3000,
+      "map_bottom_m": 1278,
+      "map_top_m": 1743
     },
     {
       "id": "slope-skiweg-zum-ortszemtrum",
@@ -1171,18 +1183,6 @@
       "map_length_m": 1600,
       "map_bottom_m": 1323,
       "map_top_m": 1742
-    },
-    {
-      "id": "slope-11-dacheggabfahrten-kollmannsegg-dienten",
-      "ref": null,
-      "name": "11 Dacheggabfahrten (Kollmannsegg,Dienten)",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 3000,
-      "map_bottom_m": 1278,
-      "map_top_m": 1743
     },
     {
       "id": "slope-ubungswiese-arturhaus-mitterberg-hochkeil-muhlbach",

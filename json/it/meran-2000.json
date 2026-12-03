@@ -17,7 +17,7 @@
   "website": "https://www.meran2000.com",
   "ski_region": "suedtirol-skiarena",
   "status": "closed",
-  "fetched_at": "2026-12-03T13:40:46.433133+01:00",
+  "fetched_at": "2026-12-03T19:56:57.187412+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -54,7 +54,7 @@
   },
   "lifts": {
     "open": 0,
-    "total": 7
+    "total": 8
   },
   "slopes": {
     "open": 0,
@@ -73,11 +73,30 @@
     },
     "gondola": {
       "open": 0,
-      "total": 2
+      "total": 3
     }
   },
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": null,
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 4,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 5,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 2,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
+  "lifts_updated_at": "2026-12-03T17:27:44+01:00",
   "details": "json/it/meran-2000.details.json",
   "avalanche": {
     "region_id": "IT-32-BZ-08-01",
@@ -95,9 +114,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-02T17:00:00+01:00",
-    "valid_from": "2026-12-02T17:00:00+01:00",
-    "valid_until": "2026-12-03T17:00:00+01:00"
+    "published_at": "2026-12-03T17:50:54+01:00",
+    "valid_from": "2026-12-03T17:00:00+01:00",
+    "valid_until": "2026-12-04T17:00:00+01:00"
   },
   "sources": [
     "https://opendatahub.com/",

@@ -117,9 +117,82 @@
       "title": "WeatherDay",
       "type": "object"
     },
+    "WeatherHour": {
+      "additionalProperties": false,
+      "description": "One hour of the forecast, local to the resort: its value for the hour starting at `time`.",
+      "properties": {
+        "time": {
+          "format": "date-time",
+          "title": "Time",
+          "type": "string"
+        },
+        "temperature_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature C"
+        },
+        "weather_code": {
+          "anyOf": [
+            {
+              "description": "WMO weather interpretation code, as Open-Meteo gives it",
+              "maximum": 99,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weather Code"
+        },
+        "wind_kmh": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wind Kmh"
+        },
+        "freezing_level_m": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the air is 0 °C, in metres above sea level; null where Open-Meteo has none (Norway, Sweden and Finland: MET Nordic's area)",
+          "title": "Freezing Level M"
+        }
+      },
+      "required": [
+        "time",
+        "temperature_c",
+        "weather_code",
+        "wind_kmh",
+        "freezing_level_m"
+      ],
+      "title": "WeatherHour",
+      "type": "object"
+    },
     "WeatherNow": {
       "additionalProperties": false,
-      "description": "The model's current conditions (Open-Meteo's `current`, a 15-minute value).",
+      "description": "Deprecated: read `hours` instead. The hour of the fetch, the first of `hours` (until 3.12.2026 Open-Meteo's\n15-minute `current` value). Kept as it was until the mobile app reads `hours`.",
       "properties": {
         "time": {
           "format": "date-time",
@@ -216,7 +289,16 @@
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "Deprecated: the first of `hours`, the hour of the fetch"
+        },
+        "hours": {
+          "description": "The next 30 hours, from the hour of the fetch (empty in a file from before 3.12.2026)",
+          "items": {
+            "$ref": "#/$defs/WeatherHour"
+          },
+          "title": "Hours",
+          "type": "array"
         },
         "days": {
           "items": {
@@ -232,6 +314,7 @@
         "lon",
         "elevation_m",
         "now",
+        "hours",
         "days"
       ],
       "title": "WeatherPoint",

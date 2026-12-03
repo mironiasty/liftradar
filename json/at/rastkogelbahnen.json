@@ -17,11 +17,11 @@
   },
   "website": "https://www.mayrhofen.at",
   "ski_region": "zillertal",
-  "status": "closed",
-  "fetched_at": "2026-12-03T13:41:50.285898+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-03T19:57:56.477151+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
+    "mountain_cm": 140,
     "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-03-31",
@@ -29,60 +29,60 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 24,
     "total": 47
   },
   "slopes": {
-    "open": 0,
+    "open": 30,
     "total": 62,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 142
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 3,
       "total": 6
     },
     "chairlift": {
-      "open": 0,
+      "open": 11,
       "total": 18
     },
     "drag_lift": {
-      "open": 0,
+      "open": 3,
       "total": 14
     },
     "gondola": {
-      "open": 0,
+      "open": 7,
       "total": 9
     }
   },
   "slopes_by_difficulty": {
     "ski_route": {
-      "open": 0,
+      "open": 1,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "easy": {
-      "open": 0,
+      "open": 13,
       "total": 24,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 15,
       "total": 27,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 8,
-      "open_km": 0.0,
+      "open_km": 1.7,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-03T09:46:20+01:00",
+  "lifts_updated_at": "2026-12-03T17:59:05+01:00",
   "details": "json/at/mayrhofen.details.json",
   "avalanche": {
     "region_id": "AT-07-23-01",
@@ -106,9 +106,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-02T17:00:00+01:00",
-    "valid_from": "2026-12-02T17:00:00+01:00",
-    "valid_until": "2026-12-03T17:00:00+01:00"
+    "published_at": "2026-12-03T17:50:54+01:00",
+    "valid_from": "2026-12-03T17:00:00+01:00",
+    "valid_until": "2026-12-04T17:00:00+01:00"
   },
   "sources": [
     "https://www.snowcard.tirol.at/",

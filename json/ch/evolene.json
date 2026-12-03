@@ -14,13 +14,13 @@
     "lon": 7.4784
   },
   "website": "https://www.evolene-region.ch",
-  "status": "closed",
-  "fetched_at": "2026-12-03T13:40:46.430598+01:00",
+  "status": "no_report",
+  "fetched_at": "2026-12-03T19:56:57.185558+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
+    "mountain_cm": 26,
     "valley_cm": null,
-    "fresh_cm": null,
+    "fresh_cm": 0,
     "last_snowfall": null,
     "condition": null,
     "stations": [
@@ -39,9 +39,9 @@
     "total": 5
   },
   "slopes": {
-    "open": 0,
+    "open": null,
     "total": 15,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 42
   },
   "lifts_by_type": {
@@ -60,32 +60,31 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": null,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 16
     },
     "intermediate": {
-      "open": 0,
+      "open": null,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 11
     },
     "difficult": {
-      "open": 0,
+      "open": null,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 15
     },
     "ski_route": {
-      "open": 0,
+      "open": null,
       "total": 1,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 3
     }
   },
   "lifts_updated_at": "2026-11-19T16:25:00+01:00",
-  "details": "json/ch/evolene.details.json",
   "avalanche": {
     "region_id": "CH-4122",
     "region": "Val d'Hérens",
@@ -102,9 +101,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-02T17:00:00+01:00",
-    "valid_from": "2026-12-02T17:00:00+01:00",
-    "valid_until": "2026-12-03T17:00:00+01:00"
+    "published_at": "2026-12-03T17:00:00+01:00",
+    "valid_from": "2026-12-03T17:00:00+01:00",
+    "valid_until": "2026-12-04T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",

@@ -13,13 +13,13 @@
   },
   "website": "https://www.davosklostersmountains.ch",
   "ski_region": "davos-klosters",
-  "status": "closed",
-  "fetched_at": "2026-12-03T13:40:46.432142+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-03T19:56:57.186648+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 41,
+    "valley_cm": 21,
+    "fresh_cm": 0,
     "last_snowfall": null,
     "condition": null,
     "stations": [
@@ -42,46 +42,46 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 9,
     "total": 10
   },
   "slopes": {
-    "open": 0,
+    "open": 8,
     "total": 17,
-    "open_km": 0.0,
+    "open_km": 24.3,
     "total_km": 53
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 0,
+      "open": 3,
       "total": 3
     },
     "chairlift": {
-      "open": 0,
+      "open": 5,
       "total": 6
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 3,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": 15.9,
       "total_km": 26
     },
     "intermediate": {
-      "open": 0,
+      "open": 2,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": 4.5,
       "total_km": 9
     },
     "difficult": {
-      "open": 0,
+      "open": 3,
       "total": 4,
-      "open_km": 0.0,
+      "open_km": 3.9,
       "total_km": 8
     },
     "other": {
@@ -109,9 +109,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-02T17:00:00+01:00",
-    "valid_from": "2026-12-02T17:00:00+01:00",
-    "valid_until": "2026-12-03T17:00:00+01:00"
+    "published_at": "2026-12-03T17:00:00+01:00",
+    "valid_from": "2026-12-03T17:00:00+01:00",
+    "valid_until": "2026-12-04T17:00:00+01:00"
   },
   "sources": [
     "https://www.davos.ch/",

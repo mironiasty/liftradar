@@ -15,25 +15,25 @@
     "lon": 12.968
   },
   "website": "https://klinovec.cz",
-  "status": "closed",
-  "fetched_at": "2026-12-03T13:40:46.438198+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-03T19:56:57.190171+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 100,
+    "valley_cm": 70,
     "fresh_cm": null,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "technický",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 2,
     "total": 14
   },
   "slopes": {
-    "open": 0,
+    "open": 2,
     "total": 27,
-    "open_km": 0.0,
+    "open_km": 3.0,
     "total_km": 30
   },
   "lifts_by_type": {
@@ -42,7 +42,7 @@
       "total": 4
     },
     "chairlift": {
-      "open": 0,
+      "open": 2,
       "total": 5
     },
     "drag_lift": {
@@ -52,15 +52,15 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 14,
-      "open_km": 0.0,
+      "open_km": 1.4,
       "total_km": 16
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 9,
-      "open_km": 0.0,
+      "open_km": 1.5,
       "total_km": 11
     },
     "difficult": {

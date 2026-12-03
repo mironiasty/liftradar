@@ -17,25 +17,25 @@
   },
   "website": "https://www.alpelusia.it",
   "ski_region": "dolomiti-superski",
-  "status": "closed",
-  "fetched_at": "2026-12-03T13:40:46.432640+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-03T19:56:57.187029+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 20,
+    "valley_cm": 0,
     "fresh_cm": null,
     "last_snowfall": "2026-11-22",
     "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 6,
     "total": 21
   },
   "slopes": {
-    "open": 0,
+    "open": 5,
     "total": 64,
-    "open_km": 0.0,
+    "open_km": 6.3,
     "total_km": 88
   },
   "lifts_by_type": {
@@ -44,29 +44,29 @@
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 3,
       "total": 12
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 5
     },
     "gondola": {
-      "open": 0,
+      "open": 2,
       "total": 3
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 2,
       "total": 27,
-      "open_km": 0.0,
+      "open_km": 0.5,
       "total_km": 30
     },
     "intermediate": {
-      "open": 0,
+      "open": 3,
       "total": 30,
-      "open_km": 0.0,
+      "open_km": 5.8,
       "total_km": 48
     },
     "difficult": {
@@ -76,7 +76,7 @@
       "total_km": 10
     }
   },
-  "lifts_updated_at": "2026-12-03T13:21:16.274928+01:00",
+  "lifts_updated_at": "2026-12-03T19:00:10.104496+01:00",
   "details": "json/it/alpe-lusia-san-pellegrino.details.json",
   "avalanche": {
     "region_id": "IT-32-TN-16",
@@ -87,23 +87,23 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2500,
+        "upper_bound": 2600,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2500,
+        "lower_bound": 2600,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "wind_slab"
     ],
-    "published_at": "2026-12-02T17:00:00+01:00",
-    "valid_from": "2026-12-02T17:00:00+01:00",
-    "valid_until": "2026-12-03T17:00:00+01:00"
+    "published_at": "2026-12-03T17:50:54+01:00",
+    "valid_from": "2026-12-03T17:00:00+01:00",
+    "valid_until": "2026-12-04T17:00:00+01:00"
   },
   "sources": [
     "https://opendatahub.com/",

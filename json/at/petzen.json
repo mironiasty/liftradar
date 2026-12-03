@@ -13,8 +13,8 @@
     "lon": 14.7244
   },
   "website": "https://www.petzen.net",
-  "status": "no_report",
-  "fetched_at": "2026-12-03T13:40:46.426869+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-03T19:56:57.182733+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,24 +26,69 @@
   },
   "lifts": {
     "open": 0,
-    "total": 6
+    "total": 5
   },
   "slopes": {
-    "open": null,
-    "total": null,
-    "open_km": null,
+    "open": 0,
+    "total": 22,
+    "open_km": 0.0,
     "total_km": 17
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": null,
+  "lifts_by_type": {
+    "chairlift": {
+      "open": 0,
+      "total": 1
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 3
+    },
+    "gondola": {
+      "open": 0,
+      "total": 1
+    }
+  },
+  "slopes_by_difficulty": {
+    "ski_route": {
+      "open": 0,
+      "total": 2,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "easy": {
+      "open": 0,
+      "total": 7,
+      "open_km": 0.0,
+      "total_km": 14
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 11,
+      "open_km": 0.0,
+      "total_km": 10
+    },
+    "difficult": {
+      "open": 0,
+      "total": 2,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
+  "lifts_updated_at": "2026-12-03T15:31:40+01:00",
+  "details": "json/at/petzen.details.json",
   "avalanche": null,
   "sources": [
+    "https://www.intermaps.com/",
     "https://www.skiresort.com/",
     "https://www.kaernten.at/"
   ],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://www.intermaps.com/",
+        "attribution_required": null
+      }
+    ],
     "resort_info": [
       {
         "url": "https://www.skiresort.com/",

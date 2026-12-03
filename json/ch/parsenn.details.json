@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "parsenn",
   "country": "ch",
-  "fetched_at": "2026-12-03T13:40:46.432119+01:00",
+  "fetched_at": "2026-12-03T19:56:57.186633+01:00",
   "updated_at": null,
   "source": "https://www.davos.ch/",
   "lifts": [
@@ -25,6 +25,20 @@
       "ref": null,
       "name": "Höhenweg – Weissfluhjoch |  2. Sektion Standseilbahn",
       "type": "funicular",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "101",
+      "ref": null,
+      "name": "Weissfluhjoch – Weissfluhgipfel | Pendelbahn",
+      "type": "cable_car",
       "status": "open",
       "length_m": null,
       "map_length_m": null,
@@ -103,20 +117,6 @@
       "top_m": null,
       "map_bottom_m": 2230,
       "map_top_m": 2584
-    },
-    {
-      "id": "101",
-      "ref": null,
-      "name": "Weissfluhjoch – Weissfluhgipfel | Pendelbahn",
-      "type": "cable_car",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
     },
     {
       "id": "105",
@@ -261,6 +261,18 @@
   ],
   "slopes": [
     {
+      "id": "139",
+      "ref": null,
+      "name": "Gipfel Ost - Wasserscheide",
+      "difficulty": "other",
+      "colour": "yellow",
+      "status": "open",
+      "length_m": 1080,
+      "map_length_m": 920,
+      "map_bottom_m": 2602,
+      "map_top_m": 2821
+    },
+    {
       "id": "157",
       "ref": null,
       "name": "Standard - Höhenweg",
@@ -319,18 +331,6 @@
       "map_length_m": 2250,
       "map_bottom_m": 2365,
       "map_top_m": 2827
-    },
-    {
-      "id": "139",
-      "ref": null,
-      "name": "Gipfel Ost - Wasserscheide",
-      "difficulty": "other",
-      "colour": "yellow",
-      "status": "closed",
-      "length_m": 1080,
-      "map_length_m": 920,
-      "map_bottom_m": 2602,
-      "map_top_m": 2821
     },
     {
       "id": "153",

@@ -13,12 +13,12 @@
   },
   "website": "https://arosalenzerheide.swiss",
   "linked_area": "arosa-lenzerheide",
-  "status": "closed",
-  "fetched_at": "2026-12-03T13:40:46.430968+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-03T19:56:57.185823+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 20,
+    "valley_cm": 20,
     "fresh_cm": null,
     "last_snowfall": "2026-11-30",
     "condition": null,
@@ -50,13 +50,13 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 7,
     "total": 29
   },
   "slopes": {
-    "open": 0,
+    "open": 9,
     "total": 91,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 163
   },
   "lifts_by_type": {
@@ -65,11 +65,11 @@
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 5,
       "total": 13
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 13
     },
     "gondola": {
@@ -79,21 +79,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 4,
       "total": 49,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 5,
       "total": 32,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 7,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "ski_route": {
@@ -109,7 +109,7 @@
       "total_km": 1
     }
   },
-  "lifts_updated_at": "2026-12-03T13:30:00+01:00",
+  "lifts_updated_at": "2026-12-03T19:46:00+01:00",
   "details": "json/ch/lenzerheide.details.json",
   "avalanche": {
     "region_id": "CH-5221",
@@ -127,9 +127,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-02T17:00:00+01:00",
-    "valid_from": "2026-12-02T17:00:00+01:00",
-    "valid_until": "2026-12-03T17:00:00+01:00"
+    "published_at": "2026-12-03T17:00:00+01:00",
+    "valid_from": "2026-12-03T17:00:00+01:00",
+    "valid_until": "2026-12-04T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",

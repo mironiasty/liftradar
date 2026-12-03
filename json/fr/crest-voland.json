@@ -14,7 +14,7 @@
   "website": "https://www.crestvoland.com",
   "linked_area": "espace-diamant",
   "status": "closed",
-  "fetched_at": "2026-12-03T13:40:46.447671+01:00",
+  "fetched_at": "2026-12-03T19:56:57.192042+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -63,43 +63,15 @@
     }
   },
   "lifts_updated_at": null,
-  "avalanche": {
-    "region_id": "FR-05",
-    "region": "Beaufortain",
-    "danger_level": 2,
-    "danger": "moderate",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2000,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2000,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-02T16:00:00+01:00",
-    "valid_from": "2026-12-02T16:00:00+01:00",
-    "valid_until": "2026-12-03T18:00:00+01:00"
-  },
+  "avalanche": null,
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.crestvoland.com/",
-    "https://meteofrance.com/"
+    "https://www.crestvoland.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],
