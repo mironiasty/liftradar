@@ -6,7 +6,7 @@ and the short way to run it, is in the [README](README.md).
 ## What's where
 
 
-- **Data** (branch `data`): published by the fetcher twice a day. Don't edit it by hand: every publish replaces
+- **Data** (branch `data`): published by the fetcher three times a day (08:20, 09:40, 13:40). Don't edit it by hand: every publish replaces
   it. What each file holds, and its format, is in liftradar-fetcher's README
   ([Output](https://github.com/mironiasty/liftradar-fetcher#output) and "Data details"), with a JSON Schema for each in
   `schema/`; here only what the site reads it for:
@@ -342,8 +342,9 @@ same page for each day of the season, with links to the day before and after and
   `history/<country>/<resort>.json` and `json/index.json`, with the rules of the resort page's "Change history":
   it runs `assets/resort-timeline.js` in Node (`timelineDays()`, `timelineEvents()`; each event's `what` says what
   happened, without words), so both pages say the same. A day is Vienna's calendar day, each resort's run with the
-  most open; the 08:40 run writes the day and the 13:40 one writes it again. An event the morning's run alone didn't
-  give has `pm` (the page marks it 13:40). It writes `experimental/changes/<day>.json` (the day's events, and its
+  most open; the morning's runs (08:20, 09:40) write the day and the 13:40 one writes it again. An event the
+  morning's runs (before noon) didn't give has `pm` (the page marks it 13:40). A resort whose report the fetcher left
+  as it was (closed at 08:20, the same at 09:40) has no run then in its history, so a day has one to three. It writes `experimental/changes/<day>.json` (the day's events, and its
   totals by region against the day before) and `experimental/changes/days.json` (the days there are, the latest
   last), and for each country `experimental/changes/recent/<country>.json` (its entries of the last 7 days, newest
   first, each with its `day`), which the country and area pages read for their "Latest changes" card

@@ -17,8 +17,8 @@ import { z } from "zod";
 /** @typedef {import("../types/resort-details").ExperimentalEveryLiftAndSlopeOfOneResort} Details */
 /** @typedef {import("../types/lift-history").ExperimentalWhenEachLiftOfOneResortOpenedAndClosed} LiftHistory */
 
-const INSTRUCTIONS = `LiftRadar: the status of ski resorts across Europe, from the resorts' own reports, updated twice a day \
-(about 08:40 and 13:40 CET). null means the source doesn't publish the value; status is open, closed or \
+const INSTRUCTIONS = `LiftRadar: the status of ski resorts across Europe, from the resorts' own reports, updated three times a day \
+(about 08:20, 09:40 and 13:40 CET). null means the source doesn't publish the value; status is open, closed or \
 no_report. Times are ISO 8601 with the Central European offset (+01:00, +02:00 in summer). LiftRadar is not an official source: reports can be late or \
 wrong, so tell users to check the resort's own website before they go. What the values mean: \
 https://liftradar.eu/about.html. Start with search_resorts: its country and id address a resort in the other tools.`;
@@ -284,7 +284,7 @@ function createServer(env, origin) {
     {
       title: "One ski resort's history",
       description:
-        "The key numbers of one resort over the last days, one row per run (twice a day): status, open and total " +
+        "The key numbers of one resort over the last days, one row per run (up to three a day): status, open and total " +
         "lifts and slopes, open km and snow depths. Collected since 24 October 2026. Where its source lists the " +
         "lifts one by one (since 21 November 2026), lift_changes has each lift's openings and closings in those " +
         "days: its status when first listed, then each change.",

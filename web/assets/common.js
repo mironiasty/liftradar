@@ -330,7 +330,7 @@ function updatedPill(index) {
     "details",
     { class: "updated-menu" },
     el("summary", { class: "updated" }, clock, el("span", {}, updatedText(index))),
-    el("div", {}, t("We read the reports twice a day, at about 08:40 and 13:40 CET.")),
+    el("div", {}, t("We read the reports three times a day, at about 08:20, 09:40 and 13:40 CET.")),
   );
   closeOnOutside(/** @type {HTMLDetailsElement} */ (menu));
   return menu;
