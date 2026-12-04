@@ -2,13 +2,16 @@
 // files the site and the API serve. The rest of the site stays static: wrangler.jsonc sends only /mcp here
 // (assets.run_worker_first), and the tools read the files from the assets (env.ASSETS), so they always match
 // the site's data. Stateless: every request gets a new server, with no sessions to keep.
+// The Worker's script also answers /webhooks/ (worker/webhooks.js and subscribe.js, DEVELOPMENT.md "Webhooks").
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/cfworker";
 import { z } from "zod";
+import { handleSubscriptions } from "./subscribe.js";
+import { changeEntry, handleDispatch } from "./webhooks.js";
 
-/** @typedef {{ ASSETS: { fetch: (request: Request | URL) => Promise<Response> } }} Env */
+/** @typedef {import("./webhooks.js").WebhookEnv} Env */
 /** @typedef {import("../types/index").SnowConditionsForAllResorts} Index */
 /** @typedef {import("../types/index").IndexResort} IndexResort */
 /** @typedef {import("../types/history").PastRunsOfOneResortForGraphs} ResortHistory */
@@ -56,6 +59,13 @@ export default {
    */
   async fetch(request, env) {
     const url = new URL(request.url);
+    // The webhooks (DEVELOPMENT.md "Webhooks"): the dispatch, called by pages.yml after each deploy (webhooks.js), and
+    // subscribing at the address we give out (subscribe.js). Any other /webhooks/ address is a missing file.
+    if (url.pathname === "/webhooks/dispatch") return handleDispatch(request, env);
+    if (url.pathname.startsWith("/webhooks/")) {
+      const [part, ...rest] = url.pathname.slice("/webhooks/".length).split("/");
+      return (await handleSubscriptions(request, env, part, rest)) ?? env.ASSETS.fetch(request);
+    }
     if (url.pathname !== "/mcp") return env.ASSETS.fetch(request);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     // Someone opening the address in a browser: the docs.
@@ -392,21 +402,7 @@ function createServer(env, origin) {
       const events = file.events.flatMap((/** @type {ChangesEvent} */ e) => {
         const r = resorts.get(`${e.c}/${e.id}`);
         if (!r || (country && e.c !== country) || !inRegion(r.region) || (what && !what.includes(e.what))) return [];
-        const { c, id, pm, started, stopped, ...rest } = e;
-        const lifts = (/** @type {import("../types/changes-day").ChangesLift[] | undefined} */ list) =>
-          (list ?? []).map(([name, type, late]) => ({ name, type, ...(late && { afternoon: true }) }));
-        return [
-          {
-            country: c,
-            id,
-            name: r.name,
-            region: r.region,
-            ...rest,
-            ...(started && { started: lifts(started), stopped: lifts(stopped) }),
-            ...(pm && { afternoon: true }),
-            page: `${SITE}/resort/${c}/${id}`,
-          },
-        ];
+        return [changeEntry(e, r)];
       });
       return json({
         experimental: true,
