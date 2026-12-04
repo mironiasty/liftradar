@@ -14,15 +14,15 @@
     "lon": 6.4926
   },
   "website": "https://www.puysaintvincent.com",
-  "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.192663+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-04T08:52:26.742627+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 150,
+    "valley_cm": 25,
     "fresh_cm": null,
     "last_snowfall": "2026-11-25",
-    "condition": null,
+    "condition": "Fraîche",
     "stations": [
       {
         "name": "Station 1400",
@@ -51,13 +51,13 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 11
   },
   "slopes": {
-    "open": 0,
+    "open": 9,
     "total": 36,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 76
   },
   "lifts_by_type": {
@@ -66,7 +66,7 @@
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 3,
       "total": 8
     },
     "drag_lift": {
@@ -76,35 +76,63 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 6,
       "total": 22,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 3,
       "total": 11,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
   "details": "json/fr/puy-saint-vincent.details.json",
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-16",
+    "region": "Pelvoux",
+    "danger_level": 2,
+    "danger": "moderate",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 2800,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2800,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-03T16:00:00+01:00",
+    "valid_from": "2026-12-03T16:00:00+01:00",
+    "valid_until": "2026-12-04T18:00:00+01:00"
+  },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/"
+    "https://www.skiinfo.fr/",
+    "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

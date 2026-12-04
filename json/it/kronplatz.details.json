@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "kronplatz",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.186739+01:00",
-  "updated_at": "2026-12-03T19:00:10.823477+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736407+01:00",
+  "updated_at": "2026-12-04T01:05:20.367927+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -12,13 +12,23 @@
       "name": "Alpen connecting",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 2206,
       "map_length_m": 2250,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3100,
+      "bottom_m": 1615,
+      "top_m": 2148,
       "map_bottom_m": 1613,
-      "map_top_m": 2144
+      "map_top_m": 2144,
+      "stations": {
+        "bottom": {
+          "lat": 46.752158,
+          "lon": 11.992991
+        },
+        "top": {
+          "lat": 46.743163,
+          "lon": 11.9675
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_290",
@@ -26,13 +36,23 @@
       "name": "Antermoia",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 586,
       "map_length_m": 590,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 500,
+      "bottom_m": 1515,
+      "top_m": 1689,
       "map_bottom_m": 1523,
-      "map_top_m": 1694
+      "map_top_m": 1694,
+      "stations": {
+        "bottom": {
+          "lat": 46.690567,
+          "lon": 11.849484
+        },
+        "top": {
+          "lat": 46.68989,
+          "lon": 11.841863
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_283",
@@ -40,13 +60,23 @@
       "name": "Arndt",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1431,
       "map_length_m": 1520,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 1662,
+      "top_m": 2072,
       "map_bottom_m": 1662,
-      "map_top_m": 2081
+      "map_top_m": 2081,
+      "stations": {
+        "bottom": {
+          "lat": 46.744279,
+          "lon": 11.990557
+        },
+        "top": {
+          "lat": 46.743057,
+          "lon": 11.971743
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_265",
@@ -54,13 +84,23 @@
       "name": "Belvedere",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1026,
       "map_length_m": 1100,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3000,
+      "bottom_m": 2005,
+      "top_m": 2273,
       "map_bottom_m": 2005,
-      "map_top_m": 2273
+      "map_top_m": 2273,
+      "stations": {
+        "bottom": {
+          "lat": 46.736503,
+          "lon": 11.973108
+        },
+        "top": {
+          "lat": 46.738356,
+          "lon": 11.959328
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_288",
@@ -68,13 +108,23 @@
       "name": "Berglift",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1135,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1454,
+      "top_m": 1689,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.841834,
+          "lon": 12.247178
+        },
+        "top": {
+          "lat": 46.847303,
+          "lon": 12.234584
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_291",
@@ -82,13 +132,23 @@
       "name": "Cianross",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 294,
       "map_length_m": 320,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1203,
+      "top_m": 1307,
       "map_bottom_m": 1203,
-      "map_top_m": 1307
+      "map_top_m": 1307,
+      "stations": {
+        "bottom": {
+          "lat": 46.697705,
+          "lon": 11.92839
+        },
+        "top": {
+          "lat": 46.696488,
+          "lon": 11.924706
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_276",
@@ -96,13 +156,23 @@
       "name": "Col Toron",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1369,
       "map_length_m": 1410,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1468,
+      "top_m": 1804,
       "map_bottom_m": 1464,
-      "map_top_m": 1803
+      "map_top_m": 1803,
+      "stations": {
+        "bottom": {
+          "lat": 46.71103,
+          "lon": 11.950617
+        },
+        "top": {
+          "lat": 46.719389,
+          "lon": 11.963855
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_277",
@@ -110,13 +180,23 @@
       "name": "Costa",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 585,
       "map_length_m": 610,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1738,
+      "top_m": 1861,
       "map_bottom_m": 1739,
-      "map_top_m": 1860
+      "map_top_m": 1860,
+      "stations": {
+        "bottom": {
+          "lat": 46.723048,
+          "lon": 11.96339
+        },
+        "top": {
+          "lat": 46.726853,
+          "lon": 11.968733
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_1778584100",
@@ -124,13 +204,14 @@
       "name": "Dolomiti",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1356,
       "map_length_m": 1260,
       "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "bottom_m": 1853,
+      "top_m": 2186,
       "map_bottom_m": 1882,
-      "map_top_m": 2184
+      "map_top_m": 2184,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_269",
@@ -138,13 +219,23 @@
       "name": "Gipfelbahn",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1617,
       "map_length_m": 1750,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 4000,
+      "bottom_m": 1732,
+      "top_m": 2273,
       "map_bottom_m": 1729,
-      "map_top_m": 2269
+      "map_top_m": 2269,
+      "stations": {
+        "bottom": {
+          "lat": 46.754213,
+          "lon": 11.958653
+        },
+        "top": {
+          "lat": 46.739271,
+          "lon": 11.958117
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_287",
@@ -152,13 +243,23 @@
       "name": "Guggenberg",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 784,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 600,
+      "bottom_m": 1230,
+      "top_m": 1404,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.76893,
+          "lon": 12.111922
+        },
+        "top": {
+          "lat": 46.772051,
+          "lon": 12.103511
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_267",
@@ -166,13 +267,14 @@
       "name": "Korer",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 707,
       "map_length_m": 1040,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 936,
+      "top_m": 1096,
       "map_bottom_m": 944,
-      "map_top_m": 1103
+      "map_top_m": 1103,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_262",
@@ -180,13 +282,23 @@
       "name": "Kronplatz 1",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 2871,
       "map_length_m": 2900,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2250,
+      "bottom_m": 949,
+      "top_m": 2263,
       "map_bottom_m": 956,
-      "map_top_m": 1861
+      "map_top_m": 1861,
+      "stations": {
+        "bottom": {
+          "lat": 46.772242,
+          "lon": 11.942031
+        },
+        "top": {
+          "lat": 46.748981,
+          "lon": 11.952413
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_263",
@@ -194,13 +306,23 @@
       "name": "Kronplatz 2",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1160,
       "map_length_m": 1190,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2250,
+      "bottom_m": 1865,
+      "top_m": 2273,
       "map_bottom_m": 1861,
-      "map_top_m": 2269
+      "map_top_m": 2269,
+      "stations": {
+        "bottom": {
+          "lat": 46.748628,
+          "lon": 11.952589
+        },
+        "top": {
+          "lat": 46.73959,
+          "lon": 11.957236
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_264",
@@ -208,13 +330,23 @@
       "name": "Kronplatz 2000",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 3791,
       "map_length_m": 4090,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1700,
+      "bottom_m": 949,
+      "top_m": 2263,
       "map_bottom_m": 956,
-      "map_top_m": 2267
+      "map_top_m": 2267,
+      "stations": {
+        "bottom": {
+          "lat": 46.771897,
+          "lon": 11.94105
+        },
+        "top": {
+          "lat": 46.739167,
+          "lon": 11.956993
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_268",
@@ -222,13 +354,23 @@
       "name": "Marchner",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1950,
       "map_length_m": 1710,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3000,
+      "bottom_m": 1555,
+      "top_m": 2006,
       "map_bottom_m": 1554,
-      "map_top_m": 2001
+      "map_top_m": 2001,
+      "stations": {
+        "bottom": {
+          "lat": 46.733665,
+          "lon": 11.994635
+        },
+        "top": {
+          "lat": 46.736507,
+          "lon": 11.973228
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_274",
@@ -236,13 +378,23 @@
       "name": "Miara",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1705,
       "map_length_m": 1760,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3000,
+      "bottom_m": 1221,
+      "top_m": 1468,
       "map_bottom_m": 1218,
-      "map_top_m": 1467
+      "map_top_m": 1467,
+      "stations": {
+        "bottom": {
+          "lat": 46.70444,
+          "lon": 11.930758
+        },
+        "top": {
+          "lat": 46.710956,
+          "lon": 11.951207
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_280",
@@ -250,13 +402,23 @@
       "name": "Olang 1",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 3026,
       "map_length_m": 3060,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3900,
+      "bottom_m": 1164,
+      "top_m": 2072,
       "map_bottom_m": 1164,
-      "map_top_m": 2066
+      "map_top_m": 2066,
+      "stations": {
+        "bottom": {
+          "lat": 46.746676,
+          "lon": 12.010689
+        },
+        "top": {
+          "lat": 46.74352,
+          "lon": 11.972742
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_281",
@@ -264,13 +426,23 @@
       "name": "Olang 2",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1063,
       "map_length_m": 1100,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3900,
+      "bottom_m": 2072,
+      "top_m": 2273,
       "map_bottom_m": 2066,
-      "map_top_m": 2270
+      "map_top_m": 2270,
+      "stations": {
+        "bottom": {
+          "lat": 46.74352,
+          "lon": 11.972652
+        },
+        "top": {
+          "lat": 46.739305,
+          "lon": 11.959715
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_289",
@@ -278,13 +450,23 @@
       "name": "Panorama - Terenten",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 721,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1234,
+      "top_m": 1414,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.83088,
+          "lon": 11.77854
+        },
+        "top": {
+          "lat": 46.836678,
+          "lon": 11.78078
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_275",
@@ -292,13 +474,23 @@
       "name": "Pedaga",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 631,
       "map_length_m": 680,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1185,
+      "top_m": 1314,
       "map_bottom_m": 1184,
-      "map_top_m": 1309
+      "map_top_m": 1309,
+      "stations": {
+        "bottom": {
+          "lat": 46.696622,
+          "lon": 11.921736
+        },
+        "top": {
+          "lat": 46.700381,
+          "lon": 11.927846
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_1458323",
@@ -306,13 +498,23 @@
       "name": "Pichl Gsies",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 425,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1246,
+      "top_m": 1347,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.773336,
+          "lon": 12.196782
+        },
+        "top": {
+          "lat": 46.770274,
+          "lon": 12.200478
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_279",
@@ -320,13 +522,23 @@
       "name": "Piculin",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1600,
       "map_length_m": 1660,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1091,
+      "top_m": 1620,
       "map_bottom_m": 1087,
-      "map_top_m": 1619
+      "map_top_m": 1619,
+      "stations": {
+        "bottom": {
+          "lat": 46.692305,
+          "lon": 11.892799
+        },
+        "top": {
+          "lat": 46.697924,
+          "lon": 11.911666
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_271",
@@ -334,13 +546,23 @@
       "name": "Piz de Plaies",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1384,
       "map_length_m": 790,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1185,
+      "top_m": 1619,
       "map_bottom_m": 1309,
-      "map_top_m": 1618
+      "map_top_m": 1618,
+      "stations": {
+        "bottom": {
+          "lat": 46.700563,
+          "lon": 11.92809
+        },
+        "top": {
+          "lat": 46.697649,
+          "lon": 11.912169
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_285",
@@ -348,13 +570,23 @@
       "name": "Plateau",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1166,
       "map_length_m": 1210,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 2025,
+      "top_m": 2273,
       "map_bottom_m": 2024,
-      "map_top_m": 2272
+      "map_top_m": 2272,
+      "stations": {
+        "bottom": {
+          "lat": 46.741756,
+          "lon": 11.974979
+        },
+        "top": {
+          "lat": 46.739204,
+          "lon": 11.95987
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_273",
@@ -362,13 +594,23 @@
       "name": "Pre da Peres",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 878,
       "map_length_m": 900,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1738,
+      "top_m": 2015,
       "map_bottom_m": 1738,
-      "map_top_m": 2014
+      "map_top_m": 2014,
+      "stations": {
+        "bottom": {
+          "lat": 46.716124,
+          "lon": 11.970897
+        },
+        "top": {
+          "lat": 46.722798,
+          "lon": 11.965282
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_278",
@@ -376,13 +618,23 @@
       "name": "Rara",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 513,
       "map_length_m": 590,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1678,
+      "top_m": 1816,
       "map_bottom_m": 1694,
-      "map_top_m": 1838
+      "map_top_m": 1838,
+      "stations": {
+        "bottom": {
+          "lat": 46.721719,
+          "lon": 11.960193
+        },
+        "top": {
+          "lat": 46.718846,
+          "lon": 11.965622
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_292",
@@ -390,13 +642,14 @@
       "name": "Ried",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 4229,
       "map_length_m": 4390,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2300,
+      "bottom_m": 935,
+      "top_m": 1740,
       "map_bottom_m": 925,
-      "map_top_m": 1729
+      "map_top_m": 1729,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_286",
@@ -404,13 +657,23 @@
       "name": "Riepenlift",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1524,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 506,
+      "bottom_m": 1245,
+      "top_m": 1607,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.847555,
+          "lon": 12.095741
+        },
+        "top": {
+          "lat": 46.851523,
+          "lon": 12.07847
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_270",
@@ -418,13 +681,23 @@
       "name": "Ruis",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1572,
       "map_length_m": 1610,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3000,
+      "bottom_m": 1748,
+      "top_m": 2273,
       "map_bottom_m": 1748,
-      "map_top_m": 2269
+      "map_top_m": 2269,
+      "stations": {
+        "bottom": {
+          "lat": 46.72471,
+          "lon": 11.964213
+        },
+        "top": {
+          "lat": 46.737617,
+          "lon": 11.957368
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_272",
@@ -432,13 +705,23 @@
       "name": "Skitrans Bronta",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 396,
       "map_length_m": 420,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1183,
+      "top_m": 1221,
       "map_bottom_m": 1177,
-      "map_top_m": 1215
+      "map_top_m": 1215,
+      "stations": {
+        "bottom": {
+          "lat": 46.70113,
+          "lon": 11.927261
+        },
+        "top": {
+          "lat": 46.704624,
+          "lon": 11.929981
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:2_266",
@@ -446,13 +729,14 @@
       "name": "Sonne",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 660,
       "map_length_m": 710,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1500,
+      "bottom_m": 2067,
+      "top_m": 2273,
       "map_bottom_m": 2066,
-      "map_top_m": 2273
+      "map_top_m": 2273,
+      "stations": null
     }
   ],
   "slopes": [
@@ -776,8 +1060,8 @@
       "colour": null,
       "status": "open",
       "length_m": null,
-      "map_length_m": 1240,
-      "map_bottom_m": 1486,
+      "map_length_m": 1230,
+      "map_bottom_m": 1481,
       "map_top_m": 1857
     },
     {
@@ -1100,9 +1384,9 @@
       "colour": null,
       "status": "open",
       "length_m": 600,
-      "map_length_m": 520,
-      "map_bottom_m": 1907,
-      "map_top_m": 2068
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:2_3279",
@@ -1112,9 +1396,9 @@
       "colour": null,
       "status": "open",
       "length_m": 1300,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 520,
+      "map_bottom_m": 1907,
+      "map_top_m": 2068
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:2_404586812",
@@ -1141,7 +1425,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:2_1763650880",
+      "id": "urn:odhactivitypoi:dss:slope:2_404586813",
       "ref": null,
       "name": "Verbindung St. Vigil",
       "difficulty": "easy",
@@ -1153,7 +1437,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:2_404586813",
+      "id": "urn:odhactivitypoi:dss:slope:2_1763650880",
       "ref": null,
       "name": "Verbindung St. Vigil",
       "difficulty": "easy",

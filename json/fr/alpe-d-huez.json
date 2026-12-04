@@ -15,15 +15,15 @@
     "lon": 6.0699
   },
   "website": "https://www.alpedhuez.com",
-  "status": "no_report",
-  "fetched_at": "2026-12-03T19:56:57.200918+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-04T08:52:26.753758+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 175,
-    "valley_cm": 80,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-26",
-    "condition": "Douce",
+    "condition": null,
     "stations": [
       {
         "name": "Alpe d'Huez",
@@ -85,27 +85,78 @@
   },
   "lifts": {
     "open": 0,
-    "total": 68
+    "total": 4
   },
   "slopes": {
-    "open": null,
-    "total": 100,
-    "open_km": null,
+    "open": 0,
+    "total": 8,
+    "open_km": 0.0,
     "total_km": 250
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "lifts_by_type": {
+    "chairlift": {
+      "open": 0,
+      "total": 2
+    },
+    "gondola": {
+      "open": 0,
+      "total": 2
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 7,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 1,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
   "lifts_updated_at": null,
-  "avalanche": null,
+  "details": "json/fr/alpe-d-huez.details.json",
+  "avalanche": {
+    "region_id": "FR-12",
+    "region": "Grandes-Rousses",
+    "danger_level": 2,
+    "danger": "moderate",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 3000,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 3000,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-03T15:00:00+01:00",
+    "valid_from": "2026-12-03T15:00:00+01:00",
+    "valid_until": "2026-12-04T18:00:00+01:00"
+  },
   "sources": [
     "https://live.aten-altitude.com/",
     "https://www.skiinfo.fr/",
-    "https://skipass.alpedhuez.com/"
+    "https://skipass.alpedhuez.com/",
+    "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://live.aten-altitude.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

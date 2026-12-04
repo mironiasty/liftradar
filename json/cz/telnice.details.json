@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "telnice",
   "country": "cz",
-  "fetched_at": "2026-12-03T19:56:57.190188+01:00",
+  "fetched_at": "2026-12-04T08:52:26.740444+01:00",
   "updated_at": null,
   "source": "https://www.kudyznudy.cz/",
   "lifts": [
@@ -18,7 +18,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-meva-i-meva-ii",
@@ -27,12 +28,13 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 170,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_bottom_m": 621,
+      "map_top_m": 643,
+      "stations": null
     },
     {
       "id": "lift-cvicna-louka",
@@ -41,12 +43,13 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 630,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_bottom_m": 642,
+      "map_top_m": 766,
+      "stations": null
     },
     {
       "id": "lift-kids-park-kasparek",
@@ -60,7 +63,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-slalomak",
@@ -69,12 +73,13 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 400,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_bottom_m": 688,
+      "map_top_m": 768,
+      "stations": null
     }
   ],
   "slopes": [
@@ -86,9 +91,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1250,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 340,
+      "map_bottom_m": 616,
+      "map_top_m": 693
     },
     {
       "id": "slope-meva",
@@ -98,9 +103,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 140,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 210,
+      "map_bottom_m": 620,
+      "map_top_m": 643
     },
     {
       "id": "slope-machacek-buben",
@@ -110,9 +115,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1300,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 320,
+      "map_bottom_m": 693,
+      "map_top_m": 784
     },
     {
       "id": "slope-kids-park-kasparek",
@@ -122,9 +127,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 60,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 70,
+      "map_bottom_m": 610,
+      "map_top_m": 617
     },
     {
       "id": "slope-cvicna-louka",
@@ -134,9 +139,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1020,
+      "map_bottom_m": 719,
+      "map_top_m": 789
     },
     {
       "id": "slope-turisticka-nova",
@@ -146,9 +151,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1260,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 2160,
+      "map_bottom_m": 588,
+      "map_top_m": 869
     },
     {
       "id": "slope-turisticka-stara",
@@ -158,9 +163,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 300,
+      "map_bottom_m": 691,
+      "map_top_m": 746
     },
     {
       "id": "slope-slalomak",
@@ -170,9 +175,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 500,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 510,
+      "map_bottom_m": 582,
+      "map_top_m": 760
     }
   ],
   "bottom": {

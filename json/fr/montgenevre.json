@@ -14,7 +14,7 @@
   "website": "https://montgenevre.com",
   "linked_area": "via-lattea",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.200937+01:00",
+  "fetched_at": "2026-12-04T08:52:26.753775+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -74,14 +74,42 @@
   },
   "lifts_updated_at": null,
   "details": "json/fr/montgenevre.details.json",
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-13",
+    "region": "Thabor",
+    "danger_level": 2,
+    "danger": "moderate",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 2800,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2800,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-03T16:00:00+01:00",
+    "valid_from": "2026-12-03T16:00:00+01:00",
+    "valid_until": "2026-12-04T18:00:00+01:00"
+  },
   "sources": [
-    "https://montgenevre.com/"
+    "https://montgenevre.com/",
+    "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://montgenevre.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

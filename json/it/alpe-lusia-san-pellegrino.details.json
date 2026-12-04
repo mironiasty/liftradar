@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "alpe-lusia-san-pellegrino",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.187029+01:00",
-  "updated_at": "2026-12-03T19:00:10.104496+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736613+01:00",
+  "updated_at": "2026-12-04T07:00:08.813258+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -12,13 +12,14 @@
       "name": "Campigol",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 514,
       "map_length_m": 530,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1600,
+      "bottom_m": 1895,
+      "top_m": 1989,
       "map_bottom_m": 1892,
-      "map_top_m": 1985
+      "map_top_m": 1985,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_679",
@@ -26,13 +27,23 @@
       "name": "Campo - Lastè",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 2125,
       "map_length_m": 2190,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1855,
+      "top_m": 2340,
       "map_bottom_m": 1854,
-      "map_top_m": 2339
+      "map_top_m": 2339,
+      "stations": {
+        "bottom": {
+          "lat": 46.331739,
+          "lon": 11.701151
+        },
+        "top": {
+          "lat": 46.344878,
+          "lon": 11.721088
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_678",
@@ -40,13 +51,23 @@
       "name": "Campo - Le Cune",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1456,
       "map_length_m": 1470,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 1855,
+      "top_m": 2213,
       "map_bottom_m": 1854,
-      "map_top_m": 2211
+      "map_top_m": 2211,
+      "stations": {
+        "bottom": {
+          "lat": 46.343838,
+          "lon": 11.694276
+        },
+        "top": {
+          "lat": 46.331824,
+          "lon": 11.700575
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_676",
@@ -54,55 +75,95 @@
       "name": "Campo Scuola Valbona",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 169,
       "map_length_m": 130,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1835,
+      "top_m": 1869,
       "map_bottom_m": 1816,
-      "map_top_m": 1838
+      "map_top_m": 1838,
+      "stations": {
+        "bottom": {
+          "lat": 46.357408,
+          "lon": 11.684348
+        },
+        "top": {
+          "lat": 46.356758,
+          "lon": 11.682895
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_664",
       "ref": null,
       "name": "Capanna Margherita",
       "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 400,
       "map_length_m": 410,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 897,
+      "bottom_m": 1887,
+      "top_m": 1951,
       "map_bottom_m": 1900,
-      "map_top_m": 1964
+      "map_top_m": 1964,
+      "stations": {
+        "bottom": {
+          "lat": 46.380019,
+          "lon": 11.782378
+        },
+        "top": {
+          "lat": 46.383064,
+          "lon": 11.783528
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_668",
       "ref": null,
       "name": "Chiesetta 1",
       "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 734,
       "map_length_m": 750,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1913,
+      "top_m": 2023,
       "map_bottom_m": 1914,
-      "map_top_m": 2023
+      "map_top_m": 2023,
+      "stations": {
+        "bottom": {
+          "lat": 46.378886,
+          "lon": 11.795513
+        },
+        "top": {
+          "lat": 46.384601,
+          "lon": 11.799889
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_669",
       "ref": null,
       "name": "Chiesetta 2",
       "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 743,
       "map_length_m": 740,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1913,
+      "top_m": 2028,
       "map_bottom_m": 1914,
-      "map_top_m": 2024
+      "map_top_m": 2024,
+      "stations": {
+        "bottom": {
+          "lat": 46.378922,
+          "lon": 11.795051
+        },
+        "top": {
+          "lat": 46.38463,
+          "lon": 11.799571
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_671",
@@ -110,125 +171,215 @@
       "name": "Cima Uomo",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 688,
       "map_length_m": 740,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1790,
+      "bottom_m": 2251,
+      "top_m": 2480,
       "map_bottom_m": 2251,
-      "map_top_m": 2479
+      "map_top_m": 2479,
+      "stations": {
+        "bottom": {
+          "lat": 46.391888,
+          "lon": 11.800854
+        },
+        "top": {
+          "lat": 46.39811,
+          "lon": 11.799544
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_672",
       "ref": null,
       "name": "Col Margherita",
       "type": "cable_car",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1238,
       "map_length_m": 1410,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1330,
+      "bottom_m": 1874,
+      "top_m": 2513,
       "map_bottom_m": 1870,
-      "map_top_m": 2511
+      "map_top_m": 2511,
+      "stations": {
+        "bottom": {
+          "lat": 46.377786,
+          "lon": 11.802061
+        },
+        "top": {
+          "lat": 46.367552,
+          "lon": 11.793617
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_665",
       "ref": null,
       "name": "Costabella",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1559,
       "map_length_m": 1640,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1906,
+      "top_m": 2273,
       "map_bottom_m": 1905,
-      "map_top_m": 2272
+      "map_top_m": 2272,
+      "stations": {
+        "bottom": {
+          "lat": 46.379077,
+          "lon": 11.785253
+        },
+        "top": {
+          "lat": 46.393279,
+          "lon": 11.781491
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_673",
       "ref": null,
       "name": "Del Passo",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 394,
       "map_length_m": 400,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 1875,
+      "top_m": 1935,
       "map_bottom_m": 1872,
-      "map_top_m": 1932
+      "map_top_m": 1932,
+      "stations": {
+        "bottom": {
+          "lat": 46.380205,
+          "lon": 11.797416
+        },
+        "top": {
+          "lat": 46.378043,
+          "lon": 11.801466
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_670",
       "ref": null,
       "name": "Gigante",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1514,
       "map_length_m": 1590,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1913,
+      "top_m": 2256,
       "map_bottom_m": 1914,
-      "map_top_m": 2257
+      "map_top_m": 2257,
+      "stations": {
+        "bottom": {
+          "lat": 46.379287,
+          "lon": 11.794639
+        },
+        "top": {
+          "lat": 46.391902,
+          "lon": 11.80137
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_655",
       "ref": null,
       "name": "Lago Cavia - Col Margherita",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1976,
       "map_length_m": 2050,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 2124,
+      "top_m": 2517,
       "map_bottom_m": 2100,
-      "map_top_m": 2513
+      "map_top_m": 2513,
+      "stations": {
+        "bottom": {
+          "lat": 46.367082,
+          "lon": 11.793476
+        },
+        "top": {
+          "lat": 46.356896,
+          "lon": 11.814817
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_656",
       "ref": null,
       "name": "Lago Cavia - Laresei",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 281,
       "map_length_m": 310,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 2120,
+      "top_m": 2241,
       "map_bottom_m": 2117,
-      "map_top_m": 2231
+      "map_top_m": 2231,
+      "stations": {
+        "bottom": {
+          "lat": 46.357608,
+          "lon": 11.818962
+        },
+        "top": {
+          "lat": 46.355217,
+          "lon": 11.819852
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_660",
       "ref": null,
       "name": "Le Buse - Laresei",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1147,
       "map_length_m": 1230,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1885,
+      "top_m": 2210,
       "map_bottom_m": 1897,
-      "map_top_m": 2222
+      "map_top_m": 2222,
+      "stations": {
+        "bottom": {
+          "lat": 46.354018,
+          "lon": 11.835912
+        },
+        "top": {
+          "lat": 46.354479,
+          "lon": 11.820587
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_661",
       "ref": null,
       "name": "Molino - Le Buse",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1736,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1199,
+      "top_m": 1884,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.34925,
+          "lon": 11.859289
+        },
+        "top": {
+          "lat": 46.354019,
+          "lon": 11.836887
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_677",
@@ -236,13 +387,23 @@
       "name": "Piavac",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1375,
       "map_length_m": 1400,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2180,
+      "bottom_m": 1770,
+      "top_m": 2210,
       "map_bottom_m": 1768,
-      "map_top_m": 2208
+      "map_top_m": 2208,
+      "stations": {
+        "bottom": {
+          "lat": 46.356178,
+          "lon": 11.685346
+        },
+        "top": {
+          "lat": 46.34531,
+          "lon": 11.692425
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_675",
@@ -250,27 +411,47 @@
       "name": "Ronchi - Valbona",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1202,
       "map_length_m": 1250,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2070,
+      "bottom_m": 1371,
+      "top_m": 1820,
       "map_bottom_m": 1371,
-      "map_top_m": 1812
+      "map_top_m": 1812,
+      "stations": {
+        "bottom": {
+          "lat": 46.367959,
+          "lon": 11.687639
+        },
+        "top": {
+          "lat": 46.357938,
+          "lon": 11.684928
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_657",
       "ref": null,
       "name": "Saline - Laresei",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1362,
       "map_length_m": 1430,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1898,
+      "top_m": 2273,
       "map_bottom_m": 1897,
-      "map_top_m": 2269
+      "map_top_m": 2269,
+      "stations": {
+        "bottom": {
+          "lat": 46.343716,
+          "lon": 11.823605
+        },
+        "top": {
+          "lat": 46.352385,
+          "lon": 11.80998
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_659",
@@ -278,13 +459,14 @@
       "name": "Sciovia Le Buse",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 344,
       "map_length_m": 350,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1866,
+      "top_m": 1942,
       "map_bottom_m": 1860,
-      "map_top_m": 1931
+      "map_top_m": 1931,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:11_680",
@@ -292,13 +474,23 @@
       "name": "Valbona - Le Cune",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1512,
       "map_length_m": 1560,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2070,
+      "bottom_m": 1816,
+      "top_m": 2204,
       "map_bottom_m": 1771,
-      "map_top_m": 2199
+      "map_top_m": 2199,
+      "stations": {
+        "bottom": {
+          "lat": 46.357593,
+          "lon": 11.685051
+        },
+        "top": {
+          "lat": 46.34619,
+          "lon": 11.693129
+        }
+      }
     }
   ],
   "slopes": [
@@ -567,7 +759,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:11_1790664911",
+      "id": "urn:odhactivitypoi:dss:slope:11_1790601952",
       "ref": null,
       "name": "Falcade X-Cross",
       "difficulty": "intermediate",
@@ -579,7 +771,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:11_1790601952",
+      "id": "urn:odhactivitypoi:dss:slope:11_1790664911",
       "ref": null,
       "name": "Falcade X-Cross",
       "difficulty": "intermediate",

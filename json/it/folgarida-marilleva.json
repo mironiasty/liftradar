@@ -17,62 +17,63 @@
   "website": "https://www.ski.it",
   "linked_area": "campiglio-dolomiti-di-brenta",
   "ski_region": "skirama",
-  "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.187239+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-04T08:52:26.736763+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 50,
+    "valley_cm": 5,
     "fresh_cm": null,
     "last_snowfall": "2026-11-25",
     "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 20,
     "total": 23
   },
   "slopes": {
-    "open": 0,
-    "total": 38,
-    "open_km": 0.0,
-    "total_km": 63
+    "open": 18,
+    "total": 37,
+    "open_km": 27.3,
+    "total_km": 62
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 11,
       "total": 12
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 4
     },
     "gondola": {
-      "open": 0,
+      "open": 7,
       "total": 7
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
-      "total": null,
-      "open_km": 0.0,
-      "total_km": 25
+      "open": 12,
+      "total": 18,
+      "open_km": 14.4,
+      "total_km": 23
     },
     "intermediate": {
-      "open": null,
-      "total": null,
-      "open_km": 0.0,
-      "total_km": 25
+      "open": 5,
+      "total": 11,
+      "open_km": 12.1,
+      "total_km": 26
     },
     "difficult": {
-      "open": null,
-      "total": null,
-      "open_km": 0.0,
-      "total_km": 13
+      "open": 1,
+      "total": 8,
+      "open_km": 0.8,
+      "total_km": 14
     }
   },
   "lifts_updated_at": null,
+  "details": "json/it/folgarida-marilleva.details.json",
   "avalanche": {
     "region_id": "IT-32-TN-04",
     "region": "Northern Brenta - Peller",
@@ -102,7 +103,7 @@
   },
   "sources": [
     "https://www.visittrentino.info/",
-    "https://www.skiinfo.fr/",
+    "https://www.ski.it/",
     "https://avalanche.report/"
   ],
   "source_details": {
@@ -112,16 +113,15 @@
         "attribution_required": null
       },
       {
+        "url": "https://www.ski.it/",
+        "attribution_required": null
+      },
+      {
         "url": "https://avalanche.report/",
         "attribution_required": null
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.skiinfo.fr/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

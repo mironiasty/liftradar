@@ -15,7 +15,7 @@
   },
   "website": "https://pirineu365.cat/espot/inici/",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.207283+01:00",
+  "fetched_at": "2026-12-04T08:52:26.758259+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -32,12 +32,45 @@
   "slopes": {
     "open": 0,
     "total": 22,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 25
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "lifts_by_type": {
+    "carpet": {
+      "open": 0,
+      "total": 2
+    },
+    "chairlift": {
+      "open": 0,
+      "total": 2
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 1
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 12,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 6,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 4,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
   "lifts_updated_at": null,
+  "details": "json/es/espot.details.json",
   "avalanche": {
     "region_id": "ES-CT-PA",
     "region": "Pallaresa",
@@ -52,9 +85,9 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-11-26T00:00:00+01:00",
-    "valid_from": "2026-11-27T00:00:00+01:00",
-    "valid_until": "2026-12-03T23:59:59.999999+01:00"
+    "published_at": "2026-12-03T00:00:00+01:00",
+    "valid_from": "2026-12-04T00:00:00+01:00",
+    "valid_until": "2026-12-10T23:59:59.999999+01:00"
   },
   "sources": [
     "https://pirineu365.cat/",

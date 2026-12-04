@@ -14,20 +14,20 @@
   },
   "website": "https://www.matterhornparadise.ch",
   "linked_area": "matterhorn-ski-paradise",
-  "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.186494+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-04T08:52:26.736246+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 47,
+    "valley_cm": 5,
+    "fresh_cm": 0,
     "last_snowfall": null,
     "condition": null,
     "stations": [
       {
         "name": "Triftchumme (SLF)",
         "elevation_m": 2752,
-        "depth_cm": 48,
+        "depth_cm": 47,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -43,13 +43,13 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 13,
     "total": 36
   },
   "slopes": {
-    "open": 0,
+    "open": 15,
     "total": 85,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 200
   },
   "lifts_by_type": {
@@ -58,7 +58,7 @@
       "total": 6
     },
     "chairlift": {
-      "open": 0,
+      "open": 2,
       "total": 10
     },
     "drag_lift": {
@@ -70,25 +70,25 @@
       "total": 2
     },
     "gondola": {
-      "open": 0,
+      "open": 7,
       "total": 9
     },
     "other": {
-      "open": 0,
+      "open": 4,
       "total": 4
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 3,
       "total": 12,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 12,
       "total": 49,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
@@ -100,11 +100,11 @@
     "ski_route": {
       "open": 0,
       "total": 16,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-03T19:55:00+01:00",
+  "lifts_updated_at": "2026-12-04T08:51:00+01:00",
   "details": "json/ch/zermatt.details.json",
   "avalanche": {
     "region_id": "CH-4222",

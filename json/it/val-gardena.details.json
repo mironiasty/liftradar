@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "val-gardena",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.186766+01:00",
-  "updated_at": "2026-12-03T19:00:12.920151+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736430+01:00",
+  "updated_at": "2026-12-03T21:20:27.807371+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -12,13 +12,23 @@
       "name": "Biancaneve",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 293,
       "map_length_m": 300,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 713,
+      "bottom_m": 1593,
+      "top_m": 1631,
       "map_bottom_m": 1595,
-      "map_top_m": 1635
+      "map_top_m": 1635,
+      "stations": {
+        "bottom": {
+          "lat": 46.557439,
+          "lon": 11.763509
+        },
+        "top": {
+          "lat": 46.556514,
+          "lon": 11.766509
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_382",
@@ -26,13 +36,23 @@
       "name": "Cadepunt",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 313,
       "map_length_m": 320,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 894,
+      "bottom_m": 1586,
+      "top_m": 1625,
       "map_bottom_m": 1588,
-      "map_top_m": 1628
+      "map_top_m": 1628,
+      "stations": {
+        "bottom": {
+          "lat": 46.559305,
+          "lon": 11.764014
+        },
+        "top": {
+          "lat": 46.557523,
+          "lon": 11.766742
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_396",
@@ -40,13 +60,23 @@
       "name": "Campo Freina",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 303,
       "map_length_m": 280,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1568,
+      "top_m": 1678,
       "map_bottom_m": 1568,
-      "map_top_m": 1661
+      "map_top_m": 1661,
+      "stations": {
+        "bottom": {
+          "lat": 46.551491,
+          "lon": 11.762101
+        },
+        "top": {
+          "lat": 46.549963,
+          "lon": 11.76017
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_362",
@@ -54,13 +84,23 @@
       "name": "Catores Martin",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 627,
       "map_length_m": 660,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1028,
+      "bottom_m": 2287,
+      "top_m": 2469,
       "map_bottom_m": 2294,
-      "map_top_m": 2476
+      "map_top_m": 2476,
+      "stations": {
+        "bottom": {
+          "lat": 46.593825,
+          "lon": 11.727784
+        },
+        "top": {
+          "lat": 46.599123,
+          "lon": 11.725295
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_374",
@@ -68,13 +108,23 @@
       "name": "Cendevaves",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 339,
       "map_length_m": 330,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1637,
+      "top_m": 1693,
       "map_bottom_m": 1634,
-      "map_top_m": 1691
+      "map_top_m": 1691,
+      "stations": {
+        "bottom": {
+          "lat": 46.55201,
+          "lon": 11.713101
+        },
+        "top": {
+          "lat": 46.552459,
+          "lon": 11.709259
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_395",
@@ -82,13 +132,23 @@
       "name": "Ciampinoi",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1707,
       "map_length_m": 1910,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1571,
+      "top_m": 2252,
       "map_bottom_m": 1563,
-      "map_top_m": 2254
+      "map_top_m": 2254,
+      "stations": {
+        "bottom": {
+          "lat": 46.549734,
+          "lon": 11.764926
+        },
+        "top": {
+          "lat": 46.538358,
+          "lon": 11.758946
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_387",
@@ -96,13 +156,14 @@
       "name": "Cir",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 656,
       "map_length_m": 700,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 2125,
+      "top_m": 2299,
       "map_bottom_m": 2120,
-      "map_top_m": 2294
+      "map_top_m": 2294,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_359",
@@ -110,13 +171,23 @@
       "name": "Cisles",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 373,
       "map_length_m": 420,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1185,
+      "bottom_m": 1928,
+      "top_m": 2102,
       "map_bottom_m": 1930,
-      "map_top_m": 2104
+      "map_top_m": 2104,
+      "stations": {
+        "bottom": {
+          "lat": 46.58238,
+          "lon": 11.751074
+        },
+        "top": {
+          "lat": 46.584298,
+          "lon": 11.747026
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_406",
@@ -124,13 +195,23 @@
       "name": "Città  dei Sassi",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1236,
       "map_length_m": 1290,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 2027,
+      "top_m": 2251,
       "map_bottom_m": 2024,
-      "map_top_m": 2247
+      "map_top_m": 2247,
+      "stations": {
+        "bottom": {
+          "lat": 46.52341,
+          "lon": 11.764679
+        },
+        "top": {
+          "lat": 46.5158,
+          "lon": 11.752284
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_360",
@@ -138,13 +219,23 @@
       "name": "Col Raiser",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 2257,
       "map_length_m": 2370,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2030,
+      "bottom_m": 1550,
+      "top_m": 2096,
       "map_bottom_m": 1550,
-      "map_top_m": 2105
+      "map_top_m": 2105,
+      "stations": {
+        "bottom": {
+          "lat": 46.564962,
+          "lon": 11.736635
+        },
+        "top": {
+          "lat": 46.584935,
+          "lon": 11.745451
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_408",
@@ -152,13 +243,23 @@
       "name": "Comici 1",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 849,
       "map_length_m": 880,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 2012,
+      "top_m": 2164,
       "map_bottom_m": 2007,
-      "map_top_m": 2159
+      "map_top_m": 2159,
+      "stations": {
+        "bottom": {
+          "lat": 46.526531,
+          "lon": 11.758846
+        },
+        "top": {
+          "lat": 46.528472,
+          "lon": 11.748262
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_409",
@@ -166,13 +267,23 @@
       "name": "Comici 2",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 325,
       "map_length_m": 350,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2190,
+      "bottom_m": 2156,
+      "top_m": 2243,
       "map_bottom_m": 2150,
-      "map_top_m": 2236
+      "map_top_m": 2236,
+      "stations": {
+        "bottom": {
+          "lat": 46.528852,
+          "lon": 11.748723
+        },
+        "top": {
+          "lat": 46.531996,
+          "lon": 11.750329
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_379",
@@ -180,13 +291,23 @@
       "name": "Costabella",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 401,
       "map_length_m": 450,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 1577,
+      "top_m": 1755,
       "map_bottom_m": 1571,
-      "map_top_m": 1748
+      "map_top_m": 1748,
+      "stations": {
+        "bottom": {
+          "lat": 46.552427,
+          "lon": 11.764014
+        },
+        "top": {
+          "lat": 46.552542,
+          "lon": 11.769415
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_378",
@@ -194,13 +315,14 @@
       "name": "Dantercepies I",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1438,
       "map_length_m": 2190,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3000,
+      "bottom_m": 1651,
+      "top_m": 2170,
       "map_bottom_m": 1649,
-      "map_top_m": 2165
+      "map_top_m": 2165,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_185959",
@@ -208,13 +330,23 @@
       "name": "Dantercepies II",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 489,
       "map_length_m": 550,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3000,
+      "bottom_m": 2170,
+      "top_m": 2295,
       "map_bottom_m": 2158,
-      "map_top_m": 2288
+      "map_top_m": 2288,
+      "stations": {
+        "bottom": {
+          "lat": 46.550452,
+          "lon": 11.794582
+        },
+        "top": {
+          "lat": 46.553732,
+          "lon": 11.799743
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_357",
@@ -222,13 +354,23 @@
       "name": "Fermeda",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1813,
       "map_length_m": 1900,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 2047,
+      "top_m": 2519,
       "map_bottom_m": 2036,
-      "map_top_m": 2507
+      "map_top_m": 2507,
+      "stations": {
+        "bottom": {
+          "lat": 46.586998,
+          "lon": 11.739911
+        },
+        "top": {
+          "lat": 46.600469,
+          "lon": 11.727409
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_400",
@@ -236,13 +378,23 @@
       "name": "Fungeia",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 135,
       "map_length_m": 140,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 1587,
+      "top_m": 1619,
       "map_bottom_m": 1589,
-      "map_top_m": 1621
+      "map_top_m": 1621,
+      "stations": {
+        "bottom": {
+          "lat": 46.546632,
+          "lon": 11.766954
+        },
+        "top": {
+          "lat": 46.547033,
+          "lon": 11.765253
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_366",
@@ -250,13 +402,23 @@
       "name": "Furdenan",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 388,
       "map_length_m": 510,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1225,
+      "top_m": 1311,
       "map_bottom_m": 1221,
-      "map_top_m": 1332
+      "map_top_m": 1332,
+      "stations": {
+        "bottom": {
+          "lat": 46.569512,
+          "lon": 11.673509
+        },
+        "top": {
+          "lat": 46.566781,
+          "lon": 11.672602
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_356",
@@ -264,13 +426,23 @@
       "name": "Furnes - Seceda",
       "type": "cable_car",
       "status": "open",
-      "length_m": null,
+      "length_m": 1913,
       "map_length_m": 2050,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 800,
+      "bottom_m": 1730,
+      "top_m": 2462,
       "map_bottom_m": 1724,
-      "map_top_m": 2468
+      "map_top_m": 2468,
+      "stations": {
+        "bottom": {
+          "lat": 46.58956,
+          "lon": 11.70232
+        },
+        "top": {
+          "lat": 46.597728,
+          "lon": 11.724314
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_358",
@@ -278,13 +450,23 @@
       "name": "Gherdeina Ronda",
       "type": "funicular",
       "status": "open",
-      "length_m": null,
+      "length_m": 1010,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 1415,
+      "top_m": 1552,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.557208,
+          "lon": 11.73135
+        },
+        "top": {
+          "lat": 46.564916,
+          "lon": 11.736457
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_407",
@@ -292,13 +474,23 @@
       "name": "Gran Paradiso",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 987,
       "map_length_m": 1030,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 2000,
+      "top_m": 2209,
       "map_bottom_m": 2025,
-      "map_top_m": 2253
+      "map_top_m": 2253,
+      "stations": {
+        "bottom": {
+          "lat": 46.525376,
+          "lon": 11.758407
+        },
+        "top": {
+          "lat": 46.518945,
+          "lon": 11.750351
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_206957",
@@ -306,13 +498,23 @@
       "name": "Langkofelscharte",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1416,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 300,
+      "bottom_m": 2070,
+      "top_m": 2237,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.509001,
+          "lon": 11.7561
+        },
+        "top": {
+          "lat": 46.514579,
+          "lon": 11.740117
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_381",
@@ -320,13 +522,23 @@
       "name": "Larciunei",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 290,
       "map_length_m": 300,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1586,
+      "top_m": 1625,
       "map_bottom_m": 1596,
-      "map_top_m": 1636
+      "map_top_m": 1636,
+      "stations": {
+        "bottom": {
+          "lat": 46.556665,
+          "lon": 11.766552
+        },
+        "top": {
+          "lat": 46.55773,
+          "lon": 11.763783
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_386",
@@ -334,13 +546,23 @@
       "name": "Mickey Mouse",
       "type": "carpet",
       "status": "closed",
-      "length_m": null,
+      "length_m": 100,
       "map_length_m": 90,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 600,
+      "bottom_m": 1560,
+      "top_m": 1570,
       "map_bottom_m": 1586,
-      "map_top_m": 1595
+      "map_top_m": 1595,
+      "stations": {
+        "bottom": {
+          "lat": 46.557924,
+          "lon": 11.762596
+        },
+        "top": {
+          "lat": 46.55805,
+          "lon": 11.763819
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_371",
@@ -348,13 +570,23 @@
       "name": "Mont de Seura",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1510,
       "map_length_m": 1610,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1629,
+      "top_m": 2045,
       "map_bottom_m": 1627,
-      "map_top_m": 2041
+      "map_top_m": 2041,
+      "stations": {
+        "bottom": {
+          "lat": 46.550581,
+          "lon": 11.715724
+        },
+        "top": {
+          "lat": 46.539027,
+          "lon": 11.726533
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_380",
@@ -362,13 +594,23 @@
       "name": "Nives",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 272,
       "map_length_m": 280,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 895,
+      "bottom_m": 1564,
+      "top_m": 1593,
       "map_bottom_m": 1565,
-      "map_top_m": 1594
+      "map_top_m": 1594,
+      "stations": {
+        "bottom": {
+          "lat": 46.557548,
+          "lon": 11.75971
+        },
+        "top": {
+          "lat": 46.55741,
+          "lon": 11.762561
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_367",
@@ -376,13 +618,14 @@
       "name": "Palmer",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 223,
       "map_length_m": 230,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1224,
+      "top_m": 1270,
       "map_bottom_m": 1222,
-      "map_top_m": 1265
+      "map_top_m": 1265,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_389",
@@ -390,13 +633,23 @@
       "name": "Panorama",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 392,
       "map_length_m": 420,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 2126,
+      "top_m": 2225,
       "map_bottom_m": 2123,
-      "map_top_m": 2223
+      "map_top_m": 2223,
+      "stations": {
+        "bottom": {
+          "lat": 46.551597,
+          "lon": 11.793811
+        },
+        "top": {
+          "lat": 46.550373,
+          "lon": 11.797969
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_375",
@@ -404,13 +657,23 @@
       "name": "Parallel",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 618,
       "map_length_m": 630,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1623,
+      "top_m": 1693,
       "map_bottom_m": 1633,
-      "map_top_m": 1702
+      "map_top_m": 1702,
+      "stations": {
+        "bottom": {
+          "lat": 46.550677,
+          "lon": 11.713961
+        },
+        "top": {
+          "lat": 46.548674,
+          "lon": 11.707041
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_394",
@@ -418,13 +681,23 @@
       "name": "Piza Pranseies",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 538,
       "map_length_m": 580,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 2036,
+      "top_m": 2236,
       "map_bottom_m": 2032,
-      "map_top_m": 2233
+      "map_top_m": 2233,
+      "stations": {
+        "bottom": {
+          "lat": 46.533983,
+          "lon": 11.755248
+        },
+        "top": {
+          "lat": 46.538824,
+          "lon": 11.753444
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_401",
@@ -432,13 +705,23 @@
       "name": "Piz Sella",
       "type": "cable_car",
       "status": "open",
-      "length_m": null,
+      "length_m": 1619,
       "map_length_m": 1680,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1804,
+      "top_m": 2249,
       "map_bottom_m": 1783,
-      "map_top_m": 2229
+      "map_top_m": 2229,
+      "stations": {
+        "bottom": {
+          "lat": 46.533678,
+          "lon": 11.771984
+        },
+        "top": {
+          "lat": 46.5319,
+          "lon": 11.751081
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_402",
@@ -446,13 +729,23 @@
       "name": "Piz Seteur 1",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1092,
       "map_length_m": 1020,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3450,
+      "bottom_m": 1793,
+      "top_m": 2002,
       "map_bottom_m": 1789,
-      "map_top_m": 1995
+      "map_top_m": 1995,
+      "stations": {
+        "bottom": {
+          "lat": 46.532559,
+          "lon": 11.771413
+        },
+        "top": {
+          "lat": 46.526283,
+          "lon": 11.763656
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_405",
@@ -460,13 +753,23 @@
       "name": "Piz Seteur/Sole",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 527,
       "map_length_m": 570,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 1895,
+      "top_m": 2040,
       "map_bottom_m": 1972,
-      "map_top_m": 2061
+      "map_top_m": 2061,
+      "stations": {
+        "bottom": {
+          "lat": 46.522759,
+          "lon": 11.768738
+        },
+        "top": {
+          "lat": 46.526243,
+          "lon": 11.763438
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_361",
@@ -474,13 +777,23 @@
       "name": "Plan da Tieja",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 190,
       "map_length_m": 200,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 600,
+      "bottom_m": 1758,
+      "top_m": 1784,
       "map_bottom_m": 1468,
-      "map_top_m": 1494
+      "map_top_m": 1494,
+      "stations": {
+        "bottom": {
+          "lat": 46.560457,
+          "lon": 11.73119
+        },
+        "top": {
+          "lat": 46.560689,
+          "lon": 11.733845
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_404",
@@ -488,13 +801,23 @@
       "name": "Plan de Gralba",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 531,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1786,
+      "top_m": 1871,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.534417,
+          "lon": 11.7715
+        },
+        "top": {
+          "lat": 46.532588,
+          "lon": 11.765927
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_403",
@@ -502,13 +825,23 @@
       "name": "Pudra",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 699,
       "map_length_m": 720,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 660,
+      "bottom_m": 1760,
+      "top_m": 1895,
       "map_bottom_m": 1801,
-      "map_top_m": 1937
+      "map_top_m": 1937,
+      "stations": {
+        "bottom": {
+          "lat": 46.531728,
+          "lon": 11.774406
+        },
+        "top": {
+          "lat": 46.526275,
+          "lon": 11.77881
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_373",
@@ -516,13 +849,23 @@
       "name": "Puntea",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 374,
       "map_length_m": 380,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1624,
+      "top_m": 1677,
       "map_bottom_m": 1634,
-      "map_top_m": 1684
+      "map_top_m": 1684,
+      "stations": {
+        "bottom": {
+          "lat": 46.551184,
+          "lon": 11.713388
+        },
+        "top": {
+          "lat": 46.551757,
+          "lon": 11.708963
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_363",
@@ -530,13 +873,23 @@
       "name": "Raschötz",
       "type": "funicular",
       "status": "closed",
-      "length_m": null,
+      "length_m": 2258,
       "map_length_m": 2530,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 800,
+      "bottom_m": 1302,
+      "top_m": 2122,
       "map_bottom_m": 1275,
-      "map_top_m": 2099
+      "map_top_m": 2099,
+      "stations": {
+        "bottom": {
+          "lat": 46.57785,
+          "lon": 11.672129
+        },
+        "top": {
+          "lat": 46.597699,
+          "lon": 11.679296
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_384",
@@ -544,13 +897,14 @@
       "name": "Risaccia 1",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 464,
       "map_length_m": 480,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1704,
+      "top_m": 1808,
       "map_bottom_m": 1637,
-      "map_top_m": 1740
+      "map_top_m": 1740,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_385",
@@ -558,13 +912,23 @@
       "name": "Risaccia 2",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 464,
       "map_length_m": 480,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1704,
+      "top_m": 1808,
       "map_bottom_m": 1637,
-      "map_top_m": 1740
+      "map_top_m": 1740,
+      "stations": {
+        "bottom": {
+          "lat": 46.557184,
+          "lon": 11.768162
+        },
+        "top": {
+          "lat": 46.556466,
+          "lon": 11.773628
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_391",
@@ -572,13 +936,23 @@
       "name": "Saslong",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1721,
       "map_length_m": 1880,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1430,
+      "top_m": 1966,
       "map_bottom_m": 1408,
-      "map_top_m": 1955
+      "map_top_m": 1955,
+      "stations": {
+        "bottom": {
+          "lat": 46.556842,
+          "lon": 11.729415
+        },
+        "top": {
+          "lat": 46.543197,
+          "lon": 11.741243
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_418",
@@ -586,13 +960,23 @@
       "name": "Sasso Levante",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1105,
       "map_length_m": 1150,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2600,
+      "bottom_m": 2175,
+      "top_m": 2376,
       "map_bottom_m": 2172,
-      "map_top_m": 2373
+      "map_top_m": 2373,
+      "stations": {
+        "bottom": {
+          "lat": 46.510081,
+          "lon": 11.756982
+        },
+        "top": {
+          "lat": 46.505768,
+          "lon": 11.743861
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_393",
@@ -600,13 +984,23 @@
       "name": "Sochers",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 594,
       "map_length_m": 650,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1949,
+      "top_m": 2128,
       "map_bottom_m": 1935,
-      "map_top_m": 2123
+      "map_top_m": 2123,
+      "stations": {
+        "bottom": {
+          "lat": 46.542504,
+          "lon": 11.739732
+        },
+        "top": {
+          "lat": 46.537773,
+          "lon": 11.742695
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_392",
@@ -614,13 +1008,23 @@
       "name": "Sochers/Ciampinoi",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 934,
       "map_length_m": 1010,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1963,
+      "top_m": 2259,
       "map_bottom_m": 1947,
-      "map_top_m": 2242
+      "map_top_m": 2242,
+      "stations": {
+        "bottom": {
+          "lat": 46.543323,
+          "lon": 11.74214
+        },
+        "top": {
+          "lat": 46.538646,
+          "lon": 11.752669
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_410",
@@ -628,13 +1032,23 @@
       "name": "Sotsaslong",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 933,
       "map_length_m": 970,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 2007,
+      "top_m": 2182,
       "map_bottom_m": 2013,
-      "map_top_m": 2185
+      "map_top_m": 2185,
+      "stations": {
+        "bottom": {
+          "lat": 46.525946,
+          "lon": 11.758611
+        },
+        "top": {
+          "lat": 46.525081,
+          "lon": 11.746498
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_369",
@@ -642,13 +1056,23 @@
       "name": "St. Cristina - Monte Pana",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 795,
       "map_length_m": 850,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1393,
+      "top_m": 1632,
       "map_bottom_m": 1389,
-      "map_top_m": 1627
+      "map_top_m": 1627,
+      "stations": {
+        "bottom": {
+          "lat": 46.556487,
+          "lon": 11.723297
+        },
+        "top": {
+          "lat": 46.551751,
+          "lon": 11.715379
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_355",
@@ -656,13 +1080,23 @@
       "name": "St. Ulrich - Furnes",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 2513,
       "map_length_m": 2590,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1261,
+      "top_m": 1730,
       "map_bottom_m": 1258,
-      "map_top_m": 1723
+      "map_top_m": 1723,
+      "stations": {
+        "bottom": {
+          "lat": 46.576695,
+          "lon": 11.675426
+        },
+        "top": {
+          "lat": 46.5899,
+          "lon": 11.70231
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_365",
@@ -670,13 +1104,23 @@
       "name": "St. Ulrich - Seiser Alm",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1664,
       "map_length_m": 1900,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1600,
+      "bottom_m": 1235,
+      "top_m": 2010,
       "map_bottom_m": 1231,
-      "map_top_m": 2006
+      "map_top_m": 2006,
+      "stations": {
+        "bottom": {
+          "lat": 46.572953,
+          "lon": 11.67127
+        },
+        "top": {
+          "lat": 46.558141,
+          "lon": 11.664919
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_397",
@@ -684,13 +1128,23 @@
       "name": "Terza punta",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 260,
       "map_length_m": 290,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 791,
+      "bottom_m": 1575,
+      "top_m": 1664,
       "map_bottom_m": 1574,
-      "map_top_m": 1664
+      "map_top_m": 1664,
+      "stations": {
+        "bottom": {
+          "lat": 46.552059,
+          "lon": 11.76149
+        },
+        "top": {
+          "lat": 46.551255,
+          "lon": 11.7587
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_370",
@@ -698,13 +1152,23 @@
       "name": "Tramans",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "length_m": 946,
+      "map_length_m": 980,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1934,
+      "top_m": 2144,
+      "map_bottom_m": 1931,
+      "map_top_m": 2140,
+      "stations": {
+        "bottom": {
+          "lat": 46.535174,
+          "lon": 11.737073
+        },
+        "top": {
+          "lat": 46.533608,
+          "lon": 11.749242
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_372",
@@ -712,13 +1176,23 @@
       "name": "Tschucky",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 309,
       "map_length_m": 320,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1627,
+      "top_m": 1664,
       "map_bottom_m": 1627,
-      "map_top_m": 1661
+      "map_top_m": 1661,
+      "stations": {
+        "bottom": {
+          "lat": 46.550719,
+          "lon": 11.715844
+        },
+        "top": {
+          "lat": 46.54882,
+          "lon": 11.718044
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_377",
@@ -726,13 +1200,14 @@
       "name": "Val",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 703,
       "map_length_m": 750,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1615,
+      "top_m": 1821,
       "map_bottom_m": 1611,
-      "map_top_m": 1818
+      "map_top_m": 1818,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_388",
@@ -740,13 +1215,14 @@
       "name": "Val Setus",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 379,
       "map_length_m": 400,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 2152,
+      "top_m": 2255,
       "map_bottom_m": 2149,
-      "map_top_m": 2252
+      "map_top_m": 2252,
+      "stations": null
     }
   ],
   "slopes": [
@@ -756,7 +1232,7 @@
       "name": "Alpha",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1800,
       "map_length_m": 1440,
       "map_bottom_m": 1678,
@@ -780,7 +1256,7 @@
       "name": "Berg Fermeda - Bergstation Seceda",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 530,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -792,7 +1268,7 @@
       "name": "Biancaneve",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 430,
       "map_length_m": 320,
       "map_bottom_m": 1595,
@@ -804,7 +1280,7 @@
       "name": "Bravo",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 2500,
       "map_length_m": 2050,
       "map_bottom_m": 1654,
@@ -816,7 +1292,7 @@
       "name": "Cadepunt",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 370,
       "map_length_m": 340,
       "map_bottom_m": 1588,
@@ -840,7 +1316,7 @@
       "name": "Catores",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 900,
       "map_length_m": 750,
       "map_bottom_m": 2294,
@@ -852,7 +1328,7 @@
       "name": "Catores - Fermeda",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 500,
       "map_length_m": 480,
       "map_bottom_m": 2234,
@@ -864,7 +1340,7 @@
       "name": "Cendevaves 1",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 500,
       "map_length_m": 340,
       "map_bottom_m": 1634,
@@ -876,7 +1352,7 @@
       "name": "Cendevaves 2",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 500,
       "map_length_m": 350,
       "map_bottom_m": 1634,
@@ -888,7 +1364,7 @@
       "name": "Charly",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 3600,
       "map_length_m": null,
       "map_bottom_m": 1846,
@@ -900,7 +1376,7 @@
       "name": "Ciampinoi 3",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 2600,
       "map_length_m": 1650,
       "map_bottom_m": 1782,
@@ -912,7 +1388,7 @@
       "name": "Ciampinoi 4",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 2800,
       "map_length_m": 2260,
       "map_bottom_m": 1782,
@@ -924,7 +1400,7 @@
       "name": "Ciampinoi 5",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1800,
       "map_length_m": 310,
       "map_bottom_m": 1556,
@@ -948,7 +1424,7 @@
       "name": "Ciampinoi 6",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1200,
       "map_length_m": 990,
       "map_bottom_m": 1966,
@@ -984,7 +1460,7 @@
       "name": "Cir-Ria",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 600,
       "map_length_m": 240,
       "map_bottom_m": 1675,
@@ -996,7 +1472,7 @@
       "name": "Colraiser",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 3900,
       "map_length_m": 2370,
       "map_bottom_m": 1552,
@@ -1008,7 +1484,7 @@
       "name": "Colraiser - Fermeda",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1000,
       "map_length_m": 1080,
       "map_bottom_m": 2035,
@@ -1020,7 +1496,7 @@
       "name": "Col Raiser - Plan Da Tieja",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1000,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1032,7 +1508,7 @@
       "name": "Comici II",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 500,
       "map_length_m": 370,
       "map_bottom_m": 2154,
@@ -1068,7 +1544,7 @@
       "name": "Curona",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1400,
       "map_length_m": 800,
       "map_bottom_m": 2294,
@@ -1087,18 +1563,6 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:4_216114",
-      "ref": null,
-      "name": "Dantercepies",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 700,
-      "map_length_m": 100,
-      "map_bottom_m": 1634,
-      "map_top_m": 1646
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:4_216112",
       "ref": null,
       "name": "Dantercepies",
@@ -1109,6 +1573,18 @@
       "map_length_m": 640,
       "map_bottom_m": 1812,
       "map_top_m": 1962
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:4_216114",
+      "ref": null,
+      "name": "Dantercepies",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 700,
+      "map_length_m": 100,
+      "map_bottom_m": 1634,
+      "map_top_m": 1646
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:4_216113",
@@ -1128,11 +1604,11 @@
       "name": "Dantercepies-Verbindung",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 20,
       "map_length_m": 710,
-      "map_bottom_m": 1939,
-      "map_top_m": 2120
+      "map_bottom_m": 2138,
+      "map_top_m": 2289
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:4_71489779",
@@ -1140,11 +1616,11 @@
       "name": "Dantercepies-Verbindung",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 20,
       "map_length_m": 710,
-      "map_bottom_m": 2138,
-      "map_top_m": 2289
+      "map_bottom_m": 1939,
+      "map_top_m": 2120
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:4_216115",
@@ -1164,7 +1640,7 @@
       "name": "Direttissima",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 350,
       "map_length_m": 310,
       "map_bottom_m": 1546,
@@ -1188,7 +1664,7 @@
       "name": "Fermeda 1",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 2600,
       "map_length_m": 2020,
       "map_bottom_m": 2034,
@@ -1200,7 +1676,7 @@
       "name": "Fermeda 2",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 700,
       "map_length_m": 1310,
       "map_bottom_m": 2222,
@@ -1212,7 +1688,7 @@
       "name": "Fermeda - St.Cristina",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1500,
       "map_length_m": 1510,
       "map_bottom_m": 1807,
@@ -1224,7 +1700,7 @@
       "name": "Frainella",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 600,
       "map_length_m": 470,
       "map_bottom_m": 1637,
@@ -1332,7 +1808,7 @@
       "name": "Gran Paradiso",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1000,
       "map_length_m": 1680,
       "map_bottom_m": 2023,
@@ -1344,7 +1820,7 @@
       "name": "Gran Paradiso - Piz Seteur",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 700,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1356,7 +1832,7 @@
       "name": "Gran Pela",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 520,
       "map_length_m": 550,
       "map_bottom_m": 1928,
@@ -1392,7 +1868,7 @@
       "name": "La Ciampinoi",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 515,
       "map_length_m": 570,
       "map_bottom_m": 1565,
@@ -1404,7 +1880,7 @@
       "name": "La Longia",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 5750,
       "map_length_m": 3430,
       "map_bottom_m": 1697,
@@ -1416,7 +1892,7 @@
       "name": "La Longia - Furnes",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 5750,
       "map_length_m": 3180,
       "map_bottom_m": 1257,
@@ -1452,7 +1928,7 @@
       "name": "La Ria",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1110,
       "map_length_m": 1050,
       "map_bottom_m": 1714,
@@ -1476,7 +1952,7 @@
       "name": "Mickey Mouse",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 50,
       "map_length_m": 100,
       "map_bottom_m": 1586,
@@ -1488,7 +1964,7 @@
       "name": "Nives",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 350,
       "map_length_m": 310,
       "map_bottom_m": 1565,
@@ -1548,7 +2024,7 @@
       "name": "Paprika - Comici1",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1166,
       "map_length_m": 240,
       "map_bottom_m": 2044,
@@ -1584,7 +2060,7 @@
       "name": "Pilat",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 4703,
       "map_length_m": 70,
       "map_bottom_m": 1463,
@@ -1608,7 +2084,7 @@
       "name": "Pitla Pela",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1300,
       "map_length_m": 810,
       "map_bottom_m": 1934,
@@ -1620,7 +2096,7 @@
       "name": "Pitla Pela Variante",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 300,
       "map_length_m": 430,
       "map_bottom_m": 1959,
@@ -1632,7 +2108,7 @@
       "name": "Piza Pranseies - Ciampinoi",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 150,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1644,7 +2120,7 @@
       "name": "Piz Sella 5",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1500,
       "map_length_m": 880,
       "map_bottom_m": 1870,
@@ -1668,7 +2144,7 @@
       "name": "Piz Seteur - Comici",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 450,
       "map_length_m": 350,
       "map_bottom_m": 2008,
@@ -1680,7 +2156,7 @@
       "name": "Piz Seteur - Gran Paradiso",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1200,
       "map_length_m": 350,
       "map_bottom_m": 2022,
@@ -1692,7 +2168,7 @@
       "name": "Piz Seteur-Plan de Gralba",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 250,
       "map_length_m": 30,
       "map_bottom_m": 1865,
@@ -1704,7 +2180,7 @@
       "name": "Piz Seteur - Steinerne Stadt",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 400,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1728,7 +2204,7 @@
       "name": "Plan de Gralba",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 350,
       "map_length_m": 630,
       "map_bottom_m": 1778,
@@ -1800,7 +2276,7 @@
       "name": "Risaccia",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 600,
       "map_length_m": 470,
       "map_bottom_m": 1638,
@@ -1896,7 +2372,7 @@
       "name": "Seceda - Fermeda",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 600,
       "map_length_m": 450,
       "map_bottom_m": 2352,
@@ -2004,7 +2480,7 @@
       "name": "Sotsaslong",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1400,
       "map_length_m": 1270,
       "map_bottom_m": 2010,
@@ -2016,7 +2492,7 @@
       "name": "Steinerne Stadt",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1600,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -2028,7 +2504,7 @@
       "name": "Terza Punta",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 500,
       "map_length_m": 320,
       "map_bottom_m": 1574,
@@ -2052,7 +2528,7 @@
       "name": "Tschucky",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 400,
       "map_length_m": 300,
       "map_bottom_m": 1627,
@@ -2064,7 +2540,7 @@
       "name": "Val Setus",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 600,
       "map_length_m": 660,
       "map_bottom_m": 2119,
@@ -2088,7 +2564,7 @@
       "name": "Val Setus - Cir",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 300,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -2112,7 +2588,7 @@
       "name": "Verbindung Alpha - Bravo",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 250,
       "map_length_m": 200,
       "map_bottom_m": 1741,
@@ -2124,7 +2600,7 @@
       "name": "Verbindung Ciampinoi - Costabella",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1166,
       "map_length_m": 630,
       "map_bottom_m": 1563,
@@ -2160,7 +2636,7 @@
       "name": "Verbindung Gran Paradiso - Steinerne Stadt",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1800,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -2172,7 +2648,7 @@
       "name": "Verbindung - risaccia dantercepies",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 200,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -2208,7 +2684,7 @@
       "name": "Verbindungspiste Gran Paradiso - Sotsasslong",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 200,
       "map_length_m": 120,
       "map_bottom_m": 2011,
@@ -2220,7 +2696,7 @@
       "name": "Verbindungspiste Ortisei",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 600,
       "map_length_m": 600,
       "map_bottom_m": 1921,

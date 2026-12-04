@@ -149,6 +149,18 @@
           "default": null,
           "description": "Its highest point (m) of its lines on the map: OpenSkiData's elevations (© OpenStreetMap contributors, ODbL), from liftradar's weekly ski tiles, where they're matched to it",
           "title": "Map Top M"
+        },
+        "stations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DetailsStations"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where its stations are, as the source places them (Dolomiti Superski and South Tyrol's LTS, on the Open Data Hub); left out when the source's points don't fit the lift (both one point, one point for several lifts, or not as far apart as its length). The weekly ski tiles match the lift to the map by them"
         }
       },
       "required": [
@@ -163,7 +175,8 @@
         "bottom_m",
         "top_m",
         "map_bottom_m",
-        "map_top_m"
+        "map_top_m",
+        "stations"
       ],
       "title": "DetailsLift",
       "type": "object"
@@ -313,6 +326,26 @@
       "title": "DetailsSlope",
       "type": "object"
     },
+    "DetailsStations": {
+      "additionalProperties": false,
+      "description": "A lift's valley and mountain station, where the source places them.",
+      "properties": {
+        "bottom": {
+          "$ref": "#/$defs/StationPoint",
+          "description": "The valley station"
+        },
+        "top": {
+          "$ref": "#/$defs/StationPoint",
+          "description": "The mountain station"
+        }
+      },
+      "required": [
+        "bottom",
+        "top"
+      ],
+      "title": "DetailsStations",
+      "type": "object"
+    },
     "ResortEnd": {
       "additionalProperties": false,
       "description": "The lowest or highest point of a resort's lifts on the map.",
@@ -340,6 +373,29 @@
         "elevation_m"
       ],
       "title": "ResortEnd",
+      "type": "object"
+    },
+    "StationPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "title": "StationPoint",
       "type": "object"
     }
   },

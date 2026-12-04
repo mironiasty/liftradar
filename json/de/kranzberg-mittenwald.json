@@ -15,7 +15,7 @@
   },
   "website": "https://www.familienparadies-kranzberg.de",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.204855+01:00",
+  "fetched_at": "2026-12-04T08:52:26.756584+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -43,14 +43,38 @@
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
   "details": "json/de/kranzberg-mittenwald.details.json",
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "DE-BY-30",
+    "region": "Werdenfels Alps",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [
+      "persistent_weak_layers"
+    ],
+    "published_at": "2026-12-03T17:00:00+01:00",
+    "valid_from": "2026-12-03T17:00:00+01:00",
+    "valid_until": "2026-12-04T17:00:00+01:00"
+  },
   "sources": [
-    "https://www.familienparadies-kranzberg.de/"
+    "https://www.familienparadies-kranzberg.de/",
+    "https://www.lawinenwarndienst.bayern.de/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.familienparadies-kranzberg.de/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://www.lawinenwarndienst.bayern.de/",
         "attribution_required": null
       }
     ],

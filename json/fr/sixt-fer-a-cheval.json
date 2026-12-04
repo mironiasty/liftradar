@@ -15,7 +15,7 @@
   "website": "https://www.haut-giffre.fr",
   "linked_area": "grand-massif",
   "status": "no_report",
-  "fetched_at": "2026-12-03T19:56:57.192452+01:00",
+  "fetched_at": "2026-12-04T08:52:26.742398+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -56,16 +56,44 @@
     }
   },
   "lifts_updated_at": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-01",
+    "region": "Chablais",
+    "danger_level": 2,
+    "danger": "moderate",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 2200,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2200,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-03T16:00:00+01:00",
+    "valid_from": "2026-12-03T16:00:00+01:00",
+    "valid_until": "2026-12-04T18:00:00+01:00"
+  },
   "sources": [
     "https://www.lumiplan.com/",
     "https://www.skiinfo.fr/",
-    "https://www.grand-massif.com/"
+    "https://www.grand-massif.com/",
+    "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

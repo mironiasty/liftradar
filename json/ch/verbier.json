@@ -14,15 +14,15 @@
   },
   "website": "https://www.verbier.ch",
   "linked_area": "4-vallees",
-  "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.186403+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-04T08:52:26.736173+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 92,
+    "valley_cm": 20,
     "fresh_cm": null,
     "last_snowfall": "2026-11-27",
-    "condition": null,
+    "condition": "mainly: spring snow / partially: wet",
     "stations": [
       {
         "name": "Verbier",
@@ -43,7 +43,7 @@
       {
         "name": "Lac des Vaux",
         "elevation_m": 2550,
-        "depth_cm": 93,
+        "depth_cm": 92,
         "fresh_cm": null,
         "temperature_c": null,
         "condition": null
@@ -51,13 +51,13 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 5,
     "total": 17
   },
   "slopes": {
-    "open": 0,
+    "open": 5,
     "total": 28,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 103
   },
   "lifts_by_type": {
@@ -70,7 +70,7 @@
       "total": 2
     },
     "chairlift": {
-      "open": 0,
+      "open": 2,
       "total": 6
     },
     "drag_lift": {
@@ -78,41 +78,41 @@
       "total": 3
     },
     "gondola": {
-      "open": 0,
+      "open": 2,
       "total": 4
     },
     "other": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 9,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 3,
       "total": 8,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "ski_route": {
       "open": 0,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-03T19:58:00+01:00",
+  "lifts_updated_at": "2026-12-04T08:53:00+01:00",
   "details": "json/ch/verbier.details.json",
   "avalanche": {
     "region_id": "CH-4115",

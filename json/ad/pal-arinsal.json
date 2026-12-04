@@ -16,7 +16,7 @@
   },
   "website": "https://www.palarinsal.com/",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.207938+01:00",
+  "fetched_at": "2026-12-04T08:52:26.758730+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -76,14 +76,36 @@
   },
   "lifts_updated_at": "2026-12-03T17:36:00+01:00",
   "details": "json/ad/pal-arinsal.details.json",
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "AD-02",
+    "region": "Center Area",
+    "danger_level": null,
+    "danger": null,
+    "ratings": [
+      {
+        "level": "no_snow",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-03T00:00:00+01:00",
+    "valid_from": "2026-12-03T16:00:00+01:00",
+    "valid_until": "2026-12-04T15:59:59+01:00"
+  },
   "sources": [
-    "https://www.palarinsal.com/"
+    "https://www.palarinsal.com/",
+    "https://www.meteo.ad/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.palarinsal.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://www.meteo.ad/",
         "attribution_required": null
       }
     ],

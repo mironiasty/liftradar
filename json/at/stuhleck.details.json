@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "stuhleck",
   "country": "at",
-  "fetched_at": "2026-12-03T19:56:57.182631+01:00",
-  "updated_at": "2026-12-03T14:12:14+01:00",
+  "fetched_at": "2026-12-04T08:52:26.733397+01:00",
+  "updated_at": "2026-12-04T07:25:26+01:00",
   "source": "https://www.intermaps.com/",
   "lifts": [
     {
@@ -11,14 +11,15 @@
       "ref": null,
       "name": "[A] Stuhleckbahn",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": 2733,
       "map_length_m": 2740,
       "capacity_per_hour": null,
       "bottom_m": 782,
       "top_m": 1320,
       "map_bottom_m": 777,
-      "map_top_m": 1316
+      "map_top_m": 1316,
+      "stations": null
     },
     {
       "id": "L_14902",
@@ -32,7 +33,8 @@
       "bottom_m": 875,
       "top_m": 1386,
       "map_bottom_m": 871,
-      "map_top_m": 1381
+      "map_top_m": 1381,
+      "stations": null
     },
     {
       "id": "L_14903",
@@ -46,7 +48,8 @@
       "bottom_m": 839,
       "top_m": 1000,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "L_14904",
@@ -60,7 +63,8 @@
       "bottom_m": 940,
       "top_m": 1103,
       "map_bottom_m": 899,
-      "map_top_m": 1074
+      "map_top_m": 1074,
+      "stations": null
     },
     {
       "id": "L_14905",
@@ -74,21 +78,23 @@
       "bottom_m": 892,
       "top_m": 972,
       "map_bottom_m": 827,
-      "map_top_m": 913
+      "map_top_m": 913,
+      "stations": null
     },
     {
       "id": "L_14906",
       "ref": null,
       "name": "[D] Weißenelfbahn",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": 1811,
       "map_length_m": 1830,
       "capacity_per_hour": null,
       "bottom_m": 1301,
       "top_m": 1639,
       "map_bottom_m": 1302,
-      "map_top_m": 1638
+      "map_top_m": 1638,
+      "stations": null
     },
     {
       "id": "L_14907",
@@ -102,7 +108,8 @@
       "bottom_m": 882,
       "top_m": 891,
       "map_bottom_m": 829,
-      "map_top_m": 845
+      "map_top_m": 845,
+      "stations": null
     },
     {
       "id": "L_14908",
@@ -116,7 +123,8 @@
       "bottom_m": 1005,
       "top_m": 1015,
       "map_bottom_m": 987,
-      "map_top_m": 998
+      "map_top_m": 998,
+      "stations": null
     },
     {
       "id": "L_14909",
@@ -130,21 +138,23 @@
       "bottom_m": 795,
       "top_m": 826,
       "map_bottom_m": 800,
-      "map_top_m": 829
+      "map_top_m": 829,
+      "stations": null
     },
     {
       "id": "L_14910",
       "ref": null,
       "name": "[C] Steinbachalmbahn",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": 1393,
       "map_length_m": 1410,
       "capacity_per_hour": null,
       "bottom_m": 1355,
       "top_m": 1774,
       "map_bottom_m": 1356,
-      "map_top_m": 1767
+      "map_top_m": 1767,
+      "stations": null
     },
     {
       "id": "L_14911",
@@ -158,7 +168,8 @@
       "bottom_m": 839,
       "top_m": 1000,
       "map_bottom_m": 828,
-      "map_top_m": 1002
+      "map_top_m": 1002,
+      "stations": null
     },
     {
       "id": "L_14915",
@@ -172,7 +183,8 @@
       "bottom_m": 875,
       "top_m": 903,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     }
   ],
   "slopes": [
@@ -182,7 +194,7 @@
       "name": "1b Stuhleck-Abfahrt-Standard",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "closed",
+      "status": "open",
       "length_m": 800,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -278,7 +290,7 @@
       "name": "10 Ganzeben-Abfahrt",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "closed",
+      "status": "open",
       "length_m": 1100,
       "map_length_m": 1080,
       "map_bottom_m": 1624,
@@ -290,7 +302,7 @@
       "name": "10a Ganzeben-Abfahrt",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "closed",
+      "status": "open",
       "length_m": 1200,
       "map_length_m": 1150,
       "map_bottom_m": 1354,
@@ -302,7 +314,7 @@
       "name": "11 Alm-Abfahrt",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "closed",
+      "status": "open",
       "length_m": 1600,
       "map_length_m": 1880,
       "map_bottom_m": 1355,
@@ -314,7 +326,7 @@
       "name": "12 Weißenelf-Abfahrt",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "closed",
+      "status": "open",
       "length_m": 800,
       "map_length_m": 820,
       "map_bottom_m": 1351,
@@ -326,7 +338,7 @@
       "name": "1 Stuhleck-Abfahrt",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "closed",
+      "status": "open",
       "length_m": 2350,
       "map_length_m": 2840,
       "map_bottom_m": 1302,
@@ -350,7 +362,7 @@
       "name": "1b Stuhleck-Abfahrt-Standard",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "closed",
+      "status": "open",
       "length_m": 1350,
       "map_length_m": 2030,
       "map_bottom_m": 819,

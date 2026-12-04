@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "3-zinnen-dolomiten",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.186830+01:00",
-  "updated_at": "2026-12-03T16:00:14.094247+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736475+01:00",
+  "updated_at": "2026-12-04T01:05:20.705431+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -12,13 +12,23 @@
       "name": "Brugger",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 279,
       "map_length_m": 300,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1345,
+      "top_m": 1427,
       "map_bottom_m": 1350,
-      "map_top_m": 1435
+      "map_top_m": 1435,
+      "stations": {
+        "bottom": {
+          "lat": 46.690629,
+          "lon": 12.367413
+        },
+        "top": {
+          "lat": 46.691601,
+          "lon": 12.370495
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_570",
@@ -26,13 +36,23 @@
       "name": "Cenerentola",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 355,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 870,
+      "bottom_m": 1213,
+      "top_m": 1282,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.604681,
+          "lon": 12.476855
+        },
+        "top": {
+          "lat": 46.603233,
+          "lon": 12.473811
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_569",
@@ -40,13 +60,23 @@
       "name": "Col d'la Tenda",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1977,
       "map_length_m": 2130,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1400,
+      "bottom_m": 1211,
+      "top_m": 1943,
       "map_bottom_m": 1212,
-      "map_top_m": 1941
+      "map_top_m": 1941,
+      "stations": {
+        "bottom": {
+          "lat": 46.604805,
+          "lon": 12.47669
+        },
+        "top": {
+          "lat": 46.605664,
+          "lon": 12.450586
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_546",
@@ -54,13 +84,23 @@
       "name": "Doris",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 777,
       "map_length_m": 800,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1323,
+      "top_m": 1496,
       "map_bottom_m": 1322,
-      "map_top_m": 1495
+      "map_top_m": 1495,
+      "stations": {
+        "bottom": {
+          "lat": 46.718217,
+          "lon": 12.279082
+        },
+        "top": {
+          "lat": 46.725346,
+          "lon": 12.279133
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_212526",
@@ -68,13 +108,23 @@
       "name": "Drei Zinnen",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1919,
       "map_length_m": 2070,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1438,
+      "top_m": 2092,
       "map_bottom_m": 1435,
-      "map_top_m": 2090
+      "map_top_m": 2090,
+      "stations": {
+        "bottom": {
+          "lat": 46.68129,
+          "lon": 12.382005
+        },
+        "top": {
+          "lat": 46.694393,
+          "lon": 12.397349
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_545",
@@ -82,13 +132,14 @@
       "name": "Erschbaum",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 168,
       "map_length_m": 170,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 709,
+      "bottom_m": 1179,
+      "top_m": 1203,
       "map_bottom_m": 1178,
-      "map_top_m": 1202
+      "map_top_m": 1202,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_542",
@@ -96,13 +147,23 @@
       "name": "Hasenkoepfl",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1403,
       "map_length_m": 1470,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3600,
+      "bottom_m": 1921,
+      "top_m": 2223,
       "map_bottom_m": 1924,
-      "map_top_m": 2221
+      "map_top_m": 2221,
+      "stations": {
+        "bottom": {
+          "lat": 46.71986,
+          "lon": 12.357406
+        },
+        "top": {
+          "lat": 46.716066,
+          "lon": 12.374787
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_544",
@@ -110,13 +171,23 @@
       "name": "Haunold",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1307,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1175,
+      "top_m": 1494,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.730326,
+          "lon": 12.27784
+        },
+        "top": {
+          "lat": 46.718187,
+          "lon": 12.278825
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_535",
@@ -124,13 +195,14 @@
       "name": "Hawaii",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 408,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 867,
+      "bottom_m": 2103,
+      "top_m": 2205,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_554",
@@ -138,13 +210,23 @@
       "name": "Heinrich Harrer",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 447,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1348,
+      "top_m": 1405,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.685234,
+          "lon": 12.366852
+        },
+        "top": {
+          "lat": 46.68302,
+          "lon": 12.371407
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_536",
@@ -152,13 +234,23 @@
       "name": "Helmissimo",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 2898,
       "map_length_m": 3090,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3250,
+      "bottom_m": 1140,
+      "top_m": 2051,
       "map_bottom_m": 1135,
-      "map_top_m": 2053
+      "map_top_m": 2053,
+      "stations": {
+        "bottom": {
+          "lat": 46.731629,
+          "lon": 12.329949
+        },
+        "top": {
+          "lat": 46.71736,
+          "lon": 12.361709
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_534",
@@ -166,13 +258,23 @@
       "name": "Helmjet",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 2064,
       "map_length_m": 2240,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1316,
+      "top_m": 2044,
       "map_bottom_m": 1314,
-      "map_top_m": 2038
+      "map_top_m": 2038,
+      "stations": {
+        "bottom": {
+          "lat": 46.697686,
+          "lon": 12.357229
+        },
+        "top": {
+          "lat": 46.715974,
+          "lon": 12.361164
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_567",
@@ -180,13 +282,14 @@
       "name": "Kameriot",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 742,
       "map_length_m": 550,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1462,
+      "top_m": 1611,
       "map_bottom_m": 1435,
-      "map_top_m": 1527
+      "map_top_m": 1527,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_563",
@@ -194,13 +297,23 @@
       "name": "Kreuzberg",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 579,
       "map_length_m": 560,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1656,
+      "top_m": 1807,
       "map_bottom_m": 1640,
-      "map_top_m": 1791
+      "map_top_m": 1791,
+      "stations": {
+        "bottom": {
+          "lat": 46.655072,
+          "lon": 12.419379
+        },
+        "top": {
+          "lat": 46.651942,
+          "lon": 12.415647
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_548",
@@ -208,13 +321,23 @@
       "name": "Laerchen",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 404,
       "map_length_m": 420,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1413,
+      "top_m": 1499,
       "map_bottom_m": 1409,
-      "map_top_m": 1495
+      "map_top_m": 1495,
+      "stations": {
+        "bottom": {
+          "lat": 46.718264,
+          "lon": 12.278887
+        },
+        "top": {
+          "lat": 46.721883,
+          "lon": 12.279019
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_537",
@@ -222,13 +345,23 @@
       "name": "Mittelstation",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1244,
       "map_length_m": 1330,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1693,
+      "top_m": 2046,
       "map_bottom_m": 1689,
-      "map_top_m": 2044
+      "map_top_m": 2044,
+      "stations": {
+        "bottom": {
+          "lat": 46.716807,
+          "lon": 12.36096
+        },
+        "top": {
+          "lat": 46.723394,
+          "lon": 12.34793
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_553",
@@ -236,13 +369,14 @@
       "name": "Porzen",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1250,
       "map_length_m": 1380,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1665,
+      "top_m": 1977,
       "map_bottom_m": 1663,
-      "map_top_m": 1978
+      "map_top_m": 1978,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_539",
@@ -250,13 +384,14 @@
       "name": "Raut",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 578,
       "map_length_m": 610,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1141,
+      "top_m": 1273,
       "map_bottom_m": 1140,
-      "map_top_m": 1271
+      "map_top_m": 1271,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_557",
@@ -264,13 +399,23 @@
       "name": "Rienza",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 707,
       "map_length_m": 720,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1200,
+      "top_m": 1323,
       "map_bottom_m": 1204,
-      "map_top_m": 1326
+      "map_top_m": 1326,
+      "stations": {
+        "bottom": {
+          "lat": 46.726246,
+          "lon": 12.21422
+        },
+        "top": {
+          "lat": 46.723983,
+          "lon": 12.205115
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_551",
@@ -278,13 +423,14 @@
       "name": "Rotwand",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1880,
       "map_length_m": 2020,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1500,
+      "bottom_m": 1340,
+      "top_m": 1906,
       "map_bottom_m": 1357,
-      "map_top_m": 1924
+      "map_top_m": 1924,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_552",
@@ -292,13 +438,14 @@
       "name": "Rotwandwiesen",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 399,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1924,
+      "top_m": 2020,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_550",
@@ -306,13 +453,23 @@
       "name": "Signaue",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1205,
       "map_length_m": 1280,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1440,
+      "top_m": 1738,
       "map_bottom_m": 1438,
-      "map_top_m": 1736
+      "map_top_m": 1736,
+      "stations": {
+        "bottom": {
+          "lat": 46.670047,
+          "lon": 12.374311
+        },
+        "top": {
+          "lat": 46.680135,
+          "lon": 12.381233
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_566",
@@ -320,13 +477,23 @@
       "name": "Sonnleiten",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1167,
       "map_length_m": 1190,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 800,
+      "bottom_m": 1433,
+      "top_m": 1660,
       "map_bottom_m": 1425,
-      "map_top_m": 1651
+      "map_top_m": 1651,
+      "stations": {
+        "bottom": {
+          "lat": 46.70002,
+          "lon": 12.159027
+        },
+        "top": {
+          "lat": 46.692938,
+          "lon": 12.16942
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_212525",
@@ -334,13 +501,23 @@
       "name": "Stiergarten",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1640,
       "map_length_m": 1820,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 1668,
+      "top_m": 2092,
       "map_bottom_m": 1663,
-      "map_top_m": 2090
+      "map_top_m": 2090,
+      "stations": {
+        "bottom": {
+          "lat": 46.696851,
+          "lon": 12.375264
+        },
+        "top": {
+          "lat": 46.694658,
+          "lon": 12.396903
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_556",
@@ -348,13 +525,23 @@
       "name": "Trenker",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 690,
       "map_length_m": 640,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 645,
+      "bottom_m": 1230,
+      "top_m": 1415,
       "map_bottom_m": 1233,
-      "map_top_m": 1401
+      "map_top_m": 1401,
+      "stations": {
+        "bottom": {
+          "lat": 46.727556,
+          "lon": 12.202565
+        },
+        "top": {
+          "lat": 46.722052,
+          "lon": 12.20395
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_538",
@@ -362,13 +549,23 @@
       "name": "Uebungslift",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 507,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1922,
+      "top_m": 2042,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.716867,
+          "lon": 12.361188
+        },
+        "top": {
+          "lat": 46.71963,
+          "lon": 12.355898
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_547",
@@ -376,13 +573,23 @@
       "name": "Untertal",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 578,
       "map_length_m": 610,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1476,
+      "top_m": 1627,
       "map_bottom_m": 1472,
-      "map_top_m": 1624
+      "map_top_m": 1624,
+      "stations": {
+        "bottom": {
+          "lat": 46.717992,
+          "lon": 12.277317
+        },
+        "top": {
+          "lat": 46.713406,
+          "lon": 12.274927
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_560",
@@ -390,13 +597,14 @@
       "name": "Waldheim",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 475,
       "map_length_m": 460,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 712,
+      "bottom_m": 1328,
+      "top_m": 1415,
       "map_bottom_m": 1312,
-      "map_top_m": 1392
+      "map_top_m": 1392,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_561",
@@ -404,13 +612,23 @@
       "name": "Waldheim",
       "type": "carpet",
       "status": "closed",
-      "length_m": null,
+      "length_m": 475,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 712,
+      "bottom_m": 1328,
+      "top_m": 1415,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.696288,
+          "lon": 12.354014
+        },
+        "top": {
+          "lat": 46.69394,
+          "lon": 12.349119
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_540",
@@ -418,13 +636,14 @@
       "name": "Wiese",
       "type": "carpet",
       "status": "open",
-      "length_m": null,
+      "length_m": 125,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 556,
+      "bottom_m": 1140,
+      "top_m": 1152,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     }
   ],
   "slopes": [
@@ -1149,18 +1368,6 @@
       "map_top_m": 1957
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:7_183151",
-      "ref": null,
-      "name": "Sonnleiten",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1100,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:7_183150",
       "ref": null,
       "name": "Sonnleiten",
@@ -1168,6 +1375,18 @@
       "colour": null,
       "status": "closed",
       "length_m": 1400,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:7_183151",
+      "ref": null,
+      "name": "Sonnleiten",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1100,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -1353,18 +1572,6 @@
       "map_top_m": 1606
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:7_301103",
-      "ref": null,
-      "name": "Variante Family Drei Zinnen",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 600,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:7_28554915",
       "ref": null,
       "name": "Variante Family Drei Zinnen",
@@ -1372,6 +1579,18 @@
       "colour": null,
       "status": "open",
       "length_m": 630,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:7_301103",
+      "ref": null,
+      "name": "Variante Family Drei Zinnen",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 600,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null

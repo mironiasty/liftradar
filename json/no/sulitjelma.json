@@ -14,7 +14,7 @@
   },
   "website": "https://www.sulitjelma-fjellandsby.no/",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.206619+01:00",
+  "fetched_at": "2026-12-04T08:52:26.757796+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -59,22 +59,23 @@
   "avalanche": {
     "region_id": "NO-3016",
     "region": "Salten",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
+      "wet_snow",
       "wind_slab"
     ],
-    "published_at": "2026-12-02T15:37:10+01:00",
-    "valid_from": "2026-12-03T00:00:00+01:00",
-    "valid_until": "2026-12-03T23:59:59+01:00"
+    "published_at": "2026-12-03T15:36:50+01:00",
+    "valid_from": "2026-12-04T00:00:00+01:00",
+    "valid_until": "2026-12-04T23:59:59+01:00"
   },
   "sources": [
     "https://fnugg.no/sulitjelma/",

@@ -2,37 +2,57 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "cortina-d-ampezzo",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.186719+01:00",
-  "updated_at": "2026-12-03T19:00:10.400470+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736393+01:00",
+  "updated_at": "2026-12-04T07:00:09.215618+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
-    {
-      "id": "urn:odhactivitypoi:dss:lift:1_218",
-      "ref": null,
-      "name": "5 Torri",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1360,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1879,
-      "map_top_m": 2255
-    },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_217",
       "ref": null,
       "name": "5 Torri",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1272,
+      "map_length_m": 1360,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1876,
+      "top_m": 2254,
+      "map_bottom_m": 1879,
+      "map_top_m": 2255,
+      "stations": {
+        "bottom": {
+          "lat": 46.518684,
+          "lon": 12.037828
+        },
+        "top": {
+          "lat": 46.507845,
+          "lon": 12.046797
+        }
+      }
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:lift:1_218",
+      "ref": null,
+      "name": "5 Torri",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": 946,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 2183,
+      "top_m": 2424,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.510898,
+          "lon": 12.041848
+        },
+        "top": {
+          "lat": 46.501079,
+          "lon": 12.041314
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_258",
@@ -40,13 +60,14 @@
       "name": "Ansiei",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 215,
       "map_length_m": 210,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 862,
+      "top_m": 901,
       "map_bottom_m": 859,
-      "map_top_m": 902
+      "map_top_m": 902,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_221",
@@ -54,41 +75,53 @@
       "name": "Baby Socrepes",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 322,
       "map_length_m": 330,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1338,
+      "top_m": 1372,
       "map_bottom_m": 1343,
-      "map_top_m": 1374
+      "map_top_m": 1374,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_231",
       "ref": null,
       "name": "Cacciatori",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 599,
       "map_length_m": 620,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 2456,
+      "top_m": 2612,
       "map_bottom_m": 2448,
-      "map_top_m": 2604
+      "map_top_m": 2604,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_229",
       "ref": null,
       "name": "Col Drusciè /Ra Valles",
       "type": "cable_car",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1494,
       "map_length_m": 1660,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1100,
+      "bottom_m": 1770,
+      "top_m": 2463,
       "map_bottom_m": 1767,
-      "map_top_m": 2467
+      "map_top_m": 2467,
+      "stations": {
+        "bottom": {
+          "lat": 46.543701,
+          "lon": 12.103425
+        },
+        "top": {
+          "lat": 46.547981,
+          "lon": 12.085658
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_216",
@@ -96,27 +129,38 @@
       "name": "Col Gallina",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 675,
       "map_length_m": 710,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 2160,
+      "top_m": 2311,
       "map_bottom_m": 2155,
-      "map_top_m": 2305
+      "map_top_m": 2305,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_228",
       "ref": null,
       "name": "Cortina - Col Drusciè",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 2105,
       "map_length_m": 2210,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1100,
+      "bottom_m": 1215,
+      "top_m": 1769,
       "map_bottom_m": 1212,
-      "map_top_m": 1767
+      "map_top_m": 1767,
+      "stations": {
+        "bottom": {
+          "lat": 46.54574,
+          "lon": 12.131232
+        },
+        "top": {
+          "lat": 46.543599,
+          "lon": 12.103877
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_260",
@@ -124,13 +168,23 @@
       "name": "Croda Negra",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 389,
       "map_length_m": 450,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1192,
+      "bottom_m": 2244,
+      "top_m": 2423,
       "map_bottom_m": 2244,
-      "map_top_m": 2424
+      "map_top_m": 2424,
+      "stations": {
+        "bottom": {
+          "lat": 46.497739,
+          "lon": 12.03233
+        },
+        "top": {
+          "lat": 46.501224,
+          "lon": 12.031254
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_252",
@@ -138,27 +192,47 @@
       "name": "Donariè",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 625,
       "map_length_m": 640,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1049,
+      "top_m": 1150,
       "map_bottom_m": 1047,
-      "map_top_m": 1140
+      "map_top_m": 1140,
+      "stations": {
+        "bottom": {
+          "lat": 46.463956,
+          "lon": 12.207367
+        },
+        "top": {
+          "lat": 46.464423,
+          "lon": 12.215594
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_226",
       "ref": null,
       "name": "Duca D'Aosta/Pomedes",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 657,
       "map_length_m": 700,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 2093,
+      "top_m": 2305,
       "map_bottom_m": 2084,
-      "map_top_m": 2296
+      "map_top_m": 2296,
+      "stations": {
+        "bottom": {
+          "lat": 46.537455,
+          "lon": 12.084557
+        },
+        "top": {
+          "lat": 46.536407,
+          "lon": 12.076017
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_215",
@@ -166,13 +240,23 @@
       "name": "Falzarego",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 449,
       "map_length_m": 470,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 2057,
+      "top_m": 2175,
       "map_bottom_m": 2052,
-      "map_top_m": 2170
+      "map_top_m": 2170,
+      "stations": {
+        "bottom": {
+          "lat": 46.519386,
+          "lon": 12.018422
+        },
+        "top": {
+          "lat": 46.515337,
+          "lon": 12.01691
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_214",
@@ -180,13 +264,23 @@
       "name": "Falzarego - Lagazuoi",
       "type": "cable_car",
       "status": "closed",
-      "length_m": null,
+      "length_m": 956,
       "map_length_m": 1120,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 850,
+      "bottom_m": 2105,
+      "top_m": 2740,
       "map_bottom_m": 2107,
-      "map_top_m": 2727
+      "map_top_m": 2727,
+      "stations": {
+        "bottom": {
+          "lat": 46.519325,
+          "lon": 12.00857
+        },
+        "top": {
+          "lat": 46.527697,
+          "lon": 12.008983
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_259",
@@ -194,13 +288,23 @@
       "name": "Fedare",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1396,
       "map_length_m": 1470,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 700,
+      "bottom_m": 2003,
+      "top_m": 2423,
       "map_bottom_m": 2001,
-      "map_top_m": 2417
+      "map_top_m": 2417,
+      "stations": {
+        "bottom": {
+          "lat": 46.488109,
+          "lon": 12.034148
+        },
+        "top": {
+          "lat": 46.499791,
+          "lon": 12.040324
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_243",
@@ -208,27 +312,38 @@
       "name": "Funivia Faloria",
       "type": "cable_car",
       "status": "closed",
-      "length_m": null,
+      "length_m": 2519,
       "map_length_m": 2700,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 600,
+      "bottom_m": 1226,
+      "top_m": 2120,
       "map_bottom_m": 1228,
-      "map_top_m": 2103
+      "map_top_m": 2103,
+      "stations": {
+        "bottom": {
+          "lat": 46.537971,
+          "lon": 12.140803
+        },
+        "top": {
+          "lat": 46.532504,
+          "lon": 12.172902
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_1762184646",
       "ref": null,
       "name": "Lacedel-Socrepes",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1288,
       "map_length_m": 1320,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3000,
+      "bottom_m": 1334,
+      "top_m": 1558,
       "map_bottom_m": 1334,
-      "map_top_m": 1553
+      "map_top_m": 1553,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_251",
@@ -236,13 +351,23 @@
       "name": "Loita",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 639,
       "map_length_m": 660,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1752,
+      "top_m": 1864,
       "map_bottom_m": 1759,
-      "map_top_m": 1868
+      "map_top_m": 1868,
+      "stations": {
+        "bottom": {
+          "lat": 46.589161,
+          "lon": 12.25773
+        },
+        "top": {
+          "lat": 46.593188,
+          "lon": 12.263758
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_257",
@@ -250,13 +375,23 @@
       "name": "Malón",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 909,
       "map_length_m": 950,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1351,
+      "top_m": 1589,
       "map_bottom_m": 1351,
-      "map_top_m": 1579
+      "map_top_m": 1579,
+      "stations": {
+        "bottom": {
+          "lat": 46.55418,
+          "lon": 12.401215
+        },
+        "top": {
+          "lat": 46.546404,
+          "lon": 12.405117
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_250",
@@ -264,13 +399,23 @@
       "name": "Misurina - Col de Varda",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1295,
       "map_length_m": 1350,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1752,
+      "top_m": 2114,
       "map_bottom_m": 1752,
-      "map_top_m": 2110
+      "map_top_m": 2110,
+      "stations": {
+        "bottom": {
+          "lat": 46.578299,
+          "lon": 12.253753
+        },
+        "top": {
+          "lat": 46.570854,
+          "lon": 12.266703
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_220",
@@ -278,13 +423,23 @@
       "name": "Olimpia",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1212,
       "map_length_m": 1250,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1467,
+      "top_m": 1676,
       "map_bottom_m": 1452,
-      "map_top_m": 1661
+      "map_top_m": 1661,
+      "stations": {
+        "bottom": {
+          "lat": 46.527952,
+          "lon": 12.112581
+        },
+        "top": {
+          "lat": 46.52382,
+          "lon": 12.097633
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_246",
@@ -292,41 +447,71 @@
       "name": "Padeon",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 757,
       "map_length_m": 800,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2160,
+      "bottom_m": 2009,
+      "top_m": 2217,
       "map_bottom_m": 2005,
-      "map_top_m": 2214
+      "map_top_m": 2214,
+      "stations": {
+        "bottom": {
+          "lat": 46.56684,
+          "lon": 12.17607
+        },
+        "top": {
+          "lat": 46.567471,
+          "lon": 12.185915
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_230",
       "ref": null,
       "name": "Pian Ra Valles",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1156,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1530,
+      "bottom_m": 2211,
+      "top_m": 2750,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.547913,
+          "lon": 12.083902
+        },
+        "top": {
+          "lat": 46.547807,
+          "lon": 12.068184
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_225",
       "ref": null,
       "name": "Piè Tofana - Duca d'Aosta",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1020,
       "map_length_m": 1150,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1669,
+      "top_m": 2096,
       "map_bottom_m": 1663,
-      "map_top_m": 2086
+      "map_top_m": 2086,
+      "stations": {
+        "bottom": {
+          "lat": 46.541206,
+          "lon": 12.098211
+        },
+        "top": {
+          "lat": 46.537741,
+          "lon": 12.085359
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_235",
@@ -334,13 +519,14 @@
       "name": "Ra Valles/Cima Tofana",
       "type": "cable_car",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1428,
       "map_length_m": 1650,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 650,
+      "bottom_m": 2470,
+      "top_m": 3192,
       "map_bottom_m": 2446,
-      "map_top_m": 3177
+      "map_top_m": 3177,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_244",
@@ -348,13 +534,14 @@
       "name": "Rio Gere - Pian de Ra Bigontina",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 638,
       "map_length_m": 650,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1420,
+      "bottom_m": 1690,
+      "top_m": 1756,
       "map_bottom_m": 1689,
-      "map_top_m": 1751
+      "map_top_m": 1751,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_247",
@@ -362,13 +549,23 @@
       "name": "Rio Gere/Son Forca",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1782,
       "map_length_m": 1900,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1691,
+      "top_m": 2224,
       "map_bottom_m": 1688,
-      "map_top_m": 2223
+      "map_top_m": 2223,
+      "stations": {
+        "bottom": {
+          "lat": 46.551633,
+          "lon": 12.189316
+        },
+        "top": {
+          "lat": 46.567812,
+          "lon": 12.186502
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_254",
@@ -376,13 +573,23 @@
       "name": "San Marco",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1153,
       "map_length_m": 1210,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1247,
+      "top_m": 1584,
       "map_bottom_m": 1236,
-      "map_top_m": 1569
+      "map_top_m": 1569,
+      "stations": {
+        "bottom": {
+          "lat": 46.471709,
+          "lon": 12.236195
+        },
+        "top": {
+          "lat": 46.465548,
+          "lon": 12.224251
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_241",
@@ -390,13 +597,23 @@
       "name": "Sciovia Tondi di Faloria",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 634,
       "map_length_m": 620,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 2121,
+      "top_m": 2255,
       "map_bottom_m": 2112,
-      "map_top_m": 2251
+      "map_top_m": 2251,
+      "stations": {
+        "bottom": {
+          "lat": 46.532074,
+          "lon": 12.173073
+        },
+        "top": {
+          "lat": 46.527428,
+          "lon": 12.17613
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_245",
@@ -404,13 +621,23 @@
       "name": "Seggiovia Pian de Ra Bigontina",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1056,
       "map_length_m": 1120,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1746,
+      "top_m": 2059,
       "map_bottom_m": 1753,
-      "map_top_m": 2064
+      "map_top_m": 2064,
+      "stations": {
+        "bottom": {
+          "lat": 46.536484,
+          "lon": 12.182813
+        },
+        "top": {
+          "lat": 46.546138,
+          "lon": 12.185138
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_793997110",
@@ -418,13 +645,14 @@
       "name": "Skyline Cortina",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 4498,
       "map_length_m": 2480,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 1637,
+      "top_m": 1879,
       "map_bottom_m": 1725,
-      "map_top_m": 1927
+      "map_top_m": 1927,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_255",
@@ -432,13 +660,23 @@
       "name": "Taiarezze/Malon",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1351,
       "map_length_m": 1470,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 862,
+      "top_m": 1357,
       "map_bottom_m": 859,
-      "map_top_m": 1360
+      "map_top_m": 1360,
+      "stations": {
+        "bottom": {
+          "lat": 46.56071,
+          "lon": 12.417691
+        },
+        "top": {
+          "lat": 46.554395,
+          "lon": 12.40207
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_1669905897",
@@ -446,13 +684,23 @@
       "name": "Tambres",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 790,
       "map_length_m": 830,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 1102,
+      "top_m": 1343,
       "map_bottom_m": 1096,
-      "map_top_m": 1331
+      "map_top_m": 1331,
+      "stations": {
+        "bottom": {
+          "lat": 46.459435,
+          "lon": 12.215914
+        },
+        "top": {
+          "lat": 46.462161,
+          "lon": 12.225428
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_224",
@@ -460,13 +708,23 @@
       "name": "Tofana Express",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1186,
       "map_length_m": 1880,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1478,
+      "top_m": 1756,
       "map_bottom_m": 2201,
-      "map_top_m": 2736
+      "map_top_m": 2736,
+      "stations": {
+        "bottom": {
+          "lat": 46.534054,
+          "lon": 12.10803
+        },
+        "top": {
+          "lat": 46.53872,
+          "lon": 12.093559
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_242",
@@ -474,13 +732,23 @@
       "name": "Vitelli",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 886,
       "map_length_m": 990,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 2019,
+      "top_m": 2359,
       "map_bottom_m": 2019,
-      "map_top_m": 2352
+      "map_top_m": 2352,
+      "stations": {
+        "bottom": {
+          "lat": 46.527728,
+          "lon": 12.183453
+        },
+        "top": {
+          "lat": 46.535125,
+          "lon": 12.179326
+        }
+      }
     }
   ],
   "slopes": [
@@ -612,9 +880,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 680,
-      "map_length_m": 1430,
-      "map_bottom_m": 1747,
-      "map_top_m": 2604
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215848",
@@ -624,9 +892,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 545,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1430,
+      "map_bottom_m": 1747,
+      "map_top_m": 2604
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_13503193",
@@ -840,9 +1108,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 601,
-      "map_length_m": 660,
-      "map_bottom_m": 1046,
-      "map_top_m": 1146
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_1703176754",
@@ -852,9 +1120,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 601,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 660,
+      "map_bottom_m": 1046,
+      "map_top_m": 1146
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215873",
@@ -876,9 +1144,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2183,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 240,
+      "map_bottom_m": 2090,
+      "map_top_m": 2111
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215868",
@@ -888,9 +1156,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1579,
-      "map_length_m": 240,
-      "map_bottom_m": 2090,
-      "map_top_m": 2111
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215875",
@@ -996,9 +1264,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1437,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1620,
+      "map_bottom_m": 1752,
+      "map_top_m": 2113
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215888",
@@ -1217,7 +1485,7 @@
       "map_top_m": 1491
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_1767515762",
+      "id": "urn:odhactivitypoi:dss:slope:1_215911",
       "ref": null,
       "name": "Rosà",
       "difficulty": "easy",
@@ -1229,7 +1497,7 @@
       "map_top_m": 1661
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_215911",
+      "id": "urn:odhactivitypoi:dss:slope:1_1767515762",
       "ref": null,
       "name": "Rosà",
       "difficulty": "easy",
@@ -1385,18 +1653,6 @@
       "map_top_m": 2352
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_215922",
-      "ref": null,
-      "name": "Stries",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1737,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_1681714202",
       "ref": null,
       "name": "Stries",
@@ -1404,6 +1660,18 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_215922",
+      "ref": null,
+      "name": "Stries",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1737,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -1452,9 +1720,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 3418,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 3820,
+      "map_bottom_m": 1540,
+      "map_top_m": 2058
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215928",
@@ -1505,7 +1773,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_215930",
+      "id": "urn:odhactivitypoi:dss:slope:1_1771490254",
       "ref": null,
       "name": "Vertigine Bianca",
       "difficulty": "difficult",
@@ -1517,7 +1785,7 @@
       "map_top_m": 2073
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_1771490254",
+      "id": "urn:odhactivitypoi:dss:slope:1_215930",
       "ref": null,
       "name": "Vertigine Bianca",
       "difficulty": "difficult",

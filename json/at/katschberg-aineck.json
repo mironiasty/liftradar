@@ -14,8 +14,8 @@
     "lon": 13.6157
   },
   "website": "https://www.katschi.at",
-  "status": "closed",
-  "fetched_at": "2026-12-03T19:57:00.998977+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-04T08:52:31.200687+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,58 +26,55 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
-    "total": 17
+    "open": 11,
+    "total": 16
   },
   "slopes": {
-    "open": 0,
-    "total": 39,
-    "open_km": 0.0,
+    "open": 19,
+    "total": 36,
+    "open_km": null,
     "total_km": 80
   },
   "lifts_by_type": {
-    "carpet": {
-      "open": 0,
-      "total": 1
-    },
     "chairlift": {
-      "open": 0,
+      "open": 4,
       "total": 4
     },
     "drag_lift": {
-      "open": 0,
+      "open": 3,
       "total": 8
     },
     "gondola": {
-      "open": 0,
+      "open": 4,
       "total": 4
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
-      "total": 7,
-      "open_km": 0.0,
+      "open": 4,
+      "total": 8,
+      "open_km": 3.9,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
-      "total": 25,
-      "open_km": 0.0,
+      "open": 14,
+      "total": 22,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
-      "total": 7,
-      "open_km": 0.0,
-      "total_km": null
+      "open": 1,
+      "total": 6,
+      "open_km": 1.9,
+      "total_km": 12
     }
   },
-  "lifts_updated_at": "2026-11-01T08:35:00+01:00",
+  "lifts_updated_at": "2026-12-04T07:16:34+01:00",
   "details": "json/at/katschberg-aineck.details.json",
   "avalanche": null,
   "sources": [
     "https://www.salzburgerland.com/",
+    "https://www.intermaps.com/",
     "https://www.katschi.at/",
     "https://www.katschberg.at/",
     "https://www.skiinfo.fr/"
@@ -86,6 +83,10 @@
     "conditions": [
       {
         "url": "https://www.salzburgerland.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://www.intermaps.com/",
         "attribution_required": null
       },
       {

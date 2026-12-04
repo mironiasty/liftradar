@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "cerny-dul",
   "country": "cz",
-  "fetched_at": "2026-12-03T19:56:57.189628+01:00",
+  "fetched_at": "2026-12-04T08:52:26.738942+01:00",
   "updated_at": null,
   "source": "https://www.kudyznudy.cz/",
   "lifts": [
@@ -13,12 +13,13 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1000,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_bottom_m": 616,
+      "map_top_m": 853,
+      "stations": null
     },
     {
       "id": "lift-saxner",
@@ -27,12 +28,13 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1010,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_bottom_m": 626,
+      "map_top_m": 865,
+      "stations": null
     },
     {
       "id": "lift-skalka",
@@ -46,7 +48,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-bonischovy-boudy",
@@ -55,12 +58,13 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 560,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_bottom_m": 755,
+      "map_top_m": 892,
+      "stations": null
     },
     {
       "id": "lift-live-park-veronika",
@@ -69,12 +73,13 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 160,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_bottom_m": 612,
+      "map_top_m": 638,
+      "stations": null
     },
     {
       "id": "lift-live-park-pojizdny-pas-1",
@@ -88,7 +93,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-live-park-pojizdny-pas-2",
@@ -102,7 +108,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     }
   ],
   "slopes": [
@@ -150,9 +157,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1040,
+      "map_bottom_m": 626,
+      "map_top_m": 865
     },
     {
       "id": "slope-bonischovy-boudy",

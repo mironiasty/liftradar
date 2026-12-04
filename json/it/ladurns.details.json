@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "ladurns",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.187438+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736903+01:00",
   "updated_at": null,
   "source": "https://opendatahub.com/",
   "lifts": [
@@ -13,12 +13,22 @@
       "type": "gondola",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1680,
       "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "bottom_m": 1150,
+      "top_m": 1724,
+      "map_bottom_m": 1138,
+      "map_top_m": 1710,
+      "stations": {
+        "bottom": {
+          "lat": 46.951302,
+          "lon": 11.3874
+        },
+        "top": {
+          "lat": 46.940601,
+          "lon": 11.3746
+        }
+      }
     },
     {
       "id": "smgpoi3b191a6a1ef764e3014f313907a95bcd",
@@ -27,12 +37,22 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1540,
       "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "bottom_m": 1512,
+      "top_m": 2023,
+      "map_bottom_m": 1512,
+      "map_top_m": 2022,
+      "stations": {
+        "bottom": {
+          "lat": 46.9473,
+          "lon": 11.3753
+        },
+        "top": {
+          "lat": 46.936199,
+          "lon": 11.3657
+        }
+      }
     },
     {
       "id": "smgpoidbb1a1bc2897b637b9acc9eb03da51a3",
@@ -41,12 +61,22 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 210,
       "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "bottom_m": 1495,
+      "top_m": 1550,
+      "map_bottom_m": 1490,
+      "map_top_m": 1549,
+      "stations": {
+        "bottom": {
+          "lat": 46.945599,
+          "lon": 11.3829
+        },
+        "top": {
+          "lat": 46.944,
+          "lon": 11.3816
+        }
+      }
     }
   ],
   "slopes": [],

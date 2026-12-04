@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "rittner-horn",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.187512+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736953+01:00",
   "updated_at": null,
   "source": "https://opendatahub.com/",
   "lifts": [
@@ -15,10 +15,20 @@
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "bottom_m": 1535,
+      "top_m": 2069,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.576698,
+          "lon": 11.4459
+        },
+        "top": {
+          "lat": 46.595798,
+          "lon": 11.4526
+        }
+      }
     },
     {
       "id": "smgpoi3ec1e1b8d774b294b83f7732730f325c",
@@ -27,12 +37,22 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 730,
       "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "bottom_m": 1847,
+      "top_m": 2044,
+      "map_bottom_m": 1840,
+      "map_top_m": 2024,
+      "stations": {
+        "bottom": {
+          "lat": 46.601601,
+          "lon": 11.4665
+        },
+        "top": {
+          "lat": 46.602501,
+          "lon": 11.4586
+        }
+      }
     },
     {
       "id": "smgpoi33d2175372729b13a303e15cba8758db",
@@ -43,10 +63,20 @@
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "bottom_m": 2020,
+      "top_m": 2258,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.602699,
+          "lon": 11.4565
+        },
+        "top": {
+          "lat": 46.614399,
+          "lon": 11.4608
+        }
+      }
     }
   ],
   "slopes": [],

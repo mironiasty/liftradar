@@ -15,7 +15,7 @@
   },
   "website": "https://pirineu365.cat/vallter/inici/",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.207271+01:00",
+  "fetched_at": "2026-12-04T08:52:26.758247+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -31,13 +31,27 @@
   },
   "slopes": {
     "open": 0,
-    "total": 14,
-    "open_km": null,
+    "total": 13,
+    "open_km": 0.0,
     "total_km": 17
   },
   "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 6,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 7,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
   "lifts_updated_at": null,
+  "details": "json/es/vallter.details.json",
   "avalanche": {
     "region_id": "ES-CT-TF",
     "region": "Ter - Freser",
@@ -52,9 +66,9 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-11-26T00:00:00+01:00",
-    "valid_from": "2026-11-27T00:00:00+01:00",
-    "valid_until": "2026-12-03T23:59:59.999999+01:00"
+    "published_at": "2026-12-03T00:00:00+01:00",
+    "valid_from": "2026-12-04T00:00:00+01:00",
+    "valid_until": "2026-12-10T23:59:59.999999+01:00"
   },
   "sources": [
     "https://pirineu365.cat/",

@@ -14,7 +14,7 @@
   },
   "website": "https://www.lesorres.com",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.201178+01:00",
+  "fetched_at": "2026-12-04T08:52:26.754033+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -37,14 +37,36 @@
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-20",
+    "region": "Embrunais-Parpaillon",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-03T16:00:00+01:00",
+    "valid_from": "2026-12-03T16:00:00+01:00",
+    "valid_until": "2026-12-04T18:00:00+01:00"
+  },
   "sources": [
-    "https://www.lesorres.com/"
+    "https://www.lesorres.com/",
+    "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lesorres.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

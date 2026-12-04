@@ -12,8 +12,8 @@
     "lon": 0.322
   },
   "website": "https://www.saintlary.com",
-  "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.201074+01:00",
+  "status": "no_report",
+  "fetched_at": "2026-12-04T08:52:26.753918+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -28,24 +28,46 @@
     "total": 24
   },
   "slopes": {
-    "open": 0,
+    "open": null,
     "total": 59,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 100
   },
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-67",
+    "region": "Aure-Louron",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-03T15:00:00+01:00",
+    "valid_from": "2026-12-03T15:00:00+01:00",
+    "valid_until": "2026-12-04T18:00:00+01:00"
+  },
   "sources": [
     "https://www.skiinfo.fr/",
     "https://www.saintlary.com/",
-    "https://www.altiservice.com/"
+    "https://www.altiservice.com/",
+    "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.altiservice.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

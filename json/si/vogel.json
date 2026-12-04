@@ -15,7 +15,7 @@
   },
   "website": "https://vogel.si",
   "status": "no_report",
-  "fetched_at": "2026-12-03T19:56:57.207650+01:00",
+  "fetched_at": "2026-12-04T08:52:26.758512+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -72,16 +72,40 @@
     }
   },
   "lifts_updated_at": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "SI-10",
+    "region": "Southern Julian Alps",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [
+      "wind_slab"
+    ],
+    "published_at": "2026-12-03T17:00:00+01:00",
+    "valid_from": "2026-12-03T17:00:00+01:00",
+    "valid_until": "2026-12-04T17:00:00+01:00"
+  },
   "sources": [
     "https://vogel.si/",
     "https://www.skiresort.com/",
-    "https://www.skiinfo.fr/"
+    "https://www.skiinfo.fr/",
+    "https://meteo.arso.gov.si/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://vogel.si/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteo.arso.gov.si/",
         "attribution_required": null
       }
     ],

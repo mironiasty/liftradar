@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "arabba-marmolada",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.186815+01:00",
-  "updated_at": "2026-12-03T13:21:16.818025+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736467+01:00",
+  "updated_at": "2026-12-04T07:00:13.726714+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -12,13 +12,23 @@
       "name": "Alpenrose",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 911,
       "map_length_m": 950,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2600,
+      "bottom_m": 1854,
+      "top_m": 1985,
       "map_bottom_m": 1839,
-      "map_top_m": 1981
+      "map_top_m": 1981,
+      "stations": {
+        "bottom": {
+          "lat": 46.488027,
+          "lon": 11.844811
+        },
+        "top": {
+          "lat": 46.487065,
+          "lon": 11.858679
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_514",
@@ -26,13 +36,23 @@
       "name": "Antercrëp",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 730,
       "map_length_m": 810,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 2113,
+      "top_m": 2370,
       "map_bottom_m": 2122,
-      "map_top_m": 2372
+      "map_top_m": 2372,
+      "stations": {
+        "bottom": {
+          "lat": 46.470098,
+          "lon": 11.898292
+        },
+        "top": {
+          "lat": 46.464162,
+          "lon": 11.8938
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_6495742",
@@ -40,13 +60,14 @@
       "name": "Arabba Fly",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 427,
       "map_length_m": 450,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2650,
+      "bottom_m": 1639,
+      "top_m": 1670,
       "map_bottom_m": 1634,
-      "map_top_m": 1669
+      "map_top_m": 1669,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_509",
@@ -54,13 +75,23 @@
       "name": "Burz",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 876,
       "map_length_m": 960,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1610,
+      "top_m": 1933,
       "map_bottom_m": 1615,
-      "map_top_m": 1936
+      "map_top_m": 1936,
+      "stations": {
+        "bottom": {
+          "lat": 46.497054,
+          "lon": 11.871766
+        },
+        "top": {
+          "lat": 46.499412,
+          "lon": 11.861402
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_1674918416",
@@ -68,13 +99,23 @@
       "name": "Campolongo",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 906,
       "map_length_m": 960,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1855,
+      "top_m": 2095,
       "map_bottom_m": 1845,
-      "map_top_m": 2082
+      "map_top_m": 2082,
+      "stations": {
+        "bottom": {
+          "lat": 46.513232,
+          "lon": 11.864083
+        },
+        "top": {
+          "lat": 46.519789,
+          "lon": 11.871609
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_528",
@@ -82,13 +123,23 @@
       "name": "Campo Scuola",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 875,
       "map_length_m": 890,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1678,
+      "top_m": 1791,
       "map_bottom_m": 1673,
-      "map_top_m": 1784
+      "map_top_m": 1784,
+      "stations": {
+        "bottom": {
+          "lat": 46.444725,
+          "lon": 11.9061
+        },
+        "top": {
+          "lat": 46.451087,
+          "lon": 11.903138
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_525",
@@ -96,13 +147,23 @@
       "name": "Carpazza",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1362,
       "map_length_m": 1470,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3000,
+      "bottom_m": 1934,
+      "top_m": 2350,
       "map_bottom_m": 1930,
-      "map_top_m": 2347
+      "map_top_m": 2347,
+      "stations": {
+        "bottom": {
+          "lat": 46.487021,
+          "lon": 11.858954
+        },
+        "top": {
+          "lat": 46.475779,
+          "lon": 11.866601
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_520",
@@ -110,13 +171,23 @@
       "name": "Cherz 1",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 928,
       "map_length_m": 970,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 1840,
+      "top_m": 2083,
       "map_bottom_m": 1840,
-      "map_top_m": 2081
+      "map_top_m": 2081,
+      "stations": {
+        "bottom": {
+          "lat": 46.520083,
+          "lon": 11.874016
+        },
+        "top": {
+          "lat": 46.516583,
+          "lon": 11.884535
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_517",
@@ -124,13 +195,23 @@
       "name": "Cherz 2",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 846,
       "map_length_m": 890,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1852,
+      "top_m": 2087,
       "map_bottom_m": 1849,
-      "map_top_m": 2081
+      "map_top_m": 2081,
+      "stations": {
+        "bottom": {
+          "lat": 46.52052,
+          "lon": 11.873862
+        },
+        "top": {
+          "lat": 46.516673,
+          "lon": 11.884325
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_523",
@@ -138,13 +219,14 @@
       "name": "Fodom",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 2223,
       "map_length_m": 2290,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3200,
+      "bottom_m": 1855,
+      "top_m": 2234,
       "map_bottom_m": 1854,
-      "map_top_m": 2230
+      "map_top_m": 2230,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_518",
@@ -152,13 +234,23 @@
       "name": "La Vizza",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1620,
       "map_length_m": 1660,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1765,
+      "top_m": 2088,
       "map_bottom_m": 1760,
-      "map_top_m": 2081
+      "map_top_m": 2081,
+      "stations": {
+        "bottom": {
+          "lat": 46.516279,
+          "lon": 11.906333
+        },
+        "top": {
+          "lat": 46.516229,
+          "lon": 11.885005
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_510",
@@ -166,13 +258,23 @@
       "name": "Le Pale",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 877,
       "map_length_m": 950,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1790,
+      "top_m": 2078,
       "map_bottom_m": 1800,
-      "map_top_m": 2085
+      "map_top_m": 2085,
+      "stations": {
+        "bottom": {
+          "lat": 46.505056,
+          "lon": 11.860766
+        },
+        "top": {
+          "lat": 46.512514,
+          "lon": 11.863045
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_521",
@@ -180,13 +282,23 @@
       "name": "Lezuo",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1235,
       "map_length_m": 1320,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3400,
+      "bottom_m": 2080,
+      "top_m": 2420,
       "map_bottom_m": 2075,
-      "map_top_m": 2415
+      "map_top_m": 2415,
+      "stations": {
+        "bottom": {
+          "lat": 46.48651,
+          "lon": 11.825068
+        },
+        "top": {
+          "lat": 46.47872,
+          "lon": 11.813158
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_530",
@@ -194,13 +306,14 @@
       "name": "Malga - Serauta",
       "type": "cable_car",
       "status": "closed",
-      "length_m": null,
+      "length_m": 2692,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 960,
+      "bottom_m": 1472,
+      "top_m": 2942,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_522",
@@ -208,13 +321,14 @@
       "name": "Maria",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 699,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 2086,
+      "top_m": 2233,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_519",
@@ -222,13 +336,23 @@
       "name": "Masarei",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1859,
       "map_length_m": 1920,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1762,
+      "top_m": 2141,
       "map_bottom_m": 1758,
-      "map_top_m": 2138
+      "map_top_m": 2138,
+      "stations": {
+        "bottom": {
+          "lat": 46.532816,
+          "lon": 11.915868
+        },
+        "top": {
+          "lat": 46.517273,
+          "lon": 11.907604
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_513",
@@ -236,13 +360,23 @@
       "name": "Mesola",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 933,
       "map_length_m": 960,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1500,
+      "bottom_m": 2115,
+      "top_m": 2266,
       "map_bottom_m": 2115,
-      "map_top_m": 2263
+      "map_top_m": 2263,
+      "stations": {
+        "bottom": {
+          "lat": 46.470606,
+          "lon": 11.89825
+        },
+        "top": {
+          "lat": 46.473558,
+          "lon": 11.885639
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_527",
@@ -250,13 +384,23 @@
       "name": "Padon",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 2364,
       "map_length_m": 2510,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 1658,
+      "top_m": 2371,
       "map_bottom_m": 1694,
-      "map_top_m": 2399
+      "map_top_m": 2399,
+      "stations": {
+        "bottom": {
+          "lat": 46.445333,
+          "lon": 11.907912
+        },
+        "top": {
+          "lat": 46.463283,
+          "lon": 11.892828
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_11724639",
@@ -264,13 +408,14 @@
       "name": "Portados",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1328,
       "map_length_m": 1460,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1630,
+      "top_m": 2122,
       "map_bottom_m": 1614,
-      "map_top_m": 2106
+      "map_top_m": 2106,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_506",
@@ -278,13 +423,23 @@
       "name": "Porta Vescovo",
       "type": "cable_car",
       "status": "closed",
-      "length_m": null,
+      "length_m": 2522,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 700,
+      "bottom_m": 1635,
+      "top_m": 2507,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.495579,
+          "lon": 11.874739
+        },
+        "top": {
+          "lat": 46.474795,
+          "lon": 11.868168
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_512",
@@ -292,13 +447,23 @@
       "name": "Sass de la Vegla",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 967,
       "map_length_m": 990,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 2154,
+      "top_m": 2275,
       "map_bottom_m": 2151,
-      "map_top_m": 2272
+      "map_top_m": 2272,
+      "stations": {
+        "bottom": {
+          "lat": 46.480618,
+          "lon": 11.879889
+        },
+        "top": {
+          "lat": 46.473534,
+          "lon": 11.885769
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:6_532",
@@ -306,13 +471,23 @@
       "name": "Serauta- P.Rocca",
       "type": "cable_car",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1345,
       "map_length_m": 1410,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 960,
+      "bottom_m": 2940,
+      "top_m": 3264,
       "map_bottom_m": 2911,
-      "map_top_m": 3237
+      "map_top_m": 3237,
+      "stations": {
+        "bottom": {
+          "lat": 46.437737,
+          "lon": 11.879398
+        },
+        "top": {
+          "lat": 46.433255,
+          "lon": 11.862056
+        }
+      }
     }
   ],
   "slopes": [

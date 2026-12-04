@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "val-di-fiemme",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.186843+01:00",
-  "updated_at": "2026-12-03T17:21:31.077750+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736484+01:00",
+  "updated_at": "2026-12-04T07:00:14.080577+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -12,13 +12,23 @@
       "name": "Campanil",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 487,
       "map_length_m": 510,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2650,
+      "bottom_m": 1874,
+      "top_m": 2051,
       "map_bottom_m": 1943,
-      "map_top_m": 2052
+      "map_top_m": 2052,
+      "stations": {
+        "bottom": {
+          "lat": 46.349518,
+          "lon": 11.543127
+        },
+        "top": {
+          "lat": 46.351505,
+          "lon": 11.549007
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_578",
@@ -26,41 +36,53 @@
       "name": "Campo Scuola Cermis",
       "type": "drag_lift",
       "status": "open",
-      "length_m": null,
+      "length_m": 187,
       "map_length_m": 170,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 700,
+      "bottom_m": 1992,
+      "top_m": 2017,
       "map_bottom_m": 1991,
-      "map_top_m": 2013
+      "map_top_m": 2013,
+      "stations": {
+        "bottom": {
+          "lat": 46.252351,
+          "lon": 11.502151
+        },
+        "top": {
+          "lat": 46.251049,
+          "lon": 11.504131
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_1764748160",
       "ref": null,
       "name": "Campo Scuola Doss dei Laresi",
       "type": "carpet",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 100,
       "map_length_m": 120,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 500,
+      "bottom_m": 1250,
+      "top_m": 1300,
       "map_bottom_m": 1281,
-      "map_top_m": 1307
+      "map_top_m": 1307,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_592",
       "ref": null,
       "name": "Campo Scuola Gardoné",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 358,
       "map_length_m": 370,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1500,
+      "bottom_m": 1650,
+      "top_m": 1722,
       "map_bottom_m": 1650,
-      "map_top_m": 1722
+      "map_top_m": 1722,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_586",
@@ -68,27 +90,38 @@
       "name": "Campo scuola Latemar",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 369,
       "map_length_m": 370,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 1965,
+      "top_m": 2008,
       "map_bottom_m": 1960,
-      "map_top_m": 2004
+      "map_top_m": 2004,
+      "stations": {
+        "bottom": {
+          "lat": 46.349268,
+          "lon": 11.548195
+        },
+        "top": {
+          "lat": 46.346839,
+          "lon": 11.545137
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_594",
       "ref": null,
       "name": "Castelir - Fassane",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1436,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2600,
+      "bottom_m": 1557,
+      "top_m": 1797,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_573",
@@ -96,13 +129,23 @@
       "name": "Cavalese - Fondovalle",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 564,
       "map_length_m": 610,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 859,
+      "top_m": 972,
       "map_bottom_m": 848,
-      "map_top_m": 970
+      "map_top_m": 970,
+      "stations": {
+        "bottom": {
+          "lat": 46.285268,
+          "lon": 11.464812
+        },
+        "top": {
+          "lat": 46.283178,
+          "lon": 11.471554
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_575",
@@ -110,13 +153,23 @@
       "name": "Costabella",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1214,
       "map_length_m": 1210,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2160,
+      "bottom_m": 1897,
+      "top_m": 2229,
       "map_bottom_m": 1892,
-      "map_top_m": 2224
+      "map_top_m": 2224,
+      "stations": {
+        "bottom": {
+          "lat": 46.250258,
+          "lon": 11.493791
+        },
+        "top": {
+          "lat": 46.242197,
+          "lon": 11.503231
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_574",
@@ -124,27 +177,38 @@
       "name": "Doss dei Laresi-Cermis",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 2446,
       "map_length_m": 2480,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1276,
+      "top_m": 2013,
       "map_bottom_m": 1275,
-      "map_top_m": 2009
+      "map_top_m": 2009,
+      "stations": {
+        "bottom": {
+          "lat": 46.264936,
+          "lon": 11.480718
+        },
+        "top": {
+          "lat": 46.251117,
+          "lon": 11.5032
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_595",
       "ref": null,
       "name": "Fassane - Morea",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1059,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2600,
+      "bottom_m": 1797,
+      "top_m": 1970,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_579",
@@ -152,27 +216,47 @@
       "name": "Fondovalle-Doss dei Laresi",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 2144,
       "map_length_m": 2190,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 859,
+      "top_m": 1277,
       "map_bottom_m": 859,
-      "map_top_m": 1273
+      "map_top_m": 1273,
+      "stations": {
+        "bottom": {
+          "lat": 46.28325,
+          "lon": 11.471756
+        },
+        "top": {
+          "lat": 46.264938,
+          "lon": 11.480484
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_591",
       "ref": null,
       "name": "Gardoné-Passo Feudo",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1734,
       "map_length_m": 1750,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 1636,
+      "top_m": 2168,
       "map_bottom_m": 1636,
-      "map_top_m": 2167
+      "map_top_m": 2167,
+      "stations": {
+        "bottom": {
+          "lat": 46.339418,
+          "lon": 11.5775
+        },
+        "top": {
+          "lat": 46.346881,
+          "lon": 11.558713
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_576",
@@ -180,27 +264,47 @@
       "name": "Lagorai",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 951,
       "map_length_m": 960,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 2009,
+      "top_m": 2226,
       "map_bottom_m": 2009,
-      "map_top_m": 2225
+      "map_top_m": 2225,
+      "stations": {
+        "bottom": {
+          "lat": 46.251041,
+          "lon": 11.503093
+        },
+        "top": {
+          "lat": 46.242549,
+          "lon": 11.503923
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_587",
       "ref": null,
       "name": "La Residenza/P.so Feudo",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 802,
       "map_length_m": 830,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1874,
+      "top_m": 2168,
       "map_bottom_m": 1873,
-      "map_top_m": 2163
+      "map_top_m": 2163,
+      "stations": {
+        "bottom": {
+          "lat": 46.342775,
+          "lon": 11.550135
+        },
+        "top": {
+          "lat": 46.34655,
+          "lon": 11.558612
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_1679567478",
@@ -208,13 +312,23 @@
       "name": "Latemar",
       "type": "gondola",
       "status": "open",
-      "length_m": null,
+      "length_m": 1085,
       "map_length_m": 1100,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2700,
+      "bottom_m": 1765,
+      "top_m": 2020,
       "map_bottom_m": 1762,
-      "map_top_m": 2016
+      "map_top_m": 2016,
+      "stations": {
+        "bottom": {
+          "lat": 46.342306,
+          "lon": 11.540945
+        },
+        "top": {
+          "lat": 46.350793,
+          "lon": 11.547634
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_598",
@@ -222,13 +336,23 @@
       "name": "Malga Varena",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 560,
       "map_length_m": 570,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 600,
+      "bottom_m": 1765,
+      "top_m": 1844,
       "map_bottom_m": 1763,
-      "map_top_m": 1837
+      "map_top_m": 1837,
+      "stations": {
+        "bottom": {
+          "lat": 46.357352,
+          "lon": 11.484699
+        },
+        "top": {
+          "lat": 46.35227,
+          "lon": 11.483964
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_585",
@@ -236,13 +360,14 @@
       "name": "Pala Santa",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1188,
       "map_length_m": 1210,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 1938,
+      "top_m": 2314,
       "map_bottom_m": 1935,
-      "map_top_m": 2310
+      "map_top_m": 2310,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_1680271763",
@@ -250,13 +375,23 @@
       "name": "Pampeago-M.te Agnello",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1124,
       "map_length_m": 1150,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2300,
+      "bottom_m": 1758,
+      "top_m": 2174,
       "map_bottom_m": 1762,
-      "map_top_m": 2176
+      "map_top_m": 2176,
+      "stations": {
+        "bottom": {
+          "lat": 46.341946,
+          "lon": 11.541151
+        },
+        "top": {
+          "lat": 46.333512,
+          "lon": 11.547984
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_584",
@@ -264,13 +399,23 @@
       "name": "Plateau",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 911,
       "map_length_m": 920,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 2211,
+      "top_m": 2401,
       "map_bottom_m": 2232,
-      "map_top_m": 2422
+      "map_top_m": 2422,
+      "stations": {
+        "bottom": {
+          "lat": 46.347991,
+          "lon": 11.531562
+        },
+        "top": {
+          "lat": 46.34585,
+          "lon": 11.52113
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_577",
@@ -278,27 +423,38 @@
       "name": "Prà  Fiorì",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1739,
       "map_length_m": 1760,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 1760,
+      "top_m": 2250,
       "map_bottom_m": 1760,
-      "map_top_m": 2250
+      "map_top_m": 2250,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_590",
       "ref": null,
       "name": "Predazzo-Gardoné",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 2464,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1047,
+      "top_m": 1650,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.327728,
+          "lon": 11.602077
+        },
+        "top": {
+          "lat": 46.340658,
+          "lon": 11.578238
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:8_582",
@@ -306,13 +462,23 @@
       "name": "Tresca",
       "type": "chairlift",
       "status": "open",
-      "length_m": null,
+      "length_m": 1424,
       "map_length_m": 1450,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1756,
+      "bottom_m": 1836,
+      "top_m": 2186,
       "map_bottom_m": 1860,
-      "map_top_m": 2208
+      "map_top_m": 2208,
+      "stations": {
+        "bottom": {
+          "lat": 46.342003,
+          "lon": 11.548634
+        },
+        "top": {
+          "lat": 46.33085,
+          "lon": 11.557527
+        }
+      }
     }
   ],
   "slopes": [
@@ -341,18 +507,6 @@
       "map_top_m": 2183
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:8_1849210",
-      "ref": null,
-      "name": "Campanil",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 850,
-      "map_length_m": 870,
-      "map_bottom_m": 1938,
-      "map_top_m": 2046
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:8_184925",
       "ref": null,
       "name": "Campanil",
@@ -363,6 +517,18 @@
       "map_length_m": 860,
       "map_bottom_m": 1938,
       "map_top_m": 2052
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:8_1849210",
+      "ref": null,
+      "name": "Campanil",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 850,
+      "map_length_m": 870,
+      "map_bottom_m": 1938,
+      "map_top_m": 2046
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:8_184616",
@@ -953,18 +1119,6 @@
       "map_top_m": 1943
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:8_40572337",
-      "ref": null,
-      "name": "Verbindungspiste",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 600,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:8_40572336",
       "ref": null,
       "name": "Verbindungspiste",
@@ -978,6 +1132,18 @@
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:8_40572339",
+      "ref": null,
+      "name": "Verbindungspiste",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 600,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:8_40572337",
       "ref": null,
       "name": "Verbindungspiste",
       "difficulty": "intermediate",

@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "seiser-alm",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.186780+01:00",
-  "updated_at": "2026-12-03T19:00:14.392612+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736438+01:00",
+  "updated_at": "2026-12-03T21:20:27.251264+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -11,14 +11,24 @@
       "ref": null,
       "name": "Bamby",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 350,
       "map_length_m": 440,
-      "capacity_per_hour": null,
+      "capacity_per_hour": 2800,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1758,
-      "map_top_m": 1970
+      "map_top_m": 1970,
+      "stations": {
+        "bottom": {
+          "lat": 46.531089,
+          "lon": 11.637486
+        },
+        "top": {
+          "lat": 46.533936,
+          "lon": 11.634569
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_441",
@@ -26,83 +36,143 @@
       "name": "Dorflift Kastelruth",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 480,
       "map_length_m": 490,
       "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "bottom_m": 1092,
+      "top_m": 1154,
       "map_bottom_m": 1094,
-      "map_top_m": 1160
+      "map_top_m": 1160,
+      "stations": {
+        "bottom": {
+          "lat": 46.562856,
+          "lon": 11.568218
+        },
+        "top": {
+          "lat": 46.56383,
+          "lon": 11.562961
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_437",
       "ref": null,
       "name": "Euro",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 661,
       "map_length_m": 690,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2100,
+      "bottom_m": 1761,
+      "top_m": 1871,
       "map_bottom_m": 1804,
-      "map_top_m": 1915
+      "map_top_m": 1915,
+      "stations": {
+        "bottom": {
+          "lat": 46.544672,
+          "lon": 11.614172
+        },
+        "top": {
+          "lat": 46.544641,
+          "lon": 11.622969
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_436",
       "ref": null,
       "name": "Eurotel 1",
       "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 368,
       "map_length_m": 370,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1823,
+      "top_m": 1880,
       "map_bottom_m": 1813,
-      "map_top_m": 1868
+      "map_top_m": 1868,
+      "stations": {
+        "bottom": {
+          "lat": 46.544392,
+          "lon": 11.617064
+        },
+        "top": {
+          "lat": 46.543781,
+          "lon": 11.621945
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_431",
       "ref": null,
       "name": "Floralpina",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1535,
       "map_length_m": 1580,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1600,
+      "bottom_m": 1684,
+      "top_m": 1937,
       "map_bottom_m": 1679,
-      "map_top_m": 1932
+      "map_top_m": 1932,
+      "stations": {
+        "bottom": {
+          "lat": 46.530309,
+          "lon": 11.669339
+        },
+        "top": {
+          "lat": 46.52645,
+          "lon": 11.649787
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_426",
       "ref": null,
       "name": "Florian",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1957,
       "map_length_m": 2030,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1733,
+      "top_m": 2146,
       "map_bottom_m": 1684,
-      "map_top_m": 2098
+      "map_top_m": 2098,
+      "stations": {
+        "bottom": {
+          "lat": 46.53099,
+          "lon": 11.671392
+        },
+        "top": {
+          "lat": 46.51561,
+          "lon": 11.684661
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_432",
       "ref": null,
       "name": "Goldknopf",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1758,
       "map_length_m": 1820,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 2000,
+      "top_m": 2209,
       "map_bottom_m": 1885,
-      "map_top_m": 2221
+      "map_top_m": 2221,
+      "stations": {
+        "bottom": {
+          "lat": 46.514494,
+          "lon": 11.637533
+        },
+        "top": {
+          "lat": 46.525764,
+          "lon": 11.654014
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_438",
@@ -110,55 +180,95 @@
       "name": "Hexe",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 595,
       "map_length_m": 610,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1916,
+      "top_m": 2005,
       "map_bottom_m": 2041,
-      "map_top_m": 2129
+      "map_top_m": 2129,
+      "stations": {
+        "bottom": {
+          "lat": 46.549658,
+          "lon": 11.611825
+        },
+        "top": {
+          "lat": 46.55492,
+          "lon": 11.613143
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_433",
       "ref": null,
       "name": "Laurin",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1415,
       "map_length_m": 1470,
-      "capacity_per_hour": null,
+      "capacity_per_hour": 2400,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1769,
-      "map_top_m": 2020
+      "map_top_m": 2020,
+      "stations": {
+        "bottom": {
+          "lat": 46.527256,
+          "lon": 11.620512
+        },
+        "top": {
+          "lat": 46.537522,
+          "lon": 11.608584
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_428",
       "ref": null,
       "name": "Leo Demetz",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 566,
       "map_length_m": 590,
-      "capacity_per_hour": null,
+      "capacity_per_hour": 1200,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1904,
-      "map_top_m": 2034
+      "map_top_m": 2034,
+      "stations": {
+        "bottom": {
+          "lat": 46.550095,
+          "lon": 11.648938
+        },
+        "top": {
+          "lat": 46.555249,
+          "lon": 11.647766
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_427",
       "ref": null,
       "name": "Ludy",
       "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 260,
       "map_length_m": 220,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1831,
+      "top_m": 1865,
       "map_bottom_m": 1827,
-      "map_top_m": 1856
+      "map_top_m": 1856,
+      "stations": {
+        "bottom": {
+          "lat": 46.554016,
+          "lon": 11.663493
+        },
+        "top": {
+          "lat": 46.551897,
+          "lon": 11.665116
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_440",
@@ -166,27 +276,47 @@
       "name": "Marinzen",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1554,
       "map_length_m": 1650,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1057,
+      "top_m": 1485,
       "map_bottom_m": 1057,
-      "map_top_m": 1484
+      "map_top_m": 1484,
+      "stations": {
+        "bottom": {
+          "lat": 46.567082,
+          "lon": 11.562415
+        },
+        "top": {
+          "lat": 46.560797,
+          "lon": 11.581341
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_430",
       "ref": null,
       "name": "Mezdì",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 920,
       "map_length_m": 950,
-      "capacity_per_hour": null,
+      "capacity_per_hour": 2400,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1821,
-      "map_top_m": 2066
+      "map_top_m": 2066,
+      "stations": {
+        "bottom": {
+          "lat": 46.551285,
+          "lon": 11.662988
+        },
+        "top": {
+          "lat": 46.558378,
+          "lon": 11.657855
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_421",
@@ -194,97 +324,167 @@
       "name": "Monte Piz",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 962,
       "map_length_m": 990,
-      "capacity_per_hour": null,
+      "capacity_per_hour": 1800,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1777,
-      "map_top_m": 1937
+      "map_top_m": 1937,
+      "stations": {
+        "bottom": {
+          "lat": 46.548217,
+          "lon": 11.648512
+        },
+        "top": {
+          "lat": 46.547068,
+          "lon": 11.635549
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_423",
       "ref": null,
       "name": "Panorama",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1324,
       "map_length_m": 1370,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2600,
+      "bottom_m": 1815,
+      "top_m": 2015,
       "map_bottom_m": 1811,
-      "map_top_m": 2009
+      "map_top_m": 2009,
+      "stations": {
+        "bottom": {
+          "lat": 46.544037,
+          "lon": 11.622303
+        },
+        "top": {
+          "lat": 46.531296,
+          "lon": 11.625424
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_434",
       "ref": null,
       "name": "Paradiso",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1258,
       "map_length_m": 1270,
-      "capacity_per_hour": null,
+      "capacity_per_hour": 2190,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1919,
-      "map_top_m": 2122
+      "map_top_m": 2122,
+      "stations": {
+        "bottom": {
+          "lat": 46.519097,
+          "lon": 11.63802
+        },
+        "top": {
+          "lat": 46.530238,
+          "lon": 11.638268
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_424",
       "ref": null,
       "name": "Puflatsch",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 910,
       "map_length_m": 1000,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1805,
+      "top_m": 2108,
       "map_bottom_m": 1797,
-      "map_top_m": 2114
+      "map_top_m": 2114,
+      "stations": {
+        "bottom": {
+          "lat": 46.545428,
+          "lon": 11.624112
+        },
+        "top": {
+          "lat": 46.552061,
+          "lon": 11.617069
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_429",
       "ref": null,
       "name": "Sanon",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 577,
       "map_length_m": 590,
-      "capacity_per_hour": null,
+      "capacity_per_hour": 1200,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1838,
-      "map_top_m": 1938
+      "map_top_m": 1938,
+      "stations": {
+        "bottom": {
+          "lat": 46.547057,
+          "lon": 11.656482
+        },
+        "top": {
+          "lat": 46.548419,
+          "lon": 11.649083
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_439",
       "ref": null,
       "name": "Seis - Seiser Alm",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 4012,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 4000,
+      "bottom_m": 1015,
+      "top_m": 1857,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.540556,
+          "lon": 11.564484
+        },
+        "top": {
+          "lat": 46.542476,
+          "lon": 11.616921
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_425",
       "ref": null,
       "name": "Spitzbühl",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1006,
       "map_length_m": 1040,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1719,
+      "top_m": 1939,
       "map_bottom_m": 1714,
-      "map_top_m": 1935
+      "map_top_m": 1935,
+      "stations": {
+        "bottom": {
+          "lat": 46.537593,
+          "lon": 11.605065
+        },
+        "top": {
+          "lat": 46.528971,
+          "lon": 11.600756
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_422",
@@ -292,27 +492,47 @@
       "name": "Steger/Dellai",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1028,
       "map_length_m": 1050,
-      "capacity_per_hour": null,
+      "capacity_per_hour": 1200,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1774,
-      "map_top_m": 1950
+      "map_top_m": 1950,
+      "stations": {
+        "bottom": {
+          "lat": 46.546533,
+          "lon": 11.635397
+        },
+        "top": {
+          "lat": 46.537089,
+          "lon": 11.636897
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:4_420",
       "ref": null,
       "name": "Zur Sonne",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 431,
       "map_length_m": 460,
-      "capacity_per_hour": null,
+      "capacity_per_hour": 1200,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1857,
-      "map_top_m": 1998
+      "map_top_m": 1998,
+      "stations": {
+        "bottom": {
+          "lat": 46.554069,
+          "lon": 11.663202
+        },
+        "top": {
+          "lat": 46.55761,
+          "lon": 11.663674
+        }
+      }
     }
   ],
   "slopes": [
@@ -334,7 +554,7 @@
       "name": "Bamby - Euro",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1550,
       "map_length_m": 570,
       "map_bottom_m": 1898,
@@ -382,7 +602,7 @@
       "name": "Euro 69",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 770,
       "map_length_m": 840,
       "map_bottom_m": 1801,
@@ -394,7 +614,7 @@
       "name": "Euro 70",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 780,
       "map_length_m": 80,
       "map_bottom_m": 1811,
@@ -430,7 +650,7 @@
       "name": "Floralpina 27",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1350,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -442,7 +662,7 @@
       "name": "Floralpina 28",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1300,
       "map_length_m": 1220,
       "map_bottom_m": 1704,
@@ -454,7 +674,7 @@
       "name": "Floralpina - Florian",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 250,
       "map_length_m": 280,
       "map_bottom_m": 1674,
@@ -466,7 +686,7 @@
       "name": "Floralpina - Goldknopf",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 300,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -478,7 +698,7 @@
       "name": "Florian 1",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 2200,
       "map_length_m": 2600,
       "map_bottom_m": 1683,
@@ -490,7 +710,7 @@
       "name": "Florian 2",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 430,
       "map_length_m": 480,
       "map_bottom_m": 1985,
@@ -514,7 +734,7 @@
       "name": "Goldknopf 1",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 2100,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -526,7 +746,7 @@
       "name": "Goldknopf 2",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1000,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -538,7 +758,7 @@
       "name": "Goldknopf - Floralpina",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1480,
       "map_length_m": 1290,
       "map_bottom_m": 1688,
@@ -586,7 +806,7 @@
       "name": "Laurin 1",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1215,
       "map_length_m": 1020,
       "map_bottom_m": 1864,
@@ -598,7 +818,7 @@
       "name": "Laurin 2",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1452,
       "map_length_m": 1570,
       "map_bottom_m": 1769,
@@ -610,7 +830,7 @@
       "name": "Laurin Berg - Spitzbühl",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1250,
       "map_length_m": 1280,
       "map_bottom_m": 1878,
@@ -622,7 +842,7 @@
       "name": "Laurin - Panorama",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 800,
       "map_length_m": 850,
       "map_bottom_m": 1956,
@@ -634,7 +854,7 @@
       "name": "Laurin - Paradiso",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1000,
       "map_length_m": 1470,
       "map_bottom_m": 1918,
@@ -646,7 +866,7 @@
       "name": "Laurin Tal - Spitzbühl",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 500,
       "map_length_m": 390,
       "map_bottom_m": 1714,
@@ -658,7 +878,7 @@
       "name": "Leo Demetz",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 700,
       "map_length_m": 650,
       "map_bottom_m": 1904,
@@ -670,7 +890,7 @@
       "name": "Leo Demetz - Mezdí",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1100,
       "map_length_m": 1240,
       "map_bottom_m": 1818,
@@ -682,7 +902,7 @@
       "name": "Leo Demetz - Sanon",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 500,
       "map_length_m": 2080,
       "map_bottom_m": 1818,
@@ -694,7 +914,7 @@
       "name": "Ludy",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 320,
       "map_length_m": 530,
       "map_bottom_m": 1826,
@@ -706,7 +926,7 @@
       "name": "Mezdí",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 300,
       "map_length_m": 600,
       "map_bottom_m": 1818,
@@ -718,7 +938,7 @@
       "name": "Mezdì",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 957,
       "map_length_m": 350,
       "map_bottom_m": 1942,
@@ -742,7 +962,7 @@
       "name": "Mezdí - Sanon 1",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1680,
       "map_length_m": 920,
       "map_bottom_m": 1921,
@@ -754,7 +974,7 @@
       "name": "Mezdì - Seilbahn St.Ulrich",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 545,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -790,7 +1010,7 @@
       "name": "Panorama 13",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1450,
       "map_length_m": 260,
       "map_bottom_m": 1849,
@@ -802,7 +1022,7 @@
       "name": "Panorama 14",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1450,
       "map_length_m": 1660,
       "map_bottom_m": 1811,
@@ -814,7 +1034,7 @@
       "name": "Panorama - Eurotel",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 500,
       "map_length_m": 490,
       "map_bottom_m": 1811,
@@ -826,7 +1046,7 @@
       "name": "Panorama - Laurin",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1000,
       "map_length_m": 940,
       "map_bottom_m": 1881,
@@ -838,7 +1058,7 @@
       "name": "Panorama - Paradiso",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1200,
       "map_length_m": 620,
       "map_bottom_m": 1962,
@@ -850,7 +1070,7 @@
       "name": "Paradiso",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1400,
       "map_length_m": 1400,
       "map_bottom_m": 1917,
@@ -874,7 +1094,7 @@
       "name": "Puflatsch Alpin",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1800,
       "map_length_m": 1360,
       "map_bottom_m": 1908,
@@ -922,7 +1142,7 @@
       "name": "Sanon 1",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 560,
       "map_length_m": 590,
       "map_bottom_m": 1838,
@@ -934,7 +1154,7 @@
       "name": "Sanon 2",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 555,
       "map_length_m": 860,
       "map_bottom_m": 1838,
@@ -946,7 +1166,7 @@
       "name": "Seilbahn St. Ulrich - Mezdí",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 520,
       "map_length_m": 520,
       "map_bottom_m": 2000,
@@ -982,7 +1202,7 @@
       "name": "Spitzbühl 1",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1130,
       "map_length_m": 1110,
       "map_bottom_m": 1714,
@@ -994,7 +1214,7 @@
       "name": "Spitzbühl 2",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 590,
       "map_length_m": 880,
       "map_bottom_m": 1748,
@@ -1006,7 +1226,7 @@
       "name": "Spitzbühl 3",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 450,
       "map_length_m": 1150,
       "map_bottom_m": 1786,
@@ -1018,7 +1238,7 @@
       "name": "Spitzbühl 4",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1425,
       "map_length_m": 660,
       "map_bottom_m": 1783,
@@ -1054,7 +1274,7 @@
       "name": "Verbindung Florian - Floralpina",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 150,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1066,7 +1286,7 @@
       "name": "Verbindung Seiser Alm - Panorama",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 500,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1078,7 +1298,7 @@
       "name": "Zur Sonne",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 480,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1090,7 +1310,7 @@
       "name": "Zur Sonne - Mezdí",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 580,
       "map_length_m": null,
       "map_bottom_m": null,

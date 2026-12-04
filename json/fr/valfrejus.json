@@ -14,7 +14,7 @@
   "website": "https://www.valfrejus.com",
   "ski_region": "haute-maurienne-vanoise",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.192216+01:00",
+  "fetched_at": "2026-12-04T08:52:26.742132+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -91,15 +91,43 @@
   },
   "lifts_updated_at": null,
   "details": "json/fr/valfrejus.details.json",
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-11",
+    "region": "Haute-Maurienne",
+    "danger_level": 2,
+    "danger": "moderate",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 2400,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2400,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-03T16:00:00+01:00",
+    "valid_from": "2026-12-03T16:00:00+01:00",
+    "valid_until": "2026-12-04T18:00:00+01:00"
+  },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/"
+    "https://www.skiinfo.fr/",
+    "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

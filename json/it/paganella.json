@@ -17,7 +17,7 @@
   "website": "https://www.paganella.net",
   "ski_region": "skirama",
   "status": "open",
-  "fetched_at": "2026-12-03T19:56:57.187278+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736788+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 40,
@@ -28,50 +28,51 @@
     "stations": []
   },
   "lifts": {
-    "open": 4,
+    "open": 9,
     "total": 20
   },
   "slopes": {
-    "open": null,
+    "open": 17,
     "total": 31,
-    "open_km": 11.0,
-    "total_km": 40
+    "open_km": 19.0,
+    "total_km": 37
   },
   "lifts_by_type": {
+    "carpet": {
+      "open": 1,
+      "total": 5
+    },
     "chairlift": {
-      "open": 3,
+      "open": 6,
       "total": 11
     },
     "gondola": {
-      "open": 1,
+      "open": 2,
       "total": 4
-    },
-    "carpet": {
-      "open": 0,
-      "total": 5
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
-      "total": 11,
-      "open_km": 4.0,
-      "total_km": 13
+      "open": 8,
+      "total": 12,
+      "open_km": 7.9,
+      "total_km": 11
     },
     "intermediate": {
-      "open": null,
-      "total": 19,
-      "open_km": 7.0,
+      "open": 9,
+      "total": 18,
+      "open_km": 11.1,
       "total_km": 25
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 1,
       "open_km": 0.0,
       "total_km": 2
     }
   },
   "lifts_updated_at": null,
+  "details": "json/it/paganella.details.json",
   "avalanche": {
     "region_id": "IT-32-TN-11",
     "region": "Paganella",
@@ -92,7 +93,7 @@
   },
   "sources": [
     "https://www.visittrentino.info/",
-    "https://www.trentino.com/",
+    "https://www.paganella.net/",
     "https://avalanche.report/"
   ],
   "source_details": {
@@ -102,16 +103,15 @@
         "attribution_required": null
       },
       {
+        "url": "https://www.paganella.net/",
+        "attribution_required": null
+      },
+      {
         "url": "https://avalanche.report/",
         "attribution_required": null
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.trentino.com/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

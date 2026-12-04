@@ -14,25 +14,25 @@
     "lon": 6.4166
   },
   "website": "https://www.vossresort.no/",
-  "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.205818+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-04T08:52:26.757252+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 50,
+    "valley_cm": 45,
+    "fresh_cm": 0,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "Faste og fine forhold",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 6,
     "total": 10
   },
   "slopes": {
-    "open": 0,
+    "open": 7,
     "total": 24,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 45
   },
   "lifts_by_type": {
@@ -41,41 +41,41 @@
       "total": 1
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "other": {
-      "open": 0,
+      "open": 5,
       "total": 8
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 6,
       "total": 18,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "other": {
       "open": 0,
       "total": 1,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-01T09:18:42+01:00",
+  "lifts_updated_at": "2026-12-04T06:52:27+01:00",
   "details": "json/no/voss.details.json",
   "avalanche": {
     "region_id": "NO-3031",
@@ -93,9 +93,9 @@
     "problems": [
       "wind_slab"
     ],
-    "published_at": "2026-12-02T15:37:10+01:00",
-    "valid_from": "2026-12-03T00:00:00+01:00",
-    "valid_until": "2026-12-03T23:59:59+01:00"
+    "published_at": "2026-12-03T15:36:50+01:00",
+    "valid_from": "2026-12-04T00:00:00+01:00",
+    "valid_until": "2026-12-04T23:59:59+01:00"
   },
   "sources": [
     "https://fnugg.no/voss/",

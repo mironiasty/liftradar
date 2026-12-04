@@ -17,7 +17,7 @@
   },
   "website": "https://www.alpenbahnen-spitzingsee.de",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.204661+01:00",
+  "fetched_at": "2026-12-04T08:52:26.756445+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -67,16 +67,40 @@
       "total_km": 5
     }
   },
-  "lifts_updated_at": "2026-12-03T15:40:04+01:00",
+  "lifts_updated_at": "2026-12-04T03:28:01+01:00",
   "details": "json/de/spitzingsee.details.json",
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "DE-BY-42",
+    "region": "Bavarian Prealps Central",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [
+      "persistent_weak_layers"
+    ],
+    "published_at": "2026-12-03T17:00:00+01:00",
+    "valid_from": "2026-12-03T17:00:00+01:00",
+    "valid_until": "2026-12-04T17:00:00+01:00"
+  },
   "sources": [
-    "https://www.intermaps.com/"
+    "https://www.intermaps.com/",
+    "https://www.lawinenwarndienst.bayern.de/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.intermaps.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://www.lawinenwarndienst.bayern.de/",
         "attribution_required": null
       }
     ],

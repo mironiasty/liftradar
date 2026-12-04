@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "puy-saint-vincent",
   "country": "fr",
-  "fetched_at": "2026-12-03T19:56:57.192663+01:00",
+  "fetched_at": "2026-12-04T08:52:26.742627+01:00",
   "updated_at": null,
   "source": "https://www.lumiplan.com/",
   "lifts": [
@@ -18,7 +18,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1413,
-      "map_top_m": 1843
+      "map_top_m": 1843,
+      "stations": null
     },
     {
       "id": "lift-crete-des-bans",
@@ -32,21 +33,23 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1597,
-      "map_top_m": 2270
+      "map_top_m": 2270,
+      "stations": null
     },
     {
       "id": "lift-la-bergerie",
       "ref": null,
       "name": "LA BERGERIE",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1510,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1685,
-      "map_top_m": 2097
+      "map_top_m": 2097,
+      "stations": null
     },
     {
       "id": "lift-escapade",
@@ -60,7 +63,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1608,
-      "map_top_m": 1806
+      "map_top_m": 1806,
+      "stations": null
     },
     {
       "id": "lift-la-pendine",
@@ -74,7 +78,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 2179,
-      "map_top_m": 2664
+      "map_top_m": 2664,
+      "stations": null
     },
     {
       "id": "lift-lauzes",
@@ -88,35 +93,38 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 2074,
-      "map_top_m": 2388
+      "map_top_m": 2388,
+      "stations": null
     },
     {
       "id": "lift-le-rocher-noir",
       "ref": null,
       "name": "LE ROCHER NOIR",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 860,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 2074,
-      "map_top_m": 2391
+      "map_top_m": 2391,
+      "stations": null
     },
     {
       "id": "lift-les-bruyeres",
       "ref": null,
       "name": "LES BRUYERES",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 710,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 2063,
-      "map_top_m": 2250
+      "map_top_m": 2250,
+      "stations": null
     },
     {
       "id": "lift-exercice-1400",
@@ -130,7 +138,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1411,
-      "map_top_m": 1452
+      "map_top_m": 1452,
+      "stations": null
     },
     {
       "id": "lift-le-puy",
@@ -144,7 +153,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 2168,
-      "map_top_m": 2318
+      "map_top_m": 2318,
+      "stations": null
     },
     {
       "id": "lift-le-crapahute",
@@ -158,7 +168,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1666,
-      "map_top_m": 1674
+      "map_top_m": 1674,
+      "stations": null
     }
   ],
   "slopes": [
@@ -240,7 +251,7 @@
       "name": "CHEMIN",
       "difficulty": "easy",
       "colour": "green",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1750,
       "map_bottom_m": 1858,
@@ -252,7 +263,7 @@
       "name": "TRAVERSEE DES ECOLES",
       "difficulty": "easy",
       "colour": "green",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 860,
       "map_bottom_m": 1685,
@@ -360,7 +371,7 @@
       "name": "BERGERIE",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1050,
       "map_bottom_m": 1776,
@@ -432,7 +443,7 @@
       "name": "CRT ROCHER NOIR",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 590,
       "map_bottom_m": 2268,
@@ -444,7 +455,7 @@
       "name": "DAHU",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 880,
       "map_bottom_m": 2061,
@@ -456,7 +467,7 @@
       "name": "MESANGES",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 830,
       "map_bottom_m": 2061,
@@ -480,7 +491,7 @@
       "name": "TRAVERSEE",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1300,
       "map_bottom_m": 2078,
@@ -492,7 +503,7 @@
       "name": "BARTAVELLES",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 680,
       "map_bottom_m": 2116,
@@ -552,7 +563,7 @@
       "name": "VALLON AUFFES",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 480,
       "map_bottom_m": 2126,

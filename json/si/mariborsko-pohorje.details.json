@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "mariborsko-pohorje",
   "country": "si",
-  "fetched_at": "2026-12-03T19:56:57.207661+01:00",
+  "fetched_at": "2026-12-04T08:52:26.758522+01:00",
   "updated_at": null,
   "source": "https://www.visitpohorje.si/",
   "lifts": [
@@ -11,14 +11,105 @@
       "ref": null,
       "name": "101 - KKŽ Pohorska vzpenjača",
       "type": "gondola",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 2540,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 327,
-      "map_top_m": 1040
+      "map_top_m": 1040,
+      "stations": null
+    },
+    {
+      "id": "lift-104-dvosedeznica-sleme",
+      "ref": null,
+      "name": "104 - Dvosedežnica Sleme",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1080,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 885,
+      "map_top_m": 1042,
+      "stations": null
+    },
+    {
+      "id": "lift-201-otroski-trak-bejbika-1",
+      "ref": null,
+      "name": "201 - Otroški trak Bejbika 1",
+      "type": "carpet",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 110,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1012,
+      "map_top_m": 1026,
+      "stations": null
+    },
+    {
+      "id": "lift-202-otroski-trak-bejbika-2",
+      "ref": null,
+      "name": "202 - Otroški trak Bejbika 2",
+      "type": "carpet",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 80,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1027,
+      "map_top_m": 1040,
+      "stations": null
+    },
+    {
+      "id": "lift-108-stirisedeznica-ruska",
+      "ref": null,
+      "name": "108 - Štirisedežnica Ruška",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1290,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1008,
+      "map_top_m": 1245,
+      "stations": null
+    },
+    {
+      "id": "lift-109-vlecnica-areh",
+      "ref": null,
+      "name": "109 - Vlečnica Areh",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 430,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1197,
+      "map_top_m": 1243,
+      "stations": null
+    },
+    {
+      "id": "lift-203-otroski-trak-areh",
+      "ref": null,
+      "name": "203 - Otroški trak Areh",
+      "type": "carpet",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-102-dvosedeznica-radvanje",
@@ -32,7 +123,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 336,
-      "map_top_m": 570
+      "map_top_m": 570,
+      "stations": null
     },
     {
       "id": "lift-103-stirisedeznica-postela",
@@ -46,49 +138,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 570,
-      "map_top_m": 894
-    },
-    {
-      "id": "lift-104-dvosedeznica-sleme",
-      "ref": null,
-      "name": "104 - Dvosedežnica Sleme",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1080,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 885,
-      "map_top_m": 1042
-    },
-    {
-      "id": "lift-201-otroski-trak-bejbika-1",
-      "ref": null,
-      "name": "201 - Otroški trak Bejbika 1",
-      "type": "carpet",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 110,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1012,
-      "map_top_m": 1026
-    },
-    {
-      "id": "lift-202-otroski-trak-bejbika-2",
-      "ref": null,
-      "name": "202 - Otroški trak Bejbika 2",
-      "type": "carpet",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 80,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1027,
-      "map_top_m": 1040
+      "map_top_m": 894,
+      "stations": null
     },
     {
       "id": "lift-105-dvosedeznica-stolp",
@@ -102,7 +153,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1026,
-      "map_top_m": 1147
+      "map_top_m": 1147,
+      "stations": null
     },
     {
       "id": "lift-106-vlecnica-videc",
@@ -116,7 +168,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 969,
-      "map_top_m": 1153
+      "map_top_m": 1153,
+      "stations": null
     },
     {
       "id": "lift-107-vlecnica-partizanka",
@@ -130,35 +183,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 939,
-      "map_top_m": 1146
-    },
-    {
-      "id": "lift-108-stirisedeznica-ruska",
-      "ref": null,
-      "name": "108 - Štirisedežnica Ruška",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1290,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1008,
-      "map_top_m": 1245
-    },
-    {
-      "id": "lift-109-vlecnica-areh",
-      "ref": null,
-      "name": "109 - Vlečnica Areh",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 430,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1197,
-      "map_top_m": 1243
+      "map_top_m": 1146,
+      "stations": null
     },
     {
       "id": "lift-110-vlecnica-vali",
@@ -172,7 +198,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-111-vlecnica-cojzarica-i",
@@ -186,7 +213,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1110,
-      "map_top_m": 1262
+      "map_top_m": 1262,
+      "stations": null
     },
     {
       "id": "lift-112-sestsedeznica-pisker-ii",
@@ -200,7 +228,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 926,
-      "map_top_m": 1290
+      "map_top_m": 1290,
+      "stations": null
     },
     {
       "id": "lift-113-vlecnica-zigart",
@@ -214,21 +243,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1257,
-      "map_top_m": 1318
-    },
-    {
-      "id": "lift-203-otroski-trak-areh",
-      "ref": null,
-      "name": "203 - Otroški trak Areh",
-      "type": "carpet",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": 1318,
+      "stations": null
     }
   ],
   "slopes": [
@@ -238,28 +254,64 @@
       "name": "Turistična proga",
       "difficulty": "other",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 2020,
       "map_bottom_m": 756,
       "map_top_m": 1041
     },
     {
-      "id": "slope-andrejeva-proga",
+      "id": "slope-otroski-poligon-bellevue",
       "ref": null,
-      "name": "Andrejeva proga",
+      "name": "Otroški poligon Bellevue",
       "difficulty": "other",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
     },
     {
-      "id": "slope-otroski-poligon-bellevue",
+      "id": "slope-cvirnova-proga",
       "ref": null,
-      "name": "Otroški poligon Bellevue",
+      "name": "Cvirnova proga",
+      "difficulty": "other",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-ruski-smuk",
+      "ref": null,
+      "name": "Ruški smuk",
+      "difficulty": "other",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 980,
+      "map_bottom_m": 1008,
+      "map_top_m": 1174
+    },
+    {
+      "id": "slope-solska-proga",
+      "ref": null,
+      "name": "Šolska proga",
+      "difficulty": "other",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 560,
+      "map_bottom_m": 1197,
+      "map_top_m": 1239
+    },
+    {
+      "id": "slope-andrejeva-proga",
+      "ref": null,
+      "name": "Andrejeva proga",
       "difficulty": "other",
       "colour": null,
       "status": "closed",
@@ -399,42 +451,6 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
-    },
-    {
-      "id": "slope-cvirnova-proga",
-      "ref": null,
-      "name": "Cvirnova proga",
-      "difficulty": "other",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-ruski-smuk",
-      "ref": null,
-      "name": "Ruški smuk",
-      "difficulty": "other",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 980,
-      "map_bottom_m": 1008,
-      "map_top_m": 1174
-    },
-    {
-      "id": "slope-solska-proga",
-      "ref": null,
-      "name": "Šolska proga",
-      "difficulty": "other",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 560,
-      "map_bottom_m": 1197,
-      "map_top_m": 1239
     },
     {
       "id": "slope-partizanovo",

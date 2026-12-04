@@ -16,48 +16,72 @@
   "website": "https://www.grossarltal.info",
   "ski_region": "ski-amade",
   "status": "open",
-  "fetched_at": "2026-12-03T19:57:00.998631+01:00",
+  "fetched_at": "2026-12-04T08:52:31.200383+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 50,
-    "valley_cm": 20,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
-    "last_snowfall": "2026-11-20",
+    "last_snowfall": null,
     "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 4,
-    "total": 17
+    "open": 22,
+    "total": 34
   },
   "slopes": {
-    "open": null,
-    "total": 35,
+    "open": 36,
+    "total": 76,
     "open_km": null,
     "total_km": 70
   },
-  "lifts_by_type": null,
+  "lifts_by_type": {
+    "carpet": {
+      "open": 0,
+      "total": 2
+    },
+    "chairlift": {
+      "open": 8,
+      "total": 12
+    },
+    "drag_lift": {
+      "open": 4,
+      "total": 8
+    },
+    "gondola": {
+      "open": 10,
+      "total": 12
+    }
+  },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
-      "total": null,
+      "open": 20,
+      "total": 30,
       "open_km": null,
       "total_km": 31
     },
     "intermediate": {
-      "open": null,
-      "total": null,
+      "open": 16,
+      "total": 38,
       "open_km": null,
       "total_km": 35
     },
     "difficult": {
-      "open": null,
-      "total": null,
+      "open": 0,
+      "total": 6,
       "open_km": null,
       "total_km": 2
+    },
+    "ski_route": {
+      "open": 0,
+      "total": 2,
+      "open_km": null,
+      "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-03T18:08:00+01:00",
+  "lifts_updated_at": null,
+  "details": "json/at/grossarltal-dorfgastein.details.json",
   "avalanche": null,
   "sources": [
     "https://www.salzburgerland.com/",

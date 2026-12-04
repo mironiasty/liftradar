@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "grindelwald-first",
   "country": "ch",
-  "fetched_at": "2026-12-03T19:56:57.186590+01:00",
-  "updated_at": "2026-12-02T16:04:16+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736317+01:00",
+  "updated_at": "2026-12-04T05:10:05+01:00",
   "source": "https://www.jungfrau.ch/",
   "lifts": [
     {
@@ -18,7 +18,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1726,
-      "map_top_m": 1938
+      "map_top_m": 1938,
+      "stations": null
     },
     {
       "id": "grindelwald_first_lift_6_oberjoch",
@@ -32,7 +33,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 2164,
-      "map_top_m": 2499
+      "map_top_m": 2499,
+      "stations": null
     },
     {
       "id": "grindelwald_first_lift_7_grindel",
@@ -46,7 +48,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1721,
-      "map_top_m": 2015
+      "map_top_m": 2015,
+      "stations": null
     },
     {
       "id": "grindelwald_first_lift_8_schilt",
@@ -60,7 +63,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1949,
-      "map_top_m": 2258
+      "map_top_m": 2258,
+      "stations": null
     },
     {
       "id": "grindelwald_first_lift_11_hohwald",
@@ -74,7 +78,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1716,
-      "map_top_m": 1984
+      "map_top_m": 1984,
+      "stations": null
     },
     {
       "id": "grindelwald_first_lift_12_bodmilift",
@@ -88,7 +93,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1101,
-      "map_top_m": 1147
+      "map_top_m": 1147,
+      "stations": null
     },
     {
       "id": "grindelwald_first_lift_2_schreckfeld_-_first",
@@ -102,69 +108,46 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1061,
-      "map_top_m": 2167
+      "map_top_m": 2167,
+      "stations": null
     }
   ],
   "slopes": [
     {
-      "id": "grindelwald_first_valleyRun_20_chapf",
+      "id": "grindelwald_first_track_170_5_bort_direkt",
       "ref": null,
-      "name": "20 Chapf",
-      "difficulty": "other",
+      "name": "5 Bort direkt",
+      "difficulty": "difficult",
       "colour": null,
       "status": "closed",
-      "length_m": null,
-      "map_length_m": 2980,
-      "map_bottom_m": 1062,
-      "map_top_m": 1563
+      "length_m": 2580,
+      "map_length_m": 1250,
+      "map_bottom_m": 1563,
+      "map_top_m": 1903
     },
     {
-      "id": "grindelwald_first_valleyRun_21_kirche",
+      "id": "grindelwald_first_track_171_16_faxhubel_west",
       "ref": null,
-      "name": "21 Kirche",
-      "difficulty": "other",
+      "name": "16 Faxhubel West",
+      "difficulty": "difficult",
       "colour": null,
       "status": "closed",
-      "length_m": null,
-      "map_length_m": 980,
-      "map_bottom_m": 1035,
-      "map_top_m": 1154
+      "length_m": 1050,
+      "map_length_m": 560,
+      "map_bottom_m": 1773,
+      "map_top_m": 1949
     },
     {
-      "id": "grindelwald_first_valleyRun_21_muehlebach",
+      "id": "grindelwald_first_track_172_6_schreckfeld_-_egg",
       "ref": null,
-      "name": "21 Mühlebach",
-      "difficulty": "other",
+      "name": "6 Schreckfeld - Egg",
+      "difficulty": "difficult",
       "colour": null,
       "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "grindelwald_first_valleyRun_3_staehlisboden",
-      "ref": null,
-      "name": "22 Stählisboden",
-      "difficulty": "other",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "grindelwald_first_valleyRun_23_stepfi",
-      "ref": null,
-      "name": "23 Stepfi",
-      "difficulty": "other",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "length_m": 1070,
+      "map_length_m": 200,
+      "map_bottom_m": 1903,
+      "map_top_m": 1920
     },
     {
       "id": "grindelwald_first_track_133_22_grindel",
@@ -261,42 +244,6 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
-    },
-    {
-      "id": "grindelwald_first_track_170_5_bort_direkt",
-      "ref": null,
-      "name": "5 Bort direkt",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": 2580,
-      "map_length_m": 1250,
-      "map_bottom_m": 1563,
-      "map_top_m": 1903
-    },
-    {
-      "id": "grindelwald_first_track_171_16_faxhubel_west",
-      "ref": null,
-      "name": "16 Faxhubel West",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1050,
-      "map_length_m": 560,
-      "map_bottom_m": 1773,
-      "map_top_m": 1949
-    },
-    {
-      "id": "grindelwald_first_track_172_6_schreckfeld_-_egg",
-      "ref": null,
-      "name": "6 Schreckfeld - Egg",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1070,
-      "map_length_m": 200,
-      "map_bottom_m": 1903,
-      "map_top_m": 1920
     },
     {
       "id": "grindelwald_first_track_130_21_bort_-_muehlebach",
@@ -450,6 +397,66 @@
       "colour": null,
       "status": "closed",
       "length_m": 3280,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "grindelwald_first_valleyRun_20_chapf",
+      "ref": null,
+      "name": "20 Chapf",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 2980,
+      "map_bottom_m": 1062,
+      "map_top_m": 1563
+    },
+    {
+      "id": "grindelwald_first_valleyRun_21_kirche",
+      "ref": null,
+      "name": "21 Kirche",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 980,
+      "map_bottom_m": 1035,
+      "map_top_m": 1154
+    },
+    {
+      "id": "grindelwald_first_valleyRun_21_muehlebach",
+      "ref": null,
+      "name": "21 Mühlebach",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "grindelwald_first_valleyRun_3_staehlisboden",
+      "ref": null,
+      "name": "22 Stählisboden",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "grindelwald_first_valleyRun_23_stepfi",
+      "ref": null,
+      "name": "23 Stepfi",
+      "difficulty": "other",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null

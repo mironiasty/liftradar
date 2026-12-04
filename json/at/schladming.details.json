@@ -2,10 +2,40 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "schladming",
   "country": "at",
-  "fetched_at": "2026-12-03T19:56:57.182796+01:00",
+  "fetched_at": "2026-12-04T08:52:26.733517+01:00",
   "updated_at": null,
   "source": "https://www.schladming-dachstein.at/",
   "lifts": [
+    {
+      "id": "lift-planaibahn-i",
+      "ref": null,
+      "name": "Planaibahn I",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1740,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 740,
+      "map_top_m": 1344,
+      "stations": null
+    },
+    {
+      "id": "lift-planaibahn-ii",
+      "ref": null,
+      "name": "Planaibahn II",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1690,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1344,
+      "map_top_m": 1819,
+      "stations": null
+    },
     {
       "id": "lift-larchkogelbahn",
       "ref": null,
@@ -18,7 +48,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1336,
-      "map_top_m": 1757
+      "map_top_m": 1757,
+      "stations": null
     },
     {
       "id": "lift-planai-west",
@@ -32,7 +63,23 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 745,
-      "map_top_m": 1382
+      "map_top_m": 1382,
+      "stations": null
+    },
+    {
+      "id": "lift-fastenberg-6er",
+      "ref": null,
+      "name": "Fastenberg 6er",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2170,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1094,
+      "map_top_m": 1758,
+      "stations": null
     },
     {
       "id": "lift-marchenwiesebahn",
@@ -46,7 +93,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1700,
-      "map_top_m": 1901
+      "map_top_m": 1901,
+      "stations": null
     },
     {
       "id": "lift-burgstallalmbahn",
@@ -60,7 +108,23 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1568,
-      "map_top_m": 1900
+      "map_top_m": 1900,
+      "stations": null
+    },
+    {
+      "id": "lift-mitterhausalm-ii",
+      "ref": null,
+      "name": "Mitterhausalm II",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1160,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1528,
+      "map_top_m": 1857,
+      "stations": null
     },
     {
       "id": "lift-fritz-blitz",
@@ -74,49 +138,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1696,
-      "map_top_m": 1710
-    },
-    {
-      "id": "lift-planaibahn-i",
-      "ref": null,
-      "name": "Planaibahn I",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1740,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 740,
-      "map_top_m": 1344
-    },
-    {
-      "id": "lift-planaibahn-ii",
-      "ref": null,
-      "name": "Planaibahn II",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1690,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1344,
-      "map_top_m": 1819
-    },
-    {
-      "id": "lift-fastenberg-6er",
-      "ref": null,
-      "name": "Fastenberg 6er",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2170,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1094,
-      "map_top_m": 1758
+      "map_top_m": 1710,
+      "stations": null
     },
     {
       "id": "lift-hopsi-express",
@@ -130,7 +153,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1748,
-      "map_top_m": 1813
+      "map_top_m": 1813,
+      "stations": null
     },
     {
       "id": "lift-fahr-long",
@@ -144,7 +168,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1749,
-      "map_top_m": 1750
+      "map_top_m": 1750,
+      "stations": null
     },
     {
       "id": "lift-weitmooslift",
@@ -158,7 +183,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1655,
-      "map_top_m": 1790
+      "map_top_m": 1790,
+      "stations": null
     },
     {
       "id": "lift-weitmoos-tellerlift",
@@ -172,7 +198,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1655,
-      "map_top_m": 1789
+      "map_top_m": 1789,
+      "stations": null
     },
     {
       "id": "lift-mitterhausalm-i",
@@ -186,63 +213,98 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1330,
-      "map_top_m": 1595
-    },
-    {
-      "id": "lift-mitterhausalm-ii",
-      "ref": null,
-      "name": "Mitterhausalm II",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1160,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1528,
-      "map_top_m": 1857
+      "map_top_m": 1595,
+      "stations": null
     },
     {
       "id": "lift-gipfelbahn-hochwurzen",
       "ref": null,
       "name": "Gipfelbahn Hochwurzen",
       "type": "gondola",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 2200,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1126,
-      "map_top_m": 1843
+      "map_top_m": 1843,
+      "stations": null
     },
     {
       "id": "lift-rohrmoos-i",
       "ref": null,
       "name": "Rohrmoos I",
       "type": "gondola",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1020,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 746,
-      "map_top_m": 968
+      "map_top_m": 968,
+      "stations": null
     },
     {
       "id": "lift-rohrmoos-ii",
       "ref": null,
       "name": "Rohrmoos II",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1440,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 958,
-      "map_top_m": 1148
+      "map_top_m": 1148,
+      "stations": null
+    },
+    {
+      "id": "lift-hochwurzen-ii",
+      "ref": null,
+      "name": "Hochwurzen II",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1900,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1258,
+      "map_top_m": 1845,
+      "stations": null
+    },
+    {
+      "id": "lift-obertalbahn",
+      "ref": null,
+      "name": "Obertalbahn",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1470,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1038,
+      "map_top_m": 1447,
+      "stations": null
+    },
+    {
+      "id": "lift-hopsilift",
+      "ref": null,
+      "name": "Hopsilift",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 200,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1042,
+      "map_top_m": 1074,
+      "stations": null
     },
     {
       "id": "lift-hochwurzen-i",
@@ -256,49 +318,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 772,
-      "map_top_m": 1268
-    },
-    {
-      "id": "lift-hochwurzen-ii",
-      "ref": null,
-      "name": "Hochwurzen II",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1900,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1258,
-      "map_top_m": 1845
-    },
-    {
-      "id": "lift-obertalbahn",
-      "ref": null,
-      "name": "Obertalbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1470,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1038,
-      "map_top_m": 1447
-    },
-    {
-      "id": "lift-hopsilift",
-      "ref": null,
-      "name": "Hopsilift",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 200,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1042,
-      "map_top_m": 1074
+      "map_top_m": 1268,
+      "stations": null
     },
     {
       "id": "lift-schutterlift",
@@ -312,7 +333,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 926,
-      "map_top_m": 978
+      "map_top_m": 978,
+      "stations": null
     },
     {
       "id": "lift-8er-gondelbahn-hauser-kaibling",
@@ -326,7 +348,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 723,
-      "map_top_m": 1420
+      "map_top_m": 1420,
+      "stations": null
     },
     {
       "id": "lift-tauern-seilbahn",
@@ -340,7 +363,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 813,
-      "map_top_m": 1833
+      "map_top_m": 1833,
+      "stations": null
     },
     {
       "id": "lift-kaiblinggrat",
@@ -354,7 +378,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1410,
-      "map_top_m": 1861
+      "map_top_m": 1861,
+      "stations": null
     },
     {
       "id": "lift-kaibling-6er",
@@ -368,7 +393,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1263,
-      "map_top_m": 1840
+      "map_top_m": 1840,
+      "stations": null
     },
     {
       "id": "lift-gipfelbahn",
@@ -382,7 +408,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1823,
-      "map_top_m": 2004
+      "map_top_m": 2004,
+      "stations": null
     },
     {
       "id": "lift-hofi-express-ii",
@@ -396,7 +423,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1479,
-      "map_top_m": 1805
+      "map_top_m": 1805,
+      "stations": null
     },
     {
       "id": "lift-alm-6er",
@@ -410,7 +438,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1606,
-      "map_top_m": 1944
+      "map_top_m": 1944,
+      "stations": null
     },
     {
       "id": "lift-senderbahn-hauser-kaibling",
@@ -424,7 +453,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1331,
-      "map_top_m": 1859
+      "map_top_m": 1859,
+      "stations": null
     },
     {
       "id": "lift-hofi-express-i",
@@ -438,7 +468,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1123,
-      "map_top_m": 1480
+      "map_top_m": 1480,
+      "stations": null
     },
     {
       "id": "lift-wollis-tellerlift",
@@ -452,7 +483,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 734,
-      "map_top_m": 768
+      "map_top_m": 768,
+      "stations": null
     },
     {
       "id": "lift-blockis-zauberteppich",
@@ -466,7 +498,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-weidas-zauberteppich",
@@ -480,7 +513,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-lockis-zauberteppich",
@@ -494,7 +528,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-ubungslift",
@@ -508,7 +543,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-gasselhohebahn-ii-6er-sb-mit-bubbles",
@@ -522,7 +558,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1375,
-      "map_top_m": 1858
+      "map_top_m": 1858,
+      "stations": null
     },
     {
       "id": "lift-schoberbahn",
@@ -536,7 +573,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1580,
-      "map_top_m": 1807
+      "map_top_m": 1807,
+      "stations": null
     },
     {
       "id": "lift-sepp-n-jet-4er-sb-mit-bubbles",
@@ -550,7 +588,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-silver-jet-8er-seilbahn",
@@ -564,7 +603,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 782,
-      "map_top_m": 1388
+      "map_top_m": 1388,
+      "stations": null
     },
     {
       "id": "lift-ubungswiese",
@@ -578,7 +618,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-dsl-reiteralm-i",
@@ -592,7 +633,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 771,
-      "map_top_m": 1378
+      "map_top_m": 1378,
+      "stations": null
     },
     {
       "id": "lift-hasecklift-i",
@@ -606,7 +648,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1314,
-      "map_top_m": 1387
+      "map_top_m": 1387,
+      "stations": null
     },
     {
       "id": "lift-hasecklift-ii",
@@ -620,7 +663,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1315,
-      "map_top_m": 1386
+      "map_top_m": 1386,
+      "stations": null
     },
     {
       "id": "lift-muldenlift-i",
@@ -634,7 +678,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1386,
-      "map_top_m": 1669
+      "map_top_m": 1669,
+      "stations": null
     },
     {
       "id": "lift-muldenlift-ii",
@@ -648,7 +693,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1386,
-      "map_top_m": 1669
+      "map_top_m": 1669,
+      "stations": null
     },
     {
       "id": "lift-preunegg-jet-8er-gondelbahn",
@@ -662,7 +708,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1035,
-      "map_top_m": 1741
+      "map_top_m": 1741,
+      "stations": null
     },
     {
       "id": "lift-ubungslift-reiteralm",
@@ -676,7 +723,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "lift-verbindungslift",
@@ -690,7 +738,8 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1366,
-      "map_top_m": 1414
+      "map_top_m": 1414,
+      "stations": null
     }
   ],
   "slopes": [
@@ -702,9 +751,21 @@
       "colour": null,
       "status": "open",
       "length_m": null,
-      "map_length_m": 4350,
+      "map_length_m": 4530,
       "map_bottom_m": 749,
       "map_top_m": 1902
+    },
+    {
+      "id": "slope-wm-herrenstrecke-unten",
+      "ref": null,
+      "name": "WM Herrenstrecke unten",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1860,
+      "map_bottom_m": 749,
+      "map_top_m": 1343
     },
     {
       "id": "slope-wm-startstrecke",
@@ -726,9 +787,45 @@
       "colour": null,
       "status": "open",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 4930,
+      "map_bottom_m": 743,
+      "map_top_m": 1820
+    },
+    {
+      "id": "slope-wm-damenstrecke-mitte",
+      "ref": null,
+      "name": "WM Damenstrecke mitte",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 5090,
+      "map_bottom_m": 743,
+      "map_top_m": 1820
+    },
+    {
+      "id": "slope-streicherabfahrt",
+      "ref": null,
+      "name": "Streicherabfahrt",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 390,
+      "map_bottom_m": 1412,
+      "map_top_m": 1492
+    },
+    {
+      "id": "slope-wieslechnerwiese",
+      "ref": null,
+      "name": "Wieslechnerwiese",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2310,
+      "map_bottom_m": 1222,
+      "map_top_m": 1416
     },
     {
       "id": "slope-kraiterabfahrt",
@@ -750,7 +847,7 @@
       "colour": null,
       "status": "open",
       "length_m": null,
-      "map_length_m": 1980,
+      "map_length_m": 2080,
       "map_bottom_m": 1336,
       "map_top_m": 1757
     },
@@ -827,28 +924,16 @@
       "map_top_m": 1865
     },
     {
-      "id": "slope-wm-herrenstrecke-unten",
+      "id": "slope-mitterhausabfahrt",
       "ref": null,
-      "name": "WM Herrenstrecke unten",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 4350,
-      "map_bottom_m": 749,
-      "map_top_m": 1902
-    },
-    {
-      "id": "slope-wm-damenstrecke-mitte",
-      "ref": null,
-      "name": "WM Damenstrecke mitte",
+      "name": "Mitterhausabfahrt",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
-      "map_length_m": 4710,
-      "map_bottom_m": 743,
-      "map_top_m": 1820
+      "map_length_m": 2490,
+      "map_bottom_m": 1525,
+      "map_top_m": 1862
     },
     {
       "id": "slope-wm-damenstrecke-unten",
@@ -858,33 +943,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-streicherabfahrt",
-      "ref": null,
-      "name": "Streicherabfahrt",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 390,
-      "map_bottom_m": 1412,
-      "map_top_m": 1492
-    },
-    {
-      "id": "slope-wieslechnerwiese",
-      "ref": null,
-      "name": "Wieslechnerwiese",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2310,
-      "map_bottom_m": 1222,
-      "map_top_m": 1416
+      "map_length_m": 4930,
+      "map_bottom_m": 743,
+      "map_top_m": 1820
     },
     {
       "id": "slope-jagerabfahrt",
@@ -921,18 +982,6 @@
       "map_length_m": 2430,
       "map_bottom_m": 1654,
       "map_top_m": 1904
-    },
-    {
-      "id": "slope-mitterhausabfahrt",
-      "ref": null,
-      "name": "Mitterhausabfahrt",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2490,
-      "map_bottom_m": 1525,
-      "map_top_m": 1862
     },
     {
       "id": "slope-sonneckabfahrt",
@@ -988,7 +1037,7 @@
       "name": "FIS-Abfahrt",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 2870,
       "map_bottom_m": 1258,
@@ -1000,7 +1049,7 @@
       "name": "Sepp Walcher-Abfahrt",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1280,
       "map_bottom_m": 1126,
@@ -1012,7 +1061,7 @@
       "name": "Ostabfahrt",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 2690,
       "map_bottom_m": 1132,
@@ -1024,7 +1073,7 @@
       "name": "Waldfriedenhang",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1036,7 +1085,7 @@
       "name": "Verbindungsabfahrt",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1360,
       "map_bottom_m": 1263,
@@ -1048,7 +1097,7 @@
       "name": "Mittelabfahrt",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1340,
       "map_bottom_m": 1387,
@@ -1060,7 +1109,7 @@
       "name": "Primpsabfahrt",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1520,
       "map_bottom_m": 1144,
@@ -1072,7 +1121,7 @@
       "name": "Rohrmooser-Plateau",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 4060,
       "map_bottom_m": 745,
@@ -1084,11 +1133,47 @@
       "name": "Rohrmooser-Plateau",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 730,
       "map_bottom_m": 958,
       "map_top_m": 1052
+    },
+    {
+      "id": "slope-golden-line",
+      "ref": null,
+      "name": "Golden Line",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1940,
+      "map_bottom_m": 746,
+      "map_top_m": 973
+    },
+    {
+      "id": "slope-obertalabfahrt",
+      "ref": null,
+      "name": "Obertalabfahrt",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1670,
+      "map_bottom_m": 1039,
+      "map_top_m": 1447
+    },
+    {
+      "id": "slope-rohrmooser-weide",
+      "ref": null,
+      "name": "Rohrmooser Weide",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 940,
+      "map_bottom_m": 1038,
+      "map_top_m": 1147
     },
     {
       "id": "slope-abfahrt-bis-schladming",
@@ -1103,18 +1188,6 @@
       "map_top_m": 982
     },
     {
-      "id": "slope-golden-line",
-      "ref": null,
-      "name": "Golden Line",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1940,
-      "map_bottom_m": 746,
-      "map_top_m": 973
-    },
-    {
       "id": "slope-abfahrt-pichl",
       "ref": null,
       "name": "Abfahrt Pichl",
@@ -1125,30 +1198,6 @@
       "map_length_m": 3540,
       "map_bottom_m": 771,
       "map_top_m": 1258
-    },
-    {
-      "id": "slope-obertalabfahrt",
-      "ref": null,
-      "name": "Obertalabfahrt",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1670,
-      "map_bottom_m": 1039,
-      "map_top_m": 1447
-    },
-    {
-      "id": "slope-rohrmooser-weide",
-      "ref": null,
-      "name": "Rohrmooser Weide",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 940,
-      "map_bottom_m": 1038,
-      "map_top_m": 1147
     },
     {
       "id": "slope-skiroute-untertal",
@@ -1185,6 +1234,18 @@
       "map_length_m": 1500,
       "map_bottom_m": 1416,
       "map_top_m": 1801
+    },
+    {
+      "id": "slope-2a-prenner-talabfahrt",
+      "ref": null,
+      "name": "2A Prenner-Talabfahrt",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 580,
+      "map_bottom_m": 1265,
+      "map_top_m": 1282
     },
     {
       "id": "slope-3-hofi-abfahrt",
@@ -1305,18 +1366,6 @@
       "map_length_m": 1600,
       "map_bottom_m": 730,
       "map_top_m": 868
-    },
-    {
-      "id": "slope-2a-prenner-talabfahrt",
-      "ref": null,
-      "name": "2A Prenner-Talabfahrt",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 580,
-      "map_bottom_m": 1265,
-      "map_top_m": 1282
     },
     {
       "id": "slope-2b-skiweg-ennsling",

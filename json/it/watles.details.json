@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "watles",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.187482+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736933+01:00",
   "updated_at": null,
   "source": "https://opendatahub.com/",
   "lifts": [
@@ -15,10 +15,20 @@
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "bottom_m": 1727,
+      "top_m": 2150,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.7038,
+          "lon": 10.5087
+        },
+        "top": {
+          "lat": 46.701401,
+          "lon": 10.5069
+        }
+      }
     },
     {
       "id": "smgpoi94e8d2f3fbeae6d8d2fd5ab3da4477be",
@@ -27,12 +37,22 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 330,
       "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "bottom_m": 2100,
+      "top_m": 2200,
+      "map_bottom_m": 2107,
+      "map_top_m": 2163,
+      "stations": {
+        "bottom": {
+          "lat": 46.705101,
+          "lon": 10.4918
+        },
+        "top": {
+          "lat": 46.706501,
+          "lon": 10.4899
+        }
+      }
     },
     {
       "id": "smgpoi602513fd4a091ba641076f4e3620593b",
@@ -41,12 +61,22 @@
       "type": "other",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1420,
       "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "bottom_m": 2100,
+      "top_m": 2500,
+      "map_bottom_m": 2130,
+      "map_top_m": 2495,
+      "stations": {
+        "bottom": {
+          "lat": 46.708599,
+          "lon": 10.4932
+        },
+        "top": {
+          "lat": 46.7197,
+          "lon": 10.4854
+        }
+      }
     }
   ],
   "slopes": [],

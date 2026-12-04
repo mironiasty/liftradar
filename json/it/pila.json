@@ -14,8 +14,8 @@
   },
   "website": "https://pila.it",
   "ski_region": "valle-d-aosta",
-  "status": "no_report",
-  "fetched_at": "2026-12-03T19:56:57.187094+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-04T08:52:26.736657+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,54 +26,43 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 11,
     "total": 15
   },
   "slopes": {
-    "open": null,
+    "open": 17,
     "total": 38,
     "open_km": null,
     "total_km": 70
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 4
     },
     "chairlift": {
-      "open": 0,
+      "open": 5,
       "total": 6
     },
     "gondola": {
-      "open": 0,
+      "open": 4,
       "total": 4
     }
   },
   "slopes_by_difficulty": {
-    "easy": {
-      "open": null,
-      "total": 8,
-      "open_km": null,
-      "total_km": null
-    },
-    "intermediate": {
-      "open": null,
-      "total": 24,
-      "open_km": null,
-      "total_km": null
-    },
-    "difficult": {
-      "open": null,
-      "total": 6,
+    "other": {
+      "open": 17,
+      "total": 38,
       "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-05-04T08:00:00+02:00",
+  "lifts_updated_at": "2026-12-04T08:00:00+01:00",
+  "details": "json/it/pila.details.json",
   "avalanche": {
     "region_id": "IT-23-AO-04",
     "region": "A - POLLEIN SAINT MARCEL",
@@ -88,11 +77,12 @@
       }
     ],
     "problems": [
-      "wind_slab"
+      "wind_slab",
+      "wet_snow"
     ],
-    "published_at": "2026-12-02T17:00:00+01:00",
-    "valid_from": "2026-12-03T00:00:00+01:00",
-    "valid_until": "2026-12-04T00:00:00+01:00"
+    "published_at": "2026-12-03T17:00:00+01:00",
+    "valid_from": "2026-12-04T00:00:00+01:00",
+    "valid_until": "2026-12-05T00:00:00+01:00"
   },
   "sources": [
     "https://www.lovevda.it/",

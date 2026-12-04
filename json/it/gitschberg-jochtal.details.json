@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "gitschberg-jochtal",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.187007+01:00",
-  "updated_at": "2026-12-03T17:21:28.791631+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736606+01:00",
+  "updated_at": "2026-12-04T07:00:08.082758+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -12,13 +12,23 @@
       "name": "Bergbahn",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1571,
       "map_length_m": 1620,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1389,
+      "top_m": 1629,
       "map_bottom_m": 1391,
-      "map_top_m": 1664
+      "map_top_m": 1664,
+      "stations": {
+        "bottom": {
+          "lat": 46.835404,
+          "lon": 11.669927
+        },
+        "top": {
+          "lat": 46.821275,
+          "lon": 11.665502
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_729",
@@ -26,13 +36,23 @@
       "name": "Brunner",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 454,
       "map_length_m": 470,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1406,
+      "top_m": 1494,
       "map_bottom_m": 1406,
-      "map_top_m": 1495
+      "map_top_m": 1495,
+      "stations": {
+        "bottom": {
+          "lat": 46.816564,
+          "lon": 11.664077
+        },
+        "top": {
+          "lat": 46.818978,
+          "lon": 11.660344
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_742",
@@ -40,13 +60,14 @@
       "name": "Gaisjoch",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1942,
       "map_length_m": 1990,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 800,
+      "bottom_m": 1633,
+      "top_m": 1811,
       "map_bottom_m": 1620,
-      "map_top_m": 1809
+      "map_top_m": 1809,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_734",
@@ -54,13 +75,23 @@
       "name": "Gitschberg",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 807,
       "map_length_m": 820,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1500,
+      "bottom_m": 2203,
+      "top_m": 2497,
       "map_bottom_m": 2202,
-      "map_top_m": 2497
+      "map_top_m": 2497,
+      "stations": {
+        "bottom": {
+          "lat": 46.852383,
+          "lon": 11.685927
+        },
+        "top": {
+          "lat": 46.85925,
+          "lon": 11.686979
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_738",
@@ -68,13 +99,23 @@
       "name": "Hinterberg",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1097,
       "map_length_m": 1120,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2600,
+      "bottom_m": 1817,
+      "top_m": 2091,
       "map_bottom_m": 1816,
-      "map_top_m": 2089
+      "map_top_m": 2089,
+      "stations": {
+        "bottom": {
+          "lat": 46.837967,
+          "lon": 11.604431
+        },
+        "top": {
+          "lat": 46.837581,
+          "lon": 11.590553
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_736",
@@ -82,13 +123,23 @@
       "name": "Jochtal",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1673,
       "map_length_m": 1840,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1870,
+      "bottom_m": 1375,
+      "top_m": 2008,
       "map_bottom_m": 1373,
-      "map_top_m": 2006
+      "map_top_m": 2006,
+      "stations": {
+        "bottom": {
+          "lat": 46.850339,
+          "lon": 11.620753
+        },
+        "top": {
+          "lat": 46.843691,
+          "lon": 11.601098
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_737",
@@ -96,13 +147,23 @@
       "name": "Manovia Restaurantlift",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 188,
       "map_length_m": 180,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 600,
+      "bottom_m": 1991,
+      "top_m": 2007,
       "map_bottom_m": 1992,
-      "map_top_m": 2005
+      "map_top_m": 2005,
+      "stations": {
+        "bottom": {
+          "lat": 46.843709,
+          "lon": 11.597965
+        },
+        "top": {
+          "lat": 46.843932,
+          "lon": 11.600697
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_732",
@@ -110,13 +171,23 @@
       "name": "Mitterwiese",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 991,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 800,
+      "bottom_m": 1936,
+      "top_m": 2174,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.84929,
+          "lon": 11.678206
+        },
+        "top": {
+          "lat": 46.856466,
+          "lon": 11.676103
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_733",
@@ -124,13 +195,23 @@
       "name": "Nesselbahn",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1678,
       "map_length_m": 1720,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1629,
+      "top_m": 2108,
       "map_bottom_m": 1621,
-      "map_top_m": 2109
+      "map_top_m": 2109,
+      "stations": {
+        "bottom": {
+          "lat": 46.835252,
+          "lon": 11.670087
+        },
+        "top": {
+          "lat": 46.846187,
+          "lon": 11.684018
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_728",
@@ -138,13 +219,14 @@
       "name": "Pobist",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 461,
       "map_length_m": 470,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1369,
+      "top_m": 1423,
       "map_bottom_m": 1368,
-      "map_top_m": 1426
+      "map_top_m": 1426,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_741",
@@ -152,13 +234,14 @@
       "name": "Schilling",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1979,
       "map_length_m": 2080,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1800,
+      "bottom_m": 1372,
+      "top_m": 1811,
       "map_bottom_m": 1371,
-      "map_top_m": 1817
+      "map_top_m": 1817,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_730",
@@ -166,13 +249,14 @@
       "name": "Ski Express",
       "type": "gondola",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1850,
       "map_length_m": 800,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 3000,
+      "bottom_m": 1705,
+      "top_m": 2216,
       "map_bottom_m": 2049,
-      "map_top_m": 2214
+      "map_top_m": 2214,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_739",
@@ -180,13 +264,23 @@
       "name": "Steinermandl",
       "type": "chairlift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 763,
       "map_length_m": 780,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1817,
+      "top_m": 2116,
       "map_bottom_m": 1817,
-      "map_top_m": 2113
+      "map_top_m": 2113,
+      "stations": {
+        "bottom": {
+          "lat": 46.837962,
+          "lon": 11.606723
+        },
+        "top": {
+          "lat": 46.8336,
+          "lon": 11.599454
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:10_740",
@@ -194,13 +288,14 @@
       "name": "Tasa",
       "type": "drag_lift",
       "status": "closed",
-      "length_m": null,
+      "length_m": 1156,
       "map_length_m": 1180,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 675,
+      "bottom_m": 1307,
+      "top_m": 1462,
       "map_bottom_m": 1305,
-      "map_top_m": 1461
+      "map_top_m": 1461,
+      "stations": null
     }
   ],
   "slopes": [

@@ -16,7 +16,7 @@
   "linked_area": "campiglio-dolomiti-di-brenta",
   "ski_region": "skirama",
   "status": "open",
-  "fetched_at": "2026-12-03T19:56:57.187228+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736754+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 40,
@@ -31,12 +31,16 @@
     "total": 14
   },
   "slopes": {
-    "open": null,
-    "total": 19,
-    "open_km": 11.0,
-    "total_km": 32
+    "open": 9,
+    "total": 21,
+    "open_km": 10.2,
+    "total_km": 23
   },
   "lifts_by_type": {
+    "carpet": {
+      "open": 1,
+      "total": 2
+    },
     "chairlift": {
       "open": 4,
       "total": 6
@@ -44,33 +48,30 @@
     "gondola": {
       "open": 5,
       "total": 6
-    },
-    "carpet": {
-      "open": 1,
-      "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
-      "total": null,
-      "open_km": 4.0,
+      "open": 6,
+      "total": 7,
+      "open_km": 3.5,
       "total_km": 4
     },
     "intermediate": {
-      "open": null,
-      "total": null,
-      "open_km": 7.0,
-      "total_km": 13
+      "open": 3,
+      "total": 7,
+      "open_km": 6.7,
+      "total_km": 12
     },
     "difficult": {
-      "open": null,
-      "total": null,
+      "open": 0,
+      "total": 7,
       "open_km": 0.0,
-      "total_km": 15
+      "total_km": 8
     }
   },
   "lifts_updated_at": null,
+  "details": "json/it/pinzolo.details.json",
   "avalanche": {
     "region_id": "IT-32-TN-04",
     "region": "Northern Brenta - Peller",
@@ -100,7 +101,7 @@
   },
   "sources": [
     "https://www.visittrentino.info/",
-    "https://www.skiinfo.fr/",
+    "https://www.ski.it/",
     "https://avalanche.report/"
   ],
   "source_details": {
@@ -110,16 +111,15 @@
         "attribution_required": null
       },
       {
+        "url": "https://www.ski.it/",
+        "attribution_required": null
+      },
+      {
         "url": "https://avalanche.report/",
         "attribution_required": null
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.skiinfo.fr/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

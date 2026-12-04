@@ -16,7 +16,7 @@
   "linked_area": "campiglio-dolomiti-di-brenta",
   "ski_region": "skirama",
   "status": "open",
-  "fetched_at": "2026-12-03T19:56:57.187213+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736741+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 107,
@@ -27,54 +27,51 @@
     "stations": []
   },
   "lifts": {
-    "open": 14,
-    "total": 20
+    "open": 15,
+    "total": 21
   },
   "slopes": {
-    "open": null,
+    "open": 21,
     "total": 41,
-    "open_km": 39.0,
+    "open_km": 40.1,
     "total_km": 59
   },
   "lifts_by_type": {
     "chairlift": {
       "open": 7,
-      "total": 10
+      "total": 11
     },
     "drag_lift": {
       "open": 0,
       "total": 2
     },
     "gondola": {
-      "open": 7,
-      "total": 7
-    },
-    "carpet": {
-      "open": 0,
-      "total": 1
+      "open": 8,
+      "total": 8
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
-      "total": null,
-      "open_km": 25.0,
-      "total_km": 28
+      "open": 11,
+      "total": 16,
+      "open_km": 24.9,
+      "total_km": 29
     },
     "intermediate": {
-      "open": null,
-      "total": null,
-      "open_km": 12.0,
-      "total_km": 24
+      "open": 8,
+      "total": 17,
+      "open_km": 13.5,
+      "total_km": 23
     },
     "difficult": {
-      "open": null,
-      "total": null,
-      "open_km": 2.0,
-      "total_km": 7
+      "open": 2,
+      "total": 8,
+      "open_km": 1.8,
+      "total_km": 8
     }
   },
   "lifts_updated_at": null,
+  "details": "json/it/madonna-di-campiglio.details.json",
   "avalanche": {
     "region_id": "IT-32-TN-04",
     "region": "Northern Brenta - Peller",
@@ -104,7 +101,7 @@
   },
   "sources": [
     "https://www.visittrentino.info/",
-    "https://www.skiinfo.fr/",
+    "https://www.ski.it/",
     "https://avalanche.report/"
   ],
   "source_details": {
@@ -114,16 +111,15 @@
         "attribution_required": null
       },
       {
+        "url": "https://www.ski.it/",
+        "attribution_required": null
+      },
+      {
         "url": "https://avalanche.report/",
         "attribution_required": null
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.skiinfo.fr/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

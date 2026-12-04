@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "carezza",
   "country": "it",
-  "fetched_at": "2026-12-03T19:56:57.186805+01:00",
-  "updated_at": "2026-12-02T19:00:28.393119+01:00",
+  "fetched_at": "2026-12-04T08:52:26.736457+01:00",
+  "updated_at": "2026-12-03T22:00:08.702848+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -11,182 +11,285 @@
       "ref": null,
       "name": "Franzin",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1155,
       "map_length_m": 1360,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1586,
+      "top_m": 1748,
       "map_bottom_m": 1581,
-      "map_top_m": 1781
+      "map_top_m": 1781,
+      "stations": {
+        "bottom": {
+          "lat": 46.42056,
+          "lon": 11.586953
+        },
+        "top": {
+          "lat": 46.414748,
+          "lon": 11.598833
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_498",
       "ref": null,
       "name": "Golf I",
       "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 675,
       "map_length_m": 690,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 900,
+      "bottom_m": 1635,
+      "top_m": 1727,
       "map_bottom_m": 1633,
-      "map_top_m": 1724
+      "map_top_m": 1724,
+      "stations": {
+        "bottom": {
+          "lat": 46.40851,
+          "lon": 11.591459
+        },
+        "top": {
+          "lat": 46.413358,
+          "lon": 11.596576
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_501",
       "ref": null,
       "name": "Golf II",
       "type": "carpet",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 229,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 720,
+      "bottom_m": 1635,
+      "top_m": 1657,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.408459,
+          "lon": 11.59168
+        },
+        "top": {
+          "lat": 46.41012,
+          "lon": 11.593362
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_504",
       "ref": null,
       "name": "Hubertus",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1195,
       "map_length_m": 1230,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1640,
+      "top_m": 1767,
       "map_bottom_m": 1637,
-      "map_top_m": 1761
+      "map_top_m": 1761,
+      "stations": {
+        "bottom": {
+          "lat": 46.403166,
+          "lon": 11.607169
+        },
+        "top": {
+          "lat": 46.407472,
+          "lon": 11.592612
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_491",
       "ref": null,
       "name": "Koenig Laurin 1",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 869,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1747,
+      "top_m": 2000,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_123693482",
       "ref": null,
       "name": "Koenig Laurin 2",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 945,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 2000,
+      "top_m": 2314,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_503",
       "ref": null,
       "name": "Le Pope",
       "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 527,
       "map_length_m": 510,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 800,
+      "bottom_m": 1764,
+      "top_m": 1845,
       "map_bottom_m": 1755,
-      "map_top_m": 1823
+      "map_top_m": 1823,
+      "stations": {
+        "bottom": {
+          "lat": 46.403376,
+          "lon": 11.608933
+        },
+        "top": {
+          "lat": 46.399674,
+          "lon": 11.605154
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_6519878",
       "ref": null,
       "name": "Nani",
       "type": "carpet",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 108,
       "map_length_m": 3780,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 650,
+      "bottom_m": 1747,
+      "top_m": 1764,
       "map_bottom_m": 1183,
-      "map_top_m": 1775
+      "map_top_m": 1775,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_499",
       "ref": null,
       "name": "Paolina",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1915,
       "map_length_m": 2010,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2400,
+      "bottom_m": 1627,
+      "top_m": 2126,
       "map_bottom_m": 1633,
-      "map_top_m": 2128
+      "map_top_m": 2128,
+      "stations": {
+        "bottom": {
+          "lat": 46.408026,
+          "lon": 11.591992
+        },
+        "top": {
+          "lat": 46.41566,
+          "lon": 11.614609
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_502",
       "ref": null,
       "name": "Pra di Tori",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 1059,
       "map_length_m": 1130,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 1762,
+      "top_m": 2055,
       "map_bottom_m": 1755,
-      "map_top_m": 2048
+      "map_top_m": 2048,
+      "stations": {
+        "bottom": {
+          "lat": 46.403592,
+          "lon": 11.608679
+        },
+        "top": {
+          "lat": 46.395715,
+          "lon": 11.600963
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_161104786",
       "ref": null,
       "name": "Tiers",
       "type": "cable_car",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 3700,
       "map_length_m": 3690,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 400,
+      "bottom_m": 1124,
+      "top_m": 1752,
       "map_bottom_m": 1129,
-      "map_top_m": 1750
+      "map_top_m": 1750,
+      "stations": {
+        "bottom": {
+          "lat": 46.470869,
+          "lon": 11.561341
+        },
+        "top": {
+          "lat": 46.44435,
+          "lon": 11.589156
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_493",
       "ref": null,
       "name": "Tschein",
       "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 2174,
       "map_length_m": 2210,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 2000,
+      "bottom_m": 1578,
+      "top_m": 1977,
       "map_bottom_m": 1576,
-      "map_top_m": 1976
+      "map_top_m": 1976,
+      "stations": {
+        "bottom": {
+          "lat": 46.424529,
+          "lon": 11.588233
+        },
+        "top": {
+          "lat": 46.440471,
+          "lon": 11.597631
+        }
+      }
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:5_182248",
       "ref": null,
       "name": "Welschnofen – Frommer Alm",
       "type": "gondola",
-      "status": "closed",
-      "length_m": null,
+      "status": "open",
+      "length_m": 3528,
       "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 1182,
+      "top_m": 1752,
       "map_bottom_m": null,
-      "map_top_m": null
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.432439,
+          "lon": 11.5461
+        },
+        "top": {
+          "lat": 46.444028,
+          "lon": 11.588863
+        }
+      }
     }
   ],
   "slopes": [
@@ -208,7 +311,7 @@
       "name": "Franzin",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1900,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -220,7 +323,7 @@
       "name": "Frommer",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 700,
       "map_length_m": 1270,
       "map_bottom_m": 1747,
@@ -232,7 +335,7 @@
       "name": "Frommer",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 500,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -244,7 +347,7 @@
       "name": "Golf",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1820,
       "map_length_m": 200,
       "map_bottom_m": 1636,
@@ -256,23 +359,11 @@
       "name": "Hubertus",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1730,
       "map_length_m": 1230,
       "map_bottom_m": 1636,
       "map_top_m": 1760
-    },
-    {
-      "id": "urn:odhactivitypoi:dss:slope:5_182273",
-      "ref": null,
-      "name": "König Laurin",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": 740,
-      "map_length_m": 1750,
-      "map_bottom_m": 1782,
-      "map_top_m": 2298
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:5_2639181",
@@ -280,11 +371,23 @@
       "name": "König Laurin",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 650,
       "map_length_m": 220,
       "map_bottom_m": 1755,
       "map_top_m": 1782
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:5_182273",
+      "ref": null,
+      "name": "König Laurin",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "open",
+      "length_m": 740,
+      "map_length_m": 1750,
+      "map_bottom_m": 1782,
+      "map_top_m": 2298
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:5_2637508",
@@ -292,7 +395,7 @@
       "name": "König Laurin - Tierser Seite",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1050,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -304,7 +407,7 @@
       "name": "König Laurin - Tierser Seite",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1600,
       "map_length_m": 1300,
       "map_bottom_m": 1974,
@@ -316,7 +419,7 @@
       "name": "Latemarwiesen",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1350,
       "map_length_m": 1580,
       "map_bottom_m": 1801,
@@ -328,23 +431,11 @@
       "name": "Le Pope",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 600,
       "map_length_m": 520,
       "map_bottom_m": 1754,
       "map_top_m": 1823
-    },
-    {
-      "id": "urn:odhactivitypoi:dss:slope:5_1772022393",
-      "ref": null,
-      "name": "Masarè - Rosengarten",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": 515,
-      "map_length_m": 440,
-      "map_bottom_m": 1929,
-      "map_top_m": 2097
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:5_182282",
@@ -352,11 +443,23 @@
       "name": "Masarè - Rosengarten",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 600,
       "map_length_m": 360,
       "map_bottom_m": 1744,
       "map_top_m": 1808
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:5_1772022393",
+      "ref": null,
+      "name": "Masarè - Rosengarten",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "open",
+      "length_m": 515,
+      "map_length_m": 440,
+      "map_bottom_m": 1929,
+      "map_top_m": 2097
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:5_6556598",
@@ -364,20 +467,8 @@
       "name": "Nani Fun Slope",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 3040,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "urn:odhactivitypoi:dss:slope:5_182287",
-      "ref": null,
-      "name": "Paolina",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1500,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -388,8 +479,20 @@
       "name": "Paolina",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 490,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:5_182287",
+      "ref": null,
+      "name": "Paolina",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": 1500,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -400,7 +503,7 @@
       "name": "Pra di Tori",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 700,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -412,7 +515,7 @@
       "name": "Pra di Tori",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 850,
       "map_length_m": 1250,
       "map_bottom_m": 1755,
@@ -424,7 +527,7 @@
       "name": "Skiweg Latmoralm",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 600,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -436,7 +539,7 @@
       "name": "Skiweg Messnerjoch",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 800,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -448,7 +551,7 @@
       "name": "Tschein",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1220,
       "map_length_m": 2440,
       "map_bottom_m": 1576,
@@ -460,7 +563,7 @@
       "name": "Tschein",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 4000,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -472,7 +575,7 @@
       "name": "Variante Franzin",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 600,
       "map_length_m": 1090,
       "map_bottom_m": 1601,
@@ -484,7 +587,7 @@
       "name": "Variante Frommer",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1100,
       "map_length_m": 220,
       "map_bottom_m": 1931,
@@ -496,7 +599,7 @@
       "name": "Variante Golf",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 800,
       "map_length_m": 650,
       "map_bottom_m": 1668,
@@ -508,7 +611,7 @@
       "name": "Variante Paolina",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 500,
       "map_length_m": 2100,
       "map_bottom_m": 1637,
@@ -520,11 +623,11 @@
       "name": "Variante Tschein",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1500,
-      "map_length_m": 920,
-      "map_bottom_m": 1830,
-      "map_top_m": 1974
+      "map_length_m": 380,
+      "map_bottom_m": 1904,
+      "map_top_m": 1940
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:5_182271",
@@ -532,11 +635,11 @@
       "name": "Variante Tschein",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 800,
-      "map_length_m": 380,
-      "map_bottom_m": 1904,
-      "map_top_m": 1940
+      "map_length_m": 920,
+      "map_bottom_m": 1830,
+      "map_top_m": 1974
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:5_1772021482",
@@ -544,7 +647,7 @@
       "name": "Welschnofen Talabfahrt",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 5140,
       "map_length_m": null,
       "map_bottom_m": null,
