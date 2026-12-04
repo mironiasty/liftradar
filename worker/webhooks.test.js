@@ -323,3 +323,49 @@ test("subscribe: the address opened with GET says what it is and how to subscrib
   }
   assert.equal((await call("", { method: "PUT" })).status, 405);
 });
+
+test("a resort with two events of a kind (list: lifts and slopes) comes once, not again at the next dispatch", async () => {
+  const { store, env } = setup([
+    event("at", "soelden", "list", { list: { what: "lifts", from: 17, to: 34 } }),
+    event("at", "soelden", "list", { list: { what: "slopes", from: 35, to: 76 } }),
+  ]);
+  setSubs(store, [sub("all")]);
+  const posts = receiver();
+  assert.deepEqual((await dispatch(env, "https://liftradar.eu")).results, [{ id: "all", sent: 1 }]);
+  assert.deepEqual((await dispatch(env, "https://liftradar.eu")).results, [{ id: "all", sent: 0 }]);
+  assert.equal(posts.length, 1);
+});
+
+test("subscribe: the same url twice is refused even before list sees the first", async () => {
+  const { store, env, post, call } = subscribeSetup();
+  // KV's list can lag behind a write by a minute: here it never sees any.
+  env.WEBHOOKS.list = async () => ({ keys: [], list_complete: true });
+  const first = await (await post({ url: "https://hooks.example.com/a" }, "9.0.0.1")).json();
+  assert.equal((await post({ url: "https://hooks.example.com/a" }, "9.0.0.2")).status, 409);
+  // Unsubscribing frees the url.
+  await call(`/${first.id}`, { method: "DELETE", headers: { Authorization: `Bearer ${first.secret}` } });
+  assert.equal([...store.keys()].filter((k) => k.startsWith("url:")).length, 0);
+  assert.equal((await post({ url: "https://hooks.example.com/a" }, "9.0.0.3")).status, 201);
+});
+
+test("subscribe: its status counts the resorts sent", async () => {
+  const { store, env, post, call } = subscribeSetup();
+  const made = await (await post({ url: "https://hooks.example.com/b" })).json();
+  const day = JSON.parse(JSON.stringify(setup([]).files[`/experimental/changes/${DAY}.json`]));
+  env.ASSETS.fetch = async (url) => {
+    const path = new URL(url).pathname;
+    if (path.endsWith("days.json")) return Response.json({ experimental: true, days: [DAY], latest: DAY });
+    if (path.endsWith(`${DAY}.json`)) {
+      return Response.json({
+        ...day,
+        events: [event("at", "soelden", "season"), event("at", "soelden", "lifts"), event("ch", "zermatt", "snow")],
+      });
+    }
+    return new Response("", { status: 404 });
+  };
+  globalThis.fetch = async () => new Response("ok");
+  await dispatch(env, "https://liftradar.eu");
+  const own = await (await call(`/${made.id}`, { headers: { Authorization: `Bearer ${made.secret}` } })).json();
+  assert.equal(own.deliveries.resorts_sent, 2);
+  assert.ok(store.has(STATE_KEY));
+});

@@ -18,7 +18,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { checkSubscription, deliver, STATE_KEY, SUB_PREFIX } from "../worker/webhooks.js";
+import { checkSubscription, deliver, STATE_KEY, SUB_PREFIX, urlKey } from "../worker/webhooks.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -42,13 +42,20 @@ const wrangler = (args) =>
     {
       cwd: root,
       encoding: "utf8",
-      stdio: ["ignore", "pipe", "inherit"],
+      stdio: ["ignore", "pipe", "pipe"],
     },
   );
 
 /** @param {string} key */
 function get(key) {
-  const out = wrangler(["kv", "key", "get", key, "--text"]).trim();
+  let out;
+  try {
+    out = wrangler(["kv", "key", "get", key, "--text"]).trim();
+  } catch (error) {
+    // A missing key: wrangler fails with a 404 on the remote namespace, prints "Value not found" on the local one.
+    if (String(/** @type {any} */ (error).stderr ?? error).includes("404")) return null;
+    throw error;
+  }
   return out === "" || out === "Value not found" ? null : JSON.parse(out);
 }
 
@@ -127,7 +134,9 @@ if (command === "list") {
     what: list(values.what),
   });
   if ("error" in checked) fail(checked.error.replace(/^(countries|resorts|what):/, "--country, --resort or --what:"));
-  if (subs.some((s) => s.url === checked.url)) fail(`${checked.url} is already subscribed`);
+  if (subs.some((s) => s.url === checked.url) || get(await urlKey(checked.url))) {
+    fail(`${checked.url} is already subscribed`);
+  }
   const secret = randomBytes(32).toString("hex");
   put(SUB_PREFIX + id, {
     id,
@@ -137,11 +146,14 @@ if (command === "list") {
     ...(values.note && { note: values.note }),
     added: new Date().toISOString(),
   });
+  put(await urlKey(checked.url), id);
   console.log(`Added ${id}. Its secret, to check the X-LiftRadar-Signature header (docs/webhooks.md):\n${secret}`);
   console.log("It gets the day's changes so far at the next deploy.");
 } else if (command === "remove") {
-  if (!subs.some((s) => s.id === id)) fail(`No subscriber ${id}.`);
+  const sub = subs.find((s) => s.id === id);
+  if (!sub) fail(`No subscriber ${id}.`);
   remove(SUB_PREFIX + id);
+  remove(await urlKey(sub.url));
   console.log(`Removed ${id}.`);
 } else if (command === "ping") {
   const sub = subs.find((s) => s.id === id);

@@ -13,7 +13,16 @@
 // domain and MAX_SUBSCRIBERS in all, a few attempts an hour from one address, and the challenge: an address that
 // doesn't answer it is never sent anything else.
 
-import { checkSubscription, hex, STATE_KEY, SUB_PREFIX, sameText, subscribers } from "./webhooks.js";
+import {
+  checkSubscription,
+  hex,
+  removeSubscriber,
+  STATE_KEY,
+  SUB_PREFIX,
+  sameText,
+  subscribers,
+  urlKey,
+} from "./webhooks.js";
 
 /** @typedef {import("./webhooks.js").WebhookEnv} WebhookEnv */
 /** @typedef {import("./webhooks.js").KV} KV */
@@ -61,7 +70,7 @@ export async function handleSubscriptions(request, env, part, rest) {
   // The same answer without the subscription as with a wrong secret.
   if (!sub || !(await sameText(secret, sub.secret))) return error(404, "No such subscription, or not its secret");
   if (request.method === "DELETE") {
-    await kv.delete(SUB_PREFIX + id);
+    await removeSubscriber(kv, sub);
     return new Response(null, { status: 204 });
   }
   if (request.method !== "GET") return error(405, "GET or DELETE", { Allow: "GET, DELETE" });
@@ -74,7 +83,8 @@ export async function handleSubscriptions(request, env, part, rest) {
     deliveries: d
       ? {
           day: d.day,
-          events_sent: Object.keys(d.sent).length,
+          // Each resort once (the keys are <country>/<id>/<what>…), as the deliveries list them.
+          resorts_sent: new Set(Object.keys(d.sent).map((key) => key.split("/").slice(0, 2).join("/"))).size,
           last_ok: d.last_ok ?? null,
           failures: d.failures,
           last_error: d.last_error ?? null,
@@ -108,7 +118,10 @@ async function subscribe(request, kv, base) {
 
   const all = await subscribers(kv);
   const host = new URL(checked.url).hostname;
-  if (all.some((s) => s.url === checked.url)) return error(409, "This url is already subscribed");
+  const byUrl = await urlKey(checked.url);
+  if ((await kv.get(byUrl)) || all.some((s) => s.url === checked.url)) {
+    return error(409, "This url is already subscribed");
+  }
   if (all.filter((s) => new URL(s.url).hostname === host).length >= PER_HOST) {
     return error(409, `At most ${PER_HOST} subscriptions per domain`);
   }
@@ -127,6 +140,7 @@ async function subscribe(request, kv, base) {
     added: new Date().toISOString(),
   };
   await kv.put(SUB_PREFIX + sub.id, JSON.stringify(sub));
+  await kv.put(byUrl, JSON.stringify(sub.id));
   const { by, ...shown } = sub;
   return Response.json(
     { ...shown, subscription: `${base}/${sub.id}` },
