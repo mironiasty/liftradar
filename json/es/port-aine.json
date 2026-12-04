@@ -15,7 +15,7 @@
   },
   "website": "https://pirineu365.cat/portaine/inici/",
   "status": "closed",
-  "fetched_at": "2026-12-04T08:52:26.758267+01:00",
+  "fetched_at": "2026-12-04T13:41:27.960012+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -27,17 +27,54 @@
   },
   "lifts": {
     "open": 0,
-    "total": 9
+    "total": 7
   },
   "slopes": {
     "open": 0,
     "total": 25,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 27
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "lifts_by_type": {
+    "carpet": {
+      "open": 0,
+      "total": 2
+    },
+    "chairlift": {
+      "open": 0,
+      "total": 2
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 2
+    },
+    "other": {
+      "open": 0,
+      "total": 1
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 10,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 11,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 4,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
   "lifts_updated_at": null,
+  "details": "json/es/port-aine.details.json",
   "avalanche": {
     "region_id": "ES-CT-PA",
     "region": "Pallaresa",

@@ -15,9 +15,9 @@
     "lon": 12.9221
   },
   "website": "https://www.turismofvg.it/it/montagna365/ski-area-zoncolan",
-  "status": "closed",
-  "fetched_at": "2026-12-04T09:40:52.259884+01:00",
-  "status_from": null,
+  "status": "no_report",
+  "fetched_at": "2026-12-04T13:41:27.940907+01:00",
+  "status_from": "2026-12-02T09:00:52.668486+01:00",
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -31,9 +31,9 @@
     "total": 11
   },
   "slopes": {
-    "open": 0,
+    "open": null,
     "total": 32,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 23
   },
   "lifts_by_type": {
@@ -56,38 +56,33 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": null,
       "total": 13,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 9
     },
     "intermediate": {
-      "open": 0,
+      "open": null,
       "total": 13,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 11
     },
     "difficult": {
-      "open": 0,
+      "open": null,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": 5
     }
   },
   "lifts_updated_at": "2026-12-01T15:04:08+01:00",
-  "details": "json/it/zoncolan.details.json",
   "avalanche": null,
   "sources": [
-    "https://www.turismofvg.it/",
     "https://www.intermaps.com/",
-    "https://www.skiresort.com/"
+    "https://www.skiresort.com/",
+    "https://www.turismofvg.it/"
   ],
   "source_details": {
     "conditions": [
-      {
-        "url": "https://www.turismofvg.it/",
-        "attribution_required": null
-      },
       {
         "url": "https://www.intermaps.com/",
         "attribution_required": null
@@ -97,8 +92,14 @@
       {
         "url": "https://www.skiresort.com/",
         "attribution_required": null
+      },
+      {
+        "url": "https://www.turismofvg.it/",
+        "attribution_required": null
       }
     ]
   },
-  "errors": []
+  "errors": [
+    "status: ConnectTimeout: "
+  ]
 }

@@ -14,15 +14,40 @@
   "website": "https://www.lesmenuires.com",
   "linked_area": "les-3-vallees",
   "status": "closed",
-  "fetched_at": "2026-12-04T08:52:26.741842+01:00",
+  "fetched_at": "2026-12-04T13:41:27.945192+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
     "fresh_cm": null,
-    "last_snowfall": null,
+    "last_snowfall": "2026-11-26",
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "ST MARTIN",
+        "elevation_m": 1450,
+        "depth_cm": 15,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Fraîche"
+      },
+      {
+        "name": "LES MENUIRES",
+        "elevation_m": 1850,
+        "depth_cm": 27,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Fraîche"
+      },
+      {
+        "name": "ALTITUDE",
+        "elevation_m": 2800,
+        "depth_cm": 50,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Fraîche"
+      }
+    ]
   },
   "lifts": {
     "open": 0,
@@ -77,6 +102,7 @@
     }
   },
   "lifts_updated_at": null,
+  "details": "json/fr/les-menuires.details.json",
   "avalanche": {
     "region_id": "FR-10",
     "region": "Vanoise",

@@ -15,15 +15,40 @@
   },
   "website": "https://www.ledevoluy.com",
   "status": "closed",
-  "fetched_at": "2026-12-04T08:52:26.742641+01:00",
+  "fetched_at": "2026-12-04T13:41:27.945961+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
     "fresh_cm": null,
-    "last_snowfall": null,
+    "last_snowfall": "2026-11-26",
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "Station",
+        "elevation_m": 1500,
+        "depth_cm": 20,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Fraîche"
+      },
+      {
+        "name": "Sommarel",
+        "elevation_m": 2375,
+        "depth_cm": 60,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Fraîche"
+      },
+      {
+        "name": "Jas",
+        "elevation_m": 1900,
+        "depth_cm": 60,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Fraîche"
+      }
+    ]
   },
   "lifts": {
     "open": 0,
@@ -70,6 +95,7 @@
     }
   },
   "lifts_updated_at": null,
+  "details": "json/fr/superdevoluy.details.json",
   "avalanche": {
     "region_id": "FR-18",
     "region": "Dévoluy",

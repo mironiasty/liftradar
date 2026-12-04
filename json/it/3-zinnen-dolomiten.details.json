@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "3-zinnen-dolomiten",
   "country": "it",
-  "fetched_at": "2026-12-04T09:40:52.258770+01:00",
-  "updated_at": "2026-12-04T09:21:25.932304+01:00",
+  "fetched_at": "2026-12-04T13:41:27.939993+01:00",
+  "updated_at": "2026-12-04T13:21:26.744725+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -11,7 +11,7 @@
       "ref": null,
       "name": "Brugger",
       "type": "drag_lift",
-      "status": "closed",
+      "status": "open",
       "length_m": 279,
       "map_length_m": 300,
       "capacity_per_hour": 720,
@@ -209,7 +209,7 @@
       "ref": null,
       "name": "Heinrich Harrer",
       "type": "drag_lift",
-      "status": "closed",
+      "status": "open",
       "length_m": 447,
       "map_length_m": null,
       "capacity_per_hour": 900,
@@ -383,7 +383,7 @@
       "ref": null,
       "name": "Raut",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": 578,
       "map_length_m": 610,
       "capacity_per_hour": 1200,
@@ -592,6 +592,21 @@
       }
     },
     {
+      "id": "urn:odhactivitypoi:dss:lift:7_560",
+      "ref": null,
+      "name": "Waldheim",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": 475,
+      "map_length_m": 460,
+      "capacity_per_hour": 712,
+      "bottom_m": 1328,
+      "top_m": 1415,
+      "map_bottom_m": 1312,
+      "map_top_m": 1392,
+      "stations": null
+    },
+    {
       "id": "urn:odhactivitypoi:dss:lift:7_561",
       "ref": null,
       "name": "Waldheim",
@@ -614,21 +629,6 @@
           "lon": 12.349119
         }
       }
-    },
-    {
-      "id": "urn:odhactivitypoi:dss:lift:7_560",
-      "ref": null,
-      "name": "Waldheim",
-      "type": "drag_lift",
-      "status": "open",
-      "length_m": 475,
-      "map_length_m": 460,
-      "capacity_per_hour": 712,
-      "bottom_m": 1328,
-      "top_m": 1415,
-      "map_bottom_m": 1312,
-      "map_top_m": 1392,
-      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_540",
@@ -737,7 +737,7 @@
       "name": "Direttissima",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 463,
       "map_length_m": 250,
       "map_bottom_m": 2029,
@@ -833,7 +833,7 @@
       "name": "Hahnspieleck - Sexten",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 580,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1524,7 +1524,7 @@
       "map_top_m": 1271
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:7_301095",
+      "id": "urn:odhactivitypoi:dss:slope:7_183111",
       "ref": null,
       "name": "Uebungslift",
       "difficulty": "easy",
@@ -1536,7 +1536,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:7_183111",
+      "id": "urn:odhactivitypoi:dss:slope:7_301095",
       "ref": null,
       "name": "Uebungslift",
       "difficulty": "easy",

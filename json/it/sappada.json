@@ -15,8 +15,8 @@
   },
   "website": "https://www.sappadaski.it",
   "status": "closed",
-  "fetched_at": "2026-12-04T09:40:52.259918+01:00",
-  "status_from": null,
+  "fetched_at": "2026-12-04T13:41:27.940957+01:00",
+  "status_from": "2026-12-03T19:56:57.187726+01:00",
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -66,19 +66,14 @@
     }
   },
   "lifts_updated_at": "2026-12-03T14:35:41+01:00",
-  "details": "json/it/sappada.details.json",
   "avalanche": null,
   "sources": [
-    "https://www.turismofvg.it/",
     "https://www.intermaps.com/",
-    "https://www.skiresort.com/"
+    "https://www.skiresort.com/",
+    "https://www.turismofvg.it/"
   ],
   "source_details": {
     "conditions": [
-      {
-        "url": "https://www.turismofvg.it/",
-        "attribution_required": null
-      },
       {
         "url": "https://www.intermaps.com/",
         "attribution_required": null
@@ -88,8 +83,14 @@
       {
         "url": "https://www.skiresort.com/",
         "attribution_required": null
+      },
+      {
+        "url": "https://www.turismofvg.it/",
+        "attribution_required": null
       }
     ]
   },
-  "errors": []
+  "errors": [
+    "status: ConnectTimeout: "
+  ]
 }
