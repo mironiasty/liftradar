@@ -47,6 +47,8 @@
 
 export const SITE = "https://liftradar.eu";
 export const SUB_PREFIX = "sub:";
+/** url:<hash of the url> holds the id subscribed with it (JSON): read with get, which, unlike list, sees it at once. */
+export const URL_PREFIX = "url:";
 export const STATE_KEY = "state";
 export const WHAT = ["new", "season", "reopen", "closed", "closed_day", "change", "list", "snow", "lifts"];
 /** Days of failed POSTs in a row after which a subscriber is removed. */
@@ -143,6 +145,24 @@ export async function subscribers(kv) {
 }
 
 /**
+ * The key that says which subscriber has this url.
+ * @param {string} url
+ */
+export async function urlKey(url) {
+  return URL_PREFIX + (await hash(url));
+}
+
+/**
+ * Removes a subscriber, with its url's key.
+ * @param {KV} kv
+ * @param {Subscriber} sub
+ */
+export async function removeSubscriber(kv, sub) {
+  await kv.delete(SUB_PREFIX + sub.id);
+  await kv.delete(await urlKey(sub.url));
+}
+
+/**
  * A subscription's address and filters checked, as given to subscribe.js or scripts/webhooks.mjs: the error, or
  * them as stored (filters left out when empty).
  * @param {{ url?: unknown, countries?: unknown, resorts?: unknown, what?: unknown }} input
@@ -207,9 +227,17 @@ export async function dispatch(env, origin, now = Date.now()) {
 
   /** @type {Record<string, Delivery>} */
   const state = JSON.parse((await kv.get(STATE_KEY)) ?? "{}");
-  // Each event's key and hash, once for every subscriber.
+  // Each event's key and hash, once for every subscriber. A resort can have two events of a kind (`list`: its lifts
+  // and its slopes), so the key counts them: at/soelden/list, at/soelden/list/2.
+  /** @type {Map<string, number>} */
+  const seen = new Map();
   const events = await Promise.all(
-    file.events.map(async (e) => ({ e, key: `${e.c}/${e.id}/${e.what}`, hash: await hash(JSON.stringify(e)) })),
+    file.events.map(async (e) => {
+      const kind = `${e.c}/${e.id}/${e.what}`;
+      const n = (seen.get(kind) ?? 0) + 1;
+      seen.set(kind, n);
+      return { e, key: n > 1 ? `${kind}/${n}` : kind, hash: await hash(JSON.stringify(e)) };
+    }),
   );
 
   const results = await Promise.all(
@@ -235,7 +263,7 @@ export async function dispatch(env, origin, now = Date.now()) {
         d.failing_since ??= new Date(now).toISOString();
         d.last_error = `${new Date(now).toISOString()} ${error}`;
         if (now - Date.parse(d.failing_since) >= FAIL_DAYS * 864e5) {
-          await kv.delete(SUB_PREFIX + sub.id);
+          await removeSubscriber(kv, sub);
           delete state[sub.id];
           return { id: sub.id, sent: 0, error, removed: true };
         }

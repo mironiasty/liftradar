@@ -454,8 +454,11 @@ goes in `docs/webhooks.md` too.
   `localhost`, `.local` and the like, nor liftradar.eu), 3 subscriptions per domain, 200 in all, 10 attempts an
   hour from one IP address (counted in KV, `ip:<address>`, for an hour). A Cloudflare rate-limiting rule on
   `/webhooks/` would stop a flood before it costs KV writes (the free plan has one rule).
-- The subscribers are in the Worker's KV namespace `WEBHOOKS` (`wrangler.jsonc`), each under `sub:<id>`, and what each
-  has been sent on the latest day under `state`.
+- The subscribers are in the Worker's KV namespace `WEBHOOKS` (`wrangler.jsonc`), each under `sub:<id>`, with
+  `url:<hash of its url>` holding its id (KV's `list` can miss a new key for a minute, `get` doesn't: that's what stops
+  the same url subscribing twice), and what each has been sent on the latest day under `state`: a hash of each event,
+  keyed `<country>/<id>/<what>`, with `/2` for a resort's second event of a kind (`list` has one for lifts and one for
+  slopes).
 - `pages.yml` calls `POST https://liftradar.eu/webhooks/dispatch` after each deploy (no cron: the free plan's five
   are the fetch trigger's), with the token in `WEBHOOK_DISPATCH_TOKEN`: a GitHub secret of this repo and a Worker
   secret of the same value. Without the GitHub secret the step is skipped. The Worker reads the day's file as just
