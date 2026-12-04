@@ -316,7 +316,6 @@
     "text": "<code>fetched_at</code> est le moment où nous avons lu le bulletin et <code>lifts_updated_at</code> l'heure du bulletin de la station, <code>null</code> si sa source n'en a pas. <code>status_from</code> est défini quand le dernier passage n'a pas pu lire le bulletin, et donne l'heure du passage dont viennent les valeurs.",
     "en": "c5c11bf8"
   },
-  "Times are ISO 8601 with the Central European offset (+01:00, +02:00 in summer). <code>condition</code> is in the source's language.": "Les heures sont en ISO 8601 avec le décalage d’Europe centrale (+01:00, +02:00 en été). <code>condition</code> est dans la langue de la source.",
   "Language": "Langue",
   "Chairlift": "Télésiège",
   "Gondola": "Télécabine",
@@ -363,7 +362,6 @@
   "API": "API",
   "All the data is free to read as JSON: the files, their format and how to poll them are on <a href=\"api.html\">API</a>.": "Toutes les données sont librement accessibles en JSON : les fichiers, leur format et comment les interroger sont sur <a href=\"api.html\">API</a>.",
   "For code generators and API tools, every file is described in <a href=\"/openapi.json\">OpenAPI 3.1</a>.": "Pour les générateurs de code et les outils d’API, chaque fichier est décrit en <a href=\"/openapi.json\">OpenAPI 3.1</a>.",
-  "Only the addresses on this page, and the MCP server's tools, are a stable API. The site's pages also read other files, which can change or disappear at any time, without notice.": "Seules les adresses de cette page et les outils du serveur MCP forment une API stable. Les pages du site lisent aussi d’autres fichiers, qui peuvent changer ou disparaître à tout moment, sans préavis.",
   "api-mcp": {
     "text": "Pour les assistants IA, les mêmes données sont disponibles en serveur <a href=\"https://modelcontextprotocol.io\">MCP</a>, sans clé : ajoutez l’adresse ci-dessus comme serveur distant (Streamable HTTP) dans Claude, Cursor ou tout autre client MCP. Ses outils trouvent les stations par nom (ou un autre nom sous lequel elles sont connues), pays, statut, neige, remontées ouvertes ou distance d’un point, et lisent le bulletin d’une station, ses remontées et pistes une par une, son historique (remontée par remontée, là où la source les liste), les statistiques quotidiennes et ce qui a changé un jour donné (expérimental).",
     "en": "bdec6b09"
@@ -390,28 +388,22 @@
     "en": "219bc3b3"
   },
   "api-ids": {
-    "text": "<code>country</code> est le code ISO en minuscules : <code>ad</code>, <code>at</code>, <code>ch</code>, <code>cz</code>, <code>de</code>, <code>es</code>, <code>fi</code>, <code>fr</code>, <code>it</code>, <code>no</code>, <code>pl</code>, <code>si</code>, <code>sk</code>. Ces adresses restent : quand des stations fusionnent, les anciennes continuent de fonctionner, comme copies de la nouvelle.",
-    "en": "d096be61"
+    "text": "<code>country</code> est le code ISO en minuscules : <code>ad</code>, <code>at</code>, <code>bg</code>, <code>ch</code>, <code>cz</code>, <code>de</code>, <code>es</code>, <code>fi</code>, <code>fr</code>, <code>it</code>, <code>no</code>, <code>pl</code>, <code>si</code>, <code>sk</code>. Ces adresses restent : quand des stations fusionnent, les anciennes continuent de fonctionner, comme copies de la nouvelle.",
+    "en": "32801b90"
   },
   "api-history": {
     "text": "Les chiffres clés de chaque passage sur les 365 derniers jours, une liste par valeur : <code>time</code>, <code>status</code>, remontées et pistes ouvertes et totales, km ouverts et hauteurs de neige (<a href=\"/schema/history.schema.json\">schéma</a>). Les données sont collectées depuis le 24 octobre 2026.",
     "en": "9e6c43fb"
   },
-  "Daily totals per country and region over the last 365 days: resorts tracked and open, and their open lifts, slopes and km (<a href=\"/schema/stats.schema.json\">schema</a>).": "Totaux quotidiens par pays et région sur les 365 derniers jours : stations suivies et ouvertes, et leurs remontées, pistes et km ouverts (<a href=\"/schema/stats.schema.json\">schéma</a>).",
   "Resort groups": "Groupes de stations",
   "api-groups": {
     "text": "Les groupes de stations que nous listons séparément, par id : domaines reliés par remontées et pistes (<code>linked</code>, p. ex. Les 3 Vallées) et forfaits ou régions dont les domaines ne sont pas reliés (<code>region</code>, p. ex. Dolomiti Superski), chacun avec son nom, son site et ses membres sous la forme <code>&lt;country&gt;/&lt;id&gt;</code> (<a href=\"/schema/groups.schema.json\">schéma</a>).",
     "en": "fdaf689d"
   },
-  "Every source the data comes from: its name, links, what it gives and what it lacks, in English (<a href=\"/schema/sources.schema.json\">schema</a>).": "Chaque source des données : son nom, ses liens, ce qu’elle donne et ce qui lui manque, en anglais (<a href=\"/schema/sources.schema.json\">schéma</a>).",
-  "api-ski-map": {
-    "text": "Les remontées, pistes et domaines skiables d’OpenSkiData en tuiles cartographiques (XYZ, zoom 10), chacun avec sa station ici quand il en a une (<a href=\"https://tiles.liftradar.eu/ski/v1/tile.schema.json\">schéma</a>), et le contour et le point de chaque station sur la carte. La version et les décomptes sont dans <code>meta.json</code>. Reconstruits chaque semaine, sous <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL</a> : données d’OpenSkiData, © contributeurs d’OpenStreetMap.",
-    "en": "6c15584b"
-  },
   "What the numbers mean, and where they can mislead, is on <a href=\"about.html\">About the data</a>.": "Ce que signifient les chiffres, et où ils peuvent tromper, est expliqué dans <a href=\"about.html\">À propos des données</a>.",
   "api-polling": {
-    "text": "Les données changent trois fois par jour, vers 08:20, 09:40 et 13:40 CET : inutile de les lire plus d’une fois par heure. Les fichiers ont un <code>ETag</code> : envoyez <code>If-None-Match</code> et un fichier inchangé ne coûte rien. Questions, ou un usage que nous devrions connaître : miron [at] liftradar.eu.",
-    "en": "eba43c98"
+    "text": "Les données changent après chaque <a href=\"#runs\">relevé</a>, vers 08:20, 09:40 et 13:40 CET : inutile donc de les lire plus d'une fois par heure. Les fichiers ont un <code>ETag</code> : envoyez <code>If-None-Match</code> et un fichier inchangé ne coûte rien.",
+    "en": "a700c6ad"
   },
   "credit required": "mention de la source obligatoire",
   "Resort information": "Informations sur la station",
@@ -795,6 +787,132 @@
     "one": "Voir {n} station",
     "other": "Voir {n} stations"
   },
+  "Quick start": "Démarrage rapide",
+  "Files": "Fichiers",
+  "Stable and experimental": "Stable et expérimental",
+  "Experimental": "Expérimental",
+  "Find the resort in <a href=\"#resorts\"><code>json/index.json</code></a>: its <code>country</code> and <code>id</code>.": "Trouvez la station dans <a href=\"#resorts\"><code>json/index.json</code></a> : son <code>country</code> et son <code>id</code>.",
+  "Read its report at <a href=\"#resort\"><code>json/&lt;country&gt;/&lt;id&gt;.json</code></a>.": "Lisez son bulletin à <a href=\"#resort\"><code>json/&lt;country&gt;/&lt;id&gt;.json</code></a>.",
+  "Read it again at most once an hour, with the <code>ETag</code> you got (see <a href=\"#polling\">Polling</a>).": "Relisez-le au plus une fois par heure, avec l'<code>ETag</code> reçu (voir <a href=\"#polling\">Interrogation</a>).",
+  "Address": "Adresse",
+  "What it holds": "Contenu",
+  "Schema": "Schéma",
+  "Every resort with its main values": "Chaque station avec ses principales valeurs",
+  "One resort's full report": "Le bulletin complet d'une station",
+  "One resort's key numbers, run by run, over the last 365 days": "Les chiffres clés d'une station, relevé par relevé, sur les 365 derniers jours",
+  "Linked ski areas and ski passes": "Domaines reliés et forfaits de ski",
+  "Each country's changes, as an Atom feed": "Les changements de chaque pays, en flux Atom",
+  "The <a href=\"#experimental\">experimental files</a> are listed separately.": "Les <a href=\"#experimental\">fichiers expérimentaux</a> sont listés à part.",
+  "api-stability": {
+    "text": "Les fichiers ci-dessus, les flux et les outils du serveur MCP sont une API stable : leurs adresses restent et leurs champs gardent leur sens. De nouveaux champs peuvent s'ajouter, alors ignorez ceux que vous ne connaissez pas. Un champ appelé à disparaître est d'abord marqué <code>\"deprecated\": true</code> dans son schéma, et reste encore un moment.",
+    "en": "37db2e95"
+  },
+  "api-stability-experimental": {
+    "text": "Les <a href=\"#experimental\">fichiers expérimentaux</a> sont publics eux aussi, libres d'essai, mais nouveaux : leurs champs et leurs adresses peuvent changer, ou les fichiers disparaître, sans préavis. Tout le reste de ce que lisent les pages du site n'est pas une API du tout, et peut changer à tout moment.",
+    "en": "294d90c4"
+  },
+  "Every file starts with a <code>$schema</code> key: the address of its JSON Schema, which editors and validators pick up.": "Chaque fichier commence par une clé <code>$schema</code> : l'adresse de son schéma JSON, que les éditeurs et les validateurs reconnaissent.",
+  "api-units": {
+    "text": "L'unité d'un nombre est dans son nom : <code>_cm</code> (neige), <code>_m</code> (altitudes et longueurs), <code>_km</code>, <code>_c</code> (°C), <code>_kmh</code>, <code>_mm</code> et <code>_h</code> (heures). Les remontées et les pistes sont comptées en <code>{\"open\": …, \"total\": …}</code>.",
+    "en": "02c930f4"
+  },
+  "Field": "Champ",
+  "Meaning": "Signification",
+  "When the file was written": "Quand le fichier a été écrit",
+  "One entry per resort, with the fields below": "Une entrée par station, avec les champs ci-dessous",
+  "Its key, and the address of its report": "Sa clé, et l'adresse de son bulletin",
+  "Its name, the other names it goes by, and its state, canton or region": "Son nom, les autres noms sous lesquels on la connaît, et son Land, canton ou région",
+  "<code>{\"lat\", \"lon\"}</code>: a point in the ski area or its main village": "<code>{\"lat\", \"lon\"}</code> : un point du domaine skiable ou de son village principal",
+  "<code>mountain_cm</code> and <code>valley_cm</code>, the highest and lowest depth measured, and <code>fresh_cm</code>": "<code>mountain_cm</code> et <code>valley_cm</code>, la plus grande et la plus petite hauteur mesurée, et <code>fresh_cm</code>",
+  "Open and total; slopes also in km, <code>open_km</code> and <code>total_km</code>": "Ouvertes et au total ; les pistes aussi en km, <code>open_km</code> et <code>total_km</code>",
+  "<code>danger_level</code> (1–5) and <code>danger</code>, or <code>null</code> without a current bulletin": "<code>danger_level</code> (1–5) et <code>danger</code>, ou <code>null</code> sans bulletin en cours",
+  "The groups it's in, left out when there are none": "Les groupes dont elle fait partie ; absent quand il n'y en a pas",
+  "The sites the values come from": "Les sites d'où viennent les valeurs",
+  "Besides the fields of the list, it has:": "En plus des champs de la liste, il contient :",
+  "When we read it, the resort's own report time, and the run the values come from (see <a href=\"#reading\">Reading the values</a>)": "Quand nous l'avons lu, l'heure du bulletin de la station elle-même, et le relevé d'où viennent les valeurs (voir <a href=\"#reading\">Lire les valeurs</a>)",
+  "The resort's official website": "Le site officiel de la station",
+  "The date it last snowed": "La date de la dernière chute de neige",
+  "The snow conditions, in the source's words": "Les conditions de neige, dans les mots de la source",
+  "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> and <code>condition</code>": "Les stations de mesure : <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> et <code>condition</code>",
+  "Open and total by type: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>other</code>": "Ouvertes et au total par type : <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>other</code>",
+  "Open and total by difficulty: <code>easy</code>, <code>intermediate</code>, <code>difficult</code>, <code>ski_route</code>, <code>other</code>": "Ouvertes et au total par difficulté : <code>easy</code>, <code>intermediate</code>, <code>difficult</code>, <code>ski_route</code>, <code>other</code>",
+  "api-avalanche": {
+    "text": "Le bulletin de son massif : <code>danger_level</code>, le plus élevé de la journée (1 faible – 5 très fort), <code>ratings</code> par altitude (<code>lower_bound</code>, <code>upper_bound</code>, en m) et moment de la journée (<code>period</code> : <code>all_day</code>, <code>earlier</code>, <code>later</code>), chacun avec un <code>level</code> : le niveau de danger, ou <code>no_snow</code> ou <code>no_rating</code> ; <code>problems</code>, et <code>valid_from</code> et <code>valid_until</code> ; <code>null</code> hors saison",
+    "en": "65d78f43"
+  },
+  "Experimental: the address of its <a href=\"#details\">file of every lift and slope</a>, left out when its source doesn't list them": "Expérimental : l'adresse de son <a href=\"#details\">fichier de chaque remontée et piste</a> ; absent quand sa source ne les liste pas",
+  "An example, shortened (<a href=\"/json/at/hintertux.json\">the whole file</a>):": "Un exemple, abrégé (<a href=\"/json/at/hintertux.json\">le fichier entier</a>) :",
+  "Every list in <code>runs</code> is as long as <code>time</code>: a run's values are at the same position in each.": "Chaque liste de <code>runs</code> est aussi longue que <code>time</code> : les valeurs d'un relevé sont à la même position dans chacune.",
+  "may change": "peut changer",
+  "api-experimental": {
+    "text": "Ces fichiers sont aussi libres d'accès que les autres, mais nouveaux : leurs champs et leurs adresses peuvent changer, ou un fichier disparaître, sans préavis. Leurs schémas le disent (<code>\"x-experimental\": true</code>), et les fichiers de la page Aujourd'hui ont <code>\"experimental\": true</code>. Essayez-les, et si vous comptez sur l'un d'eux, dites-le-nous : c'est ainsi qu'il devient stable.",
+    "en": "c8fdb787"
+  },
+  "Every lift and slope with its status": "Chaque remontée et piste avec son état",
+  "The weather forecast at the bottom and top": "La météo prévue en bas et en haut",
+  "When each lift opened and closed": "Quand chaque remontée a ouvert et fermé",
+  "What changed in every resort on a day": "Ce qui a changé un jour donné dans chaque station",
+  "Every lift and slope": "Chaque remontée et piste",
+  "api-details": {
+    "text": "Chaque remontée et piste telle que la source de la station les liste, là où elle le fait (le <code>details</code> du bulletin en donne alors l'adresse) : les <code>lifts</code> ont un <code>name</code>, un <code>ref</code> (le numéro sur le plan de la station), un <code>type</code>, un <code>status</code>, une longueur, un débit horaire et l'altitude des gares ; les <code>slopes</code> une <code>difficulty</code>, la <code>colour</code> sur le plan, un <code>status</code> et une longueur. Un <code>status</code> vaut <code>open</code>, <code>closed</code>, <code>preparation</code> ou <code>unknown</code>. Les valeurs <code>map_…</code> sont mesurées sur la carte d'OpenSkiData (ODbL), et <code>bottom</code> et <code>top</code> sont les points le plus bas et le plus haut du domaine. La plupart des autres stations ont aussi ce fichier, avec seulement <code>bottom</code> et <code>top</code>, et <code>lifts</code> et <code>slopes</code> à <code>null</code>.",
+    "en": "abeacbdb"
+  },
+  "api-weather": {
+    "text": "La prévision du modèle d'Open-Meteo pour le bas et le haut de la station (<code>points</code> : <code>bottom</code> et <code>top</code>, ou un seul point <code>resort</code> quand nous ne connaissons ni l'un ni l'autre), pas le bulletin de la station : <code>hours</code>, les 30 prochaines heures (température, code météo WMO, vent et isotherme 0 °C), et <code>days</code>, les 7 prochains jours (maximum et minimum, chutes de neige, précipitations, rafales et ensoleillement). Mise à jour vers 06:00, 12:00 et 18:00 CET ; une prévision de plus de 24 heures n'est pas publiée. Sous CC BY 4.0 : créditez Open-Meteo, comme l'indique <code>attribution</code>. <code>now</code> est obsolète : prenez l'heure voulue dans <code>hours</code>.",
+    "en": "30941a11"
+  },
+  "api-lift-history": {
+    "text": "Quand chaque remontée a ouvert et fermé, pour les stations qui ont un <a href=\"#details\">fichier de détails</a>, sur cette saison et la précédente, depuis le 21 novembre 2026 : <code>lifts</code> (l'<code>id</code>, le <code>ref</code>, le <code>name</code>, le <code>type</code>, le <code>first_seen</code> et le <code>last_seen</code> de chaque remontée, <code>null</code> tant qu'elle est listée) et <code>changes</code>, une liste par valeur comme dans l'<a href=\"#history\">historique</a> : <code>time</code>, <code>lift</code> (son <code>id</code>) et <code>status</code> (<code>open</code>, <code>closed</code> ou <code>preparation</code>) : l'état de chaque remontée quand elle a été listée la première fois, puis chaque changement.",
+    "en": "f44354a3"
+  },
+  "What changed each day": "Ce qui a changé chaque jour",
+  "api-changes": {
+    "text": "Les nouvelles de la page <a href=\"today.html\">Aujourd'hui</a> : ce qui a changé un jour donné (le jour calendaire de Vienne, <code>2026-12-03</code>) dans chaque station par rapport à la veille, et les totaux du jour par pays et par région. <code>days.json</code> liste les jours disponibles, et le <code>latest</code>. Chaque élément de <code>events</code> désigne sa station par <code>c</code> et <code>id</code>, et dit ce qui s'est passé dans <code>what</code> : <code>new</code> (dans les données depuis ce jour), <code>season</code> (ouverture de la saison), <code>reopen</code>, <code>closed</code>, <code>closed_day</code> (fermée un jour), <code>change</code> (plus ou moins d'ouvert), <code>list</code> (la source liste d'autres remontées ou pistes), <code>snow</code> (10 cm de neige fraîche ou plus) ou <code>lifts</code> (les remontées qui ont démarré et se sont arrêtées). Les relevés du matin écrivent le jour et celui de l'après-midi le réécrit : une entrée que seul l'après-midi a donnée a <code>pm</code>.",
+    "en": "6ca2edec"
+  },
+  "api-changes-format": {
+    "text": "Ceux-ci suivent leurs schémas plus strictement : des champs peuvent s'ajouter, mais ceux qui existent gardent leur sens, et un nouveau format aurait une nouvelle adresse. Ignorez une entrée dont vous ne connaissez pas le <code>what</code>. L'outil <code>get_changes</code> du serveur MCP lit les mêmes fichiers.",
+    "en": "6c81d966"
+  },
+  "On this page": "Sur cette page",
+  "api-weather-direct": {
+    "text": "Ce fichier est fait pour les pages des stations de ce site. Pour une prévision à vous, interrogez directement <a href=\"https://open-meteo.com/en/docs\">Open-Meteo</a> : gratuit pour un usage non commercial, sans clé, il donne plus de valeurs, plus de jours et n'importe quel point. Les <code>lat</code>, <code>lon</code> et <code>elevation_m</code> de chaque élément de <code>points</code> sont ceux que nous lui demandons.",
+    "en": "2656f02c"
+  },
+  "Errors and limits": "Erreurs et limites",
+  "Contact": "Contact",
+  "Daily totals per region": "Totaux quotidiens par région",
+  "Status and missing values": "État et valeurs manquantes",
+  "Runs and times": "Relevés et heures",
+  "api-runs": {
+    "text": "Un relevé est une lecture de toutes les stations, qui écrit tous les fichiers d'un coup : prévu vers 08:20, 09:40 et 13:40 CET, et de temps en temps un autre. Les relevés du matin peuvent laisser le fichier d'une station tel quel, <code>fetched_at</code> compris, et il n'a alors pas de nouveau point dans son <a href=\"#history\">historique</a>.",
+    "en": "022a3819"
+  },
+  "api-times-format": {
+    "text": "Les heures sont en ISO 8601 avec le décalage d'Europe centrale (+01:00, +02:00 en été), certaines avec une fraction de seconde (<code>2026-12-03T19:56:57.180819+01:00</code>). <code>condition</code> est dans la langue de la source.",
+    "en": "bc5f46e2"
+  },
+  "Units": "Unités",
+  "Sources and credit": "Sources et crédit",
+  "<code>errors</code> is deprecated too, and will be removed: don't rely on it.": "<code>errors</code> est obsolète lui aussi et sera supprimé : ne comptez pas dessus.",
+  "Groups and names": "Groupes et noms",
+  "<code>open</code>, <code>closed</code> or <code>no_report</code>, and when its values were read (the report's <code>status_from</code>, or else its <code>fetched_at</code>)": "<code>open</code>, <code>closed</code> ou <code>no_report</code>, et quand les valeurs ont été lues (le <code>status_from</code> du bulletin, sinon son <code>fetched_at</code>)",
+  "Daily totals per region over the last 365 days: resorts tracked and open, and their open lifts, slopes and km (<a href=\"/schema/stats.schema.json\">schema</a>).": "Totaux quotidiens par région sur les 365 derniers jours : stations suivies et ouvertes, et leurs remontées, pistes et km ouverts (<a href=\"/schema/stats.schema.json\">schéma</a>).",
+  "api-stats": {
+    "text": "<code>days</code> liste les dates. Chaque élément de <code>regions</code> est une région (<code>country</code> et <code>region</code>), avec une liste par valeur et une entrée par date : additionnez les régions d'un pays pour son total. Les remontées, pistes et km ne comptent que les stations ouvertes.",
+    "en": "ca885f25"
+  },
+  "api-changes-fields": {
+    "text": "Dans ces fichiers, <code>c</code> est le <code>country</code> de la station, et <code>lifts</code> et <code>slopes</code> valent <code>[ouvertes, total]</code>. Chaque type d'entrée a ses propres champs : <code>change</code> (combien de plus ou de moins), <code>since</code>, <code>before</code>, <code>list</code>, <code>cm</code>, <code>best</code>, <code>open</code>, et <code>started</code> et <code>stopped</code>, chaque remontée en <code>[nom, type]</code> ; le <a href=\"/experimental/changes/day.schema.json\">schéma</a> les décrit tous. Trois entrées d'un jour :",
+    "en": "9a53f109"
+  },
+  "An address with no file (a resort id that doesn't exist, say) gets a 404 with the site's HTML page, not JSON: check the status before you parse.": "Une adresse sans fichier (un id de station qui n'existe pas, par exemple) renvoie un 404 avec la page HTML du site, pas du JSON : vérifiez le statut avant d'analyser.",
+  "There's no key and no quota: read each file at most once an hour, as above.": "Il n'y a ni clé ni quota : lisez chaque fichier au plus une fois par heure, comme ci-dessus.",
+  "api-credit": {
+    "text": "Créditez les sources dont l'<code>attribution_required</code> n'est pas <code>false</code> (voir <a href=\"#credit\">Sources et crédit</a>), Open-Meteo pour la météo, et OpenSkiData (© contributeurs d'OpenStreetMap, ODbL) pour les valeurs <code>map_…</code>.",
+    "en": "8f32b298"
+  },
+  "Questions, or a use we should know about: miron [at] liftradar.eu.": "Des questions, ou un usage que nous devrions connaître : miron [at] liftradar.eu.",
   "Webhook": "Webhook",
   "api-webhook": {
     "text": "Plutôt que d'interroger, votre serveur peut être prévenu des stations qui ont changé : après chaque mise à jour des données, nous lui envoyons en <code>POST</code> les stations ayant un changement depuis sa dernière livraison (les changements de la page <a href=\"today.html\">Aujourd'hui</a>), chacune avec l'adresse de son fichier, et rien quand rien n'a changé. L'adresse d'abonnement est donnée sur demande : miron [at] liftradar.eu.",

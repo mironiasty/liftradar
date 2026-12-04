@@ -42,7 +42,10 @@ and the short way to run it, is in the [README](README.md).
   only: today's numbers from `json/index.json`, then each resort's file and history and the ski tiles' `elevations.json`
   for its lifts by type, slopes by difficulty, elevations, steepness and season so far; linked from the resort page's
   "Compare", the area page's resorts and the table's favourites),
-  `3d.html?r=<country>/<resort>` (the resort in 3D, as a diorama), `api.html` (the JSON files, for developers, with `openapi.json`: the same in OpenAPI 3.1, referring to the JSON Schemas by URL, so keep its paths and descriptions in step with `api.html`), `sources.html` (data sources, incl. every website in the
+  `3d.html?r=<country>/<resort>` (the resort in 3D, as a diorama), `api.html` (the JSON files, for developers: each file, its main fields and an example, then the experimental files
+  (`.details.json`, `.weather.json`, `.lifts.json`, `experimental/changes/`), which can change without notice; with
+  `openapi.json`: the same in OpenAPI 3.1, the experimental ones tagged "Experimental" and `x-experimental`, referring to
+  the JSON Schemas by URL, so keep its paths and descriptions in step with `api.html`), `sources.html` (data sources, incl. every website in the
   current data), `about.html` (what the values mean, and their caveats) and `privacy.html` (the privacy policy
   of the site and the phone apps, the URL the app stores ask for: keep it in step with what they download), plain
   static pages that load the JSON in the browser. No build step locally. Everything the site serves is in `web/`
@@ -59,7 +62,7 @@ and the short way to run it, is in the [README](README.md).
 (the files, plus the MCP server at `/mcp`, see [MCP](#mcp); `wrangler.jsonc`; needs the `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` secrets), on every push to `main` and after every data update. It's
 also at <https://liftradar.liftradar.workers.dev>. `_headers` lets any origin read `json/`,
-`history/`, `schema/` and `openapi.json`, and `404.html` is served for missing files (its lost skier is an inline SVG in
+`history/`, `schema/`, `experimental/` and `openapi.json`, and `404.html` is served for missing files (its lost skier is an inline SVG in
 the colours of the footer's `assets/author.svg`; `assets/notfound.js` suggests the resorts the address looks most like,
 from `json/index.json`, and searches them). Cloudflare redirects `about.html` to `/about` (and so on), keeping the query string: the deploy rewrites
 the links to the pages without `.html`, so search engines don't reach them through a redirect. Every page but
@@ -227,6 +230,8 @@ change here. `assets/sources.js` draws them into `#described`; on deploy `script
 language's page already (by the script's `prerender()`, as the [Resort pages](#resort-pages)), and the build stops
 without `json/sources.json`. They stay in English (`<div lang="en">`), as the fetcher writes them. The page's own
 part, the map's sources (OpenStreetMap, OpenSkiData, the map's libraries and terrain), is written in `sources.html`.
+`json/sources.json` is the page's text, not an API: it isn't in `api.html` or `openapi.json` (each report's
+`source_details` says where its values come from), so its format can change with the page.
 
 ## Translations
 
@@ -353,8 +358,8 @@ same page for each day of the season, with links to the day before and after and
   totals by region against the day before) and `experimental/changes/days.json` (the days there are, the latest
   last), and for each country `experimental/changes/recent/<country>.json` (its entries of the last 7 days, newest
   first, each with its `day`), which the country and area pages read for their "Latest changes" card
-  (`assets/changes.js`, which also puts each entry in words: `changeText()`). **Experimental**: they aren't in
-  `api.html` or `openapi.json`. The site, the MCP server's `get_changes` and the LiftRadar app (TrailRider's
+  (`assets/changes.js`, which also puts each entry in words: `changeText()`). **Experimental**: `api.html` and
+  `openapi.json` list them under "Experimental", with the other experimental files. The site, the MCP server's `get_changes` and the LiftRadar app (TrailRider's
   `apps/liftradar/`, its "Today" tab) read the day's file and `days.json`, so they keep to their JSON Schemas,
   `scripts/changes-day.schema.json` and `scripts/changes-days.schema.json`: fields may be added, one there keeps its
   meaning, and a change of format is a new file name (an app in the store reads them for months). The build puts
@@ -398,7 +403,7 @@ tools read the same files through the assets binding (`env.ASSETS`), so they alw
 - `get_resort`: `json/<country>/<id>.json`.
 - `get_resort_lifts`: `json/<country>/<id>.details.json` (only resorts whose source lists every lift and slope),
   with its fields copied one by one, so that the tool's output stays the same when that file changes:
-  `api.html` doesn't list the file, so only the tool is stable.
+  `api.html` lists the file as experimental, so only the tool is stable.
 - `get_resort_history`: `history/<country>/<id>.json`, as rows, for the last days, and where there's one, the lift
   history (`history/<country>/<id>.lifts.json`) as `lift_changes`: each lift's status when first listed and each
   change, in those days.
@@ -613,6 +618,8 @@ lifts. `npm run preview` (the built site) has no `ski/`: there the pages read `/
 Lifts, pistes and ski areas: data from OpenSkiData / OpenSkiMap.org, © OpenStreetMap contributors (ODbL),
 Skimap.org, Who's On First, © Mapterhorn. The tiles are a derived database under the
 [ODbL](https://opendatacommons.org/licenses/odbl/), as public as the rest of the data.
+They aren't in `api.html` or `openapi.json`, though: they're made for the site's maps and our apps, and change with
+them.
 
 ## Ski map style
 

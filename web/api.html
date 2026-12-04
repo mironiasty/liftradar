@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="/assets/text.css">
 </head>
 <body>
-<main>
+<main class="with-nav">
   <header class="site-header">
     <a class="brand compact" href="./">
     <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true">
@@ -84,20 +84,282 @@
     readable from any site (CORS allows any origin). The format is defined by the JSON Schema of each file.</p>
   <p data-i18n>AI assistants can read the same data through the <a href="#mcp">MCP server</a>, also with no key.</p>
   <p data-i18n>For code generators and API tools, every file is described in <a href="/openapi.json">OpenAPI 3.1</a>.</p>
-  <p data-i18n>Only the addresses on this page, and the MCP server's tools, are a stable API. The site's pages also read
-    other files, which can change or disappear at any time, without notice.</p>
-  <ul class="toc">
-    <li><a href="#mcp">MCP</a></li>
-    <li><a href="#feeds" data-i18n>Feeds</a></li>
-    <li><a href="#resorts" data-i18n>All resorts</a></li>
-    <li><a href="#resort" data-i18n>One resort</a></li>
-    <li><a href="#history" data-i18n>History</a></li>
-    <li><a href="#stats" data-i18n>Stats</a></li>
-    <li><a href="#ski-map" data-i18n>Pistes and lifts</a></li>
-    <li><a href="#reading" data-i18n>Reading the values</a></li>
-    <li><a href="#polling" data-i18n>Polling</a></li>
-    <li><a href="#webhook" data-i18n>Webhook</a></li>
+  <div class="doc">
+  <nav class="side-nav" aria-label="On this page">
+    <ul>
+      <li><a href="#start" data-i18n>Quick start</a></li>
+      <li><a href="#files" data-i18n>Files</a></li>
+      <li><a href="#stability" data-i18n>Stable and experimental</a></li>
+      <li><a href="#reading" data-i18n>Reading the values</a></li>
+      <li class="gap"><a href="#resorts" data-i18n>All resorts</a></li>
+      <li><a href="#resort" data-i18n>One resort</a></li>
+      <li><a href="#history" data-i18n>History</a></li>
+      <li><a href="#stats" data-i18n>Stats</a></li>
+      <li><a href="#groups" data-i18n>Resort groups</a></li>
+      <li class="gap"><a href="#feeds" data-i18n>Feeds</a></li>
+      <li><a href="#mcp">MCP</a></li>
+      <li class="gap"><a href="#experimental" data-i18n>Experimental</a>
+        <ul>
+          <li><a href="#details" data-i18n>Every lift and slope</a></li>
+          <li><a href="#weather" data-i18n>Weather forecast</a></li>
+          <li><a href="#lift-history" data-i18n>Lift by lift</a></li>
+          <li><a href="#changes" data-i18n>What changed each day</a></li>
+        </ul>
+      </li>
+      <li class="gap"><a href="#polling" data-i18n>Polling</a></li>
+      <li><a href="#webhook" data-i18n>Webhook</a></li>
+      <li><a href="#limits" data-i18n>Errors and limits</a></li>
+      <li><a href="#contact" data-i18n>Contact</a></li>
+    </ul>
+  </nav>
+  <div class="doc-body">
+
+  <h2 id="start" data-i18n>Quick start</h2>
+  <ol>
+    <li data-i18n>Find the resort in <a href="#resorts"><code>json/index.json</code></a>: its <code>country</code> and <code>id</code>.</li>
+    <li data-i18n>Read its report at <a href="#resort"><code>json/&lt;country&gt;/&lt;id&gt;.json</code></a>.</li>
+    <li data-i18n>Read it again at most once an hour, with the <code>ETag</code> you got (see <a href="#polling">Polling</a>).</li>
+  </ol>
+  <pre><code>curl -s https://liftradar.eu/json/at/hintertux.json | jq '{status, snow: .snow.mountain_cm, lifts}'</code></pre>
+  <pre><code>{
+  "status": "open",
+  "snow": 65,
+  "lifts": { "open": 17, "total": 21 }
+}</code></pre>
+
+  <h2 id="files" data-i18n>Files</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th data-i18n>Address</th><th data-i18n>What it holds</th><th data-i18n>Schema</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#resorts"><code>json/index.json</code></a></td><td data-i18n>Every resort with its main values</td>
+        <td><a href="/schema/index.schema.json"><code>index</code></a></td></tr>
+      <tr><td><a href="#resort"><code>json/&lt;country&gt;/&lt;id&gt;.json</code></a></td><td data-i18n>One resort's full report</td>
+        <td><a href="/schema/resort.schema.json"><code>resort</code></a></td></tr>
+      <tr><td><a href="#history"><code>history/&lt;country&gt;/&lt;id&gt;.json</code></a></td><td data-i18n>One resort's key numbers, run by run, over the last 365 days</td>
+        <td><a href="/schema/history.schema.json"><code>history</code></a></td></tr>
+      <tr><td><a href="#stats"><code>json/stats.json</code></a></td><td data-i18n>Daily totals per region</td>
+        <td><a href="/schema/stats.schema.json"><code>stats</code></a></td></tr>
+      <tr><td><a href="#groups"><code>json/groups.json</code></a></td><td data-i18n>Linked ski areas and ski passes</td>
+        <td><a href="/schema/groups.schema.json"><code>groups</code></a></td></tr>
+      <tr><td><a href="#feeds"><code>changes/&lt;country&gt;.xml</code></a></td><td data-i18n>Each country's changes, as an Atom feed</td>
+        <td>Atom</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p data-i18n>The <a href="#experimental">experimental files</a> are listed separately.</p>
+
+  <h2 id="stability" data-i18n>Stable and experimental</h2>
+  <p data-i18n="api-stability">The files above, the feeds and the MCP server's tools are a stable API: their addresses
+    stay, and their fields keep their meaning. New fields can be added, so skip the ones you don't know. A field that's
+    going away is first marked <code>"deprecated": true</code> in its schema, and stays for a while.</p>
+  <p data-i18n="api-stability-experimental">The <a href="#experimental">experimental files</a> are public too, free to try, but new:
+    their fields and addresses can change, or the files disappear, without notice. Everything else the site's pages read
+    is no API at all, and can change at any time.</p>
+
+  <h2 id="reading" data-i18n>Reading the values</h2>
+  <h3 data-i18n>Status and missing values</h3>
+  <ul>
+    <li data-i18n>Every file starts with a <code>$schema</code> key: the address of its JSON Schema, which editors and validators pick up.</li>
+    <li data-i18n><code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>:
+      it's <code>open</code>, <code>closed</code> or <code>no_report</code>.</li>
+    <li data-i18n="api-no-report">With <code>no_report</code>, <code>lifts.open</code> is 0 and <code>slopes.open</code> is <code>null</code>. With
+      <code>closed</code>, the snow depths and <code>condition</code> are <code>null</code>;
+      <code>last_snowfall</code> and station measurements stay.</li>
   </ul>
+  <h3 id="runs" data-i18n>Runs and times</h3>
+  <ul>
+    <li data-i18n="api-runs">A run is one read of every resort, which writes all the files at once: scheduled at about 08:20, 09:40
+      and 13:40 CET, and now and then another. The morning's runs can leave a resort's file as it was, <code>fetched_at</code>
+      too, and then it gets no new point in its <a href="#history">history</a>.</li>
+    <li data-i18n="api-times"><code>fetched_at</code> is when we read the report and <code>lifts_updated_at</code> is the resort's own report
+      time, <code>null</code> if its source has none. <code>status_from</code> is set when the latest run couldn't read
+      the report, and gives the time of the run the values come from.</li>
+    <li data-i18n="api-times-format">Times are ISO 8601 with the Central European offset (+01:00, +02:00 in summer), some with a fraction of a second
+      (<code>2026-12-03T19:56:57.180819+01:00</code>). <code>condition</code> is in the source's language.</li>
+  </ul>
+  <h3 data-i18n>Units</h3>
+  <ul>
+    <li data-i18n="api-units">A number's unit is in its name: <code>_cm</code> (snow), <code>_m</code> (elevations and lengths),
+      <code>_km</code>, <code>_c</code> (°C), <code>_kmh</code>, <code>_mm</code> and <code>_h</code> (hours). Lifts and
+      slopes are counted as <code>{"open": …, "total": …}</code>.</li>
+  </ul>
+  <h3 id="credit" data-i18n>Sources and credit</h3>
+  <ul>
+    <li data-i18n="api-source-details"><code>source_details</code> lists the sources a report was built from, each once, by its website's home
+      page, where you can find the same data (not the addresses LiftRadar reads it from); a page is listed instead where
+      it's a credit or licence page, or where the source's terms ask for a link to it (the resort's page at Fnugg).
+      <code>conditions</code> give current values, <code>resort_info</code> only what stays the same (the size of the ski area). <code>attribution_required</code>
+      is <code>true</code> where the source's terms ask for a credit, <code>false</code> where they don't and <code>null</code>
+      where we haven't checked: treat it as <code>true</code>. <code>sources</code> is deprecated: it lists the same addresses as
+      plain URLs, and will be removed.</li>
+    <li data-i18n><code>errors</code> is deprecated too, and will be removed: don't rely on it.</li>
+  </ul>
+  <h3 data-i18n>Groups and names</h3>
+  <ul>
+    <li data-i18n="api-linked-area"><code>linked_area</code> is the id of the ski area a resort shares with others, linked by lifts and runs
+      (<code>les-3-vallees</code>), and <code>ski_region</code> that of the pass or region it shares without a link
+      (<code>dolomiti-superski</code>); look them up in <a href="#groups"><code>json/groups.json</code></a>. Both are left
+      out for a resort that isn't in such a group.</li>
+    <li data-i18n="api-aliases"><code>aliases</code> lists the other names people search a resort by: its villages, sectors and
+      former names (<code>Planai</code> for Schladming). Search them as you search <code>name</code>, as this site and
+      <code>search_resorts</code> do; it's <code>[]</code> when there are none.</li>
+  </ul>
+  <p data-i18n>What the numbers mean, and where they can mislead, is on <a href="about.html">About the data</a>.</p>
+
+  <h2 id="resorts" data-i18n>All resorts</h2>
+  <pre><code>GET https://liftradar.eu/json/index.json</code></pre>
+  <p data-i18n="api-resorts">Every resort with its main values: status, snow depths, open lifts and slopes, avalanche level,
+    location and the <a href="#groups">groups</a> it's in (<a href="/schema/index.schema.json">schema</a>). Each resort's <code>country</code> and <code>id</code> give the
+    address of its full report.</p>
+  <div class="table-wrap">
+  <table class="fields">
+    <thead><tr><th data-i18n>Field</th><th data-i18n>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>generated_at</code></td><td data-i18n>When the file was written</td></tr>
+      <tr><td><code>resorts[]</code></td><td data-i18n>One entry per resort, with the fields below</td></tr>
+      <tr><td><code>id</code>, <code>country</code></td><td data-i18n>Its key, and the address of its report</td></tr>
+      <tr><td><code>name</code>, <code>aliases</code>, <code>region</code></td><td data-i18n>Its name, the other names it goes by, and its state, canton or region</td></tr>
+      <tr><td><code>location</code></td><td data-i18n><code>{"lat", "lon"}</code>: a point in the ski area or its main village</td></tr>
+      <tr><td><code>status</code>, <code>checked_at</code></td><td data-i18n><code>open</code>, <code>closed</code> or <code>no_report</code>, and when its values were read (the report's <code>status_from</code>, or else its <code>fetched_at</code>)</td></tr>
+      <tr><td><code>snow</code></td><td data-i18n><code>mountain_cm</code> and <code>valley_cm</code>, the highest and lowest depth measured, and <code>fresh_cm</code></td></tr>
+      <tr><td><code>lifts</code>, <code>slopes</code></td><td data-i18n>Open and total; slopes also in km, <code>open_km</code> and <code>total_km</code></td></tr>
+      <tr><td><code>avalanche</code></td><td data-i18n><code>danger_level</code> (1–5) and <code>danger</code>, or <code>null</code> without a current bulletin</td></tr>
+      <tr><td><code>linked_area</code>, <code>ski_region</code></td><td data-i18n>The groups it's in, left out when there are none</td></tr>
+      <tr><td><code>source_details</code></td><td data-i18n>The sites the values come from</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="resort" data-i18n>One resort</h2>
+  <pre><code>GET https://liftradar.eu/json/&lt;country&gt;/&lt;id&gt;.json</code></pre>
+  <p data-i18n="api-resort">One resort's full report (<a href="/schema/resort.schema.json">schema</a>): everything in the list, plus snow
+    stations, lifts by type, slopes by difficulty, the avalanche bulletin and the reports it was built from. For example
+    <a href="/json/at/hintertux.json"><code>json/at/hintertux.json</code></a>. The <code>id</code> is in the address of each
+    resort's page on this site.</p>
+  <p data-i18n="api-ids"><code>country</code> is the ISO code in lower case: <code>ad</code>, <code>at</code>, <code>bg</code>, <code>ch</code>, <code>cz</code>,
+    <code>de</code>, <code>es</code>, <code>fi</code>, <code>fr</code>, <code>it</code>, <code>no</code>, <code>pl</code>,
+    <code>si</code>, <code>sk</code>. These addresses stay: when resorts merge, the old ones keep working as copies of the new one's.</p>
+  <p data-i18n>Besides the fields of the list, it has:</p>
+  <div class="table-wrap">
+  <table class="fields">
+    <thead><tr><th data-i18n>Field</th><th data-i18n>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>fetched_at</code>, <code>lifts_updated_at</code>, <code>status_from</code></td><td data-i18n>When we read it, the resort's own report time, and the run the values come from (see <a href="#reading">Reading the values</a>)</td></tr>
+      <tr><td><code>website</code></td><td data-i18n>The resort's official website</td></tr>
+      <tr><td><code>snow.last_snowfall</code></td><td data-i18n>The date it last snowed</td></tr>
+      <tr><td><code>snow.condition</code></td><td data-i18n>The snow conditions, in the source's words</td></tr>
+      <tr><td><code>snow.stations[]</code></td><td data-i18n>The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> and <code>condition</code></td></tr>
+      <tr><td><code>lifts_by_type</code></td><td data-i18n>Open and total by type: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>other</code></td></tr>
+      <tr><td><code>slopes_by_difficulty</code></td><td data-i18n>Open and total by difficulty: <code>easy</code>, <code>intermediate</code>, <code>difficult</code>, <code>ski_route</code>, <code>other</code></td></tr>
+      <tr><td><code>avalanche</code></td><td data-i18n="api-avalanche">The bulletin of its warning region: <code>danger_level</code>, the day's highest
+        (1 low – 5 very high), <code>ratings</code> by elevation (<code>lower_bound</code>, <code>upper_bound</code>, in m) and
+        time of day (<code>period</code>: <code>all_day</code>, <code>earlier</code>, <code>later</code>), each a <code>level</code>: the danger, or
+        <code>no_snow</code> or <code>no_rating</code>; <code>problems</code>, and <code>valid_from</code> and <code>valid_until</code>; <code>null</code> outside the season</td></tr>
+      <tr><td><code>details</code></td><td data-i18n>Experimental: the address of its <a href="#details">file of every lift and slope</a>, left out when its source doesn't list them</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p data-i18n>An example, shortened (<a href="/json/at/hintertux.json">the whole file</a>):</p>
+  <pre><code>{
+  "$schema": "https://liftradar.eu/schema/resort.schema.json",
+  "id": "hintertux",
+  "country": "at",
+  "name": "Hintertuxer Gletscher",
+  "aliases": ["Hintertux", "Tux", "Zillertal", "Tuxer Ferner"],
+  "region": "Tirol",
+  "location": { "lat": 47.057, "lon": 11.658 },
+  "website": "https://www.hintertuxergletscher.at",
+  "ski_region": "zillertal",
+  "status": "open",
+  "fetched_at": "2026-12-03T19:56:57.180819+01:00",
+  "status_from": null,
+  "snow": {
+    "mountain_cm": 65,
+    "valley_cm": 30,
+    "fresh_cm": null,
+    "last_snowfall": "2026-11-26",
+    "condition": "grippy/hard powder",
+    "stations": [
+      {
+        "name": "Gefrorene Wand",
+        "elevation_m": 3250,
+        "depth_cm": 65,
+        "fresh_cm": null,
+        "temperature_c": -1.9,
+        "condition": "grippy/hard powder"
+      }
+    ]
+  },
+  "lifts": { "open": 17, "total": 21 },
+  "slopes": { "open": 19, "total": 32, "open_km": 58.0, "total_km": 64 },
+  "lifts_by_type": {
+    "cable_car": { "open": 3, "total": 3 },
+    "chairlift": { "open": 4, "total": 6 },
+    "drag_lift": { "open": 7, "total": 9 },
+    "gondola": { "open": 3, "total": 3 }
+  },
+  "slopes_by_difficulty": {
+    "ski_route": { "open": 0, "total": 5, "open_km": 0.0, "total_km": 16 },
+    "easy": { "open": 9, "total": 11, "open_km": null, "total_km": null },
+    "intermediate": { "open": 10, "total": 12, "open_km": null, "total_km": null },
+    "difficult": { "open": 0, "total": 4, "open_km": 0.0, "total_km": null }
+  },
+  "lifts_updated_at": "2026-12-03T16:39:17+01:00",
+  "details": "json/at/hintertux.details.json",
+  "avalanche": {
+    "region_id": "AT-07-23-02",
+    "region": "Zillertal Alps Northwest",
+    "danger_level": 2,
+    "danger": "moderate",
+    "ratings": [
+      { "level": "low", "lower_bound": null, "upper_bound": 2600, "period": "all_day" },
+      { "level": "moderate", "lower_bound": 2600, "upper_bound": null, "period": "all_day" }
+    ],
+    "problems": ["persistent_weak_layers"],
+    "published_at": "2026-12-03T17:50:54+01:00",
+    "valid_from": "2026-12-03T17:00:00+01:00",
+    "valid_until": "2026-12-04T17:00:00+01:00"
+  },
+  "source_details": {
+    "conditions": [{ "url": "https://www.hintertuxergletscher.at/", "attribution_required": null }],
+    "resort_info": []
+  }
+}</code></pre>
+
+  <h2 id="history" data-i18n>History</h2>
+  <pre><code>GET https://liftradar.eu/history/&lt;country&gt;/&lt;id&gt;.json</code></pre>
+  <p data-i18n="api-history">The key numbers of every run over the last 365 days, one list per value: <code>time</code>, <code>status</code>,
+    open and total lifts and slopes, open km and snow depths (<a href="/schema/history.schema.json">schema</a>). Data has
+    been collected since 24 October 2026.</p>
+  <p data-i18n>Every list in <code>runs</code> is as long as <code>time</code>: a run's values are at the same position in each.</p>
+  <pre><code>{
+  "id": "hintertux", "country": "at", "name": "Hintertuxer Gletscher",
+  "runs": {
+    "time": ["2026-12-03T13:42:56+01:00", "2026-12-03T19:58:59+01:00"],
+    "status": ["open", "open"],
+    "lifts_open": [18, 17], "lifts_total": [21, 21],
+    "slopes_open": [19, 19], "slopes_total": [32, 32], "slopes_open_km": [58.0, 58.0],
+    "mountain_cm": [65, 65], "valley_cm": [30, 30], "fresh_cm": [null, null]
+  }
+}</code></pre>
+
+  <h2 id="stats" data-i18n>Stats</h2>
+  <pre><code>GET https://liftradar.eu/json/stats.json</code></pre>
+  <p data-i18n>Daily totals per region over the last 365 days: resorts tracked and open, and their open lifts,
+    slopes and km (<a href="/schema/stats.schema.json">schema</a>).</p>
+  <p data-i18n="api-stats"><code>days</code> lists the dates. Each of <code>regions</code> is one region (<code>country</code> and <code>region</code>), with a list per value and an entry per date: add up a country's regions for its total. Lifts, slopes and km count open resorts only.</p>
+
+  <h2 id="groups" data-i18n>Resort groups</h2>
+  <pre><code>GET https://liftradar.eu/json/groups.json</code></pre>
+  <p data-i18n="api-groups">The groups of resorts we list separately, by id: ski areas linked by lifts and runs (<code>linked</code>,
+    e.g. Les 3 Vallées) and passes or regions whose areas aren't linked (<code>region</code>, e.g. Dolomiti Superski),
+    each with its name, website and members as <code>&lt;country&gt;/&lt;id&gt;</code>
+    (<a href="/schema/groups.schema.json">schema</a>).</p>
+
+  <h2 id="feeds" data-i18n>Feeds</h2>
+  <pre><code>https://liftradar.eu/changes/at.xml</code></pre>
+  <p data-i18n>Each country's changes day by day, as an Atom feed in English: an entry per day, updated by the afternoon's read.</p>
 
   <h2 id="mcp">MCP</h2>
   <pre><code>https://liftradar.eu/mcp</code></pre>
@@ -108,91 +370,118 @@
     day (experimental).</p>
   <pre><code>claude mcp add --transport http liftradar https://liftradar.eu/mcp</code></pre>
 
-  <h2 id="feeds" data-i18n>Feeds</h2>
-  <pre><code>https://liftradar.eu/changes/at.xml</code></pre>
-  <p data-i18n>Each country's changes day by day, as an Atom feed in English: an entry per day, updated by the afternoon's read.</p>
+  <h2 id="experimental"><span data-i18n>Experimental</span> <span class="may-change" data-i18n>may change</span></h2>
+  <p data-i18n="api-experimental">These files are as free to read as the rest, but new: their fields and addresses can change,
+    or a file disappear, without notice. Their schemas say so (<code>"x-experimental": true</code>), and the files of the
+    Today page have <code>"experimental": true</code>. Try them, and if you rely on one, tell us: that's how it becomes stable.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th data-i18n>Address</th><th data-i18n>What it holds</th><th data-i18n>Schema</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#details"><code>json/&lt;country&gt;/&lt;id&gt;.details.json</code></a></td><td data-i18n>Every lift and slope with its status</td>
+        <td><a href="/schema/resort-details.schema.json"><code>resort-details</code></a></td></tr>
+      <tr><td><a href="#weather"><code>json/&lt;country&gt;/&lt;id&gt;.weather.json</code></a></td><td data-i18n>The weather forecast at the bottom and top</td>
+        <td><a href="/schema/resort-weather.schema.json"><code>resort-weather</code></a></td></tr>
+      <tr><td><a href="#lift-history"><code>history/&lt;country&gt;/&lt;id&gt;.lifts.json</code></a></td><td data-i18n>When each lift opened and closed</td>
+        <td><a href="/schema/lift-history.schema.json"><code>lift-history</code></a></td></tr>
+      <tr><td><a href="#changes"><code>experimental/changes/&lt;day&gt;.json</code></a></td><td data-i18n>What changed in every resort on a day</td>
+        <td><a href="/experimental/changes/day.schema.json"><code>day</code></a>,
+          <a href="/experimental/changes/days.schema.json"><code>days</code></a></td></tr>
+    </tbody>
+  </table>
+  </div>
 
-  <h2 id="resorts" data-i18n>All resorts</h2>
-  <pre><code>GET https://liftradar.eu/json/index.json</code></pre>
-  <p data-i18n="api-resorts">Every resort with its main values: status, snow depths, open lifts and slopes, avalanche level,
-    location and the <a href="#groups">groups</a> it's in (<a href="/schema/index.schema.json">schema</a>). Each resort's <code>country</code> and <code>id</code> give the
-    address of its full report.</p>
+  <h3 id="details"><span data-i18n>Every lift and slope</span> <span class="may-change" data-i18n>may change</span></h3>
+  <pre><code>GET https://liftradar.eu/json/&lt;country&gt;/&lt;id&gt;.details.json</code></pre>
+  <p data-i18n="api-details">Each lift and slope as the resort's source lists them, where it does (the report's
+    <code>details</code> then gives the address): <code>lifts</code> have a <code>name</code>, <code>ref</code> (the number
+    on the resort's map), <code>type</code>, <code>status</code>, length, capacity per hour and the elevations of the
+    stations; <code>slopes</code> a <code>difficulty</code>, the <code>colour</code> on the map, <code>status</code> and
+    length. A <code>status</code> is <code>open</code>, <code>closed</code>, <code>preparation</code> or <code>unknown</code>.
+    The <code>map_…</code> values are measured on OpenSkiData's map (ODbL), and <code>bottom</code> and <code>top</code>
+    are the ski area's lowest and highest points. Most other resorts have the file too, with only <code>bottom</code> and
+    <code>top</code>, and <code>lifts</code> and <code>slopes</code> <code>null</code>.</p>
+  <pre><code>{
+  "id": "hintertux", "country": "at",
+  "fetched_at": "2026-12-03T19:56:57.180819+01:00", "updated_at": "2026-12-03T16:39:17+01:00",
+  "source": "https://www.intermaps.com/",
+  "lifts": [
+    { "id": "L_60513", "ref": null, "name": "2er Gefrorene Wand 3b", "type": "chairlift", "status": "closed",
+      "length_m": 840, "map_length_m": 850, "capacity_per_hour": 1110,
+      "bottom_m": 2972, "top_m": 3248, "map_bottom_m": 2966, "map_top_m": 3245 }
+  ],
+  "slopes": [
+    { "id": "R_60543", "ref": null, "name": "9 Olperer 1", "difficulty": "easy", "colour": null, "status": "open",
+      "length_m": 3500, "map_length_m": 2590, "map_bottom_m": 2993, "map_top_m": 3208 }
+  ],
+  "bottom": { "lat": 47.10986, "lon": 11.67494, "elevation_m": 1500 },
+  "top": { "lat": 47.06364, "lon": 11.67953, "elevation_m": 3245 }
+}</code></pre>
 
-  <h2 id="resort" data-i18n>One resort</h2>
-  <pre><code>GET https://liftradar.eu/json/&lt;country&gt;/&lt;id&gt;.json</code></pre>
-  <p data-i18n="api-resort">One resort's full report (<a href="/schema/resort.schema.json">schema</a>): everything in the list, plus snow
-    stations, lifts by type, slopes by difficulty, the avalanche bulletin and the reports it was built from. For example
-    <a href="/json/at/hintertux.json"><code>json/at/hintertux.json</code></a>. The <code>id</code> is in the address of each
-    resort's page on this site.</p>
-  <p data-i18n="api-ids"><code>country</code> is the ISO code in lower case: <code>ad</code>, <code>at</code>, <code>ch</code>, <code>cz</code>,
-    <code>de</code>, <code>es</code>, <code>fi</code>, <code>fr</code>, <code>it</code>, <code>no</code>, <code>pl</code>,
-    <code>si</code>, <code>sk</code>. These addresses stay: when resorts merge, the old ones keep working as copies of the new one's.</p>
-  <pre><code>curl -s https://liftradar.eu/json/at/hintertux.json | jq '{status, snow: .snow.mountain_cm, lifts}'</code></pre>
+  <h3 id="weather"><span data-i18n>Weather forecast</span> <span class="may-change" data-i18n>may change</span></h3>
+  <pre><code>GET https://liftradar.eu/json/&lt;country&gt;/&lt;id&gt;.weather.json</code></pre>
+  <p data-i18n="api-weather">Open-Meteo's model forecast for the resort's bottom and top (<code>points</code>: <code>bottom</code> and
+    <code>top</code>, or a single <code>resort</code> point where we know neither), not the resort's report: <code>hours</code>, the next 30 hours (temperature, WMO weather code, wind and freezing level), and
+    <code>days</code>, the next 7 (high and low, snowfall, precipitation, gusts and sunshine). Updated at about 06:00,
+    12:00 and 18:00 CET; a forecast more than 24 hours old isn't published. Under CC BY 4.0: credit Open-Meteo, as
+    <code>attribution</code> says. <code>now</code> is deprecated: take the hour you need from <code>hours</code>.</p>
+  <p data-i18n="api-weather-direct">The file is made for this site's resort pages. For a forecast of your own, ask
+    <a href="https://open-meteo.com/en/docs">Open-Meteo</a> directly: it's free for non-commercial use, with no key, and
+    gives more values, more days and any point. The <code>lat</code>, <code>lon</code> and <code>elevation_m</code> of each
+    of <code>points</code> are the ones we ask it for.</p>
 
-  <h2 id="history" data-i18n>History</h2>
-  <pre><code>GET https://liftradar.eu/history/&lt;country&gt;/&lt;id&gt;.json</code></pre>
-  <p data-i18n="api-history">The key numbers of every run over the last 365 days, one list per value: <code>time</code>, <code>status</code>,
-    open and total lifts and slopes, open km and snow depths (<a href="/schema/history.schema.json">schema</a>). Data has
-    been collected since 24 October 2026.</p>
+  <h3 id="lift-history"><span data-i18n>Lift by lift</span> <span class="may-change" data-i18n>may change</span></h3>
+  <pre><code>GET https://liftradar.eu/history/&lt;country&gt;/&lt;id&gt;.lifts.json</code></pre>
+  <p data-i18n="api-lift-history">When each lift opened and closed, for the resorts with a <a href="#details">details file</a>, over
+    this season and the last, since 21 November 2026: <code>lifts</code> (each lift's <code>id</code>, <code>ref</code>, <code>name</code>,
+    <code>type</code>, <code>first_seen</code>, and <code>last_seen</code>, <code>null</code> while it's listed) and
+    <code>changes</code>, one list per value as in the <a href="#history">history</a>: <code>time</code>, <code>lift</code>
+    (its <code>id</code>) and <code>status</code> (<code>open</code>, <code>closed</code> or <code>preparation</code>), each
+    lift's status when first listed and then each change.</p>
 
-  <h2 id="stats" data-i18n>Stats</h2>
-  <pre><code>GET https://liftradar.eu/json/stats.json</code></pre>
-  <p data-i18n>Daily totals per country and region over the last 365 days: resorts tracked and open, and their open lifts,
-    slopes and km (<a href="/schema/stats.schema.json">schema</a>).</p>
-
-  <h2 id="groups" data-i18n>Resort groups</h2>
-  <pre><code>GET https://liftradar.eu/json/groups.json</code></pre>
-  <p data-i18n="api-groups">The groups of resorts we list separately, by id: ski areas linked by lifts and runs (<code>linked</code>,
-    e.g. Les 3 Vallées) and passes or regions whose areas aren't linked (<code>region</code>, e.g. Dolomiti Superski),
-    each with its name, website and members as <code>&lt;country&gt;/&lt;id&gt;</code>
-    (<a href="/schema/groups.schema.json">schema</a>).</p>
-
-  <h2 id="sources" data-i18n>Data sources</h2>
-  <pre><code>GET https://liftradar.eu/json/sources.json</code></pre>
-  <p data-i18n>Every source the data comes from: its name, links, what it gives and what it lacks, in English
-    (<a href="/schema/sources.schema.json">schema</a>).</p>
-
-  <h2 id="ski-map" data-i18n>Pistes and lifts</h2>
-  <pre><code>GET https://tiles.liftradar.eu/ski/v1/10/&lt;x&gt;/&lt;y&gt;.json
-GET https://tiles.liftradar.eu/ski/v1/resorts.geojson
-GET https://tiles.liftradar.eu/ski/v1/meta.json</code></pre>
-  <p data-i18n="api-ski-map">The lifts, pistes and ski areas of OpenSkiData in map tiles (XYZ, zoom 10), each with its resort here when it
-    has one (<a href="https://tiles.liftradar.eu/ski/v1/tile.schema.json">schema</a>), and each resort's outline and point on the map. The build and
-    counts are in <code>meta.json</code>. Rebuilt weekly, under the
-    <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>: data from OpenSkiData, © OpenStreetMap contributors.</p>
-
-  <h2 id="reading" data-i18n>Reading the values</h2>
-  <ul>
-    <li data-i18n><code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>:
-      it's <code>open</code>, <code>closed</code> or <code>no_report</code>.</li>
-    <li data-i18n="api-no-report">With <code>no_report</code>, <code>lifts.open</code> is 0 and <code>slopes.open</code> is <code>null</code>. With
-      <code>closed</code>, the snow depths and <code>condition</code> are <code>null</code>;
-      <code>last_snowfall</code> and station measurements stay.</li>
-    <li data-i18n="api-times"><code>fetched_at</code> is when we read the report and <code>lifts_updated_at</code> is the resort's own report
-      time, <code>null</code> if its source has none. <code>status_from</code> is set when the latest run couldn't read
-      the report, and gives the time of the run the values come from.</li>
-    <li data-i18n="api-source-details"><code>source_details</code> lists the sources a report was built from, each once, by its website's home
-      page, where you can find the same data (not the addresses LiftRadar reads it from); a page is listed instead where
-      it's a credit or licence page, or where the source's terms ask for a link to it (the resort's page at Fnugg).
-      <code>conditions</code> give current values, <code>resort_info</code> only what stays the same (the size of the ski area). <code>attribution_required</code>
-      is <code>true</code> where the source's terms ask for a credit, <code>false</code> where they don't and <code>null</code>
-      where we haven't checked: treat it as <code>true</code>. <code>sources</code> is deprecated: it lists the same addresses as
-      plain URLs, and will be removed.</li>
-    <li data-i18n="api-linked-area"><code>linked_area</code> is the id of the ski area a resort shares with others, linked by lifts and runs
-      (<code>les-3-vallees</code>), and <code>ski_region</code> that of the pass or region it shares without a link
-      (<code>dolomiti-superski</code>); look them up in <a href="#groups"><code>json/groups.json</code></a>. Both are left
-      out for a resort that isn't in such a group.</li>
-    <li data-i18n="api-aliases"><code>aliases</code> lists the other names people search a resort by: its villages, sectors and
-      former names (<code>Planai</code> for Schladming). Search them as you search <code>name</code>, as this site and
-      <code>search_resorts</code> do; it's <code>[]</code> when there are none.</li>
-    <li data-i18n>Times are ISO 8601 with the Central European offset (+01:00, +02:00 in summer). <code>condition</code> is in the source's language.</li>
-  </ul>
-  <p data-i18n>What the numbers mean, and where they can mislead, is on <a href="about.html">About the data</a>.</p>
+  <h3 id="changes"><span data-i18n>What changed each day</span> <span class="may-change" data-i18n>may change</span></h3>
+  <pre><code>GET https://liftradar.eu/experimental/changes/days.json
+GET https://liftradar.eu/experimental/changes/&lt;day&gt;.json</code></pre>
+  <p data-i18n="api-changes">The news of the <a href="today.html">Today</a> page: what changed in every resort on a day (Vienna's
+    calendar day, <code>2026-12-03</code>) against the day before, and the day's totals by country and region.
+    <code>days.json</code> lists the days there are, and the <code>latest</code>. Each of <code>events</code> names its
+    resort by <code>c</code> and <code>id</code>, and says what happened in <code>what</code>: <code>new</code> (in the data
+    from this day), <code>season</code> (opened for the season), <code>reopen</code>, <code>closed</code>,
+    <code>closed_day</code> (closed for one day), <code>change</code> (more or fewer open), <code>list</code> (the source
+    lists other lifts or slopes), <code>snow</code> (10 cm of fresh snow or more) or <code>lifts</code> (the lifts that
+    started and stopped). The morning's runs write the day and the afternoon's again: an entry only the afternoon gave has
+    <code>pm</code>.</p>
+  <p data-i18n="api-changes-format">These keep to their schemas more strictly: fields may be added, but those there keep their meaning,
+    and a new format would get a new address. Skip an entry whose <code>what</code> you don't know. The MCP server's
+    <code>get_changes</code> reads the same files.</p>
+  <p data-i18n="api-changes-fields">In these files <code>c</code> is the resort's <code>country</code>, and <code>lifts</code> and
+    <code>slopes</code> are <code>[open, total]</code>. Each kind of entry adds its own fields: <code>change</code> (how many
+    more or fewer), <code>since</code>, <code>before</code>, <code>list</code>, <code>cm</code>, <code>best</code>,
+    <code>open</code>, and <code>started</code> and <code>stopped</code>, each lift as <code>[name, type]</code>; the
+    <a href="/experimental/changes/day.schema.json">schema</a> describes them all. Three entries of a day:</p>
+  <pre><code>{
+  "experimental": true, "day": "2026-12-03", "prev": "2026-12-02", "next": null,
+  "updated": "2026-12-03T19:58:59+01:00", "runs": 3,
+  "regions": [
+    { "c": "ad", "region": "Canillo", "tracked": 1, "open": 0, "lifts": 0, "slopes": 0, "km": 0,
+      "prev": { "open": 0, "lifts": 0, "slopes": 0, "km": 0 } }
+  ],
+  "events": [
+    { "c": "at", "id": "gerlitzen", "lifts": [6, 21], "slopes": [8, 39], "km": 16.9,
+      "what": "change", "pm": true, "change": { "lifts": 0, "slopes": 1 } },
+    { "c": "at", "id": "nassfeld", "lifts": [0, 29], "slopes": [0, 40], "km": 0,
+      "what": "closed", "before": { "lifts": [1, 29], "slopes": [1, 40] }, "since": "2026-12-02" },
+    { "c": "it", "id": "rosskopf", "lifts": [3, 5], "slopes": [5, 9], "km": null,
+      "what": "snow", "pm": true, "cm": 30 }
+  ]
+}</code></pre>
 
   <h2 id="polling" data-i18n>Polling</h2>
-  <p data-i18n="api-polling">The data changes three times a day, at about 08:20, 09:40 and 13:40 CET, so there's no point reading it more often
-    than hourly. The files have an <code>ETag</code>: send <code>If-None-Match</code> and an unchanged file costs nothing.
-    Questions, or a use we should know about: miron [at] liftradar.eu.</p>
+  <p data-i18n="api-polling">The data changes after each <a href="#runs">run</a>, at about 08:20, 09:40 and 13:40 CET, so there's no
+    point reading it more often than hourly. The files have an <code>ETag</code>: send <code>If-None-Match</code> and an
+    unchanged file costs nothing.</p>
+  <pre><code>curl -sI https://liftradar.eu/json/index.json | grep -i etag
+curl -s -o /dev/null -w '%{http_code}\n' -H 'If-None-Match: "&lt;etag&gt;"' https://liftradar.eu/json/index.json   # 304</code></pre>
 
   <h2 id="webhook" data-i18n>Webhook</h2>
   <p data-i18n="api-webhook">Instead of polling, your server can be told which resorts changed: after each update of the
@@ -229,6 +518,20 @@ function verify(secret, header, rawBody) {
     timingSafeEqual(Buffer.from(v1), Buffer.from(expected));
 }</code></pre>
 
+  <h2 id="limits" data-i18n>Errors and limits</h2>
+  <ul>
+    <li data-i18n>An address with no file (a resort id that doesn't exist, say) gets a 404 with the site's HTML page, not JSON: check the status before you parse.</li>
+    <li data-i18n>There's no key and no quota: read each file at most once an hour, as above.</li>
+    <li data-i18n="api-credit">Credit the sources whose <code>attribution_required</code> isn't <code>false</code> (see <a href="#credit">Sources and credit</a>), Open-Meteo for the weather, and OpenSkiData
+      (© OpenStreetMap contributors, ODbL) for the <code>map_…</code> values.</li>
+  </ul>
+
+  <h2 id="contact" data-i18n>Contact</h2>
+  <p data-i18n>Questions, or a use we should know about: miron [at] liftradar.eu.</p>
+
+  </div>
+  </div>
+
   <footer class="site-footer">
     <nav aria-label="Footer">
       <a href="sources.html" data-i18n>Data sources</a>
@@ -258,5 +561,6 @@ function verify(secret, header, rawBody) {
       </div>
   </footer>
 </main>
+<script src="/assets/api.js"></script>
 </body>
 </html>
