@@ -45,7 +45,9 @@ and the short way to run it, is in the [README](README.md).
   `3d.html?r=<country>/<resort>` (the resort in 3D, as a diorama), `api.html` (the JSON files, for developers: each file, its main fields and an example, then the experimental files
   (`.details.json`, `.weather.json`, `.lifts.json`, `experimental/changes/`), which can change without notice; with
   `openapi.json`: the same in OpenAPI 3.1, the experimental ones tagged "Experimental" and `x-experimental`, referring to
-  the JSON Schemas by URL, so keep its paths and descriptions in step with `api.html`), `sources.html` (data sources, incl. every website in the
+  the JSON Schemas by URL, so keep its paths and descriptions in step with `api.html`; its "API changes" lists, with the
+  date, every change to what it documents: add one there with the change, and before changing or removing anything,
+  write to the users who told us they use the API), `sources.html` (data sources, incl. every website in the
   current data), `about.html` (what the values mean, and their caveats) and `privacy.html` (the privacy policy
   of the site and the phone apps, the URL the app stores ask for: keep it in step with what they download), plain
   static pages that load the JSON in the browser. No build step locally. Everything the site serves is in `web/`
