@@ -443,7 +443,7 @@ Promise.all([loadIndex(), loadGroups().catch(() => ({}))]).then(async ([index, g
     searchTexts.set(r, resortSearchText(r, groups));
     byKey.set(resortKey(r), r);
   }
-  document.getElementById("updated-row").append(updatedPill(index));
+  document.getElementById("title-row").append(updatedPill(index));
   document.getElementById("all-table").textContent = t("All {n} resorts in one table →", { n: number(resorts.length) });
   if (search.value) showResults();
   showFavorites();

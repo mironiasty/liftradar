@@ -16,17 +16,10 @@ h2 {
 body {
   overflow-x: clip;
 }
-/* The update time's pill, under the title as on the other pages' narrow screens. */
-.updated-row {
-  display: flex;
-  justify-content: center;
-  margin-top: 10px;
-}
 /* Quick searches under the box: the table with filters set. */
 .presets {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 8px;
   margin-top: 4px;
 }
@@ -73,30 +66,27 @@ body {
 .finder.stuck .filters-link {
   height: 32px;
 }
-/* The question and the day in one sentence. */
-.hero {
-  margin: 28px 0 0;
-  text-align: center;
+/* The title, the update time and a line under them, as on the Today and Stats pages. */
+.title-row {
+  margin: 20px 0 4px;
 }
-.hero-title {
-  font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+h1.page {
+  font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-.hero-sub {
-  max-width: 44rem;
-  margin: 8px auto 0;
+.lede {
+  margin: 0;
   color: var(--muted);
-  font-size: 1.02rem;
 }
 
-/* The search: big under the question, and stuck to the top of the window as the page scrolls. */
+/* The search: as wide as the page under the title, and stuck to the top of the window as the page scrolls. */
 .finder {
   position: sticky;
   top: 0;
   z-index: 1000;
   margin: 18px calc(50% - 50vw) 0;
-  padding: 10px max(16px, calc(50vw - 330px));
+  padding: 10px max(16px, calc(50vw - 534px));
   /* Only the box takes clicks: the bar's sides show the page under it. */
   pointer-events: none;
 }
@@ -586,10 +576,10 @@ section {
   }
   /* Less on a phone: the intro, the fifth tile, the news past five rows, the shortcuts' texts and the
      countries' graphs are on their own pages. */
-  .hero {
+  .title-row {
     margin-top: 12px;
   }
-  .hero-sub,
+  .lede,
   .news-where,
   #today-tiles .tile:nth-child(4),
   .news li:nth-child(n + 6):not(.news-more),

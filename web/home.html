@@ -32,7 +32,7 @@
 <body>
 <main>
   <header class="site-header">
-    <h1 class="brand compact">
+    <div class="brand compact">
       <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true">
         <mask id="logo-window"><rect width="32" height="32" fill="#fff"/><rect x="10.5" y="15" width="11" height="5.5" rx="1.3" fill="#000"/></mask>
         <path d="M2 9 L30 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -41,7 +41,7 @@
         <rect x="8" y="12" width="16" height="15.5" rx="3.6" style="fill: var(--accent)" mask="url(#logo-window)"/>
       </svg>
       <span class="name"><b>LiftRadar</b><small data-i18n>Status of ski resorts</small></span>
-    </h1>
+    </div>
     <nav aria-label="Main">
     <a class="pill" href="today.html">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
@@ -80,11 +80,10 @@
     </details>
     </nav>
   </header>
-  <section class="hero">
-    <h2 class="hero-title" data-i18n>Which slopes are open today?</h2>
-    <div class="updated-row" id="updated-row"></div>
-    <p class="hero-sub" id="summary" data-i18n>Open lifts and slopes, snow depth and avalanche danger for ski resorts across Europe, from the resorts' own reports.</p>
-  </section>
+  <div class="title-row" id="title-row">
+    <h1 class="page" data-i18n>Open ski resorts across Europe</h1>
+  </div>
+  <p class="lede" data-i18n>Open lifts and slopes from the resorts' own reports: in a <a href="./">table</a>, on a <a href="map.html">map</a> and in the <a href="today.html">daily news</a>.</p>
   <div class="finder" id="finder">
     <div class="search">
       <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
