@@ -37,6 +37,18 @@ jobs:
           ref: data
           path: data
 
+      # The sources page's descriptions (DEVELOPMENT.md "Sources page"): liftradar-fetcher's data/sources_page.json,
+      # which isn't published with the data. That repo is private: FETCHER_DEPLOY_KEY is the private half of a
+      # read-only deploy key on it. Without it the build stops, as the sources page would be empty.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: mironiasty/liftradar-fetcher
+          ssh-key: ${{ secrets.FETCHER_DEPLOY_KEY }}
+          path: fetcher
+          sparse-checkout: src/liftradar_fetcher/data/sources_page.json
+          sparse-checkout-cone-mode: false
+
       # The ski tiles (DEVELOPMENT.md "Ski tiles"), built weekly by ski.yml into a release asset, next to the
       # data for the build. Without it (not built yet, or GitHub failing) the site goes out without
       # /ski/, which apps handle.
@@ -74,7 +86,9 @@ jobs:
       # "Running locally"): the 3D engine, the translated pages, the sitemap, minified, the asset
       # links versioned.
       - name: Build
-        run: node site/scripts/build.mjs --data data --out _site --image-cache og-cache
+        run: >-
+          node site/scripts/build.mjs --data data --sources fetcher/src/liftradar_fetcher/data/sources_page.json
+          --out _site --image-cache og-cache
 
       # Saved only when the images changed: the key is a hash of them.
       - name: Keep the resort images

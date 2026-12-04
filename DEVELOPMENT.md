@@ -19,7 +19,7 @@ and the short way to run it, is in the [README](README.md).
     source lists its lifts) adds the lift rows to that timeline, the resort page's "Lifts this season" card (a cell
     per lift and day, drawn in the browser only: too big for every page's HTML) and the Today page's "Lift by lift";
     `json/stats.json`: `stats.html`; `json/groups.json`: the
-    resort page's group cards and the area pages; `json/sources.json`: the sources described on `sources.html`
+    resort page's group cards and the area pages. The sources described on `sources.html` aren't in the data
     (see [Sources page](#sources-page)).
   - `archive/` (every run's report) and `logs/` (each run's log) are on the branch but not served by the site.
   - Villages merged into one ski area on 26 October 2026 keep their old links, e.g.
@@ -226,14 +226,20 @@ files, with no build step. Types go in JSDoc comments, e.g. `/** @param {IndexRe
 ## Sources page
 
 `sources.html` describes every source the data comes from, and lists every website in the current data. The
-descriptions are liftradar-fetcher's: its `data/sources.json`, published as `json/sources.json` (sections, each
-source's name, links, what it gives and a caveat; Markdown links in the text), so a new or changed source needs no
-change here. `assets/sources.js` draws them into `#described`; on deploy `scripts/lists.mjs` draws them into every
-language's page already (by the script's `prerender()`, as the [Resort pages](#resort-pages)), and the build stops
-without `json/sources.json`. They stay in English (`<div lang="en">`), as the fetcher writes them. The page's own
-part, the map's sources (OpenStreetMap, OpenSkiData, the map's libraries and terrain), is written in `sources.html`.
-`json/sources.json` is the page's text, not an API: it isn't in `api.html` or `openapi.json` (each report's
-`source_details` says where its values come from), so its format can change with the page.
+descriptions are liftradar-fetcher's, and aren't published: the site's build reads them from that private repo, its
+`src/liftradar_fetcher/data/sources_page.json` (sections, each source's name, links, what it gives and a caveat;
+Markdown links in the text), so a new or changed source needs no change here and shows with the next deploy. The
+fetcher writes that file from its `data/sources.json` with every link by its site's home page, as `source_details` does
+(a licence or credit page whole): the pages it reads aren't shown.
+
+On deploy `scripts/lists.mjs` draws them into every language's page (by `assets/sources.js`'s `prerender()`, as the
+[Resort pages](#resort-pages)), and the build stops without the file: `--sources <file>`, the fetcher's checkout next
+to this repo when left out (`scripts/sources-page.mjs`). `pages.yml` checks out only that file, with
+`FETCHER_DEPLOY_KEY`, the private half of a read-only deploy key on liftradar-fetcher. Unbuilt (`npm run dev`, which
+takes `--sources` too), `assets/sources.js` fetches them from `/sources_page.json`, which only the dev server answers.
+The build also leaves out `json/sources.json` and its schema, which older data still has. They stay in English
+(`<div lang="en">`), as the fetcher writes them. The page's own part, the map's sources (OpenStreetMap, OpenSkiData,
+the map's libraries and terrain), is written in `sources.html`.
 
 ## Translations
 
