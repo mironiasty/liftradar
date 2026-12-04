@@ -94,6 +94,18 @@ jobs:
         if: ${{ !inputs.preview }}
         run: site/node_modules/.bin/wrangler deploy --config site/wrangler.jsonc --assets _site
 
+      # The webhooks (DEVELOPMENT.md "Webhooks"): the Worker sends each subscriber the day's changes it hasn't had,
+      # from the files just deployed. Skipped without the token; a failure here doesn't fail the deploy.
+      - name: Send the webhooks
+        if: ${{ !inputs.preview }}
+        continue-on-error: true
+        env:
+          WEBHOOK_DISPATCH_TOKEN: ${{ secrets.WEBHOOK_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$WEBHOOK_DISPATCH_TOKEN" ]; then echo "No WEBHOOK_DISPATCH_TOKEN: no webhooks."; exit 0; fi
+          curl -fsS --max-time 120 -X POST -H "Authorization: Bearer $WEBHOOK_DISPATCH_TOKEN" \
+            https://liftradar.eu/webhooks/dispatch | jq -c
+
       # Run by hand with "preview" (on any branch, "Use workflow from"): the version is uploaded but not deployed, at
       # https://preview-liftradar.liftradar.workers.dev (the latest preview) and an address of its own, both in this
       # step's log and the run's summary. Its pages' canonical addresses stay on liftradar.eu.

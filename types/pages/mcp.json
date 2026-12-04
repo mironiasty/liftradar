@@ -1,5 +1,5 @@
 {
-  // The MCP server (worker/mcp.js), a module run by the Worker rather than a page: its own imports, no globals.
+  // The MCP server (worker/mcp.js) and the webhooks (worker/webhooks.js, subscribe.js), modules run by the Worker rather than a page: its own imports, no globals.
   "extends": "../base.json",
-  "files": ["../../worker/mcp.js"]
+  "files": ["../../worker/mcp.js", "../../worker/webhooks.js", "../../worker/subscribe.js"]
 }

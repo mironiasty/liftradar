@@ -421,6 +421,55 @@ npm run build -- --data ../liftradar-data && npm run preview
 npx @modelcontextprotocol/inspector   # then connect to http://localhost:8787/mcp (Streamable HTTP)
 ```
 
+## Webhooks
+
+Projects can get the [Today page](#today-page)'s changes pushed to them rather than polling: one signed `POST` per
+deploy with the day's changes they haven't had (`worker/webhooks.js`). Not in `api.html`: they subscribe themselves
+at an address we give out (`worker/subscribe.js`), or we add them by hand, and `docs/webhooks.md` (the format they
+get, how to subscribe and check the signature) is what we send with it. The events are the experimental ones of
+`experimental/changes/<day>.json`, so a change there is a change for them: update `docs/webhooks.md` with it.
+
+- Subscribing: `POST https://liftradar.eu/webhooks/<WEBHOOK_PATH>/subscriptions` with `{"url", "countries"?,
+  "resorts"?, "what"?}`. `WEBHOOK_PATH` is a Worker secret, so the address is neither on the site nor in this public
+  repo; any other `/webhooks/<…>/` is the 404 page. Before adding it, the Worker `POST`s `{"type": "verify",
+  "challenge"}` to the url, which has to answer 2xx with the challenge: an address can't be subscribed without its
+  owner. The answer gives the subscription's id and secret; with the secret (`Authorization: Bearer`), `GET` and
+  `DELETE …/subscriptions/<id>` show and end it. Limits: https addresses with a domain name only (no IPs, ports,
+  `localhost`, `.local` and the like, nor liftradar.eu), 3 subscriptions per domain, 200 in all, 10 attempts an
+  hour from one IP address (counted in KV, `ip:<address>`, for an hour). A Cloudflare rate-limiting rule on
+  `/webhooks/` would stop a flood before it costs KV writes (the free plan has one rule).
+- The subscribers are in the Worker's KV namespace `WEBHOOKS` (`wrangler.jsonc`), each under `sub:<id>`, and what each
+  has been sent on the latest day under `state`.
+- `pages.yml` calls `POST https://liftradar.eu/webhooks/dispatch` after each deploy (no cron: the free plan's five
+  are the fetch trigger's), with the token in `WEBHOOK_DISPATCH_TOKEN`: a GitHub secret of this repo and a Worker
+  secret of the same value. Without the GitHub secret the step is skipped. The Worker reads the day's file as just
+  deployed and sends each subscriber, in one `POST`, the events (filtered by its countries, resorts and kinds) it
+  hasn't had; one that a later run of the day changed comes again with `update: true`. A failed `POST` (not 2xx, a
+  redirect, or no answer in 10 s) is tried again at the next deploy; a subscriber whose `POST`s have all failed for
+  3 days (`FAIL_DAYS`) is removed. The step's log shows what each was sent.
+- `node scripts/webhooks.mjs` lists, adds (without the challenge: we know them), removes and pings them, with
+  wrangler (logged in as for a deploy):
+
+  ```sh
+  node scripts/webhooks.mjs list      # every subscriber, self-made too, with its last delivery and failures
+  node scripts/webhooks.mjs add skiclub https://example.com/hook --country at,ch --note "Ski club app"
+  node scripts/webhooks.mjs ping skiclub
+  node scripts/webhooks.mjs remove skiclub
+  ```
+
+  `add` prints the subscriber's secret (it can't be shown again: to change it, remove and add it). A new subscriber
+  gets the day's changes so far at the next deploy.
+- `worker/webhooks.test.js` checks the deliveries on a made-up day and the subscribing (`npm run check` runs it). To
+  try it for real, on a build as in [MCP](#mcp): put `WEBHOOK_DISPATCH_TOKEN=…` and `WEBHOOK_PATH=…` in `.dev.vars`,
+  `npm run preview`, subscribe a receiver (or `node scripts/webhooks.mjs add test <url> --local`), then
+  `curl -X POST -H "Authorization: Bearer $TOKEN" http://localhost:8787/webhooks/dispatch`.
+
+Setting it up (once): `npx wrangler kv namespace create WEBHOOKS` and its id in `wrangler.jsonc`; two random values
+(`openssl rand -hex 32`, `openssl rand -hex 12`) for `npx wrangler secret put WEBHOOK_DISPATCH_TOKEN` (and the
+GitHub secret of that name) and `npx wrangler secret put WEBHOOK_PATH`. Check the first deploy after: if Cloudflare
+refuses the KV binding, the CI token needs Workers KV Storage: Edit too. To move the address once it's spread too
+far, put a new `WEBHOOK_PATH`: subscriptions stay.
+
 ## Ski tiles
 
 `https://tiles.liftradar.eu/ski/` has the lifts, pistes and ski areas of [OpenSkiData](https://openskidata.org) cut
