@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "ski-arlberg",
   "country": "at",
-  "fetched_at": "2026-12-04T08:52:26.733496+01:00",
+  "fetched_at": "2026-12-04T09:40:52.253811+01:00",
   "updated_at": null,
   "source": "https://www.skiarlberg.at/",
   "lifts": [
@@ -94,6 +94,21 @@
       "top_m": null,
       "map_bottom_m": 1282,
       "map_top_m": 1856,
+      "stations": null
+    },
+    {
+      "id": "lift-nassereinlift",
+      "ref": null,
+      "name": "Nassereinlift",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 300,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1294,
+      "map_top_m": 1341,
       "stations": null
     },
     {
@@ -394,21 +409,6 @@
       "top_m": null,
       "map_bottom_m": 1302,
       "map_top_m": 1312,
-      "stations": null
-    },
-    {
-      "id": "lift-nassereinlift",
-      "ref": null,
-      "name": "Nassereinlift",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 300,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1294,
-      "map_top_m": 1341,
       "stations": null
     },
     {
@@ -1061,7 +1061,7 @@
       "ref": null,
       "name": "Dorfbahn Warth",
       "type": "gondola",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 450,
       "capacity_per_hour": null,
@@ -1076,7 +1076,7 @@
       "ref": null,
       "name": "Hochalpbahn",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 770,
       "capacity_per_hour": null,
@@ -1091,7 +1091,7 @@
       "ref": null,
       "name": "Jägeralp-Express",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1520,
       "capacity_per_hour": null,
@@ -1106,7 +1106,7 @@
       "ref": null,
       "name": "Karhornbahn",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 590,
       "capacity_per_hour": null,
@@ -1114,6 +1114,96 @@
       "top_m": null,
       "map_bottom_m": 1925,
       "map_top_m": 2051,
+      "stations": null
+    },
+    {
+      "id": "lift-korbliftle",
+      "ref": null,
+      "name": "Körbliftle",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 250,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1658,
+      "map_top_m": 1687,
+      "stations": null
+    },
+    {
+      "id": "lift-salober-jet",
+      "ref": null,
+      "name": "Salober-Jet",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1220,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1654,
+      "map_top_m": 2040,
+      "stations": null
+    },
+    {
+      "id": "lift-ski-schaukel-falken-spielboden",
+      "ref": null,
+      "name": "Ski-Schaukel-Falken (Spielboden)",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 590,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1692,
+      "map_top_m": 1807,
+      "stations": null
+    },
+    {
+      "id": "lift-steffisalp-express",
+      "ref": null,
+      "name": "Steffisalp-Express",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1390,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1513,
+      "map_top_m": 1884,
+      "stations": null
+    },
+    {
+      "id": "lift-wannenkopfbahn-ubungslift",
+      "ref": null,
+      "name": "Wannenkopfbahn (Übungslift)",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 370,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1514,
+      "map_top_m": 1595,
+      "stations": null
+    },
+    {
+      "id": "lift-wartherhorn-express",
+      "ref": null,
+      "name": "Wartherhorn-Express",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1050,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1757,
+      "map_top_m": 2040,
       "stations": null
     },
     {
@@ -1132,21 +1222,6 @@
       "stations": null
     },
     {
-      "id": "lift-korbliftle",
-      "ref": null,
-      "name": "Körbliftle",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 250,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1658,
-      "map_top_m": 1687,
-      "stations": null
-    },
-    {
       "id": "lift-kuchlbahn",
       "ref": null,
       "name": "Kuchlbahn",
@@ -1162,21 +1237,6 @@
       "stations": null
     },
     {
-      "id": "lift-salober-jet",
-      "ref": null,
-      "name": "Salober-Jet",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1220,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1654,
-      "map_top_m": 2040,
-      "stations": null
-    },
-    {
       "id": "lift-ski-schaukel-falken-korbersee",
       "ref": null,
       "name": "Ski-Schaukel-Falken (Körbersee)",
@@ -1188,21 +1248,6 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1674,
-      "map_top_m": 1807,
-      "stations": null
-    },
-    {
-      "id": "lift-ski-schaukel-falken-spielboden",
-      "ref": null,
-      "name": "Ski-Schaukel-Falken (Spielboden)",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 590,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1692,
       "map_top_m": 1807,
       "stations": null
     },
@@ -1234,51 +1279,6 @@
       "top_m": null,
       "map_bottom_m": 1713,
       "map_top_m": 1987,
-      "stations": null
-    },
-    {
-      "id": "lift-steffisalp-express",
-      "ref": null,
-      "name": "Steffisalp-Express",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1390,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1513,
-      "map_top_m": 1884,
-      "stations": null
-    },
-    {
-      "id": "lift-wannenkopfbahn-ubungslift",
-      "ref": null,
-      "name": "Wannenkopfbahn (Übungslift)",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 370,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1514,
-      "map_top_m": 1595,
-      "stations": null
-    },
-    {
-      "id": "lift-wartherhorn-express",
-      "ref": null,
-      "name": "Wartherhorn-Express",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1050,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1757,
-      "map_top_m": 2040,
       "stations": null
     }
   ],
@@ -1318,6 +1318,18 @@
       "map_length_m": 3060,
       "map_bottom_m": 1306,
       "map_top_m": 1691
+    },
+    {
+      "id": "slope-52-kandahar-galzig",
+      "ref": null,
+      "name": "52 Kandahar Galzig",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 220,
+      "map_bottom_m": 2041,
+      "map_top_m": 2082
     },
     {
       "id": "slope-53-seichboden",
@@ -1510,6 +1522,18 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
+    },
+    {
+      "id": "slope-piste-nassereinlift",
+      "ref": null,
+      "name": "Piste Nassereinlift",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 560,
+      "map_bottom_m": 1280,
+      "map_top_m": 1356
     },
     {
       "id": "slope-1-rendl-talabfahrt",
@@ -1872,18 +1896,6 @@
       "map_top_m": 1529
     },
     {
-      "id": "slope-52-kandahar-galzig",
-      "ref": null,
-      "name": "52 Kandahar Galzig",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 220,
-      "map_bottom_m": 2041,
-      "map_top_m": 2082
-    },
-    {
       "id": "slope-54-oberloch",
       "ref": null,
       "name": "54 Oberloch",
@@ -2194,18 +2206,6 @@
       "map_length_m": 330,
       "map_bottom_m": 1314,
       "map_top_m": 1349
-    },
-    {
-      "id": "slope-piste-nassereinlift",
-      "ref": null,
-      "name": "Piste Nassereinlift",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 560,
-      "map_bottom_m": 1280,
-      "map_top_m": 1356
     },
     {
       "id": "slope-piste-nasserein-kinderpark",
@@ -3180,6 +3180,174 @@
       "map_top_m": 2157
     },
     {
+      "id": "slope-252-fluhli",
+      "ref": null,
+      "name": "252 Flühli",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 890,
+      "map_bottom_m": 1796,
+      "map_top_m": 2037
+    },
+    {
+      "id": "slope-254-schoniplatz",
+      "ref": null,
+      "name": "254 Schöniplätz",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 3630,
+      "map_bottom_m": 1654,
+      "map_top_m": 2037
+    },
+    {
+      "id": "slope-261-kuchl-korb",
+      "ref": null,
+      "name": "261 Kuchl + Körb",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1650,
+      "map_bottom_m": 1644,
+      "map_top_m": 1717
+    },
+    {
+      "id": "slope-266-wannenkopf",
+      "ref": null,
+      "name": "266 Wannenkopf",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1090,
+      "map_bottom_m": 1514,
+      "map_top_m": 1598
+    },
+    {
+      "id": "slope-267-wartherhorn",
+      "ref": null,
+      "name": "267 Wartherhorn",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1100,
+      "map_bottom_m": 1604,
+      "map_top_m": 1934
+    },
+    {
+      "id": "slope-269-dorfabfahrt",
+      "ref": null,
+      "name": "269 Dorfabfahrt",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 710,
+      "map_bottom_m": 1488,
+      "map_top_m": 1571
+    },
+    {
+      "id": "slope-270-luchere",
+      "ref": null,
+      "name": "270 Luchere",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1230,
+      "map_bottom_m": 1821,
+      "map_top_m": 2033
+    },
+    {
+      "id": "slope-272-wartherhorn",
+      "ref": null,
+      "name": "272 Wartherhorn",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1270,
+      "map_bottom_m": 1757,
+      "map_top_m": 1964
+    },
+    {
+      "id": "slope-281-holzboden",
+      "ref": null,
+      "name": "281 Holzboden",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 630,
+      "map_bottom_m": 1592,
+      "map_top_m": 1851
+    },
+    {
+      "id": "slope-282-jageralpe",
+      "ref": null,
+      "name": "282 Jägeralpe",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2900,
+      "map_bottom_m": 1583,
+      "map_top_m": 1964
+    },
+    {
+      "id": "slope-284-stapf",
+      "ref": null,
+      "name": "284 Stapf",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1420,
+      "map_bottom_m": 1696,
+      "map_top_m": 1910
+    },
+    {
+      "id": "slope-290-abfahrt-warth",
+      "ref": null,
+      "name": "290 Abfahrt Warth",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 4020,
+      "map_bottom_m": 1513,
+      "map_top_m": 2051
+    },
+    {
+      "id": "slope-291-bremstel",
+      "ref": null,
+      "name": "291 Bremstel",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1200,
+      "map_bottom_m": 1902,
+      "map_top_m": 2041
+    },
+    {
+      "id": "slope-294-hochalpe",
+      "ref": null,
+      "name": "294 Hochalpe",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2230,
+      "map_bottom_m": 1905,
+      "map_top_m": 2040
+    },
+    {
       "id": "slope-251-salober",
       "ref": null,
       "name": "251 Salober",
@@ -3189,18 +3357,6 @@
       "length_m": null,
       "map_length_m": 1610,
       "map_bottom_m": 1665,
-      "map_top_m": 2037
-    },
-    {
-      "id": "slope-252-fluhli",
-      "ref": null,
-      "name": "252 Flühli",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 890,
-      "map_bottom_m": 1796,
       "map_top_m": 2037
     },
     {
@@ -3214,18 +3370,6 @@
       "map_length_m": 1320,
       "map_bottom_m": 1696,
       "map_top_m": 1986
-    },
-    {
-      "id": "slope-254-schoniplatz",
-      "ref": null,
-      "name": "254 Schöniplätz",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 3630,
-      "map_bottom_m": 1654,
-      "map_top_m": 2037
     },
     {
       "id": "slope-255-korbersee",
@@ -3288,18 +3432,6 @@
       "map_top_m": 1717
     },
     {
-      "id": "slope-261-kuchl-korb",
-      "ref": null,
-      "name": "261 Kuchl + Körb",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1650,
-      "map_bottom_m": 1644,
-      "map_top_m": 1717
-    },
-    {
       "id": "slope-262-gamssprung",
       "ref": null,
       "name": "262 Gamssprung",
@@ -3324,30 +3456,6 @@
       "map_top_m": 1968
     },
     {
-      "id": "slope-266-wannenkopf",
-      "ref": null,
-      "name": "266 Wannenkopf",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1090,
-      "map_bottom_m": 1514,
-      "map_top_m": 1598
-    },
-    {
-      "id": "slope-267-wartherhorn",
-      "ref": null,
-      "name": "267 Wartherhorn",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1100,
-      "map_bottom_m": 1604,
-      "map_top_m": 1934
-    },
-    {
       "id": "slope-268-graueggen",
       "ref": null,
       "name": "268 Graueggen",
@@ -3360,30 +3468,6 @@
       "map_top_m": 1881
     },
     {
-      "id": "slope-269-dorfabfahrt",
-      "ref": null,
-      "name": "269 Dorfabfahrt",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 710,
-      "map_bottom_m": 1488,
-      "map_top_m": 1571
-    },
-    {
-      "id": "slope-270-luchere",
-      "ref": null,
-      "name": "270 Luchere",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1230,
-      "map_bottom_m": 1821,
-      "map_top_m": 2033
-    },
-    {
       "id": "slope-271-wartherhorn",
       "ref": null,
       "name": "271 Wartherhorn",
@@ -3394,18 +3478,6 @@
       "map_length_m": 390,
       "map_bottom_m": 1768,
       "map_top_m": 1900
-    },
-    {
-      "id": "slope-272-wartherhorn",
-      "ref": null,
-      "name": "272 Wartherhorn",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1270,
-      "map_bottom_m": 1757,
-      "map_top_m": 1964
     },
     {
       "id": "slope-273-wartherhorn",
@@ -3480,30 +3552,6 @@
       "map_top_m": 1906
     },
     {
-      "id": "slope-281-holzboden",
-      "ref": null,
-      "name": "281 Holzboden",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 630,
-      "map_bottom_m": 1592,
-      "map_top_m": 1851
-    },
-    {
-      "id": "slope-282-jageralpe",
-      "ref": null,
-      "name": "282 Jägeralpe",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2900,
-      "map_bottom_m": 1583,
-      "map_top_m": 1964
-    },
-    {
       "id": "slope-283-walserschuss",
       "ref": null,
       "name": "283 Walserschuss",
@@ -3514,18 +3562,6 @@
       "map_length_m": 1020,
       "map_bottom_m": 1638,
       "map_top_m": 2034
-    },
-    {
-      "id": "slope-284-stapf",
-      "ref": null,
-      "name": "284 Stapf",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1420,
-      "map_bottom_m": 1696,
-      "map_top_m": 1910
     },
     {
       "id": "slope-285-stapf",
@@ -3552,30 +3588,6 @@
       "map_top_m": 1716
     },
     {
-      "id": "slope-290-abfahrt-warth",
-      "ref": null,
-      "name": "290 Abfahrt Warth",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 4020,
-      "map_bottom_m": 1513,
-      "map_top_m": 2051
-    },
-    {
-      "id": "slope-291-bremstel",
-      "ref": null,
-      "name": "291 Bremstel",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1200,
-      "map_bottom_m": 1902,
-      "map_top_m": 2041
-    },
-    {
       "id": "slope-292-karhorn",
       "ref": null,
       "name": "292 Karhorn",
@@ -3598,18 +3610,6 @@
       "map_length_m": 1080,
       "map_bottom_m": 1928,
       "map_top_m": 2051
-    },
-    {
-      "id": "slope-294-hochalpe",
-      "ref": null,
-      "name": "294 Hochalpe",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2230,
-      "map_bottom_m": 1905,
-      "map_top_m": 2040
     },
     {
       "id": "slope-301-walserschuss",

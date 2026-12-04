@@ -15,8 +15,8 @@
   },
   "website": "https://www.skimore.no/oslo",
   "status": "open",
-  "fetched_at": "2026-12-04T08:52:26.758076+01:00",
-  "status_from": "2026-12-02T13:40:46.365676+01:00",
+  "fetched_at": "2026-12-04T09:40:52.282446+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -62,13 +62,20 @@
     }
   },
   "lifts_updated_at": null,
+  "details": "json/no/tryvann.details.json",
   "avalanche": null,
   "sources": [
+    "https://skimore.no/",
     "https://www.skiresort.com/",
     "https://www.visitnorway.no/"
   ],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://skimore.no/",
+        "attribution_required": null
+      }
+    ],
     "resort_info": [
       {
         "url": "https://www.skiresort.com/",
@@ -80,7 +87,5 @@
       }
     ]
   },
-  "errors": [
-    "status: ConnectTimeout: "
-  ]
+  "errors": []
 }

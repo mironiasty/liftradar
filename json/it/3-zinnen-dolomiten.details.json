@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "3-zinnen-dolomiten",
   "country": "it",
-  "fetched_at": "2026-12-04T08:52:26.736475+01:00",
-  "updated_at": "2026-12-04T01:05:20.705431+01:00",
+  "fetched_at": "2026-12-04T09:40:52.258770+01:00",
+  "updated_at": "2026-12-04T09:21:25.932304+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -592,21 +592,6 @@
       }
     },
     {
-      "id": "urn:odhactivitypoi:dss:lift:7_560",
-      "ref": null,
-      "name": "Waldheim",
-      "type": "drag_lift",
-      "status": "open",
-      "length_m": 475,
-      "map_length_m": 460,
-      "capacity_per_hour": 712,
-      "bottom_m": 1328,
-      "top_m": 1415,
-      "map_bottom_m": 1312,
-      "map_top_m": 1392,
-      "stations": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:lift:7_561",
       "ref": null,
       "name": "Waldheim",
@@ -629,6 +614,21 @@
           "lon": 12.349119
         }
       }
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:lift:7_560",
+      "ref": null,
+      "name": "Waldheim",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": 475,
+      "map_length_m": 460,
+      "capacity_per_hour": 712,
+      "bottom_m": 1328,
+      "top_m": 1415,
+      "map_bottom_m": 1312,
+      "map_top_m": 1392,
+      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_540",
@@ -665,7 +665,7 @@
       "name": "Brugger",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 310,
       "map_bottom_m": 1350,
@@ -857,7 +857,7 @@
       "name": "Hahnspielhuette",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1423,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -905,7 +905,7 @@
       "name": "Heinrich Harrer",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 531,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1097,7 +1097,7 @@
       "name": "Moos",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 442,
       "map_length_m": 150,
       "map_bottom_m": 1358,
@@ -1109,7 +1109,7 @@
       "name": "Moos- Rotwand",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 344,
       "map_length_m": 1040,
       "map_bottom_m": 1732,
@@ -1289,7 +1289,7 @@
       "name": "Rudi Rentier Weg",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 587,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1337,7 +1337,7 @@
       "name": "Skiweg Raut",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 318,
       "map_length_m": 540,
       "map_bottom_m": 1207,
@@ -1517,14 +1517,14 @@
       "name": "Uebungshang Raut",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 660,
       "map_bottom_m": 1153,
       "map_top_m": 1271
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:7_183111",
+      "id": "urn:odhactivitypoi:dss:slope:7_301095",
       "ref": null,
       "name": "Uebungslift",
       "difficulty": "easy",
@@ -1536,7 +1536,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:7_301095",
+      "id": "urn:odhactivitypoi:dss:slope:7_183111",
       "ref": null,
       "name": "Uebungslift",
       "difficulty": "easy",

@@ -15,8 +15,8 @@
   },
   "website": "https://sierranevada.es",
   "status": "closed",
-  "fetched_at": "2026-12-04T08:52:26.758297+01:00",
-  "status_from": null,
+  "fetched_at": "2026-12-04T09:40:52.282923+01:00",
+  "status_from": "2026-12-03T19:56:57.207338+01:00",
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -74,7 +74,6 @@
     }
   },
   "lifts_updated_at": "2026-12-03T16:39:15+01:00",
-  "details": "json/es/sierra-nevada.details.json",
   "avalanche": null,
   "sources": [
     "https://sierranevada.es/",
@@ -94,5 +93,7 @@
       }
     ]
   },
-  "errors": []
+  "errors": [
+    "status: ValueError: unknown state 'Parcial' of 'Principiantes I' (format changed?)"
+  ]
 }

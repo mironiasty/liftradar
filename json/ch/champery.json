@@ -15,15 +15,15 @@
   },
   "website": "https://skipass-pds-ch.ch",
   "linked_area": "portes-du-soleil",
-  "status": "closed",
-  "fetched_at": "2026-12-04T08:52:26.735451+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-04T09:40:52.256786+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 100,
+    "valley_cm": 70,
     "fresh_cm": null,
     "last_snowfall": "2026-11-25",
-    "condition": null,
+    "condition": "hard",
     "stations": [
       {
         "name": "In the ski area below",
@@ -44,13 +44,13 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 1,
     "total": 15
   },
   "slopes": {
-    "open": 0,
+    "open": 2,
     "total": 26,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 41
   },
   "lifts_by_type": {
@@ -63,7 +63,7 @@
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 7
     },
     "drag_lift": {
@@ -73,21 +73,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 11,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 9,
-      "open_km": 0.0,
+      "open_km": 0.5,
       "total_km": 14
     },
     "difficult": {
       "open": 0,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "ski_route": {
@@ -97,7 +97,7 @@
       "total_km": 4
     }
   },
-  "lifts_updated_at": "2026-12-04T08:45:00+01:00",
+  "lifts_updated_at": "2026-12-04T09:30:00+01:00",
   "details": "json/ch/champery.details.json",
   "avalanche": {
     "region_id": "CH-1312",
