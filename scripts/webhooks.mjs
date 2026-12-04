@@ -42,13 +42,20 @@ const wrangler = (args) =>
     {
       cwd: root,
       encoding: "utf8",
-      stdio: ["ignore", "pipe", "inherit"],
+      stdio: ["ignore", "pipe", "pipe"],
     },
   );
 
 /** @param {string} key */
 function get(key) {
-  const out = wrangler(["kv", "key", "get", key, "--text"]).trim();
+  let out;
+  try {
+    out = wrangler(["kv", "key", "get", key, "--text"]).trim();
+  } catch (error) {
+    // A missing key: wrangler fails with a 404 on the remote namespace, prints "Value not found" on the local one.
+    if (String(/** @type {any} */ (error).stderr ?? error).includes("404")) return null;
+    throw error;
+  }
   return out === "" || out === "Value not found" ? null : JSON.parse(out);
 }
 
