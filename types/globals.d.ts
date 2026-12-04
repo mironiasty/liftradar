@@ -33,9 +33,11 @@ type WeatherPoint = import("./resort-weather").WeatherPoint;
 type WeatherHour = import("./resort-weather").WeatherHour;
 type WeatherNow = import("./resort-weather").WeatherNow;
 type WeatherDay = import("./resort-weather").WeatherDay;
-// json/sources.json: the sources, described for the sources page.
-type DescribedSources = import("./sources").TheSourcesTheDataIsBuiltFromDescribed;
-type DescribedSource = import("./sources").DescribedSource;
+// liftradar-fetcher's data/sources_page.json (not published, so no schema here): the sources, described for the
+// sources page, in its order. Links are each site's home page (or a licence or credit page); the texts are English,
+// with Markdown links, [text](https://...).
+type DescribedSource = { name: string; links: string[]; description: string; caveat: string | null };
+type DescribedSources = { sections: { id: string; title: string; sources: DescribedSource[] }[] };
 // json/groups.json.
 type Groups = import("./groups").GroupsOfResortsListedSeparately;
 // history/<country>/<id>.json.

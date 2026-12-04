@@ -1,9 +1,9 @@
-// sources.html: the sources described (json/sources.json, written by liftradar-fetcher from its data/sources.json),
-// drawn into #described at build time (scripts/build.mjs, by prerender()) or here when the page wasn't built (npm run
-// dev); and every source the current data was built from (each report's `source_details`, which names each source by
+// sources.html: the sources described (liftradar-fetcher's data/sources_page.json, which isn't published), drawn into
+// #described at build time (scripts/build.mjs, by prerender()) or here when the page wasn't built (npm run dev, which
+// serves it at SOURCES_URL: scripts/sources-page.mjs); and every source the current data was built from (each report's `source_details`, which names each source by
 // its website), grouped by what it gives, with how many resorts use it.
 
-const SOURCES_URL = "/json/sources.json";
+const SOURCES_URL = "/sources_page.json";
 const PRERENDERING = Boolean(window.PRERENDER);
 
 const siteOf = (/** @type {string} */ url) => new URL(url).hostname.replace(/^www\./, "");

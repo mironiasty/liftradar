@@ -2,11 +2,13 @@
 // Builds the site as it's deployed: the pages and the data, combined into one folder (DEVELOPMENT.md "Running locally").
 // pages.yml runs it before uploading the folder to Cloudflare; locally, `npm run build` (then `npm run preview`):
 //
-//   node scripts/build.mjs [--data <dir>] [--out <dir>] [--image-cache <dir>]
+//   node scripts/build.mjs [--data <dir>] [--sources <file>] [--out <dir>] [--image-cache <dir>]
 //   node scripts/build.mjs --check      the links the build stops on, in web/ as it is (npm run check)
 //
 // --data: where json/, history/ and schema/ are (the data branch), with ski/ if the ski tiles are there too
 //         (DEVELOPMENT.md "Ski tiles"); web/ when left out, where DEVELOPMENT.md "Running locally" links them.
+// --sources: liftradar-fetcher's data/sources_page.json, the sources page's descriptions (not in the data); its
+//         checkout next to this repo when left out (sources-page.mjs).
 // --out:  the folder to build into, emptied first; _site when left out, as wrangler.jsonc reads it.
 // --image-cache: the resort images of the last build, which og.mjs draws only when they change; .cache/og when left out.
 //
@@ -18,6 +20,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statS
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { FETCHER_SOURCES_PAGE } from "./sources-page.mjs";
 import { PAGES } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,6 +28,7 @@ const web = join(root, "web");
 const { values } = parseArgs({
   options: {
     data: { type: "string" },
+    sources: { type: "string" },
     out: { type: "string" },
     check: { type: "boolean" },
     "image-cache": { type: "string" },
@@ -32,6 +36,7 @@ const { values } = parseArgs({
 });
 const data = resolve(values.data ?? web);
 const out = resolve(values.out ?? join(root, "_site"));
+const sourcesPage = resolve(values.sources ?? FETCHER_SOURCES_PAGE);
 
 // What the site takes from the data. The site itself is all of web/, but for what DEVELOPMENT.md "Running locally"
 // links or unpacks there (git-ignored): the data, the ski tiles and the 3D engine, which come in below.
@@ -117,6 +122,8 @@ for (const file of readdirSync(web)) {
   cpSync(join(web, file), join(out, file), { recursive: true });
 }
 for (const part of DATA_PARTS) cpSync(join(data, part), join(out, part), { recursive: true, dereference: true });
+// Older data still has the sources described, which aren't published any more (DEVELOPMENT.md "Sources page").
+for (const left of ["json/sources.json", "schema/sources.schema.json"]) rmSync(join(out, left), { force: true });
 // The ski tiles, only for the build to read (their elevations, for the country pages and the resort images): they're
 // served from their own Worker (DEVELOPMENT.md "Ski tiles"), so they're taken out again below. Without them (not built
 // yet, or GitHub failing) those pages go without the elevations.
@@ -159,9 +166,9 @@ rewrite([...html(), ...scripts], (text) => text.replace(pageLink, "$1$4"));
 const left = [...html(), ...scripts].filter((path) => pageLinkLeft(readFileSync(path, "utf8")));
 if (left.length) throw new Error(`Links to .html pages left in ${left.join(", ")}: add the page to PAGES`);
 
-// The lists that follow the data, in every language (scripts/lists.mjs): the sources described (json/sources.json) in
+// The lists that follow the data, in every language (scripts/lists.mjs): the sources described (--sources) in
 // sources.html, the countries in index.html. Without them the pages lack them, so the site doesn't go out.
-node("lists.mjs", out);
+node("lists.mjs", out, sourcesPage);
 
 // Scripts keep their top-level names (esbuild leaves them alone when not bundling): the pages share them from
 // common.js. A failure here only costs a few kilobytes: the unminified files stay valid.

@@ -14,8 +14,8 @@ the section you're changing first, and keep it up to date in the same change.
 - `about.html` is the public description of liftradar-fetcher's output. Keep it in sync with what the fetcher does;
   when in doubt, check `../liftradar-fetcher/README.md`, its `docs/sources/` and the code there. It keeps to what a reader
   needs: per-source detail goes in that README's "Data details". `sources.html` shows the fetcher's own description of
-  each source (`json/sources.json`, from its `data/sources.json`; DEVELOPMENT.md "Sources page"): edit a source there,
-  not here.
+  each source (its `data/sources_page.json`, written from its `data/sources.json` and read by the build from that repo,
+  not published; DEVELOPMENT.md "Sources page"): edit a source there, not here.
 - `../liftradar-fetcher/CLAUDE.md` has the full checklist of what to update here after a fetcher
   change, and which fields each page reads.
 - `/cs/`, `/de/`, `/fr/`, `/it/` and `/pl/` are generated on deploy from the English pages and `i18n/<language>.json`

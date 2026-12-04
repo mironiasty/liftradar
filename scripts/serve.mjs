@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Serves the site from the repo as it is, unbuilt, for working on it (DEVELOPMENT.md "Running locally"): `npm run dev`.
 //
-//   node scripts/serve.mjs [--data <dir>] [--port 8000]
+//   node scripts/serve.mjs [--data <dir>] [--sources <file>] [--port 8000]
 //
 // --data: where json/, history/, schema/ and ski/ are (the data branch); web/ when left out, where DEVELOPMENT.md
 //         "Running locally" links them.
+// --sources: liftradar-fetcher's data/sources_page.json, for the sources page; its checkout next to this repo when left
+//         out (sources-page.mjs).
 // Each request reads the files again, so an edit shows on reload. /cs/, /de/, /fr/, /it/ and /pl/ are translated as they're
 // asked for, from i18n/, the Today page's day files and pages made (scripts/changes.mjs), the country pages and the resorts' own pages built (scripts/countries.mjs, resorts.mjs). As on Cloudflare, /about serves about.html, and a missing file 404.html. Only this computer
 // can reach it. The 3D engine is unpacked first when it isn't here yet.
@@ -19,12 +21,16 @@ import { areaPageFor } from "./areas.mjs";
 import { CHANGES_DIR, changesFile, dayPage, dayPageAddress, feedFile } from "./changes.mjs";
 import { countryPageFor, countryPaths } from "./countries.mjs";
 import { resortPageFor } from "./resorts.mjs";
+import { FETCHER_SOURCES_PAGE, SOURCES_PAGE } from "./sources-page.mjs";
 import { languages, PAGES, translatePage } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const web = join(root, "web");
-const { values } = parseArgs({ options: { data: { type: "string" }, port: { type: "string", default: "8000" } } });
+const { values } = parseArgs({
+  options: { data: { type: "string" }, sources: { type: "string" }, port: { type: "string", default: "8000" } },
+});
 const data = resolve(values.data ?? web);
+const sourcesPage = resolve(values.sources ?? FETCHER_SOURCES_PAGE);
 const DATA_PARTS = ["json", "history", "schema", "ski"];
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -88,6 +94,10 @@ async function find(path) {
         : translatePage("today.html", language, strings);
     const all = ["en", ...languages().map((l) => l.language)];
     return { body: dayPage(html, language, date, all), type: TYPES[".html"] };
+  }
+  // The sources page's descriptions, from the fetcher's checkout (sources-page.mjs).
+  if (path === `/${SOURCES_PAGE}`) {
+    return existsSync(sourcesPage) ? { body: readFileSync(sourcesPage), type: TYPES[".json"] } : null;
   }
   if (DATA_PARTS.includes(top)) {
     const found = file(data, path);
