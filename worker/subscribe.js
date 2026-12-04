@@ -1,7 +1,8 @@
-// Subscribing to the webhooks oneself (DEVELOPMENT.md "Webhooks"; for the subscribers: docs/webhooks.md), at
+// Subscribing to the webhooks oneself (DEVELOPMENT.md "Webhooks"; for the subscribers: docs/webhooks.md, a draft until it goes on api.html), at
 // /webhooks/<WEBHOOK_PATH>/, an address we give out rather than publish: its part WEBHOOK_PATH is a Worker secret, so
 // it isn't in this public repo either. Another /webhooks/<…>/ is the site's 404.
 //
+//   GET    …/subscriptions        what it is and how to subscribe
 //   POST   …/subscriptions        {"url", "countries"?, "resorts"?, "what"?}: we POST {"type": "verify", "challenge"}
 //                                 to the url, and add it only when it answers with the challenge; the answer has its
 //                                 id and secret
@@ -24,7 +25,6 @@ export const PER_HOST = 3;
 /** Attempts to subscribe from one IP address in an hour. */
 export const PER_IP_HOUR = 10;
 const TIMEOUT_MS = 10_000;
-const DOCS = "https://github.com/mironiasty/liftradar/blob/main/docs/webhooks.md";
 const USER_AGENT = "LiftRadar-Webhooks/1 (+https://liftradar.eu)";
 
 /**
@@ -37,10 +37,21 @@ const USER_AGENT = "LiftRadar-Webhooks/1 (+https://liftradar.eu)";
 export async function handleSubscriptions(request, env, part, rest) {
   if (!env.WEBHOOK_PATH || !env.WEBHOOKS || !(await sameText(part, env.WEBHOOK_PATH))) return null;
   const kv = env.WEBHOOKS;
+  const base = `${new URL(request.url).origin}/webhooks/${part}/subscriptions`;
+  // The address itself, opened: what it is and where it's described.
+  if (
+    (rest.length <= 1 && !rest[0]) ||
+    (rest.length === 1 && rest[0] === "subscriptions" && request.method === "GET")
+  ) {
+    return Response.json({
+      about: "LiftRadar's webhook: POST which resorts changed to your server after each update of the data.",
+      subscribe: `POST ${base} with {"url": "https://…", "countries"?: [...], "resorts"?: [...], "what"?: [...]}`,
+    });
+  }
   if (rest[0] !== "subscriptions" || rest.length > 2) return error(404, "Not found");
   if (rest.length === 1) {
-    if (request.method !== "POST") return error(405, "POST to subscribe", { Allow: "POST" });
-    return subscribe(request, kv, `${new URL(request.url).origin}/webhooks/${part}/subscriptions`);
+    if (request.method !== "POST") return error(405, "POST to subscribe", { Allow: "GET, POST" });
+    return subscribe(request, kv, base);
   }
   const id = rest[1];
   const stored = /^[0-9a-f-]{36}$/.test(id) ? await kv.get(SUB_PREFIX + id) : null;
@@ -118,7 +129,7 @@ async function subscribe(request, kv, base) {
   await kv.put(SUB_PREFIX + sub.id, JSON.stringify(sub));
   const { by, ...shown } = sub;
   return Response.json(
-    { ...shown, subscription: `${base}/${sub.id}`, docs: DOCS },
+    { ...shown, subscription: `${base}/${sub.id}` },
     { status: 201, headers: { Location: `${base}/${sub.id}` } },
   );
 }

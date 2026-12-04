@@ -4,13 +4,13 @@
 // publish (worker/subscribe.js), or we add them by hand (scripts/webhooks.mjs).
 //
 // pages.yml calls POST /webhooks/dispatch after each deploy (the free plan's five crons are the fetch trigger's), with
-// the token in WEBHOOK_DISPATCH_TOKEN (a Worker secret, and the GitHub secret of the same name). Each subscriber gets
-// the latest day's events it hasn't had yet, in one POST: an event is new the first time its resort has that `what`
-// on the day, and sent again, with `update: true`, when a later run of the day changes it. A failed POST is tried
-// again at the next deploy; a day's events not delivered by the end of the day are dropped with it. A subscriber whose
+// the token in WEBHOOK_DISPATCH_TOKEN (a Worker secret, and the GitHub secret of the same name). Each subscriber gets,
+// in one POST, the resorts with an event of the latest day it hasn't had yet (filtered by its countries, resorts and
+// kinds), each with the address of its JSON file, and nothing more: an event is new the first time its resort has
+// that `what` on the day, or when a later run of the day changes it. A failed POST is tried again at the next deploy;
+// a day's changes not delivered by the end of the day are dropped with it. A subscriber whose
 // POSTs have all failed for FAIL_DAYS is removed: it can subscribe again.
 
-/** @typedef {import("../types/index").SnowConditionsForAllResorts} Index */
 /** @typedef {import("../types/index").IndexResort} IndexResort */
 /** @typedef {import("../types/changes-day").ChangesDay} ChangesDay */
 /** @typedef {import("../types/changes-day").ChangesEvent} ChangesEvent */
@@ -211,8 +211,6 @@ export async function dispatch(env, origin, now = Date.now()) {
   const events = await Promise.all(
     file.events.map(async (e) => ({ e, key: `${e.c}/${e.id}/${e.what}`, hash: await hash(JSON.stringify(e)) })),
   );
-  /** @type {Map<string, IndexResort> | null} */
-  let resorts = null;
 
   const results = await Promise.all(
     subs.map(async (sub) => {
@@ -225,23 +223,13 @@ export async function dispatch(env, origin, now = Date.now()) {
       state[sub.id] = d;
       const due = events.filter(({ e, key, hash }) => wants(sub, e) && d.sent[key] !== hash);
       if (!due.length) return { id: sub.id, sent: 0 };
-      resorts ??= new Map(
-        /** @type {Index} */ (await read("/json/index.json")).resorts.map((r) => [`${r.country}/${r.id}`, r]),
-      );
-      const known = due.filter(({ e }) => resorts?.has(`${e.c}/${e.id}`));
-      const payload = {
-        type: "changes",
-        version: 1,
-        day: file.day,
-        updated: file.updated,
-        runs: file.runs,
-        events: known.map(({ e, key }) => ({
-          ...changeEntry(e, /** @type {IndexResort} */ (resorts?.get(`${e.c}/${e.id}`))),
-          ...(key in d.sent && { update: true }),
-        })),
-        page: `${SITE}/changes/${file.day}`,
-      };
-      const error = known.length ? await deliver(sub, payload, now) : null;
+      // Only which resorts changed, each once, and where to read them: the events' own format is experimental.
+      const changed = [...new Set(due.map(({ e }) => `${e.c}/${e.id}`))].map((key) => {
+        const [country, id] = key.split("/");
+        return { country, id, json: `${SITE}/json/${country}/${id}.json` };
+      });
+      const payload = { type: "changes", version: 1, day: file.day, updated: file.updated, resorts: changed };
+      const error = await deliver(sub, payload, now);
       if (error) {
         d.failures += 1;
         d.failing_since ??= new Date(now).toISOString();
@@ -257,7 +245,7 @@ export async function dispatch(env, origin, now = Date.now()) {
       d.failures = 0;
       delete d.failing_since;
       d.last_ok = new Date(now).toISOString();
-      return { id: sub.id, sent: known.length };
+      return { id: sub.id, sent: changed.length };
     }),
   );
   // Subscribers removed since are forgotten.
