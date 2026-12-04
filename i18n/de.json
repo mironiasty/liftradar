@@ -793,5 +793,22 @@
   "Show {n} resorts": {
     "one": "{n} Skigebiet zeigen",
     "other": "{n} Skigebiete zeigen"
+  },
+  "Webhook": "Webhook",
+  "api-webhook": {
+    "text": "Statt abzufragen, kann dein Server erfahren, welche Skigebiete sich geändert haben: Nach jeder Aktualisierung der Daten schicken wir ihm per <code>POST</code> die Skigebiete mit einer Änderung seit seiner letzten Zustellung (die Änderungen der Seite <a href=\"today.html\">Heute</a>), jedes mit der Adresse seiner Datei, und nichts, wenn sich nichts geändert hat. Die Adresse zum Abonnieren gibt es auf Anfrage: miron [at] liftradar.eu.",
+    "en": "d37901a3"
+  },
+  "api-webhook-subscribe": {
+    "text": "Nötig ist nur <code>url</code>, https mit einem Domainnamen. Die Filter sind optional: <code>countries</code>, <code>resorts</code> (<code>at/soelden</code>) und <code>what</code>, die Arten von Änderungen: <code>new</code>, <code>season</code>, <code>reopen</code>, <code>closed</code>, <code>closed_day</code>, <code>change</code>, <code>list</code>, <code>snow</code>, <code>lifts</code>. Bevor wir sie hinzufügen, schicken wir per <code>POST</code> <code>{\"type\": \"verify\", \"challenge\": \"…\"}</code> an die URL: Antworte innerhalb von 10 Sekunden mit <code>{\"challenge\": \"…\"}</code>. Die Antwort auf deine Anfrage enthält die Adresse des Abonnements und sein <code>secret</code>: Bewahre es auf, es wird nicht noch einmal angezeigt.",
+    "en": "5e27d775"
+  },
+  "api-webhook-deliveries": {
+    "text": "So sieht eine Zustellung aus: Den Rest liest du aus der Datei jedes Skigebiets. Ein Skigebiet kommt am selben Tag erneut, wenn eine spätere Aktualisierung etwas Neues dafür hat. Antworte innerhalb von 10 Sekunden mit einem beliebigen <code>2xx</code>: Eine fehlgeschlagene Zustellung kommt bei der nächsten Aktualisierung erneut, und ein Abonnement, dessen Zustellungen 3 Tage lang alle fehlschlagen, wird entfernt.",
+    "en": "a85aa208"
+  },
+  "api-webhook-signature": {
+    "text": "Jede Zustellung ist signiert: <code>X-LiftRadar-Signature: t=&lt;unix time&gt;,v1=&lt;signature&gt;</code>, der hexadezimale HMAC-SHA256 mit deinem Secret über <code>&lt;t&gt;.&lt;the body as received&gt;</code>. Prüfe ihn und dass <code>t</code> höchstens 5 Minuten alt ist. Mit dem Secret (<code>Authorization: Bearer &lt;secret&gt;</code>) zeigt <code>GET</code> auf die Adresse des Abonnements, wie seine Zustellungen liefen, und <code>DELETE</code> beendet es.",
+    "en": "8d824c6c"
   }
 }

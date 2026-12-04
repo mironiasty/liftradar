@@ -426,10 +426,10 @@ npx @modelcontextprotocol/inspector   # then connect to http://localhost:8787/mc
 Projects can be told which resorts changed rather than polling: one signed `POST` per deploy with the resorts that
 have a change of the [Today page](#today-page) they haven't had, each with the address of its JSON file and nothing
 more (`worker/webhooks.js`), so what they read is the resorts' files, a public contract, not the Today page's
-experimental events. Not in `api.html`: they subscribe themselves at an address we give out
-(`worker/subscribe.js`), or we add them by hand, and `docs/webhooks.md` (the format they get, how to subscribe and
-check the signature) is what we send with it. The kinds of change (`what`, their filter) are those of
-`experimental/changes/<day>.json`: a kind added or renamed there goes in `docs/webhooks.md` too.
+experimental events. `api.html` ("Webhook") describes it for them: subscribing, what they get, the signature. They
+subscribe themselves at an address we give out on request (`worker/subscribe.js`; `GET` on it links to that
+section), or we add them by hand. The kinds of change (`what`, their filter) are those of
+`experimental/changes/<day>.json`: a kind added or renamed there goes in `api.html` too.
 
 - Subscribing: `POST https://liftradar.eu/webhooks/<WEBHOOK_PATH>/subscriptions` with `{"url", "countries"?,
   "resorts"?, "what"?}`. `WEBHOOK_PATH` is a Worker secret, so the address is neither on the site nor in this public

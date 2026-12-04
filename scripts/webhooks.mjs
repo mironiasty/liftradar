@@ -137,7 +137,9 @@ if (command === "list") {
     ...(values.note && { note: values.note }),
     added: new Date().toISOString(),
   });
-  console.log(`Added ${id}. Its secret, to check the X-LiftRadar-Signature header (docs/webhooks.md):\n${secret}`);
+  console.log(
+    `Added ${id}. Its secret, to check the X-LiftRadar-Signature header (https://liftradar.eu/api#webhook):\n${secret}`,
+  );
   console.log("It gets the day's changes so far at the next deploy.");
 } else if (command === "remove") {
   if (!subs.some((s) => s.id === id)) fail(`No subscriber ${id}.`);

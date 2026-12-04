@@ -1,4 +1,4 @@
-// Webhooks (DEVELOPMENT.md "Webhooks"; the format the receivers get: docs/webhooks.md): the Today page's changes
+// Webhooks (DEVELOPMENT.md "Webhooks"; the format the receivers get: web/api.html "Webhook"): the Today page's changes
 // (experimental/changes/<day>.json, scripts/changes.mjs) sent to subscribers as signed POSTs. The subscribers are in the
 // KV namespace bound as WEBHOOKS, each under its own key (sub:<id>): they subscribe themselves at an address we don't
 // publish (worker/subscribe.js), or we add them by hand (scripts/webhooks.mjs).

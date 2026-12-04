@@ -117,7 +117,7 @@ test("each subscriber gets the resorts that changed, once, with their files' add
   ]);
   assert.equal(all.body.events, undefined);
   assert.equal(all.body.delivery, all.headers["X-LiftRadar-Delivery"]);
-  // As a receiver checks it (docs/webhooks.md).
+  // As a receiver checks it (api.html "Webhook").
   const [t, v1] = all.headers["X-LiftRadar-Signature"].split(",").map((p) => p.split("=")[1]);
   assert.equal(v1, createHmac("sha256", "secret-all").update(`${t}.${all.raw}`).digest("hex"));
 
@@ -309,4 +309,18 @@ test("subscribe: another /webhooks/ address is the site's 404", async () => {
   delete env.WEBHOOK_PATH;
   const none = await worker.fetch(new Request(BASE, { method: "POST", body: "{}" }), env);
   assert.equal(await none.text(), "404 page");
+});
+
+test("subscribe: the address opened with GET says what it is and links to the docs", async () => {
+  const { call } = subscribeSetup();
+  for (const response of [
+    await call(""),
+    await worker.fetch(new Request("https://liftradar.eu/webhooks/hidden-part"), subscribeSetup().env),
+  ]) {
+    assert.equal(response.status, 200);
+    const info = await response.json();
+    assert.equal(info.docs, "https://liftradar.eu/api#webhook");
+    assert.match(info.subscribe, /^POST https:\/\/liftradar\.eu\/webhooks\/hidden-part\/subscriptions /);
+  }
+  assert.equal((await call("", { method: "PUT" })).status, 405);
 });

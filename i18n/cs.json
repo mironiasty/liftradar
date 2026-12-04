@@ -840,5 +840,22 @@
     "few": "Zobrazit {n} střediska",
     "many": "Zobrazit {n} střediska",
     "other": "Zobrazit {n} středisek"
+  },
+  "Webhook": "Webhook",
+  "api-webhook": {
+    "text": "Místo dotazování se váš server může dozvědět, která střediska se změnila: po každé aktualizaci dat mu pošleme <code>POST</code> se středisky, u nichž se od poslední dodávky něco změnilo (změny ze stránky <a href=\"today.html\">Dnes</a>), každé s adresou svého souboru, a když se nic nezměnilo, nic. Adresu pro přihlášení poskytneme na požádání: miron [at] liftradar.eu.",
+    "en": "d37901a3"
+  },
+  "api-webhook-subscribe": {
+    "text": "Povinné je jen <code>url</code>, https s doménovým jménem. Filtry jsou nepovinné: <code>countries</code>, <code>resorts</code> (<code>at/soelden</code>) a <code>what</code>, druhy změn: <code>new</code>, <code>season</code>, <code>reopen</code>, <code>closed</code>, <code>closed_day</code>, <code>change</code>, <code>list</code>, <code>snow</code>, <code>lifts</code>. Před přidáním pošleme na tu adresu <code>POST</code> <code>{\"type\": \"verify\", \"challenge\": \"…\"}</code>: odpovězte do 10 sekund <code>{\"challenge\": \"…\"}</code>. Odpověď na vaši žádost obsahuje adresu odběru a jeho <code>secret</code>: uschovejte si ho, znovu se nezobrazí.",
+    "en": "5e27d775"
+  },
+  "api-webhook-deliveries": {
+    "text": "Takto vypadá dodávka: zbytek si přečtete ze souboru každého střediska. Středisko přijde týž den znovu, když pozdější aktualizace pro něj má něco nového. Odpovězte libovolným <code>2xx</code> do 10 sekund: nepovedená dodávka přijde znovu při další aktualizaci a odběr, jehož dodávky 3 dny všechny selhávají, se zruší.",
+    "en": "a85aa208"
+  },
+  "api-webhook-signature": {
+    "text": "Každá dodávka je podepsaná: <code>X-LiftRadar-Signature: t=&lt;unix time&gt;,v1=&lt;signature&gt;</code>, šestnáctkový HMAC-SHA256 s vaším tajemstvím z <code>&lt;t&gt;.&lt;the body as received&gt;</code>. Ověřte ho a také, že <code>t</code> není starší než 5 minut. S tajemstvím (<code>Authorization: Bearer &lt;secret&gt;</code>) ukáže <code>GET</code> na adresu odběru, jak dopadly jeho dodávky, a <code>DELETE</code> ho ukončí.",
+    "en": "8d824c6c"
   }
 }

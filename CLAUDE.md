@@ -32,8 +32,9 @@ the section you're changing first, and keep it up to date in the same change.
 - `worker/mcp.js` is the MCP server at `/mcp` (DEVELOPMENT.md "MCP"), the Worker's only script: its tools read the same
   files, so after a fetcher change check them too, and keep `api.html` ("MCP") in step with them.
 - `worker/webhooks.js` tells the webhooks' subscribers which resorts changed (with each one's file address); they
-  subscribe at an address we give out (`worker/subscribe.js`, DEVELOPMENT.md "Webhooks"). `docs/webhooks.md`, which we
-  send them, describes subscribing and what they receive; keep it in step with the code, and never write `WEBHOOK_PATH`'s value in the repo.
+  subscribe at an address we give out (`worker/subscribe.js`, DEVELOPMENT.md "Webhooks"). `api.html` ("Webhook")
+  describes subscribing and what they receive: keep it in step with the code, and never write `WEBHOOK_PATH`'s value
+  in the repo.
 - TrailRider's 3D engine reaches the site as a release pinned in `engine.json` (DEVELOPMENT.md "3D engine"),
   unpacked into `web/engine/` by `scripts/engine.mjs`: move the pin, never edit what's unpacked.
 - Run `npm run check` before committing (`npm run format` fixes the formatting). `package.json` is for

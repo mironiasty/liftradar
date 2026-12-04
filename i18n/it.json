@@ -794,5 +794,22 @@
   "Show {n} resorts": {
     "one": "Mostra {n} località",
     "other": "Mostra {n} località"
+  },
+  "Webhook": "Webhook",
+  "api-webhook": {
+    "text": "Invece di interrogare, il tuo server può essere avvisato di quali comprensori sono cambiati: dopo ogni aggiornamento dei dati gli inviamo in <code>POST</code> i comprensori con un cambiamento dalla sua ultima consegna (i cambiamenti della pagina <a href=\"today.html\">Oggi</a>), ognuno con l'indirizzo del suo file, e niente quando non è cambiato niente. L'indirizzo per iscriversi si ottiene su richiesta: miron [at] liftradar.eu.",
+    "en": "d37901a3"
+  },
+  "api-webhook-subscribe": {
+    "text": "Serve solo <code>url</code>, https con un nome di dominio. I filtri sono facoltativi: <code>countries</code>, <code>resorts</code> (<code>at/soelden</code>) e <code>what</code>, i tipi di cambiamento: <code>new</code>, <code>season</code>, <code>reopen</code>, <code>closed</code>, <code>closed_day</code>, <code>change</code>, <code>list</code>, <code>snow</code>, <code>lifts</code>. Prima di aggiungerlo inviamo in <code>POST</code> <code>{\"type\": \"verify\", \"challenge\": \"…\"}</code> all'url: rispondi entro 10 secondi con <code>{\"challenge\": \"…\"}</code>. La risposta alla tua richiesta contiene l'indirizzo dell'iscrizione e il suo <code>secret</code>: conservalo, non verrà più mostrato.",
+    "en": "5e27d775"
+  },
+  "api-webhook-deliveries": {
+    "text": "Questa è una consegna: il resto si legge dal file di ogni comprensorio. Un comprensorio torna lo stesso giorno quando un aggiornamento successivo ha qualcosa di nuovo per lui. Rispondi con un qualsiasi <code>2xx</code> entro 10 secondi: una consegna fallita torna al prossimo aggiornamento, e un'iscrizione le cui consegne falliscono tutte per 3 giorni viene rimossa.",
+    "en": "a85aa208"
+  },
+  "api-webhook-signature": {
+    "text": "Ogni consegna è firmata: <code>X-LiftRadar-Signature: t=&lt;unix time&gt;,v1=&lt;signature&gt;</code>, l'HMAC-SHA256 esadecimale, con il tuo segreto, di <code>&lt;t&gt;.&lt;the body as received&gt;</code>. Verificalo, e che <code>t</code> sia entro 5 minuti. Con il segreto (<code>Authorization: Bearer &lt;secret&gt;</code>), <code>GET</code> sull'indirizzo dell'iscrizione mostra com'è andata ogni consegna, e <code>DELETE</code> la termina.",
+    "en": "8d824c6c"
   }
 }

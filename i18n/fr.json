@@ -794,5 +794,22 @@
   "Show {n} resorts": {
     "one": "Voir {n} station",
     "other": "Voir {n} stations"
+  },
+  "Webhook": "Webhook",
+  "api-webhook": {
+    "text": "Plutôt que d'interroger, votre serveur peut être prévenu des stations qui ont changé : après chaque mise à jour des données, nous lui envoyons en <code>POST</code> les stations ayant un changement depuis sa dernière livraison (les changements de la page <a href=\"today.html\">Aujourd'hui</a>), chacune avec l'adresse de son fichier, et rien quand rien n'a changé. L'adresse d'abonnement est donnée sur demande : miron [at] liftradar.eu.",
+    "en": "d37901a3"
+  },
+  "api-webhook-subscribe": {
+    "text": "Seul <code>url</code>, en https avec un nom de domaine, est requis. Les filtres sont facultatifs : <code>countries</code>, <code>resorts</code> (<code>at/soelden</code>) et <code>what</code>, les types de changement : <code>new</code>, <code>season</code>, <code>reopen</code>, <code>closed</code>, <code>closed_day</code>, <code>change</code>, <code>list</code>, <code>snow</code>, <code>lifts</code>. Avant de l'ajouter, nous envoyons en <code>POST</code> <code>{\"type\": \"verify\", \"challenge\": \"…\"}</code> à l'url : répondez dans les 10 secondes avec <code>{\"challenge\": \"…\"}</code>. La réponse à votre demande contient l'adresse de l'abonnement et son <code>secret</code> : gardez-le, il ne sera plus affiché.",
+    "en": "5e27d775"
+  },
+  "api-webhook-deliveries": {
+    "text": "Voilà une livraison : lisez le fichier de chaque station pour le reste. Une station revient le même jour quand une mise à jour ultérieure a du nouveau pour elle. Répondez par n'importe quel <code>2xx</code> dans les 10 secondes : une livraison échouée revient à la mise à jour suivante, et un abonnement dont toutes les livraisons échouent pendant 3 jours est supprimé.",
+    "en": "a85aa208"
+  },
+  "api-webhook-signature": {
+    "text": "Chaque livraison est signée : <code>X-LiftRadar-Signature: t=&lt;unix time&gt;,v1=&lt;signature&gt;</code>, le HMAC-SHA256 en hexadécimal, avec votre secret, de <code>&lt;t&gt;.&lt;the body as received&gt;</code>. Vérifiez-le, et que <code>t</code> date de moins de 5 minutes. Avec le secret (<code>Authorization: Bearer &lt;secret&gt;</code>), <code>GET</code> sur l'adresse de l'abonnement montre comment se sont passées ses livraisons, et <code>DELETE</code> y met fin.",
+    "en": "8d824c6c"
   }
 }

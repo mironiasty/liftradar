@@ -96,6 +96,7 @@
     <li><a href="#ski-map" data-i18n>Pistes and lifts</a></li>
     <li><a href="#reading" data-i18n>Reading the values</a></li>
     <li><a href="#polling" data-i18n>Polling</a></li>
+    <li><a href="#webhook" data-i18n>Webhook</a></li>
   </ul>
 
   <h2 id="mcp">MCP</h2>
@@ -192,6 +193,41 @@ GET https://tiles.liftradar.eu/ski/v1/meta.json</code></pre>
   <p data-i18n="api-polling">The data changes three times a day, at about 08:20, 09:40 and 13:40 CET, so there's no point reading it more often
     than hourly. The files have an <code>ETag</code>: send <code>If-None-Match</code> and an unchanged file costs nothing.
     Questions, or a use we should know about: miron [at] liftradar.eu.</p>
+
+  <h2 id="webhook" data-i18n>Webhook</h2>
+  <p data-i18n="api-webhook">Instead of polling, your server can be told which resorts changed: after each update of the
+    data we <code>POST</code> it the resorts with a change since its last delivery (the changes of the
+    <a href="today.html">Today</a> page), each with the address of its file, and nothing when nothing changed. The
+    address to subscribe at is given on request: miron [at] liftradar.eu.</p>
+  <pre><code>POST https://liftradar.eu/webhooks/&lt;…&gt;/subscriptions
+{"url": "https://example.com/hook", "countries": ["at", "ch"], "what": ["season", "reopen"]}</code></pre>
+  <p data-i18n="api-webhook-subscribe">Only <code>url</code>, https with a domain name, is needed. The filters are
+    optional: <code>countries</code>, <code>resorts</code> (<code>at/soelden</code>) and <code>what</code>, the kinds of
+    change: <code>new</code>, <code>season</code>, <code>reopen</code>, <code>closed</code>, <code>closed_day</code>,
+    <code>change</code>, <code>list</code>, <code>snow</code>, <code>lifts</code>. Before adding it, we <code>POST</code>
+    <code>{"type": "verify", "challenge": "…"}</code> to the url: answer within 10 seconds with
+    <code>{"challenge": "…"}</code>. The answer to your request has the subscription's address and its
+    <code>secret</code>: keep it, it isn't shown again.</p>
+  <pre><code>{"type": "changes", "version": 1, "day": "2026-12-04", "updated": "2026-12-04T13:44:36+01:00",
+ "resorts": [{"country": "at", "id": "soelden", "json": "https://liftradar.eu/json/at/soelden.json"}],
+ "delivery": "5b0c3c1e-…"}</code></pre>
+  <p data-i18n="api-webhook-deliveries">That's a delivery: read each resort's file for the rest. A resort comes again
+    the same day when a later update has something new for it. Answer with any <code>2xx</code> within 10 seconds: a
+    failed delivery comes again at the next update, and a subscription whose deliveries all fail for 3 days is
+    removed.</p>
+  <p data-i18n="api-webhook-signature">Each delivery is signed: <code>X-LiftRadar-Signature: t=&lt;unix
+    time&gt;,v1=&lt;signature&gt;</code>, the hex HMAC-SHA256, with your secret, of <code>&lt;t&gt;.&lt;the body as
+    received&gt;</code>. Check it, and that <code>t</code> is within 5 minutes. With the secret
+    (<code>Authorization: Bearer &lt;secret&gt;</code>), <code>GET</code> on the subscription's address shows how its
+    deliveries went, and <code>DELETE</code> ends it.</p>
+  <pre><code>import { createHmac, timingSafeEqual } from "node:crypto";
+
+function verify(secret, header, rawBody) {
+  const { t, v1 = "" } = Object.fromEntries(header.split(",").map((part) =&gt; part.split("=")));
+  const expected = createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
+  return Math.abs(Date.now() / 1000 - Number(t)) &lt; 300 &amp;&amp; v1.length === expected.length &amp;&amp;
+    timingSafeEqual(Buffer.from(v1), Buffer.from(expected));
+}</code></pre>
 
   <footer class="site-footer">
     <nav aria-label="Footer">
