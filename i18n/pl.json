@@ -943,22 +943,5 @@
     "text": "Podawaj jako źródło te strony, których <code>attribution_required</code> nie jest <code>false</code> (zob. <a href=\"#credit\">Źródła i ich podawanie</a>), Open-Meteo przy pogodzie i OpenSkiData (© współtwórcy OpenStreetMap, ODbL) przy wartościach <code>map_…</code>.",
     "en": "8f32b298"
   },
-  "Questions, or a use we should know about: miron [at] liftradar.eu.": "Pytania albo zastosowanie, o którym warto nam wiedzieć: miron [at] liftradar.eu.",
-  "Webhook": "Webhook",
-  "api-webhook": {
-    "text": "Zamiast odpytywać, twój serwer może dostawać informację, które ośrodki się zmieniły: po każdej aktualizacji danych wysyłamy mu <code>POST</code> z ośrodkami, w których coś się zmieniło od ostatniej dostawy (zmiany ze strony <a href=\"today.html\">Dziś</a>), każdy z adresem swojego pliku, a gdy nic się nie zmieniło, nic. Adres do zapisu podajemy na prośbę: miron [at] liftradar.eu.",
-    "en": "d37901a3"
-  },
-  "api-webhook-subscribe": {
-    "text": "Wymagany jest tylko <code>url</code>: https z nazwą domeny. Filtry są opcjonalne: <code>countries</code>, <code>resorts</code> (<code>at/soelden</code>) i <code>what</code>, rodzaje zmian: <code>new</code>, <code>season</code>, <code>reopen</code>, <code>closed</code>, <code>closed_day</code>, <code>change</code>, <code>list</code>, <code>snow</code>, <code>lifts</code>. Przed dodaniem wysyłamy na ten adres <code>POST</code> <code>{\"type\": \"verify\", \"challenge\": \"…\"}</code>: odpowiedz w ciągu 10 sekund <code>{\"challenge\": \"…\"}</code>. Odpowiedź na twoje zgłoszenie zawiera adres subskrypcji i jej <code>secret</code>: zachowaj go, nie zostanie pokazany ponownie.",
-    "en": "5e27d775"
-  },
-  "api-webhook-deliveries": {
-    "text": "Tak wygląda dostawa: resztę przeczytasz z pliku każdego ośrodka. Ośrodek przychodzi ponownie tego samego dnia, gdy późniejsza aktualizacja ma dla niego coś nowego. Odpowiedz dowolnym <code>2xx</code> w ciągu 10 sekund: nieudana dostawa przyjdzie znowu przy następnej aktualizacji, a subskrypcja, której wszystkie dostawy zawodzą przez 3 dni, zostaje usunięta.",
-    "en": "a85aa208"
-  },
-  "api-webhook-signature": {
-    "text": "Każda dostawa jest podpisana: <code>X-LiftRadar-Signature: t=&lt;unix time&gt;,v1=&lt;signature&gt;</code>, czyli szesnastkowy HMAC-SHA256, z twoim sekretem, z <code>&lt;t&gt;.&lt;the body as received&gt;</code>. Sprawdź go i to, czy <code>t</code> mieści się w 5 minutach. Z sekretem (<code>Authorization: Bearer &lt;secret&gt;</code>) <code>GET</code> na adres subskrypcji pokazuje, jak szły jej dostawy, a <code>DELETE</code> ją kończy.",
-    "en": "8d824c6c"
-  }
+  "Questions, or a use we should know about: miron [at] liftradar.eu.": "Pytania albo zastosowanie, o którym warto nam wiedzieć: miron [at] liftradar.eu."
 }
