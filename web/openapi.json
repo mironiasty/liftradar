@@ -4,7 +4,7 @@
     "title": "LiftRadar",
     "version": "1",
     "summary": "Status of ski resorts across Europe as static JSON: open lifts and slopes, snow depths, avalanche level.",
-    "description": "All the data is free to read as JSON, with no key and no sign-up: plain files on https://liftradar.eu, readable from any site (CORS allows any origin). The response formats are the JSON Schemas under https://liftradar.eu/schema/, which this document refers to.\n\n`null` means the source doesn't publish the value. `status` is never `null`: it's `open`, `closed` or `no_report`. Times are ISO 8601 with the Central European offset (+01:00, +02:00 in summer).\n\nThe data changes three times a day, at about 08:20, 09:40 and 13:40 CET, so there's no point reading it more often than hourly. The files have an `ETag`: send `If-None-Match` and an unchanged file costs nothing.\n\nQuestions, or a use we should know about: miron [at] liftradar.eu.",
+    "description": "All the data is free to read as JSON, with no key and no sign-up: plain files on https://liftradar.eu, readable from any site (CORS allows any origin). The response formats are the JSON Schemas under https://liftradar.eu/schema/, which this document refers to.\n\n`null` means the source doesn't publish the value. `status` is never `null`: it's `open`, `closed` or `no_report`. Times are ISO 8601 with the Central European offset (+01:00, +02:00 in summer), some with a fraction of a second. A number's unit is in its name: `_cm`, `_m`, `_km`, `_c` (°C), `_kmh`, `_mm`, `_h` (hours); lifts and slopes are counted as `{\"open\", \"total\"}`. A non-null `status_from` means the latest run couldn't read the report: the values are from the run at that time.\n\nThe paths tagged Resorts are stable: their addresses stay and their fields keep their meaning; new fields can be added, so skip unknown ones. A field that's going away is first marked `deprecated` in its schema (`sources` and `errors` are). The paths tagged Experimental can change or go away without notice. `linked_area` and `ski_region` are ids in `json/groups.json`; search `aliases` as well as `name`. Credit the sources in a report's `source_details` whose `attribution_required` isn't `false`.\n\nAn address with no file gets a 404 with an HTML page, not JSON.\n\nThe data changes after each run, scheduled at about 08:20, 09:40 and 13:40 CET, so there's no point reading it more often than hourly. The files have an `ETag`: send `If-None-Match` and an unchanged file costs nothing.\n\nQuestions, or a use we should know about: miron [at] liftradar.eu.",
     "contact": {
       "name": "Miron",
       "url": "https://liftradar.eu/api"
@@ -19,9 +19,8 @@
   "tags": [
     { "name": "Resorts", "description": "Resort status, snow and avalanche level, updated three times a day." },
     {
-      "name": "Pistes and lifts",
-      "description": "Lifts, pistes and ski areas of OpenSkiData, rebuilt weekly. Under the ODbL: data from OpenSkiData, © OpenStreetMap contributors.",
-      "externalDocs": { "url": "https://opendatacommons.org/licenses/odbl/" }
+      "name": "Experimental",
+      "description": "Public files that are new: their fields and addresses can change, or the files disappear, without notice. Their schemas have `\"x-experimental\": true`."
     }
   ],
   "paths": {
@@ -40,7 +39,8 @@
               "application/json": { "schema": { "$ref": "https://liftradar.eu/schema/index.schema.json" } }
             }
           },
-          "304": { "$ref": "#/components/responses/NotModified" }
+          "304": { "$ref": "#/components/responses/NotModified" },
+          "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
@@ -97,7 +97,7 @@
         "tags": ["Resorts"],
         "operationId": "getStats",
         "summary": "Stats",
-        "description": "Daily totals per country and region over the last 365 days: resorts tracked and open, and their open lifts, slopes and km.",
+        "description": "Daily totals per region over the last 365 days: resorts tracked and open, and their open lifts, slopes and km. Each of `regions` is one region (`country`, `region`), with a list per value and an entry per date of `days`: add up a country's regions for its total.",
         "parameters": [{ "$ref": "#/components/parameters/IfNoneMatch" }],
         "responses": {
           "200": {
@@ -107,77 +107,176 @@
               "application/json": { "schema": { "$ref": "https://liftradar.eu/schema/stats.schema.json" } }
             }
           },
-          "304": { "$ref": "#/components/responses/NotModified" }
-        }
-      }
-    },
-    "/ski/v1/10/{x}/{y}.json": {
-      "servers": [{ "url": "https://tiles.liftradar.eu", "description": "The ski tiles' own server; liftradar.eu/ski/ redirects there." }],
-      "get": {
-        "tags": ["Pistes and lifts"],
-        "operationId": "getSkiTile",
-        "summary": "Map tile of lifts, pistes and ski areas",
-        "description": "The lifts, pistes and ski areas of OpenSkiData in one XYZ map tile at zoom 10, each with its resort here when it has one. Only tiles with a lift or a downhill piste exist (404 for the rest). Pages and apps may add `?b=<build>` from `meta.json`, as tiles are cached for a week.",
-        "parameters": [
-          {
-            "name": "x",
-            "in": "path",
-            "required": true,
-            "description": "Tile column at zoom 10.",
-            "schema": { "type": "integer", "minimum": 0, "maximum": 1023 },
-            "example": 545
-          },
-          {
-            "name": "y",
-            "in": "path",
-            "required": true,
-            "description": "Tile row at zoom 10.",
-            "schema": { "type": "integer", "minimum": 0, "maximum": 1023 },
-            "example": 358
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The tile.",
-            "content": {
-              "application/json": { "schema": { "$ref": "https://liftradar.eu/ski/v1/tile.schema.json" } }
-            }
-          },
+          "304": { "$ref": "#/components/responses/NotModified" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
-    "/ski/v1/resorts.geojson": {
-      "servers": [{ "url": "https://tiles.liftradar.eu", "description": "The ski tiles' own server; liftradar.eu/ski/ redirects there." }],
+    "/json/groups.json": {
       "get": {
-        "tags": ["Pistes and lifts"],
-        "operationId": "getSkiResortShapes",
-        "summary": "Resort outlines",
-        "description": "Each resort's outline and point on the map, as a GeoJSON FeatureCollection. A feature's `properties.id` is `<country>/<id>`, the resort's address in the other files.",
+        "tags": ["Resorts"],
+        "operationId": "getGroups",
+        "summary": "Resort groups",
+        "description": "The groups of resorts listed separately, by id: ski areas linked by lifts and runs (`linked`, e.g. Les 3 Vallées) and passes or regions whose areas aren't linked (`region`, e.g. Dolomiti Superski), each with its name, website and members as `<country>/<id>`. A resort's `linked_area` and `ski_region` are ids here.",
+        "parameters": [{ "$ref": "#/components/parameters/IfNoneMatch" }],
         "responses": {
           "200": {
-            "description": "The resort outlines.",
+            "description": "The groups.",
+            "headers": { "ETag": { "$ref": "#/components/headers/ETag" } },
             "content": {
-              "application/geo+json": { "schema": { "$ref": "#/components/schemas/ResortShapes" } }
+              "application/json": { "schema": { "$ref": "https://liftradar.eu/schema/groups.schema.json" } }
             }
-          }
+          },
+          "304": { "$ref": "#/components/responses/NotModified" },
+          "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
-    "/ski/v1/meta.json": {
-      "servers": [{ "url": "https://tiles.liftradar.eu", "description": "The ski tiles' own server; liftradar.eu/ski/ redirects there." }],
+    "/changes/{country}.xml": {
       "get": {
-        "tags": ["Pistes and lifts"],
-        "operationId": "getSkiMeta",
-        "summary": "Build and counts of the map data",
+        "tags": ["Resorts"],
+        "operationId": "getChangesFeed",
+        "summary": "Changes feed of one country",
+        "description": "Each country's changes day by day, as an Atom feed in English: an entry per day of the last 14 with changes, updated by the afternoon's run.",
+        "parameters": [{ "$ref": "#/components/parameters/Country" }, { "$ref": "#/components/parameters/IfNoneMatch" }],
         "responses": {
           "200": {
-            "description": "The current build.",
-            "content": {
-              "application/json": { "schema": { "$ref": "#/components/schemas/SkiMeta" } }
-            }
-          }
+            "description": "The feed.",
+            "headers": { "ETag": { "$ref": "#/components/headers/ETag" } },
+            "content": { "application/xml": { "schema": { "type": "string", "description": "An Atom feed." } } }
+          },
+          "304": { "$ref": "#/components/responses/NotModified" },
+          "404": { "$ref": "#/components/responses/NotFound" }
         }
+      }
+    },
+    "/json/{country}/{id}.details.json": {
+      "get": {
+        "tags": ["Experimental"],
+        "operationId": "getResortDetails",
+        "summary": "Every lift and slope of one resort",
+        "description": "Experimental: may change or go away without notice. Each lift and slope as the resort's source lists them, with its status (`open`, `closed`, `preparation`, `unknown`), for the resorts whose source does: the report's `details` gives the address, and is left out otherwise.",
+        "parameters": [
+          { "$ref": "#/components/parameters/Country" },
+          { "$ref": "#/components/parameters/ResortId" },
+          { "$ref": "#/components/parameters/IfNoneMatch" }
+        ],
+        "responses": {
+          "200": {
+            "description": "The resort's lifts and slopes.",
+            "headers": { "ETag": { "$ref": "#/components/headers/ETag" } },
+            "content": {
+              "application/json": { "schema": { "$ref": "https://liftradar.eu/schema/resort-details.schema.json" } }
+            }
+          },
+          "304": { "$ref": "#/components/responses/NotModified" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        },
+        "x-experimental": true
+      }
+    },
+    "/json/{country}/{id}.weather.json": {
+      "get": {
+        "tags": ["Experimental"],
+        "operationId": "getResortWeather",
+        "summary": "Weather forecast of one resort",
+        "description": "Experimental: may change or go away without notice. Open-Meteo's model forecast for the resort's bottom and top, not the resort's report: the next 30 hours (`hours`) and 7 days (`days`). Updated at about 06:00, 12:00 and 18:00 CET; a forecast more than 24 hours old isn't published. Weather data by Open-Meteo.com (CC BY 4.0).",
+        "parameters": [
+          { "$ref": "#/components/parameters/Country" },
+          { "$ref": "#/components/parameters/ResortId" },
+          { "$ref": "#/components/parameters/IfNoneMatch" }
+        ],
+        "responses": {
+          "200": {
+            "description": "The resort's forecast.",
+            "headers": { "ETag": { "$ref": "#/components/headers/ETag" } },
+            "content": {
+              "application/json": { "schema": { "$ref": "https://liftradar.eu/schema/resort-weather.schema.json" } }
+            }
+          },
+          "304": { "$ref": "#/components/responses/NotModified" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        },
+        "x-experimental": true
+      }
+    },
+    "/history/{country}/{id}.lifts.json": {
+      "get": {
+        "tags": ["Experimental"],
+        "operationId": "getResortLiftHistory",
+        "summary": "Lift by lift history of one resort",
+        "description": "Experimental: may change or go away without notice. When each lift opened and closed, for the resorts with a details file, over this season and the last, since 21 November 2026: `lifts`, and `changes` as one list per value (`time`, `lift`, `status`).",
+        "parameters": [
+          { "$ref": "#/components/parameters/Country" },
+          { "$ref": "#/components/parameters/ResortId" },
+          { "$ref": "#/components/parameters/IfNoneMatch" }
+        ],
+        "responses": {
+          "200": {
+            "description": "The resort's lift history.",
+            "headers": { "ETag": { "$ref": "#/components/headers/ETag" } },
+            "content": {
+              "application/json": { "schema": { "$ref": "https://liftradar.eu/schema/lift-history.schema.json" } }
+            }
+          },
+          "304": { "$ref": "#/components/responses/NotModified" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        },
+        "x-experimental": true
+      }
+    },
+    "/experimental/changes/days.json": {
+      "get": {
+        "tags": ["Experimental"],
+        "operationId": "getChangesDays",
+        "summary": "Days with changes",
+        "description": "Experimental: may change or go away without notice. The days there is a file of changes for, the oldest first, and the `latest`.",
+        "parameters": [{ "$ref": "#/components/parameters/IfNoneMatch" }],
+        "responses": {
+          "200": {
+            "description": "The days.",
+            "headers": { "ETag": { "$ref": "#/components/headers/ETag" } },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "https://liftradar.eu/experimental/changes/days.schema.json" }
+              }
+            }
+          },
+          "304": { "$ref": "#/components/responses/NotModified" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        },
+        "x-experimental": true
+      }
+    },
+    "/experimental/changes/{day}.json": {
+      "get": {
+        "tags": ["Experimental"],
+        "operationId": "getChangesDay",
+        "summary": "What changed on one day",
+        "description": "Experimental: may change or go away without notice. What changed in every resort on a day against the day before (`events`, each with its kind in `what`), and the day's totals by country and region (`regions`): the Today page's news. Fields may be added, but those there keep their meaning, and a new format would get a new address; skip an entry whose `what` you don't know.",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "path",
+            "required": true,
+            "description": "Vienna's calendar day, from `days.json`.",
+            "schema": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+            "example": "2026-12-03"
+          },
+          { "$ref": "#/components/parameters/IfNoneMatch" }
+        ],
+        "responses": {
+          "200": {
+            "description": "The day's changes.",
+            "headers": { "ETag": { "$ref": "#/components/headers/ETag" } },
+            "content": {
+              "application/json": { "schema": { "$ref": "https://liftradar.eu/experimental/changes/day.schema.json" } }
+            }
+          },
+          "304": { "$ref": "#/components/responses/NotModified" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        },
+        "x-experimental": true
       }
     }
   },
@@ -187,7 +286,7 @@
         "name": "country",
         "in": "path",
         "required": true,
-        "description": "ISO country code in lower case, as in each resort's `country` in `json/index.json`.",
+        "description": "ISO country code in lower case, as in each resort's `country` in `json/index.json`: now `ad`, `at`, `bg`, `ch`, `cz`, `de`, `es`, `fi`, `fr`, `it`, `no`, `pl`, `si`, `sk`; more can come.",
         "schema": { "type": "string", "pattern": "^[a-z]{2}$" },
         "example": "at"
       },
@@ -196,7 +295,7 @@
         "in": "path",
         "required": true,
         "description": "The resort's `id` in `json/index.json`, also in the address of its page on liftradar.eu.",
-        "schema": { "type": "string" },
+        "schema": { "type": "string", "pattern": "^[a-z0-9-]+$" },
         "example": "hintertux"
       },
       "IfNoneMatch": {
@@ -218,61 +317,6 @@
       "NotFound": {
         "description": "No such file (an HTML page).",
         "content": { "text/html": { "schema": { "type": "string" } } }
-      }
-    },
-    "schemas": {
-      "ResortShapes": {
-        "type": "object",
-        "required": ["type", "features"],
-        "properties": {
-          "type": { "const": "FeatureCollection" },
-          "features": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": ["type", "properties", "geometry"],
-              "properties": {
-                "type": { "const": "Feature" },
-                "properties": {
-                  "type": "object",
-                  "properties": {
-                    "id": { "type": "string", "description": "`<country>/<id>`.", "examples": ["at/hintertux"] },
-                    "point": {
-                      "type": "array",
-                      "description": "`[lon, lat]` of the resort's point.",
-                      "items": { "type": "number" },
-                      "minItems": 2,
-                      "maxItems": 2
-                    },
-                    "lifts": { "type": "integer" },
-                    "runs": { "type": "integer" },
-                    "km": { "type": "number" },
-                    "areas": { "type": "array", "items": { "type": "string" } }
-                  }
-                },
-                "geometry": {
-                  "type": "object",
-                  "description": "A GeoJSON geometry (RFC 7946).",
-                  "required": ["type"],
-                  "properties": { "type": { "type": "string" } }
-                }
-              }
-            }
-          }
-        }
-      },
-      "SkiMeta": {
-        "type": "object",
-        "properties": {
-          "v": { "type": "integer", "description": "Format version of the tiles." },
-          "build": { "type": "string", "description": "Build id, for `?b=` on tile addresses." },
-          "built_at": { "type": "string", "format": "date-time" },
-          "data_time": { "type": "string", "format": "date-time", "description": "Time of the OpenSkiData export." },
-          "zoom": { "type": "integer" },
-          "tiles": { "type": "string", "description": "Tile address template, relative to `ski/v1/`.", "examples": ["10/{x}/{y}.json"] },
-          "resorts": { "type": "string", "description": "Address of the resort outlines, relative to `ski/v1/`." },
-          "counts": { "type": "object", "additionalProperties": { "type": "integer" } }
-        }
       }
     }
   }

@@ -338,7 +338,6 @@
     "text": "<code>fetched_at</code> je čas načtení hlášení a <code>lifts_updated_at</code> čas hlášení uvedený střediskem, nebo <code>null</code>, pokud ho zdroj nemá. <code>status_from</code> se nastaví, když poslední načtení nedokázalo hlášení přečíst, a udává čas načtení, ze kterého hodnoty pocházejí.",
     "en": "c5c11bf8"
   },
-  "Times are ISO 8601 with the Central European offset (+01:00, +02:00 in summer). <code>condition</code> is in the source's language.": "Časy jsou ve formátu ISO 8601 se středoevropským posunem (+01:00, v létě +02:00). <code>condition</code> je v jazyce zdroje.",
   "Language": "Jazyk",
   "Chairlift": "Sedačková lanovka",
   "Gondola": "Kabinková lanovka",
@@ -385,7 +384,6 @@
   "API": "API",
   "All the data is free to read as JSON: the files, their format and how to poll them are on <a href=\"api.html\">API</a>.": "Všechna data jsou volně k dispozici ve formátu JSON: soubory, jejich formát a způsob dotazování popisuje stránka <a href=\"api.html\">API</a>.",
   "For code generators and API tools, every file is described in <a href=\"/openapi.json\">OpenAPI 3.1</a>.": "Pro generátory kódu a nástroje pro API je každý soubor popsán v <a href=\"/openapi.json\">OpenAPI 3.1</a>.",
-  "Only the addresses on this page, and the MCP server's tools, are a stable API. The site's pages also read other files, which can change or disappear at any time, without notice.": "Stabilním API jsou jen adresy z této stránky a nástroje serveru MCP. Stránky webu čtou i jiné soubory, které se mohou kdykoli bez upozornění změnit nebo zmizet.",
   "api-mcp": {
     "text": "Pro AI asistenty jsou stejná data dostupná jako server <a href=\"https://modelcontextprotocol.io\">MCP</a>, bez klíče: přidejte adresu výše jako vzdálený server (Streamable HTTP) v Claude, Cursoru nebo jiném klientovi MCP. Jeho nástroje vyhledávají střediska podle názvu (i jiného, pod kterým jsou známá), země, stavu, sněhu, otevřených vleků nebo vzdálenosti od bodu a načítají hlášení střediska, jeho vleky a sjezdovky jednotlivě, jeho historii (vlek po vleku, kde je zdroj uvádí), denní statistiky a to, co se v daný den změnilo (experimentálně).",
     "en": "bdec6b09"
@@ -412,28 +410,22 @@
     "en": "219bc3b3"
   },
   "api-ids": {
-    "text": "<code>country</code> je kód ISO malými písmeny: <code>ad</code>, <code>at</code>, <code>ch</code>, <code>cz</code>, <code>de</code>, <code>es</code>, <code>fi</code>, <code>fr</code>, <code>it</code>, <code>no</code>, <code>pl</code>, <code>si</code>, <code>sk</code>. Tyto adresy se nemění: když se střediska spojí, staré dál fungují jako kopie hlášení nového.",
-    "en": "d096be61"
+    "text": "<code>country</code> je kód ISO malými písmeny: <code>ad</code>, <code>at</code>, <code>bg</code>, <code>ch</code>, <code>cz</code>, <code>de</code>, <code>es</code>, <code>fi</code>, <code>fr</code>, <code>it</code>, <code>no</code>, <code>pl</code>, <code>si</code>, <code>sk</code>. Tyto adresy se nemění: když se střediska spojí, staré dál fungují jako kopie hlášení nového.",
+    "en": "32801b90"
   },
   "api-history": {
     "text": "Hlavní čísla z každého načtení za posledních 365 dní, jeden seznam na hodnotu: <code>time</code>, <code>status</code>, otevřené a všechny vleky a sjezdovky, otevřené km a výška sněhu (<a href=\"/schema/history.schema.json\">schéma</a>). Data sbíráme od 24. října 2026.",
     "en": "9e6c43fb"
   },
-  "Daily totals per country and region over the last 365 days: resorts tracked and open, and their open lifts, slopes and km (<a href=\"/schema/stats.schema.json\">schema</a>).": "Denní součty pro země a regiony za posledních 365 dní: sledovaná a otevřená střediska a jejich otevřené vleky, sjezdovky a km (<a href=\"/schema/stats.schema.json\">schéma</a>).",
   "Resort groups": "Skupiny středisek",
   "api-groups": {
     "text": "Skupiny středisek, které uvádíme zvlášť, podle id: lyžařské oblasti propojené vleky a sjezdovkami (<code>linked</code>, např. Les 3 Vallées) a skipasy nebo regiony, jejichž střediska propojená nejsou (<code>region</code>, např. Dolomiti Superski), každá s názvem, webem a členy jako <code>&lt;country&gt;/&lt;id&gt;</code> (<a href=\"/schema/groups.schema.json\">schéma</a>).",
     "en": "fdaf689d"
   },
-  "Every source the data comes from: its name, links, what it gives and what it lacks, in English (<a href=\"/schema/sources.schema.json\">schema</a>).": "Každý zdroj, ze kterého data pocházejí: jeho název, odkazy, co poskytuje a co mu chybí, v angličtině (<a href=\"/schema/sources.schema.json\">schéma</a>).",
-  "api-ski-map": {
-    "text": "Vleky, sjezdovky a střediska z OpenSkiData v dlaždicích mapy (XYZ, zoom 10), každý se střediskem z našeho seznamu, pokud nějaké má (<a href=\"https://tiles.liftradar.eu/ski/v1/tile.schema.json\">schéma</a>), a obrys a bod každého střediska na mapě. Verze a počty jsou v <code>meta.json</code>. Přestavováno každý týden, pod licencí <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL</a>: data z OpenSkiData, © přispěvatelé OpenStreetMap.",
-    "en": "6c15584b"
-  },
   "What the numbers mean, and where they can mislead, is on <a href=\"about.html\">About the data</a>.": "Co čísla znamenají a kdy mohou klamat, popisuje stránka <a href=\"about.html\">O datech</a>.",
   "api-polling": {
-    "text": "Data se mění třikrát denně, kolem 08:20, 09:40 a 13:40 SEČ, takže nemá smysl je číst častěji než jednou za hodinu. Soubory mají <code>ETag</code>: pošlete <code>If-None-Match</code> a nezměněný soubor nic nestojí. Dotazy nebo použití, o kterém bychom měli vědět: miron [at] liftradar.eu.",
-    "en": "eba43c98"
+    "text": "Data se mění po každém <a href=\"#runs\">běhu</a>, kolem 08:20, 09:40 a 13:40 SEČ, takže nemá smysl je číst častěji než jednou za hodinu. Soubory mají <code>ETag</code>: pošlete <code>If-None-Match</code> a nezměněný soubor nic nestojí.",
+    "en": "a700c6ad"
   },
   "credit required": "nutno uvést zdroj",
   "Resort information": "Informace o středisku",
@@ -840,5 +832,131 @@
     "few": "Zobrazit {n} střediska",
     "many": "Zobrazit {n} střediska",
     "other": "Zobrazit {n} středisek"
-  }
+  },
+  "Quick start": "Rychlý start",
+  "Files": "Soubory",
+  "Stable and experimental": "Stabilní a experimentální",
+  "Experimental": "Experimentální",
+  "Find the resort in <a href=\"#resorts\"><code>json/index.json</code></a>: its <code>country</code> and <code>id</code>.": "Najděte středisko v <a href=\"#resorts\"><code>json/index.json</code></a>: jeho <code>country</code> a <code>id</code>.",
+  "Read its report at <a href=\"#resort\"><code>json/&lt;country&gt;/&lt;id&gt;.json</code></a>.": "Přečtěte jeho zprávu na <a href=\"#resort\"><code>json/&lt;country&gt;/&lt;id&gt;.json</code></a>.",
+  "Read it again at most once an hour, with the <code>ETag</code> you got (see <a href=\"#polling\">Polling</a>).": "Čtěte ji znovu nejvýš jednou za hodinu, s obdrženým <code>ETag</code> (viz <a href=\"#polling\">Dotazování</a>).",
+  "Address": "Adresa",
+  "What it holds": "Obsah",
+  "Schema": "Schéma",
+  "Every resort with its main values": "Každé středisko s jeho hlavními hodnotami",
+  "One resort's full report": "Úplná zpráva jednoho střediska",
+  "One resort's key numbers, run by run, over the last 365 days": "Klíčová čísla jednoho střediska, běh po běhu, za posledních 365 dní",
+  "Linked ski areas and ski passes": "Propojené lyžařské oblasti a skipasy",
+  "Each country's changes, as an Atom feed": "Změny v každé zemi jako kanál Atom",
+  "The <a href=\"#experimental\">experimental files</a> are listed separately.": "<a href=\"#experimental\">Experimentální soubory</a> jsou uvedeny zvlášť.",
+  "api-stability": {
+    "text": "Soubory výše, kanály a nástroje serveru MCP jsou stabilní API: jejich adresy zůstávají a jejich pole si drží význam. Mohou přibývat nová pole, takže ta, která neznáte, přeskočte. Pole, které má zmizet, se nejdřív ve schématu označí <code>\"deprecated\": true</code> a ještě nějakou dobu zůstane.",
+    "en": "37db2e95"
+  },
+  "api-stability-experimental": {
+    "text": "<a href=\"#experimental\">Experimentální soubory</a> jsou také veřejné a můžete je zkoušet, ale jsou nové: jejich pole a adresy se mohou změnit nebo soubory zmizet, bez upozornění. Nic dalšího, co čtou stránky webu, není API a může se to kdykoli změnit.",
+    "en": "294d90c4"
+  },
+  "Every file starts with a <code>$schema</code> key: the address of its JSON Schema, which editors and validators pick up.": "Každý soubor začíná klíčem <code>$schema</code>: adresou jeho schématu JSON, kterou poznají editory i validátory.",
+  "api-units": {
+    "text": "Jednotka čísla je v jeho názvu: <code>_cm</code> (sníh), <code>_m</code> (nadmořské výšky a délky), <code>_km</code>, <code>_c</code> (°C), <code>_kmh</code>, <code>_mm</code> a <code>_h</code> (hodiny). Vleky a sjezdovky se počítají jako <code>{\"open\": …, \"total\": …}</code>.",
+    "en": "02c930f4"
+  },
+  "Field": "Pole",
+  "Meaning": "Význam",
+  "When the file was written": "Kdy byl soubor zapsán",
+  "One entry per resort, with the fields below": "Jedna položka na středisko, s poli níže",
+  "Its key, and the address of its report": "Jeho klíč a adresa jeho zprávy",
+  "Its name, the other names it goes by, and its state, canton or region": "Jeho název, další názvy, pod kterými je známé, a jeho spolková země, kanton nebo region",
+  "<code>{\"lat\", \"lon\"}</code>: a point in the ski area or its main village": "<code>{\"lat\", \"lon\"}</code>: bod v lyžařské oblasti nebo v její hlavní obci",
+  "<code>mountain_cm</code> and <code>valley_cm</code>, the highest and lowest depth measured, and <code>fresh_cm</code>": "<code>mountain_cm</code> a <code>valley_cm</code>, nejvyšší a nejnižší naměřená výška sněhu, a <code>fresh_cm</code>",
+  "Open and total; slopes also in km, <code>open_km</code> and <code>total_km</code>": "Otevřené a celkem; sjezdovky i v km, <code>open_km</code> a <code>total_km</code>",
+  "<code>danger_level</code> (1–5) and <code>danger</code>, or <code>null</code> without a current bulletin": "<code>danger_level</code> (1–5) a <code>danger</code>, nebo <code>null</code> bez aktuální zprávy",
+  "The groups it's in, left out when there are none": "Skupiny, do kterých patří; vynecháno, když žádné nejsou",
+  "The sites the values come from": "Weby, ze kterých hodnoty pocházejí",
+  "Besides the fields of the list, it has:": "Kromě polí ze seznamu obsahuje:",
+  "When we read it, the resort's own report time, and the run the values come from (see <a href=\"#reading\">Reading the values</a>)": "Kdy jsme ji přečetli, čas zprávy samotného střediska a běh, ze kterého hodnoty pocházejí (viz <a href=\"#reading\">Jak číst hodnoty</a>)",
+  "The resort's official website": "Oficiální web střediska",
+  "The date it last snowed": "Datum posledního sněžení",
+  "The snow conditions, in the source's words": "Sněhové podmínky slovy zdroje",
+  "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> and <code>condition</code>": "Měřicí stanice: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> a <code>condition</code>",
+  "Open and total by type: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>other</code>": "Otevřené a celkem podle typu: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>other</code>",
+  "Open and total by difficulty: <code>easy</code>, <code>intermediate</code>, <code>difficult</code>, <code>ski_route</code>, <code>other</code>": "Otevřené a celkem podle obtížnosti: <code>easy</code>, <code>intermediate</code>, <code>difficult</code>, <code>ski_route</code>, <code>other</code>",
+  "api-avalanche": {
+    "text": "Lavinová zpráva jeho varovného regionu: <code>danger_level</code>, nejvyšší za den (1 nízký – 5 velmi vysoký), <code>ratings</code> podle nadmořské výšky (<code>lower_bound</code>, <code>upper_bound</code>, v m) a denní doby (<code>period</code>: <code>all_day</code>, <code>earlier</code>, <code>later</code>), každé s <code>level</code>: stupněm nebezpečí, nebo <code>no_snow</code> či <code>no_rating</code>; <code>problems</code> a <code>valid_from</code> a <code>valid_until</code>; mimo sezónu <code>null</code>",
+    "en": "65d78f43"
+  },
+  "Experimental: the address of its <a href=\"#details\">file of every lift and slope</a>, left out when its source doesn't list them": "Experimentální: adresa jeho <a href=\"#details\">souboru se všemi vleky a sjezdovkami</a>; vynecháno, když je jeho zdroj neuvádí",
+  "An example, shortened (<a href=\"/json/at/hintertux.json\">the whole file</a>):": "Příklad, zkrácený (<a href=\"/json/at/hintertux.json\">celý soubor</a>):",
+  "Every list in <code>runs</code> is as long as <code>time</code>: a run's values are at the same position in each.": "Každý seznam v <code>runs</code> je stejně dlouhý jako <code>time</code>: hodnoty jednoho běhu jsou v každém na stejné pozici.",
+  "may change": "může se změnit",
+  "api-experimental": {
+    "text": "Tyto soubory jsou stejně volně dostupné jako ostatní, ale nové: jejich pole a adresy se mohou změnit nebo soubor zmizet, bez upozornění. Říkají to jejich schémata (<code>\"x-experimental\": true</code>) a soubory stránky Dnes mají <code>\"experimental\": true</code>. Vyzkoušejte je, a pokud na některý spoléháte, dejte nám vědět: tak se stane stabilním.",
+    "en": "c8fdb787"
+  },
+  "Every lift and slope with its status": "Každý vlek a sjezdovka s jeho stavem",
+  "The weather forecast at the bottom and top": "Předpověď počasí dole a nahoře",
+  "When each lift opened and closed": "Kdy se který vlek otevřel a zavřel",
+  "What changed in every resort on a day": "Co se v daný den změnilo v každém středisku",
+  "Every lift and slope": "Každý vlek a sjezdovka",
+  "api-details": {
+    "text": "Každý vlek a sjezdovka tak, jak je uvádí zdroj střediska, kde to dělá (adresu pak dává <code>details</code> ve zprávě): <code>lifts</code> mají <code>name</code>, <code>ref</code> (číslo na mapě střediska), <code>type</code>, <code>status</code>, délku, přepravní kapacitu za hodinu a nadmořské výšky stanic; <code>slopes</code> mají <code>difficulty</code>, <code>colour</code> na mapě, <code>status</code> a délku. <code>status</code> je <code>open</code>, <code>closed</code>, <code>preparation</code> nebo <code>unknown</code>. Hodnoty <code>map_…</code> jsou změřené na mapě OpenSkiData (ODbL) a <code>bottom</code> a <code>top</code> jsou nejnižší a nejvyšší bod lyžařské oblasti. Většina ostatních středisek má soubor také, jen s <code>bottom</code> a <code>top</code>, a <code>lifts</code> a <code>slopes</code> jsou <code>null</code>.",
+    "en": "abeacbdb"
+  },
+  "api-weather": {
+    "text": "Modelová předpověď Open-Meteo pro spodek a vrchol střediska (<code>points</code>: <code>bottom</code> a <code>top</code>, nebo jediný bod <code>resort</code>, když neznáme ani jeden), ne zpráva střediska: <code>hours</code>, příštích 30 hodin (teplota, kód počasí WMO, vítr a nulová izoterma), a <code>days</code>, příštích 7 dní (maximum a minimum, sněžení, srážky, nárazy větru a sluneční svit). Aktualizuje se kolem 06:00, 12:00 a 18:00 SEČ; předpověď starší než 24 hodin se nezveřejňuje. Pod licencí CC BY 4.0: uveďte Open-Meteo, jak říká <code>attribution</code>. <code>now</code> je zastaralé: potřebnou hodinu vezměte z <code>hours</code>.",
+    "en": "30941a11"
+  },
+  "api-lift-history": {
+    "text": "Kdy se který vlek otevřel a zavřel, ve střediscích se <a href=\"#details\">souborem podrobností</a>, za tuto a minulou sezónu, od 21. listopadu 2026: <code>lifts</code> (<code>id</code>, <code>ref</code>, <code>name</code>, <code>type</code>, <code>first_seen</code> a <code>last_seen</code> každého vleku, <code>null</code>, dokud je uváděn) a <code>changes</code>, jeden seznam na hodnotu jako v <a href=\"#history\">historii</a>: <code>time</code>, <code>lift</code> (jeho <code>id</code>) a <code>status</code> (<code>open</code>, <code>closed</code> nebo <code>preparation</code>): stav každého vleku, když se poprvé objevil, a pak každá změna.",
+    "en": "f44354a3"
+  },
+  "What changed each day": "Co se změnilo v jednotlivé dny",
+  "api-changes": {
+    "text": "Novinky stránky <a href=\"today.html\">Dnes</a>: co se v daný den (kalendářní den ve Vídni, <code>2026-12-03</code>) změnilo v každém středisku oproti předchozímu dni a denní součty podle země a regionu. <code>days.json</code> uvádí dostupné dny a <code>latest</code>. Každá položka <code>events</code> označuje středisko pomocí <code>c</code> a <code>id</code> a v <code>what</code> říká, co se stalo: <code>new</code> (v datech od tohoto dne), <code>season</code> (zahájení sezóny), <code>reopen</code>, <code>closed</code>, <code>closed_day</code> (zavřeno na jeden den), <code>change</code> (více nebo méně otevřeno), <code>list</code> (zdroj uvádí jiné vleky nebo sjezdovky), <code>snow</code> (10 cm nového sněhu nebo víc) nebo <code>lifts</code> (vleky, které se rozjely a zastavily). Ranní běhy zapíšou den a odpolední ještě jednou: položka, kterou přinesl až odpolední, má <code>pm</code>.",
+    "en": "6ca2edec"
+  },
+  "api-changes-format": {
+    "text": "Tyto se drží svých schémat přísněji: pole mohou přibývat, ale stávající si drží význam a nový formát by dostal novou adresu. Položku, jejíž <code>what</code> neznáte, přeskočte. Nástroj <code>get_changes</code> serveru MCP čte stejné soubory.",
+    "en": "6c81d966"
+  },
+  "On this page": "Na této stránce",
+  "api-weather-direct": {
+    "text": "Soubor vzniká pro stránky středisek na tomto webu. Pro vlastní předpověď se ptejte přímo <a href=\"https://open-meteo.com/en/docs\">Open-Meteo</a>: pro nekomerční použití je zdarma, bez klíče, a dává víc hodnot, víc dní a libovolný bod. <code>lat</code>, <code>lon</code> a <code>elevation_m</code> každé položky <code>points</code> jsou ty, na které se ho ptáme my.",
+    "en": "2656f02c"
+  },
+  "Errors and limits": "Chyby a limity",
+  "Contact": "Kontakt",
+  "Daily totals per region": "Denní součty za každý region",
+  "Status and missing values": "Stav a chybějící hodnoty",
+  "Runs and times": "Běhy a čas",
+  "api-runs": {
+    "text": "Běh je jedno přečtení všech středisek, které zapíše všechny soubory najednou: plánovaně kolem 08:20, 09:40 a 13:40 SEČ, občas i jindy. Ranní běhy mohou soubor střediska nechat beze změny, včetně <code>fetched_at</code>, a pak nedostane v <a href=\"#history\">historii</a> nový bod.",
+    "en": "022a3819"
+  },
+  "api-times-format": {
+    "text": "Časy jsou ve formátu ISO 8601 se středoevropským posunem (+01:00, v létě +02:00), některé se zlomkem sekundy (<code>2026-12-03T19:56:57.180819+01:00</code>). <code>condition</code> je v jazyce zdroje.",
+    "en": "bc5f46e2"
+  },
+  "Units": "Jednotky",
+  "Sources and credit": "Zdroje a jejich uvádění",
+  "<code>errors</code> is deprecated too, and will be removed: don't rely on it.": "<code>errors</code> je také zastaralé a bude odstraněno: nespoléhejte na něj.",
+  "Groups and names": "Skupiny a názvy",
+  "<code>open</code>, <code>closed</code> or <code>no_report</code>, and when its values were read (the report's <code>status_from</code>, or else its <code>fetched_at</code>)": "<code>open</code>, <code>closed</code> nebo <code>no_report</code> a kdy byly hodnoty přečteny (<code>status_from</code> zprávy, jinak její <code>fetched_at</code>)",
+  "Daily totals per region over the last 365 days: resorts tracked and open, and their open lifts, slopes and km (<a href=\"/schema/stats.schema.json\">schema</a>).": "Denní součty za každý region za posledních 365 dní: sledovaná a otevřená střediska a jejich otevřené vleky, sjezdovky a km (<a href=\"/schema/stats.schema.json\">schéma</a>).",
+  "api-stats": {
+    "text": "<code>days</code> uvádí data. Každá položka <code>regions</code> je jeden region (<code>country</code> a <code>region</code>), se seznamem pro každou hodnotu a položkou pro každé datum: součet za zemi získáte sečtením jejích regionů. Vleky, sjezdovky a km počítají jen otevřená střediska.",
+    "en": "ca885f25"
+  },
+  "api-changes-fields": {
+    "text": "V těchto souborech je <code>c</code> to, co jinde <code>country</code> střediska, a <code>lifts</code> a <code>slopes</code> jsou <code>[otevřené, celkem]</code>. Každý druh položky přidává vlastní pole: <code>change</code> (o kolik víc nebo míň), <code>since</code>, <code>before</code>, <code>list</code>, <code>cm</code>, <code>best</code>, <code>open</code> a <code>started</code> a <code>stopped</code>, každý vlek jako <code>[název, typ]</code>; všechna popisuje <a href=\"/experimental/changes/day.schema.json\">schéma</a>. Tři položky jednoho dne:",
+    "en": "9a53f109"
+  },
+  "An address with no file (a resort id that doesn't exist, say) gets a 404 with the site's HTML page, not JSON: check the status before you parse.": "Adresa bez souboru (třeba neexistující id střediska) vrátí 404 se stránkou HTML webu, ne JSON: před parsováním zkontrolujte stav.",
+  "There's no key and no quota: read each file at most once an hour, as above.": "Není klíč ani kvóta: každý soubor čtěte nejvýš jednou za hodinu, jak je uvedeno výše.",
+  "api-credit": {
+    "text": "Uvádějte zdroje, jejichž <code>attribution_required</code> není <code>false</code> (viz <a href=\"#credit\">Zdroje a jejich uvádění</a>), Open-Meteo u počasí a OpenSkiData (© přispěvatelé OpenStreetMap, ODbL) u hodnot <code>map_…</code>.",
+    "en": "8f32b298"
+  },
+  "Questions, or a use we should know about: miron [at] liftradar.eu.": "Dotazy, nebo použití, o kterém bychom měli vědět: miron [at] liftradar.eu."
 }
