@@ -89,7 +89,9 @@ the toolbar, past the intro and the map.
 ## Home page draft
 
 `home.html` (`assets/home.js`, `assets/home.css`) is a draft of a new first page, at `/home` in each language and
-not linked from the site yet (`noindex`, not in the sitemap): `/` is still the table. It has a search that stays at
+not linked from the site yet (`noindex`, not in the sitemap): `/` is still the table. Its title row is the other
+pages' (`.title-row` with `h1.page`, the update time on the right, and a `.lede` under it, as on Today and Stats).
+It has a search that stays at
 the top of the window as the page scrolls (the resorts by their names, aliases and groups as the table's, and the
 countries, to their pages; Enter opens the table with the search at its results, or the one result there is), quick
 searches (the table with its filters set), the day's news from the Today page's latest day file
