@@ -912,5 +912,17 @@
     "text": "Créditez les sources dont l'<code>attribution_required</code> n'est pas <code>false</code> (voir <a href=\"#credit\">Sources et crédit</a>), Open-Meteo pour la météo, et OpenSkiData (© contributeurs d'OpenStreetMap, ODbL) pour les valeurs <code>map_…</code>.",
     "en": "8f32b298"
   },
-  "Questions, or a use we should know about: miron [at] liftradar.eu.": "Des questions, ou un usage que nous devrions connaître : miron [at] liftradar.eu."
+  "Questions, or a use we should know about: miron [at] liftradar.eu.": "Des questions, ou un usage que nous devrions connaître : miron [at] liftradar.eu.",
+  "API changes": "Changements de l'API",
+  "<strong>3 December 2026</strong>: the data changes three times a day, at about 08:20, 09:40 and 13:40 CET.": "<strong>3 décembre 2026</strong> : les données changent trois fois par jour, vers 08:20, 09:40 et 13:40 CET.",
+  "<strong>2 December 2026</strong>: each country's changes as an <a href=\"#feeds\">Atom feed</a>, and the MCP server's tool for what changed on a day (experimental).": "<strong>2 décembre 2026</strong> : les changements de chaque pays en <a href=\"#feeds\">flux Atom</a>, et l'outil du serveur MCP pour ce qui a changé un jour donné (expérimental).",
+  "<strong>1 December 2026</strong>: <code>aliases</code>, the other names a resort goes by, in the list and the reports.": "<strong>1er décembre 2026</strong> : <code>aliases</code>, les autres noms d'une station, dans la liste et les rapports.",
+  "<strong>20 November 2026</strong>: <code>linked_area</code> and <code>ski_region</code> in the list and the reports, and the groups in <a href=\"#groups\"><code>json/groups.json</code></a>.": "<strong>20 novembre 2026</strong> : <code>linked_area</code> et <code>ski_region</code> dans la liste et les rapports, et les groupes dans <a href=\"#groups\"><code>json/groups.json</code></a>.",
+  "<strong>11 November 2026</strong>: <code>source_details</code> in each report; <code>sources</code> deprecated.": "<strong>11 novembre 2026</strong> : <code>source_details</code> dans chaque rapport ; <code>sources</code> obsolète.",
+  "<strong>8 November 2026</strong>: the API is published.": "<strong>8 novembre 2026</strong> : publication de l'API.",
+  "api-changes-log": {
+    "text": "De nouveaux champs et fichiers peuvent apparaître à tout moment : ignorez ce que vous ne connaissez pas. Avant de modifier ou de supprimer quoi que ce soit sur cette page, nous écrivons à tous ceux qui nous ont dit utiliser l'API ; dites-le-nous donc : miron [at] liftradar.eu. Chaque changement est listé ici.",
+    "en": "7cfce407"
+  },
+  "<strong>4 December 2026</strong>: the <a href=\"#experimental\">experimental files</a> are listed, each marked as such; the ski tiles and <code>json/sources.json</code> are no longer part of the API.": "<strong>4 décembre 2026</strong> : les <a href=\"#experimental\">fichiers expérimentaux</a> sont listés, chacun marqué comme tel ; les tuiles de ski et <code>json/sources.json</code> ne font plus partie de l'API."
 }

@@ -108,6 +108,7 @@
       </li>
       <li class="gap"><a href="#polling" data-i18n>Polling</a></li>
       <li><a href="#limits" data-i18n>Errors and limits</a></li>
+      <li><a href="#api-changes" data-i18n>API changes</a></li>
       <li><a href="#contact" data-i18n>Contact</a></li>
     </ul>
   </nav>
@@ -488,6 +489,23 @@ curl -s -o /dev/null -w '%{http_code}\n' -H 'If-None-Match: "&lt;etag&gt;"' http
     <li data-i18n>There's no key and no quota: read each file at most once an hour, as above.</li>
     <li data-i18n="api-credit">Credit the sources whose <code>attribution_required</code> isn't <code>false</code> (see <a href="#credit">Sources and credit</a>), Open-Meteo for the weather, and OpenSkiData
       (© OpenStreetMap contributors, ODbL) for the <code>map_…</code> values.</li>
+  </ul>
+
+  <h2 id="api-changes" data-i18n>API changes</h2>
+  <p data-i18n="api-changes-log">New fields and files can appear at any time: ignore what you don't know. Before we change or remove
+    anything on this page, we write to everyone who has told us they use the API, so tell us: miron [at] liftradar.eu.
+    Every change is listed here.</p>
+  <ul>
+    <li data-i18n><strong>4 December 2026</strong>: the <a href="#experimental">experimental files</a> are listed, each marked
+      as such; the ski tiles and <code>json/sources.json</code> are no longer part of the API.</li>
+    <li data-i18n><strong>3 December 2026</strong>: the data changes three times a day, at about 08:20, 09:40 and 13:40 CET.</li>
+    <li data-i18n><strong>2 December 2026</strong>: each country's changes as an <a href="#feeds">Atom feed</a>, and the
+      MCP server's tool for what changed on a day (experimental).</li>
+    <li data-i18n><strong>1 December 2026</strong>: <code>aliases</code>, the other names a resort goes by, in the list and the reports.</li>
+    <li data-i18n><strong>20 November 2026</strong>: <code>linked_area</code> and <code>ski_region</code> in the list and the
+      reports, and the groups in <a href="#groups"><code>json/groups.json</code></a>.</li>
+    <li data-i18n><strong>11 November 2026</strong>: <code>source_details</code> in each report; <code>sources</code> deprecated.</li>
+    <li data-i18n><strong>8 November 2026</strong>: the API is published.</li>
   </ul>
 
   <h2 id="contact" data-i18n>Contact</h2>
