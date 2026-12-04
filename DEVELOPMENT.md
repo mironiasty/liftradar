@@ -226,7 +226,8 @@ files, with no build step. Types go in JSDoc comments, e.g. `/** @param {IndexRe
 `sources.html` describes every source the data comes from, and lists every website in the current data. The
 descriptions are liftradar-fetcher's: its `data/sources.json`, published as `json/sources.json` (sections, each
 source's name, links, what it gives and a caveat; Markdown links in the text), so a new or changed source needs no
-change here. `assets/sources.js` draws them into `#described`; on deploy `scripts/lists.mjs` draws them into every
+change here. Every link in it names a site by its home page, as `source_details` does (a licence or credit page whole):
+the pages the fetcher reads stay in its `data/sources.json`, which isn't published. `assets/sources.js` draws them into `#described`; on deploy `scripts/lists.mjs` draws them into every
 language's page already (by the script's `prerender()`, as the [Resort pages](#resort-pages)), and the build stops
 without `json/sources.json`. They stay in English (`<div lang="en">`), as the fetcher writes them. The page's own
 part, the map's sources (OpenStreetMap, OpenSkiData, the map's libraries and terrain), is written in `sources.html`.

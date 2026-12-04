@@ -18,7 +18,7 @@ export type Title = string
 export type Sources = [DescribedSource, ...(DescribedSource)[]]
 export type Name = string
 /**
- * Its public pages, one per site (the page names each by its host); empty for a group of the resorts' own sites, which the description links.
+ * Its sites, each by its home page (or a licence or credit page), once; empty for a group of the resorts' own sites, which the description links.
  */
 export type Links = string[]
 /**
