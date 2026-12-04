@@ -52,9 +52,10 @@ challenge wasn't answered, `429` too many attempts (try again in an hour).
 ## What you get
 
 After each update of the data (about 08:20, 09:40 and 13:40 Vienna time; sometimes more often) we `POST` to your address
-the changes of the day you haven't had yet: a resort opening for the season, opening again, closing, more or fewer
-lifts open, fresh snow, and so on. They're the changes of the site's Today page (`https://liftradar.eu/changes/<day>`),
-filtered by the countries, resorts and kinds of change you asked for. When nothing new happened, nothing is sent.
+the resorts that changed since what you've had that day, and where to read each one: nothing more. Read the resort's
+file for its status, lifts, slopes and snow. What counts as a change is what the site's Today page
+(`https://liftradar.eu/changes/<day>`) lists, filtered by the countries, resorts and kinds of change you asked for.
+When nothing new happened, nothing is sent.
 
 ```http
 POST /your/address HTTP/1.1
@@ -70,43 +71,24 @@ X-LiftRadar-Signature: t=1796370600,v1=3f1c…
   "version": 1,
   "day": "2026-12-04",
   "updated": "2026-12-04T08:40:12+01:00",
-  "runs": 1,
-  "events": [
-    {
-      "country": "at",
-      "id": "soelden",
-      "name": "Sölden",
-      "region": "Tirol",
-      "what": "season",
-      "lifts": [12, 31],
-      "slopes": [20, 64],
-      "km": 48.5,
-      "page": "https://liftradar.eu/resort/at/soelden"
-    }
+  "resorts": [
+    { "country": "at", "id": "soelden", "json": "https://liftradar.eu/json/at/soelden.json" },
+    { "country": "ch", "id": "zermatt", "json": "https://liftradar.eu/json/ch/zermatt.json" }
   ],
-  "page": "https://liftradar.eu/changes/2026-12-04",
   "delivery": "5b0c3c1e-0d0e-4a51-9f8e-2b8f0f6d3a77"
 }
 ```
 
-- `day` is Vienna's calendar day; `updated` the time of its latest data; `runs` how many updates the day has had.
-- Each event is a resort (`country` and `id`, as in `https://liftradar.eu/json/<country>/<id>.json`) and `what`
-  happened:
-  - `new`: in the data from this day (`open`: open on its first day);
-  - `season`: opened for the season;
-  - `reopen`: open again (`since`: its last open day before);
-  - `closed`: closed after an open day; `closed_day`: closed for one day between open days (`before`: the open
-    lifts and slopes the day before; `since`: the first of the open days that ended);
-  - `change`: more or fewer open (`change.lifts`, `change.slopes`; `best`: the season's most so far);
-  - `list`: the resort's list of lifts or slopes changed (`list.what`, `list.from`, `list.to`);
-  - `snow`: fresh snow, from 10 cm (`cm`);
-  - `lifts`: the lifts that started and stopped (`started`, `stopped`: `name`, `type`), where the resort lists them.
-- `lifts` and `slopes` are `[open, total]`, either `null` when the resort doesn't publish it; `km` the open slopes'
-  length. `afternoon: true` marks an event that only the afternoon's update had.
-- An event comes once a day per resort and `what`. If a later update the same day changes it (more lifts open by
-  the afternoon), it comes again with `"update": true`: replace the one you had.
-- Skip an event whose `what` you don't know: new kinds may be added, and fields too. An existing field keeps its
-  meaning; a change of format gets a new `version`.
+- `day` is Vienna's calendar day; `updated` the time of its latest data.
+- `resorts`: each resort once, by `country` and `id`, with `json`, its file (the format: <https://liftradar.eu/api>).
+  Its page on the site is `https://liftradar.eu/resort/<country>/<id>`.
+- A resort comes again the same day when a later update has something new for it (more lifts open by the
+  afternoon, say): read its file again.
+- The kinds of change, for the `what` filter: `new` (in the data from this day), `season` (opened for the season),
+  `reopen` (open again), `closed` (closed after an open day), `closed_day` (closed for one day between open days),
+  `change` (more or fewer lifts or slopes open), `list` (the resort's list of lifts or slopes changed), `snow` (fresh
+  snow, from 10 cm), `lifts` (lifts started or stopped, where the resort lists them).
+- Fields may be added; an existing one keeps its meaning, and a change of format gets a new `version`.
 - `{"type": "ping", "version": 1}` is a test we send by hand: answer it as any other.
 
 LiftRadar is not an official source: reports can be late or wrong. Link to the resort's page or its own website
@@ -115,10 +97,10 @@ rather than presenting the data as certain. What the values mean: <https://liftr
 ## Answering
 
 Answer with any `2xx` within 10 seconds; do the work after answering if it takes longer. Anything else (an error,
-a redirect, no answer) counts as failed, and the same events come again, with others since, at the next update.
+a redirect, no answer) counts as failed, and the same resorts come again, with any since, at the next update.
 Changes not delivered by the end of the day are dropped, and a subscription whose deliveries have all failed for 3
-days is removed. Use `delivery` or the events' `country`/`id`/`what` to
-ignore something you've already had.
+days is removed. `delivery` is the same when a POST is repeated only if we resend it ourselves: don't rely on it to
+skip work; reading a resort's file twice does no harm.
 
 ## Checking the signature
 

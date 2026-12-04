@@ -423,11 +423,13 @@ npx @modelcontextprotocol/inspector   # then connect to http://localhost:8787/mc
 
 ## Webhooks
 
-Projects can get the [Today page](#today-page)'s changes pushed to them rather than polling: one signed `POST` per
-deploy with the day's changes they haven't had (`worker/webhooks.js`). Not in `api.html`: they subscribe themselves
-at an address we give out (`worker/subscribe.js`), or we add them by hand, and `docs/webhooks.md` (the format they
-get, how to subscribe and check the signature) is what we send with it. The events are the experimental ones of
-`experimental/changes/<day>.json`, so a change there is a change for them: update `docs/webhooks.md` with it.
+Projects can be told which resorts changed rather than polling: one signed `POST` per deploy with the resorts that
+have a change of the [Today page](#today-page) they haven't had, each with the address of its JSON file and nothing
+more (`worker/webhooks.js`), so what they read is the resorts' files, a public contract, not the Today page's
+experimental events. Not in `api.html`: they subscribe themselves at an address we give out
+(`worker/subscribe.js`), or we add them by hand, and `docs/webhooks.md` (the format they get, how to subscribe and
+check the signature) is what we send with it. The kinds of change (`what`, their filter) are those of
+`experimental/changes/<day>.json`: a kind added or renamed there goes in `docs/webhooks.md` too.
 
 - Subscribing: `POST https://liftradar.eu/webhooks/<WEBHOOK_PATH>/subscriptions` with `{"url", "countries"?,
   "resorts"?, "what"?}`. `WEBHOOK_PATH` is a Worker secret, so the address is neither on the site nor in this public
@@ -443,8 +445,8 @@ get, how to subscribe and check the signature) is what we send with it. The even
 - `pages.yml` calls `POST https://liftradar.eu/webhooks/dispatch` after each deploy (no cron: the free plan's five
   are the fetch trigger's), with the token in `WEBHOOK_DISPATCH_TOKEN`: a GitHub secret of this repo and a Worker
   secret of the same value. Without the GitHub secret the step is skipped. The Worker reads the day's file as just
-  deployed and sends each subscriber, in one `POST`, the events (filtered by its countries, resorts and kinds) it
-  hasn't had; one that a later run of the day changed comes again with `update: true`. A failed `POST` (not 2xx, a
+  deployed and sends each subscriber, in one `POST`, the resorts with events (filtered by its countries, resorts and
+  kinds) it hasn't had: a resort comes again when a later run of the day changes its event or adds one. A failed `POST` (not 2xx, a
   redirect, or no answer in 10 s) is tried again at the next deploy; a subscriber whose `POST`s have all failed for
   3 days (`FAIL_DAYS`) is removed. The step's log shows what each was sent.
 - `node scripts/webhooks.mjs` lists, adds (without the challenge: we know them), removes and pings them, with

@@ -86,8 +86,12 @@ function setSubs(store, subs) {
   for (const s of subs) store.set(SUB_PREFIX + s.id, JSON.stringify(s));
 }
 
-test("each subscriber gets its events once, signed", async () => {
-  const { store, env } = setup([event("at", "soelden", "season"), event("ch", "zermatt", "snow", { cm: 20 })]);
+test("each subscriber gets the resorts that changed, once, with their files' addresses, signed", async () => {
+  const { store, env } = setup([
+    event("at", "soelden", "season"),
+    event("at", "soelden", "lifts", { started: [["Gaislachkoglbahn", "gondola"]], stopped: [] }),
+    event("ch", "zermatt", "snow", { cm: 20 }),
+  ]);
   setSubs(store, [
     sub("all"),
     sub("swiss", { countries: ["ch"] }),
@@ -105,13 +109,13 @@ test("each subscriber gets its events once, signed", async () => {
   const all = posts.find((p) => p.url.endsWith("/all"));
   assert.equal(all.body.type, "changes");
   assert.equal(all.body.day, DAY);
-  assert.deepEqual(
-    all.body.events.map((e) => [e.country, e.id, e.name, e.what, e.page]),
-    [
-      ["at", "soelden", "Sölden", "season", "https://liftradar.eu/resort/at/soelden"],
-      ["ch", "zermatt", "Zermatt", "snow", "https://liftradar.eu/resort/ch/zermatt"],
-    ],
-  );
+  assert.equal(all.body.updated, `${DAY}T08:40:00+01:00`);
+  // Sölden's two events: the resort once. Nothing else about it.
+  assert.deepEqual(all.body.resorts, [
+    { country: "at", id: "soelden", json: "https://liftradar.eu/json/at/soelden.json" },
+    { country: "ch", id: "zermatt", json: "https://liftradar.eu/json/ch/zermatt.json" },
+  ]);
+  assert.equal(all.body.events, undefined);
   assert.equal(all.body.delivery, all.headers["X-LiftRadar-Delivery"]);
   // As a receiver checks it (docs/webhooks.md).
   const [t, v1] = all.headers["X-LiftRadar-Signature"].split(",").map((p) => p.split("=")[1]);
@@ -123,7 +127,7 @@ test("each subscriber gets its events once, signed", async () => {
   assert.equal(posts.length, 0);
 });
 
-test("a changed event is sent again as an update, a new one as new", async () => {
+test("a resort comes again when a later run changes its event or it has a new one", async () => {
   const { files, store, env } = setup([event("at", "soelden", "change", { change: { lifts: 2, slopes: 1 } })]);
   setSubs(store, [sub("all")]);
   const posts = receiver();
@@ -135,11 +139,8 @@ test("a changed event is sent again as an update, a new one as new", async () =>
   posts.length = 0;
   await dispatch(env, "https://liftradar.eu");
   assert.deepEqual(
-    posts[0].body.events.map((e) => [e.id, e.what, e.update ?? false]),
-    [
-      ["soelden", "change", true],
-      ["zermatt", "reopen", false],
-    ],
+    posts[0].body.resorts.map((r) => r.id),
+    ["soelden", "zermatt"],
   );
 });
 
