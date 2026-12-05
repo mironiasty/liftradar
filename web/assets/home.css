@@ -574,6 +574,108 @@ section {
   gap: 7px;
 }
 
+/* The biggest resorts today: two columns of rows on a card. */
+.section-note {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+.ranking {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  margin: 12px 0 0;
+  padding: 6px 18px;
+  list-style: none;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  counter-reset: rank;
+}
+.ranking li {
+  display: grid;
+  grid-template-columns: 1.6em 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  counter-increment: rank;
+}
+.ranking li::before {
+  content: counter(rank);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.rk-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.rk-name a {
+  overflow: hidden;
+  color: var(--fg);
+  font-weight: 650;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rk-name a:hover {
+  text-decoration: underline;
+}
+.rk-where {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.rk-numbers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.rk-numbers .muted {
+  font-size: 0.8rem;
+}
+
+/* The ski areas and regions: a row of links each. */
+.areas h3 {
+  margin: 16px 0 0;
+  font-size: 0.95rem;
+}
+.area-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.area-chips .pill {
+  gap: 7px;
+}
+.area-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.area-dot.open {
+  background: var(--open);
+}
+
+/* Where the data comes from: a paragraph, as wide as reads well. */
+.about-data p {
+  max-width: 46rem;
+  margin: 8px 0 0;
+  line-height: 1.55;
+}
+
 .all-table {
   margin-top: 30px;
   text-align: center;
@@ -591,6 +693,9 @@ section {
 }
 
 @media (max-width: 900px) {
+  .ranking {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .shortcuts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -620,6 +725,7 @@ section {
   .news-where,
   #today-tiles .tile:nth-child(4),
   .news li:nth-child(n + 6):not(.news-more),
+  .ranking li:nth-child(n + 7),
   .news-lifts,
   .shortcut-card .muted,
   .shortcut-card .suggest,

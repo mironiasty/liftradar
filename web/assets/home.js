@@ -392,6 +392,82 @@ function showCountries(sparks) {
     );
 }
 
+// ---- The biggest resorts, the ski areas ----
+
+// The resorts with the most km of slopes open, then, when fewer are open, the biggest of the others.
+function showBiggest() {
+  const open = resorts
+    .filter((r) => statusKey(r) === "open" && (r.slopes?.open_km ?? 0) > 0)
+    .sort((a, b) => (b.slopes?.open_km ?? 0) - (a.slopes?.open_km ?? 0));
+  const rest = resorts
+    .filter((r) => !open.includes(r) && (r.slopes?.total_km ?? 0) > 0)
+    .sort((a, b) => (b.slopes?.total_km ?? 0) - (a.slopes?.total_km ?? 0));
+  const shown = [...open, ...rest].slice(0, BIGGEST);
+  document.getElementById("biggest")?.append(
+    ...shown.map((r) => {
+      const isOpen = statusKey(r) === "open";
+      return el(
+        "li",
+        {},
+        dot(r),
+        el(
+          "span",
+          { class: "rk-name" },
+          el("a", { href: resortPage(r) }, r.name),
+          el("span", { class: "rk-where" }, flag(r.country), r.region ?? countryName(r.country)),
+        ),
+        el(
+          "span",
+          { class: "rk-numbers" },
+          ...(isOpen
+            ? [
+                el("b", {}, `${number(Math.round(r.slopes?.open_km ?? 0))} km`),
+                el("span", { class: "muted" }, `${pair(r.lifts?.open, r.lifts?.total)} ${t("lifts")}`),
+              ]
+            : [el("span", { class: "muted" }, STATUS_LABELS[statusKey(r)])]),
+        ),
+      );
+    }),
+  );
+}
+// Rows in the biggest resorts' list.
+const BIGGEST = 12;
+
+// Every linked ski area and ski region (json/groups.json), each to its page, with how many of its resorts are open;
+// the most open first.
+/** @param {Groups["groups"]} groups */
+function showAreas(groups) {
+  /** @param {"linked" | "region"} kind @param {string} id */
+  const chips = (kind, id) => {
+    const list = Object.entries(groups)
+      .filter(([, g]) => g.kind === kind)
+      .map(([key, g]) => {
+        const members = g.members.map((m) => byKey.get(m)).filter((r) => r !== undefined);
+        return { key, g, members, open: members.filter((r) => statusKey(r) === "open").length };
+      })
+      .filter(({ members }) => members.length)
+      .sort((a, b) => b.open - a.open || b.members.length - a.members.length || a.g.name.localeCompare(b.g.name));
+    const box = document.getElementById(id);
+    box?.append(
+      ...list.map(({ key, g, members, open }) =>
+        el(
+          "li",
+          {},
+          el(
+            "a",
+            { class: "pill", href: areaPage(key) },
+            el("span", { class: `area-dot${open ? " open" : ""}` }),
+            g.name,
+            el("span", { class: "muted" }, `${open}/${members.length}`),
+          ),
+        ),
+      ),
+    );
+  };
+  chips("linked", "areas-linked");
+  chips("region", "areas-region");
+}
+
 // ---- Favourites and the comparison ----
 
 function showFavorites() {
@@ -485,9 +561,11 @@ function useIndex(index) {
 // What's the same for everyone: the update time, the day's news, the countries, the sparklines, and the comparison and
 // the API's sample for a visitor without favourites. Drawn at build time (prerender()), or here when the page wasn't.
 async function drawPage() {
-  const index = await theIndex();
+  const [index, groups] = await Promise.all([theIndex(), loadGroups().catch(() => ({}))]);
   useIndex(index);
   document.getElementById("title-row").append(updatedPill(index));
+  showBiggest();
+  showAreas(groups);
   document.getElementById("all-table").textContent = t("All {n} resorts in one table →", { n: number(resorts.length) });
   showFavorites();
   const stats = await loadJson("/json/stats.json").catch(() => null);
