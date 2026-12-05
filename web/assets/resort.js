@@ -309,9 +309,13 @@ function sources(r) {
 // The groups the resort is in, from its linked_area and ski_region: a card for each, under the map, with the
 // group's name and the other members, by name, status and the line of numbers from the index, each to its own
 // page, with its flag when it is in another country than most of the group; the open ones first.
-/** @param {Resort} r @param {HTMLElement} container */
+// Resolves to how many cards it drew.
+/** @param {Resort} r @param {HTMLElement} container @returns {Promise<number>} */
 async function groupCards(r, container) {
-  if (!r.linked_area && !r.ski_region) return;
+  if (!r.linked_area && !r.ski_region) {
+    container.remove();
+    return 0;
+  }
   const [groups, index] = await Promise.all([loadGroups(), loadIndex().catch(() => null)]);
   /** @type {Map<string, IndexResort>} */
   const resorts = new Map((index?.resorts ?? []).map((x) => [resortKey(x), x]));
@@ -371,6 +375,7 @@ async function groupCards(r, container) {
     ];
   });
   container.replaceWith(...cards);
+  return cards.length;
 }
 
 // History: the latest HISTORY_DAYS of runs, from the resort's history file (one list per value, an entry per run),
@@ -427,7 +432,8 @@ function builtWith() {
   return data ? JSON.parse(data.textContent ?? "null") : null;
 }
 
-// The resorts closest to r, each to its page: only on the resort's own page, from the index at build time.
+// The resorts closest to r, each to its page: only on the resort's own page, from the index at build time, and
+// only when it's in no group (whose cards list the resorts around it already).
 /** @param {Resort} r @param {HTMLElement} container */
 async function nearbyCard(r, container) {
   const index = await loadIndex();
@@ -500,7 +506,13 @@ async function render(r, { details = null, weather = null, built = false } = {})
     ...breakdown(r, details),
     weatherBox,
     ...[stations(r.snow.stations), avalanche(r.avalanche)].filter(Boolean),
-    el("section", { class: "card" }, el("h2", {}, t("Last {n} days", { n: HISTORY_DAYS })), historyBox, collected),
+    el(
+      "section",
+      { class: "card", "data-part": "history" },
+      el("h2", {}, t("Last {n} days", { n: HISTORY_DAYS })),
+      historyBox,
+      collected,
+    ),
     timelineBox,
     liftsBox,
   );
@@ -558,8 +570,19 @@ async function render(r, { details = null, weather = null, built = false } = {})
       }),
     ...listsDrawn.splice(0),
   ];
-  if (!kept) tasks.push(groupCards(r, groupsBox).catch(() => groupsBox.remove()));
-  if (PRERENDERING) tasks.push(nearbyCard(r, nearbyBox).catch(() => nearbyBox.remove()));
+  // The nearby resorts only without a group's card.
+  if (!kept) {
+    tasks.push(
+      groupCards(r, groupsBox)
+        .catch(() => {
+          groupsBox.remove();
+          return 0;
+        })
+        .then((cards) =>
+          PRERENDERING && !cards ? nearbyCard(r, nearbyBox).catch(() => nearbyBox.remove()) : nearbyBox.remove(),
+        ),
+    );
+  }
   await Promise.all(tasks);
 }
 
