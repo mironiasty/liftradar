@@ -723,3 +723,6 @@ baseMap("map", WANTED ? data.then(resortView).catch(() => ALL_RESORTS) : ALL_RES
       updated.parentElement?.classList.add("failed");
     }),
 );
+
+// The resort pages' back link returns here, with the map's filters.
+rememberBack(t("Map"));

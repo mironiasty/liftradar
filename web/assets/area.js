@@ -615,4 +615,6 @@ async function show() {
   drawLive(drawn, drawn.mapBox, drawn.chartsBox);
 }
 
+// The resort pages' back link returns here, called by the heading (the area's name).
+rememberBack(() => document.querySelector("main h1")?.textContent?.trim() || t("All resorts"));
 if (!PRERENDERING) show().catch((error) => fail(t("Could not load the ski area ({message}).", error)));

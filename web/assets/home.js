@@ -462,3 +462,6 @@ Promise.all([loadIndex(), loadGroups().catch(() => ({}))]).then(async ([index, g
   if (day) showToday(day);
   else today.hidden = true;
 });
+
+// The resort pages' back link returns here.
+rememberBack(t("Home"));

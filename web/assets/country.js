@@ -581,4 +581,6 @@ async function show() {
   if (drawn) drawLive(code, drawn.resorts, drawn.mapBox, drawn.chartsBox);
 }
 
+// The resort pages' back link returns here, called by the heading (the country's name).
+rememberBack(() => document.querySelector("main h1")?.textContent?.trim() || t("All resorts"));
 if (!PRERENDERING) show().catch((error) => fail(t("Could not load the country ({message}).", error)));
