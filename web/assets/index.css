@@ -452,6 +452,15 @@ summary:focus-visible {
   font-size: 0.8rem;
 }
 /* The chosen country's page, after the count. */
+.on-map {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.on-map:hover {
+  text-decoration: underline;
+}
 #country-page {
   font-size: 0.9rem;
   font-weight: 600;

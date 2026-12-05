@@ -1,5 +1,6 @@
 // index.html: one row per resort from json/index.json, with a search by name (or that of its ski area or region),
-// country, region and status filters, and sortable columns. Rows start with the most open slopes first.
+// country, region and status filters and the sliders of "More filters" (the map's, in the same address params: see
+// FILTER_PARAMS in common.js), and sortable columns. Rows start with the most open slopes first.
 
 const tbody = document.querySelector("tbody");
 const search = document.getElementById("search");
@@ -10,6 +11,8 @@ const fnuggCreditLine = document.getElementById("fnugg-credit");
 const regionSelect = document.getElementById("region");
 const statusGroup = document.getElementById("status");
 const count = document.getElementById("count");
+// The map with the same filters (but the search and the order, which it hasn't).
+const onMap = /** @type {HTMLAnchorElement} */ (document.getElementById("on-map"));
 // The chosen country's own page (country.html), linked beside the count.
 const countryPage = document.getElementById("country-page");
 const empty = document.getElementById("empty");
@@ -33,88 +36,20 @@ const DEFAULT_KEY = "slopes_open",
 let key = DEFAULT_KEY,
   ascending = DEFAULT_ASCENDING;
 let country = "";
+// Places the country menu and the region list can't show (several countries, or regions of different ones, from the
+// map's address), as readPlaces() gives them: a chip over the table names them, and choosing a country replaces them.
+/** @type {{ countries: Set<string>, regions: Set<string> } | null} */
+let otherPlaces = null;
 // Statuses chosen with the chips; none chosen shows every resort.
 const shownStatuses = new Set();
 // Each status chip's count element, by status.
 const statusCounts = new Map();
-// "More filters": a slider with two handles for each value, as the map's sizes (map.js) and the apps' filters. Kept in
-// the address as the map keeps its sizes, by the same names for the same values (lifts and km are the whole area's):
-// km=60-, lifts=-20, snow=50-100 (either end left out when open). A resort that doesn't give a value is left out while its
-// filter is set. The highest point and vertical drop are the ski tiles' (elevations.json: its lowest and highest
-// lift or slope, DEVELOPMENT.md "Ski tiles").
-/**
- * @typedef {{ param: string, label: string, unit: string, steps: number[],
- *   get: (r: IndexResort) => number | null | undefined }} Advanced
- */
-/** @type {Record<string, { bottom?: number[], top?: number[] }>} */
+// "More filters": a slider with two handles for each value, the map's and the apps' (RANGE_FILTERS in common.js), kept in
+// the address by the same names as the map's: km=60-, lifts=-20, snow=50-100 (either end left out when open).
+/** @typedef {RangeFilter} Advanced */
+/** @type {EndElevations} */
 let elevations = {};
-const elevation = (/** @type {IndexResort} */ r, /** @type {"top" | "bottom"} */ end) =>
-  elevations[resortKey(r)]?.[end]?.[2] ?? null;
-// The sliders go by these steps rather than evenly (most resorts are small, and most snow depths low), and their
-// last place is "no upper limit".
-/** @type {Advanced[]} */
-const ADVANCED = [
-  {
-    param: "km",
-    label: t("Ski area size"),
-    unit: "km",
-    steps: [0, 5, 10, 20, 40, 60, 100, 150, 200, 300],
-    get: (r) => r.slopes?.total_km,
-  },
-  {
-    param: "lifts",
-    label: t("All lifts"),
-    unit: "",
-    steps: [0, 3, 5, 10, 15, 20, 30, 40, 60],
-    get: (r) => r.lifts?.total,
-  },
-  {
-    param: "lifts_open",
-    label: t("Open lifts"),
-    unit: "",
-    steps: [0, 1, 3, 5, 10, 15, 20, 30, 40, 60],
-    get: (r) => r.lifts?.open,
-  },
-  {
-    param: "km_open",
-    label: t("Open slopes"),
-    unit: "km",
-    steps: [0, 5, 10, 20, 40, 60, 100, 150, 200],
-    get: (r) => r.slopes?.open_km,
-  },
-  {
-    param: "snow",
-    label: t("Snow on the mountain"),
-    unit: "cm",
-    steps: [0, 10, 20, 50, 80, 100, 150, 200, 300],
-    get: (r) => r.snow.mountain_cm,
-  },
-  {
-    param: "fresh",
-    label: t("Fresh snow"),
-    unit: "cm",
-    steps: [0, 1, 5, 10, 20, 30, 50],
-    get: (r) => r.snow.fresh_cm,
-  },
-  {
-    param: "top",
-    label: t("Highest point"),
-    unit: "m",
-    steps: [0, 1000, 1500, 2000, 2500, 3000, 3500],
-    get: (r) => elevation(r, "top"),
-  },
-  {
-    param: "drop",
-    label: t("Vertical drop"),
-    unit: "m",
-    steps: [0, 300, 500, 800, 1000, 1500, 2000],
-    get: (r) => {
-      const top = elevation(r, "top");
-      const bottom = elevation(r, "bottom");
-      return top !== null && bottom !== null ? top - bottom : null;
-    },
-  },
-];
+const ADVANCED = RANGE_FILTERS;
 // Each slider's places [from, to], by param; a filter not set has none.
 /** @type {Map<string, [number, number]>} */
 const chosenAdvanced = new Map();
@@ -130,35 +65,10 @@ const advancedUpdates = [];
 function matchesAdvanced(r) {
   for (const f of ADVANCED) {
     const range = chosenAdvanced.get(f.param);
-    if (!range) continue;
-    const v = f.get(r);
-    const [low, high] = range;
-    if (!present(v) || v < f.steps[low] || (high < f.steps.length && v > f.steps[high])) return false;
+    if (range && !inRange(f, range, r, elevations)) return false;
   }
   return true;
 }
-
-// "any", "50+ cm", "≤ 100 cm" or "50–100 cm".
-/** @param {Advanced} f @param {[number, number]} [range] */
-function rangeText(f, [low, high] = [0, f.steps.length]) {
-  const n = (/** @type {number} */ i) => f.steps[i].toLocaleString(DATE_LOCALE);
-  const unit = f.unit ? ` ${f.unit}` : "";
-  if (high === f.steps.length) return low ? `${n(low)}+${unit}` : t("any");
-  return low ? `${n(low)}–${n(high)}${unit}` : `≤ ${n(high)}${unit}`;
-}
-
-// A range from the address: "50-", "-100", "50-100", or a bare "50" (from 50); null when it isn't on the steps.
-/** @param {Advanced} f @param {string | null} text @returns {[number, number] | null} */
-function readRange(f, text) {
-  if (!text) return null;
-  const [from, to] = text.includes("-") ? text.split("-") : [text, ""];
-  const low = from ? f.steps.indexOf(Number(from)) : 0;
-  const high = to ? f.steps.indexOf(Number(to)) : f.steps.length;
-  return low >= 0 && high > low && (low > 0 || high < f.steps.length) ? [low, high] : null;
-}
-
-/** @param {Advanced} f @param {[number, number]} range */
-const writeRange = (f, [low, high]) => `${low ? f.steps[low] : ""}-${high < f.steps.length ? f.steps[high] : ""}`;
 
 /** @param {Advanced} f */
 function slider(f) {
@@ -265,6 +175,13 @@ function showActiveFilters() {
   const chips = ADVANCED.filter((f) => chosenAdvanced.has(f.param)).map((f) =>
     chip(`${f.label}: ${rangeText(f, chosenAdvanced.get(f.param))}`, () => chosenAdvanced.delete(f.param)),
   );
+  if (otherPlaces) {
+    const names = [
+      ...[...otherPlaces.countries].map(countryName),
+      ...[...otherPlaces.regions].map((key) => key.slice(3) || countryName(key.slice(0, 2))),
+    ];
+    chips.unshift(chip(names.join(", "), () => (otherPlaces = null)));
+  }
   box.replaceChildren(...chips);
   box.hidden = !chips.length;
 }
@@ -275,17 +192,11 @@ function clearAdvanced() {
   filter();
 }
 
-// The ski tiles' elevations, for the highest point and the vertical drop; none without the tiles.
-async function loadElevations() {
-  const meta = await (await fetch(`${SKI_URL}/meta.json`)).json();
-  const data = await (await fetch(`${SKI_URL}/${meta.elevations}?b=${meta.build}`)).json();
-  elevations = data.resorts ?? {};
-}
-
 // Every resort by its key ("at/soelden"), for the favourites' cards.
 /** @type {Map<string, IndexResort>} */
 const byKey = new Map();
-// The filters and order are kept in the address (?q=&country=&region=&status=open,closed&sort=-lifts_open),
+// The filters and order are kept in the address (?q=&status=open,closed&country=at&region=it:Lombardia&km=100-
+// &sort=-lifts_open; the filters as the map's, writeFilters()),
 // so going back to the list keeps them; resort.js's "All resorts" link reuses the last one (LIST_KEY).
 const saved = new URLSearchParams(location.search);
 
@@ -417,8 +328,9 @@ function filter() {
     const v = values.get(tr);
     const matches =
       (searchText.get(tr) ?? "").includes(query) &&
-      (!country || v.country === country) &&
-      (!region || v.regionName === region) &&
+      (otherPlaces
+        ? otherPlaces.countries.has(v.country) || otherPlaces.regions.has(`${v.country}:${v.regionName ?? ""}`)
+        : (!country || v.country === country) && (!region || v.regionName === region)) &&
       matchesAdvanced(/** @type {IndexResort} */ (resortOf.get(tr)));
     if (matches) totals[v.status] = (totals[v.status] ?? 0) + 1;
     tr.hidden = !matches || (shownStatuses.size > 0 && !shownStatuses.has(v.status));
@@ -437,7 +349,7 @@ function filter() {
   filtersCount.hidden = !advanced;
   showActiveFilters();
   filtersCount.textContent = String(advanced);
-  const filtered = query || country || region || shownStatuses.size || advanced;
+  const filtered = query || country || region || otherPlaces || shownStatuses.size || advanced;
   const n = rows.length;
   count.textContent = filtered ? t("{shown} of {n} resorts", { shown, n }) : t("{n} resorts", { n });
   showResults.textContent = t("Show {n} resorts", { n: shown });
@@ -455,19 +367,23 @@ function filter() {
 function saveState() {
   const params = new URLSearchParams();
   if (search.value.trim()) params.set("q", search.value.trim());
-  if (country) params.set("country", country);
-  if (regionSelect.value) params.set("region", regionSelect.value);
-  if (shownStatuses.size) params.set("status", [...shownStatuses].join(","));
-  for (const f of ADVANCED) {
-    const range = chosenAdvanced.get(f.param);
-    if (range) params.set(f.param, writeRange(f, range));
-  }
+  // The map's form: a country chosen whole in country=, one with a region chosen in region=at:Tirol.
+  const region = regionSelect.value;
+  writeFilters(params, {
+    status: shownStatuses,
+    countries: otherPlaces?.countries ?? (country && !region ? [country] : []),
+    regions: otherPlaces?.regions ?? (region ? [`${country}:${region}`] : []),
+    ranges: chosenAdvanced,
+  });
   if (key !== DEFAULT_KEY || ascending !== DEFAULT_ASCENDING) params.set("sort", (ascending ? "" : "-") + key);
-  const query = params.toString() ? `?${params}` : "";
+  const query = params.size ? `?${filterQuery(params)}` : "";
   history.replaceState(null, "", location.pathname + query + location.hash);
   try {
     sessionStorage.setItem(LIST_KEY, query);
   } catch {}
+  const mapFiltered = [...FILTER_PARAMS, ...ADVANCED.map((f) => f.param)].some((name) => params.has(name));
+  onMap.href = withFilters("map.html");
+  onMap.textContent = mapFiltered ? t("Show them on the map →") : t("Map of all resorts →");
 }
 
 function option(value, label) {
@@ -496,7 +412,10 @@ function fillFilters(resorts) {
   const countries = [...new Set(resorts.map((r) => r.country))].sort((a, b) =>
     countryName(a).localeCompare(countryName(b), LANG),
   );
-  const showCountry = countryMenu(countryMenuNode, countries, (code) => chooseCountry(code));
+  const showCountry = countryMenu(countryMenuNode, countries, (code) => {
+    otherPlaces = null;
+    chooseCountry(code);
+  });
   const chooseCountry = (code, region) => {
     country = code;
     showCountry(code);
@@ -524,13 +443,21 @@ function fillFilters(resorts) {
   document.getElementById("reset").addEventListener("click", () => {
     search.value = "";
     regionSelect.value = "";
+    otherPlaces = null;
     shownStatuses.clear();
     for (const chip of statusGroup.children) chip.setAttribute("aria-pressed", "false");
     clearAdvanced();
     chooseCountry("");
   });
   search.value = saved.get("q") ?? "";
-  chooseCountry(countries.find((code) => code === saved.get("country")) ?? "", saved.get("region") ?? "");
+  // One country, or one region of one, is what the menu and the region list show; more are otherPlaces.
+  const places = readPlaces(saved);
+  const [whole] = places.countries;
+  const [part] = places.regions;
+  if (places.countries.size + places.regions.size > 1 || (part && part.length === 3)) otherPlaces = places;
+  if (otherPlaces || !(whole || part)) chooseCountry("");
+  else if (whole) chooseCountry(countries.includes(whole) ? whole : "");
+  else chooseCountry(countries.includes(part.slice(0, 2)) ? part.slice(0, 2) : "", part.slice(3));
 }
 
 // The phone layout has no column headers: a select offers the useful orders.
@@ -661,7 +588,10 @@ Promise.all([loadIndex(), loadGroups().catch(() => ({}))])
     fillAdvanced();
     fillFilters(index.resorts);
     loadElevations()
-      .then(filter)
+      .then((loaded) => {
+        elevations = loaded;
+        filter();
+      })
       .catch(() => {});
     sort();
     filter();

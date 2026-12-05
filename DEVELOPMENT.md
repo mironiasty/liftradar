@@ -28,7 +28,7 @@ and the short way to run it, is in the [README](README.md).
     stop at that date, and they have no history. Ski Arlberg's three areas became one resort
     on 7 November 2026, `json/at/ski-arlberg.json`, before their season opened: the old files
     (`st-anton-am-arlberg`, `lech-zuers`, `warth-schroecken`) are gone.
-- **Website** (branch `main`, this): `index.html` (table, with its "More filters": see [Table filters](#table-filters)),
+- **Website** (branch `main`, this): `index.html` (table, with its "More filters": see [Filters](#filters)),
   `home.html` (a draft of the new home page, not yet linked: see [Home page draft](#home-page-draft)), `map.html` (map),
   `/resort/<country>/<resort>` (one resort: all its data, its area on the map and
   its history, as graphs and as a timeline of what changed; a page built for each resort, see
@@ -71,20 +71,36 @@ the links to the pages without `.html`, so search engines don't reach them throu
 `404.html` has a canonical address on liftradar.eu (the resort and area pages have theirs from the build; the 3D page's is its resort's page, set by `canonicalTo()`, so it isn't indexed as a page of its own), so the copy on
 workers.dev and the addresses with filters aren't taken for duplicates.
 
-## Table filters
+## Filters
 
-The table (`index.html`, `assets/table.js`) filters by name, country, region and status, and under "More filters" by a
-slider with two handles for each of: the ski area's size (km of slopes), all its lifts, its open lifts, its open km of
-slopes, the snow on the mountain, the fresh snow, its highest point and its vertical drop. The sliders are the map's
-(`.range` in `style.css`, the same as the map's sizes in `assets/map.js` and the apps' filters): they go by uneven steps,
-the last one "no upper limit", and a resort without the value is left out while its filter is set. The highest point
-and the vertical drop are its highest and lowest lift or slope from the ski tiles' `elevations.json` (see
-[Ski tiles](#ski-tiles)), loaded after the table; without the tiles, those two filters leave nothing. Each filter
-is kept in the address as the map keeps its sizes, by the same names for the same values (`km` and `lifts` are the
-whole area's; `km_open`, `lifts_open`, `snow`, `fresh`, `top` and `drop` are the table's), from-to with either end
-left out: `?km=100-&lifts=-30&status=open`. The filters set show as chips over the table, each with its ×. With
-`#filters` the panel opens; with `#results` (the home page's quick searches and its search's Enter) the page starts at
-the toolbar, past the intro and the map.
+The table (`index.html`, `assets/table.js`) and the map (`map.html`, `assets/map.js`) have the same filters, as the
+apps do: status, country and region, and a slider with two handles for each of the ski area's size (km of slopes), all
+its lifts, all its slopes, its open lifts, its open km of slopes, the snow on the mountain, the fresh snow, its highest
+point and its vertical drop (`RANGE_FILTERS` in `assets/common.js`; the table's "More filters", the map's "Size of the
+area" and "Today"). The sliders (`.range` in `style.css`) go by uneven steps, the last one "no upper limit", and a
+resort without the value is left out while its filter is set. The highest point and the vertical drop are its highest
+and lowest lift or slope from the ski tiles' `elevations.json` (see [Ski tiles](#ski-tiles)), loaded after the page;
+without the tiles, those two filters leave nothing. The table also searches by name (`q`) and keeps its order
+(`sort`); the map keeps its markers' number in `localStorage`, not in the address.
+
+Both keep the filters in the address in the same form (`readPlaces()`, `writeFilters()` and `withFilters()` in
+`common.js`), so a link to either can be shared, and each page links to the other with its filters: the table's
+"Show them on the map →" beside the count, the map's header link to the table and its "Show them in the table →"
+under the filters.
+
+- `status=open,closed`: the statuses shown.
+- `country=at,ch`: whole countries.
+- `region=it:Lombardia`: a region, with its country's code (`at:` alone is the resorts without a region), once for each
+  region. A country with only some of its regions chosen is in `region=` only, not in `country=`.
+- `km=100-&lifts=-30&snow=50-100`: a slider's range, from-to on its steps, either end left out when open. The names
+  are `km`, `lifts`, `slopes`, `lifts_open`, `km_open`, `snow`, `fresh`, `top` and `drop`.
+
+The table's country menu and region list show one country, or one region of it; more (from the map) show as one
+chip over the table naming them, which choosing a country replaces. Older addresses still open with the same filters:
+the table's `?country=at&region=Tirol` reads as `?region=at:Tirol` (and is rewritten so), and the map's are the
+form above. The filters set show as chips over the table and over the map, each with its ×. With `#filters` the
+table's panel opens; with `#results` (the home page's quick searches and its search's Enter) the page starts at the
+toolbar, past the intro and the map.
 
 ## Home page draft
 
