@@ -75,18 +75,12 @@
     </details>
     </nav>
   </header>
-  <div class="top">
-  <div>
+  <div class="title-row">
     <h1 class="page" data-i18n>Ski resorts in Europe</h1>
-    <p class="intro" data-i18n>Open lifts and slopes, snow depth and avalanche danger for ski resorts across Europe, from the
-      resorts' own reports.</p>
-    <p class="intro muted" data-i18n>LiftRadar is not an official source. Reports can be late or wrong, so check the resort's own
-      website before you go.</p>
-  </div>
-  <a class="map-tile" href="map.html">
-    <div id="mini-map"></div>
-    <span data-i18n>Map of all resorts &rarr;</span>
-  </a>
+    <details class="updated-menu">
+      <summary class="updated"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="updated" data-i18n>Loading…</span></summary>
+      <div data-i18n>We read the reports three times a day, at about 08:20, 09:40 and 13:40 CET.</div>
+    </details>
   </div>
   <section class="favorites" id="favorites" aria-labelledby="favorites-title" hidden>
     <div class="fav-head">
@@ -95,12 +89,6 @@
     </div>
     <div class="fav-cards" id="fav-cards"></div>
   </section>
-  <div class="updated-row">
-    <details class="updated-menu">
-      <summary class="updated"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="updated" data-i18n>Loading…</span></summary>
-      <div data-i18n>We read the reports three times a day, at about 08:20, 09:40 and 13:40 CET.</div>
-    </details>
-  </div>
   <div class="tools">
     <div class="search">
       <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -155,6 +143,8 @@
   <details class="notes">
     <summary data-i18n>How to read the numbers</summary>
     <ul class="muted">
+      <li data-i18n>LiftRadar is not an official source. Reports can be late or wrong, so check the resort's own
+        website before you go.</li>
       <li data-i18n="index-updated">Updated three times a day, at about 08:20, 09:40 and 13:40 CET.
         &ldquo;Checked&rdquo; on the map and resort pages is when we read the report shown; the resort's last change can be
         days older while nothing opens or closes, and is highlighted after 7 days.</li>

@@ -4,108 +4,16 @@ main {
   margin: 0 auto;
   padding: 32px 16px;
 }
-/* Header: the name and intro, and a small map of all resorts on the right. */
-.top {
-  display: grid;
-  grid-template-columns: 1fr 280px;
-  gap: 24px;
-  align-items: start;
+/* Header: the title, with the update time's pill at its right (.title-row in style.css). */
+.title-row {
   margin-top: 20px;
 }
-.top > div {
-  min-width: 0;
-}
 h1.page {
-  margin: 0 0 6px;
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-.map-tile {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  height: 160px;
-  padding: 10px;
-  box-sizing: border-box;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--chip);
-  box-shadow: var(--shadow);
-  color: var(--fg);
-  text-decoration: none;
-}
-#mini-map {
-  position: absolute;
-  inset: 0;
-  background: var(--chip);
-  pointer-events: none;
-}
-.map-tile span {
-  position: relative;
-  z-index: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--bg);
-  font-size: 0.85rem;
-  font-weight: 500;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-}
-.map-tile:hover {
-  box-shadow:
-    inset 0 0 0 2px var(--accent),
-    var(--shadow);
-}
-.map-tile:hover span {
-  color: var(--accent);
-}
-.map-tile:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-#mini-map svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-#mini-map {
-  background: var(--chip) url("/assets/mini-map-light.webp") center / cover;
-}
-@media (prefers-color-scheme: dark) {
-  #mini-map {
-    background-image: url("/assets/mini-map-dark.webp");
-  }
-}
-#mini-map path {
-  fill: none;
-  stroke: var(--fg);
-  stroke-opacity: 0.22;
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-}
-#mini-map path.covered {
-  stroke-opacity: 0.4;
-}
-#mini-map circle {
-  stroke: var(--bg);
-  stroke-width: 1.5;
-}
-@media (max-width: 640px) {
-  .top {
-    grid-template-columns: 1fr;
-  }
-  .map-tile {
-    height: 140px;
-  }
-}
-.intro {
-  margin: 0 0 8px;
-  font-size: 1.05rem;
-}
-.intro.muted {
+.title-row .updated-menu {
   font-size: 0.9rem;
 }
 
@@ -475,13 +383,17 @@ summary:focus-visible {
 #country-page:hover {
   text-decoration: underline;
 }
-/* When the data was fetched (the chip is in style.css), over the search so the country and region fit beside it. */
-.updated-row {
-  display: flex;
-  justify-content: flex-end;
-  margin: 24px 0 0;
+/* The resorts shown, on the map (map.html?resorts=table): beside their count. */
+.on-map {
+  color: var(--accent);
   font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
 }
+.on-map:hover {
+  text-decoration: underline;
+}
+/* When the data was fetched (the chip is in style.css), over the search so the country and region fit beside it. */
 
 /* Table. On wide screens the page scrolls and the header sticks; on narrow ones the
    table scrolls sideways and the resort column sticks. */

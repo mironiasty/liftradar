@@ -595,7 +595,6 @@ Promise.all([loadIndex(), loadGroups().catch(() => ({}))])
       .catch(() => {});
     sort();
     filter();
-    miniMap(index.resorts).catch(() => {});
   })
   .catch((error) => {
     const updated = /** @type {HTMLElement} */ (document.getElementById("updated"));
