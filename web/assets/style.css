@@ -1,6 +1,8 @@
 /* The apps' colours: a sky from light to deeper blue behind the page (--sky-top to --sky-bottom), navy text,
    and cards, menus and inputs on --bg, a lighter surface over the sky. --chip tints inside a card. */
 :root {
+  /* The width of the table, home and Today pages, so moving between them keeps the same frame. */
+  --page-width: 1100px;
   --sky-top: #eef4fb;
   --sky-bottom: #d7e4f3;
   --bg: #f8fbff;

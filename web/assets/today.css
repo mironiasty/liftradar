@@ -1,6 +1,6 @@
 /* The Today page's own styles (today.html), after style.css. */
 main {
-  max-width: 1180px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 32px 16px;
 }
