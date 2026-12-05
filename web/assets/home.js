@@ -426,8 +426,33 @@ function showFavorites() {
         el("b", {}, pick.map((r) => r.name).join(" vs ")),
       );
   }
+  showApiSample(keys.length ? byKey.get(keys[0]) : pick[0]);
 }
 onFavoritesChange(showFavorites);
+
+// The API's card: a resort's file as the API gives it now, cut to its status and open lifts, for the first
+// favourite, else the biggest open ski area. Its address on a line of its own, cut short when it's long.
+/** @param {IndexResort | undefined} r */
+function showApiSample(r) {
+  const sample = /** @type {HTMLElement} */ (document.getElementById("api-sample"));
+  if (!r) return;
+  const key = (/** @type {string} */ name) => el("span", { class: "key" }, `"${name}"`);
+  sample.replaceChildren(
+    el("span", { class: "url" }, `/json/${r.country}/${r.id}.json`),
+    el(
+      "code",
+      {},
+      "{\n  ",
+      key("status"),
+      `: ${JSON.stringify(r.status)},\n  `,
+      key("lifts"),
+      ": {",
+      key("open"),
+      `: ${JSON.stringify(r.lifts?.open ?? null)}, …},\n  …\n}`,
+    ),
+  );
+  sample.hidden = false;
+}
 
 // ---- Loading ----
 
