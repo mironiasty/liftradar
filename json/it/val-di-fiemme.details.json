@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "val-di-fiemme",
   "country": "it",
-  "fetched_at": "2026-12-05T09:42:35.083430+01:00",
-  "updated_at": "2026-12-05T09:21:24.646025+01:00",
+  "fetched_at": "2026-12-05T13:41:26.715849+01:00",
+  "updated_at": "2026-12-05T13:21:19.777345+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -398,7 +398,7 @@
       "ref": null,
       "name": "Plateau",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": 911,
       "map_length_m": 920,
       "capacity_per_hour": 720,
@@ -668,7 +668,7 @@
       "name": "Collegamento Zanggen",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 285,
       "map_length_m": 250,
       "map_bottom_m": 2016,
@@ -896,7 +896,7 @@
       "name": "Raccordo Agnello-Tresca",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1100,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1119,19 +1119,7 @@
       "map_top_m": 1943
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:8_40572338",
-      "ref": null,
-      "name": "Verbindungspiste",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 600,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "urn:odhactivitypoi:dss:slope:8_40572339",
+      "id": "urn:odhactivitypoi:dss:slope:8_40572336",
       "ref": null,
       "name": "Verbindungspiste",
       "difficulty": "intermediate",
@@ -1155,7 +1143,19 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:8_40572336",
+      "id": "urn:odhactivitypoi:dss:slope:8_40572339",
+      "ref": null,
+      "name": "Verbindungspiste",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 600,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:8_40572338",
       "ref": null,
       "name": "Verbindungspiste",
       "difficulty": "intermediate",

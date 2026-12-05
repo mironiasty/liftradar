@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "galsterberg",
   "country": "at",
-  "fetched_at": "2026-12-05T09:42:35.073476+01:00",
+  "fetched_at": "2026-12-05T13:41:26.711716+01:00",
   "updated_at": null,
   "source": "https://www.schladming-dachstein.at/",
   "lifts": [
@@ -37,6 +37,21 @@
       "stations": null
     },
     {
+      "id": "lift-galsterbergalmlift",
+      "ref": null,
+      "name": "Galsterbergalmlift",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 470,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1640,
+      "map_top_m": 1785,
+      "stations": null
+    },
+    {
       "id": "lift-tellerlift",
       "ref": null,
       "name": "Tellerlift",
@@ -49,21 +64,6 @@
       "top_m": null,
       "map_bottom_m": null,
       "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-galsterbergalmlift",
-      "ref": null,
-      "name": "Galsterbergalmlift",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 470,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1640,
-      "map_top_m": 1785,
       "stations": null
     }
   ],
@@ -103,6 +103,18 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
+    },
+    {
+      "id": "slope-maresihang",
+      "ref": null,
+      "name": "Maresihang",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 230,
+      "map_bottom_m": 1637,
+      "map_top_m": 1692
     },
     {
       "id": "slope-tellerlift",
@@ -211,18 +223,6 @@
       "map_length_m": 670,
       "map_bottom_m": 1692,
       "map_top_m": 1832
-    },
-    {
-      "id": "slope-maresihang",
-      "ref": null,
-      "name": "Maresihang",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 230,
-      "map_bottom_m": 1637,
-      "map_top_m": 1692
     }
   ],
   "bottom": {
