@@ -489,6 +489,9 @@ curl -s -o /dev/null -w '%{http_code}\n' -H 'If-None-Match: "&lt;etag&gt;"' http
   <ul>
     <li data-i18n>An address with no file (a resort id that doesn't exist, say) gets a 404 with the site's HTML page, not JSON: check the status before you parse.</li>
     <li data-i18n>There's no key and no quota: read each file at most once an hour, as above.</li>
+    <li data-i18n="api-user-agent">From a server or an app, send a <code>User-Agent</code> that names it and how to reach you
+      (<code>MyApp/1.0 (+https://example.com)</code>, or with an email): then we can tell you before anything changes,
+      or if your reads cause trouble, rather than block them.</li>
     <li data-i18n="api-credit">Credit the sources whose <code>attribution_required</code> isn't <code>false</code> (see <a href="#credit">Sources and credit</a>), Open-Meteo for the weather, and OpenSkiData
       (© OpenStreetMap contributors, ODbL) for the <code>map_…</code> values.</li>
   </ul>
