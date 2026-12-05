@@ -322,7 +322,7 @@ bulletin, the change history, the groups and the resorts nearby, which only thes
 once, before its scripts run and without fetching the data, and link previews have it too. The page carries the files it was drawn from (the resort, its
 details and forecast, `<script type="application/json" id="resort-data">`): in the browser `resort.js` draws it again
 from them, the same, rather than reading them again, with what only works there (the map, the charts, the
-favourite's star, the back link's filters, the buttons, the forecast for the hour), and keeps the cards that needed
+favourite's star, the back link (to the page the visitor came from in this tab: the table with its filters, the home page, Today, a country's, an area's or the map, each of which calls `rememberBack()` in `common.js`), the buttons, the forecast for the hour), and keeps the cards that needed
 more files (the groups, the resorts nearby, the change history until the history is in, and the hidden "Lifts this
 season" card it fills then). `resort?r=…` (the old
 address, in links and bookmarks) reads the resort and sends the visitor to its page (`moveTo()` in `common.js`), with

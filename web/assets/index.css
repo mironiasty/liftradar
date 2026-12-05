@@ -1,6 +1,6 @@
 /* The resort list's own styles (index.html), after style.css. */
 main {
-  max-width: 1100px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 32px 16px;
 }

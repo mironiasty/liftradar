@@ -696,3 +696,6 @@ if (!countryPages.childElementCount) {
       ),
   );
 }
+
+// The resort pages' back link returns here, with the list's filters and order.
+rememberBack(t("All resorts"));

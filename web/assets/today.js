@@ -555,6 +555,8 @@ async function prerender(day) {
   };
 }
 
+// The resort pages' back link returns here, to this day.
+rememberBack(t("Today"));
 if (!PRERENDERING) {
   start().catch((error) => {
     newsNode.replaceChildren();

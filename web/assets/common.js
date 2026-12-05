@@ -88,6 +88,31 @@ function canonicalTo(path) {
 }
 // sessionStorage key of the resort list's last filters and order (its query string), set by table.js.
 const LIST_KEY = "resort-list";
+// sessionStorage key of the page the back link returns to, { path, label, lang }, set by rememberBack().
+const BACK_KEY = "back-to";
+// Where the back link of the pages this one leads to returns (a resort's, an area's): this page, called `label`.
+// The pages that list resorts call it (the table, the home page, Today, a country's, an area's, the map); it's
+// kept as the visitor leaves the page, with the filters it has then, and on a click too, as a link opened in a
+// new tab takes this tab's sessionStorage with it. `label` can be a function, for a name the page draws later.
+/** @param {string | (() => string)} label */
+function rememberBack(label) {
+  if (window.PRERENDER) return;
+  const keep = () => {
+    try {
+      sessionStorage.setItem(
+        BACK_KEY,
+        JSON.stringify({
+          path: location.pathname + location.search,
+          label: typeof label === "function" ? label() : label,
+          lang: LANG,
+        }),
+      );
+    } catch {}
+  };
+  document.addEventListener("click", keep, true);
+  document.addEventListener("auxclick", keep, true);
+  addEventListener("pagehide", keep);
+}
 // The visitor's favourite resorts, kept only in this browser (localStorage, shared by every language) as
 // "country/id" keys, in the order they were added. Without storage (private windows, blocked site data) there
 // are none, and the stars do nothing lasting.
@@ -151,17 +176,32 @@ function favoriteButton(r, labelled = false) {
   button.addEventListener("click", () => toggleFavorite(r));
   return button;
 }
-// Back to the list of all resorts, with the filters and order it had in this tab.
+// Back to the page the visitor came from in this tab (rememberBack()): the table, the home page, Today, a
+// country's… in this language and not this page itself. Otherwise to the list of all resorts, with the filters and
+// order it had in this tab.
 function backLink() {
   let list = "";
+  /** @type {{ path?: unknown, label?: unknown, lang?: unknown } | null} */
+  let back = null;
   try {
     list = sessionStorage.getItem(LIST_KEY) ?? "";
+    back = JSON.parse(sessionStorage.getItem(BACK_KEY) ?? "null");
   } catch {}
-  const link = el("a", { class: "pill back", href: `./${list}` });
+  const usable =
+    back &&
+    back.lang === LANG &&
+    typeof back.path === "string" &&
+    typeof back.label === "string" &&
+    back.path.startsWith("/") &&
+    !back.path.startsWith("//") &&
+    back.path.split("?")[0] !== location.pathname;
+  const href = usable ? /** @type {string} */ (back?.path) : `./${list}`;
+  const link = el("a", { class: "pill back", href });
   link.innerHTML =
     '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"' +
-    ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>' +
-    t("All resorts");
+    ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+  // As text: the label is a page's name, from the data or the storage.
+  link.append(usable ? /** @type {string} */ (back?.label) : t("All resorts"));
   return link;
 }
 
