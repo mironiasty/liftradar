@@ -73,7 +73,7 @@ function moveTo(path) {
 /** @param {string} code */
 function countryPagePath(code) {
   const slug = COUNTRY_SLUGS[code]?.[LANG];
-  if (!slug) return `./?${new URLSearchParams({ country: code })}`;
+  if (!slug) return `resorts.html?${new URLSearchParams({ country: code })}`;
   return `${LANG === "en" ? "" : `/${LANG}`}/${slug}`;
 }
 // The 3D page is the same HTML for every resort until its script runs: once it knows which, its canonical address is
@@ -195,7 +195,7 @@ function backLink() {
     back.path.startsWith("/") &&
     !back.path.startsWith("//") &&
     back.path.split("?")[0] !== location.pathname;
-  const href = usable ? /** @type {string} */ (back?.path) : `./${list}`;
+  const href = usable ? /** @type {string} */ (back?.path) : `resorts.html${list}`;
   const link = el("a", { class: "pill back", href });
   link.innerHTML =
     '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"' +
@@ -392,7 +392,7 @@ function writeFilters(params, { status, countries, regions, ranges }) {
 /** @param {URLSearchParams} params */
 const filterQuery = (params) => params.toString().replace(/%3A/gi, ":").replace(/%2C/gi, ",");
 
-// The other page (map.html, or the table at ./) with the filters this one has in its address.
+// The other page (map.html, or the table, resorts.html) with the filters this one has in its address.
 /** @param {string} page */
 function withFilters(page) {
   const here = new URLSearchParams(location.search);

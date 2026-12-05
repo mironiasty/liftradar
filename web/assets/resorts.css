@@ -1,4 +1,4 @@
-/* The resort list's own styles (index.html), after style.css. */
+/* The resort list's own styles (resorts.html), after style.css. */
 main {
   max-width: var(--page-width);
   margin: 0 auto;
@@ -14,6 +14,12 @@ main {
 }
 .top > div {
   min-width: 0;
+}
+h1.page {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 .map-tile {
   position: relative;

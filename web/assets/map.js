@@ -410,7 +410,7 @@ function writeFilter(filter) {
   const query = filterQuery(params);
   history.replaceState(history.state, "", `${location.pathname}${query ? `?${query}` : ""}${location.hash}`);
   // The table with the same filters: the header's link, and the panel's while a filter is on.
-  const table = withFilters("./");
+  const table = withFilters("resorts.html");
   for (const link of document.querySelectorAll("a.to-table")) link.setAttribute("href", table);
   /** @type {HTMLElement} */ (document.getElementById("in-table")).hidden = !filterActive(filter);
 }

@@ -1,4 +1,4 @@
-// The home page (home.html, a draft): a search that stays at hand, what's new on the slopes today (from the build's
+// The home page (index.html, "/"): a search that stays at hand, what's new on the slopes today (from the build's
 // day files, experimental/changes/, see DEVELOPMENT.md "Today page"), shortcuts to the map, the comparison, the
 // stats and the API, and the countries at a glance (json/index.json, with json/stats.json for each one's season so
 // far). The build draws what's the same for everyone (drawPage(), by scripts/home.mjs); the browser then only adds
@@ -107,7 +107,7 @@ function showResults() {
         { class: "opt r-all" },
         el(
           "a",
-          { href: `./?${new URLSearchParams({ q: raw })}#results` },
+          { href: `resorts.html?${new URLSearchParams({ q: raw })}#results` },
           found.length > RESULTS
             ? t("Show all {n} in the table →", { n: found.length })
             : t("In the table, with more filters →"),
@@ -143,7 +143,7 @@ search.addEventListener("keydown", (event) => {
     const query = search.value.trim();
     if (active >= 0 && options[active]) location.href = options[active].href;
     else if (found.length === 1) location.href = found[0].href;
-    else if (query) location.href = `./?${new URLSearchParams({ q: query })}#results`;
+    else if (query) location.href = `resorts.html?${new URLSearchParams({ q: query })}#results`;
   } else if (event.key === "Escape") {
     search.value = "";
     showResults();

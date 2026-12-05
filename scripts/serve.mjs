@@ -97,14 +97,16 @@ async function find(path) {
     const all = ["en", ...languages().map((l) => l.language)];
     return { body: dayPage(html, language, date, all), type: TYPES[".html"] };
   }
-  // The home page (/home, /pl/home), drawn from the data as the build does (home.mjs); as it is when that fails.
-  const home = path.match(/^(?:\/([a-z]{2}))?\/home(?:\.html)?$/);
+  // The home page (/, /pl/), drawn from the data as the build does (home.mjs); as it is when that fails.
+  const home = path.match(/^(?:\/([a-z]{2}))?\/(?:index(?:\.html)?)?$/);
   if (home) {
     const language = home[1] ?? "en";
     const strings = languages().find((l) => l.language === language)?.strings;
     if (language !== "en" && !strings) return null;
     const html =
-      language === "en" ? readFileSync(join(web, "home.html"), "utf8") : translatePage("home.html", language, strings);
+      language === "en"
+        ? readFileSync(join(web, "index.html"), "utf8")
+        : translatePage("index.html", language, strings);
     const drawn = await homePage(html, language, reader(data)).catch((error) => {
       console.warn(`home: ${error instanceof Error ? error.message : error}`);
       return null;

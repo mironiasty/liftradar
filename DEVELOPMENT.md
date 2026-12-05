@@ -28,8 +28,9 @@ and the short way to run it, is in the [README](README.md).
     stop at that date, and they have no history. Ski Arlberg's three areas became one resort
     on 7 November 2026, `json/at/ski-arlberg.json`, before their season opened: the old files
     (`st-anton-am-arlberg`, `lech-zuers`, `warth-schroecken`) are gone.
-- **Website** (branch `main`, this): `index.html` (table, with its "More filters": see [Filters](#filters)),
-  `home.html` (a draft of the new home page, not yet linked: see [Home page draft](#home-page-draft)), `map.html` (map),
+- **Website** (branch `main`, this): `index.html` (the home page, `/`: see [Home page](#home-page)), `resorts.html`
+  (`/resorts`, the table of every resort, "Resorts" in the menu, with its "More filters": see
+  [Filters](#filters)), `map.html` (map),
   `/resort/<country>/<resort>` (one resort: all its data, its area on the map and
   its history, as graphs and as a timeline of what changed; a page built for each resort, see
   [Resort pages](#resort-pages); the old `resort.html?r=<country>/<resort>` sends the visitor there),
@@ -73,7 +74,7 @@ workers.dev and the addresses with filters aren't taken for duplicates.
 
 ## Filters
 
-The table (`index.html`, `assets/table.js`) and the map (`map.html`, `assets/map.js`) have the same filters, as the
+The table (`resorts.html`, `assets/table.js`, `assets/resorts.css`) and the map (`map.html`, `assets/map.js`) have the same filters, as the
 apps do: status, country and region, and a slider with two handles for each of the ski area's size (km of slopes), all
 its lifts, all its slopes, its open lifts, its open km of slopes, the snow on the mountain, the fresh snow, its highest
 point and its vertical drop (`RANGE_FILTERS` in `assets/common.js`; the table's "More filters", the map's "Size of the
@@ -100,12 +101,14 @@ chip over the table naming them, which choosing a country replaces. Older addres
 the table's `?country=at&region=Tirol` reads as `?region=at:Tirol` (and is rewritten so), and the map's are the
 form above. The filters set show as chips over the table and over the map, each with its ×. With `#filters` the
 table's panel opens; with `#results` (the home page's quick searches and its search's Enter) the page starts at the
-toolbar, past the intro and the map.
+toolbar, past its title.
 
-## Home page draft
+## Home page
 
-`home.html` (`assets/home.js`, `assets/home.css`) is a draft of a new first page, at `/home` in each language and
-not linked from the site yet (`noindex`, not in the sitemap): `/` is still the table. Its title row is the other
+`index.html` (`assets/home.js`, `assets/home.css`) is the first page, `/` in each language (`/pl/`). Until December
+2026 that was the table, now at `/resorts`: the home page sends its old addresses there, those with the table's
+filters or `#filters`/`#results` (`/?country=at`, a script in its `<head>`, before `lang.js`); `/home`, where the home
+page's draft was, sends to `/` (`_redirects`). Its title row is the other
 pages' (`.title-row` with `h1.page`, the update time on the right, and a `.lede` under it, as on Today and Stats).
 It has a search that stays at
 the top of the window as the page scrolls (the resorts by their names, aliases and groups as the table's, and the
@@ -129,8 +132,8 @@ the HTML, marked `main[data-built]`, with today's numbers in its description. In
 those again: it reads the index and the groups (`loadData()`) once the page is shown, or at once for a visitor with
 favourites, for what's the visitor's own (the favourites, and the comparison and the sample from them), the small
 map, and the search's results (which wait for it the first time). Unbuilt (a page that failed to draw goes out as it
-is) it draws everything itself. The dev server draws it as it's asked for. Its address is `/home` (`canonical`,
-`hreflang`) until it's the first page; it has a `WebSite` and a `Dataset` (the API) in JSON-LD.
+is) it draws everything itself. The dev server draws it as it's asked for. It has a `WebSite` and a `Dataset` (the
+API) in JSON-LD.
 
 ## App links
 
@@ -329,8 +332,8 @@ resorts, and the linked areas and passes from
 `json/groups.json`. `<main data-built>` tells `country.js` in the browser that it's drawn: it draws only the map (from
 `json/index.json`) and the season so far (from `json/stats.json`). `npm run dev` builds a page as it's asked for;
 `npm run check` builds them from made-up resorts, to validate them and count their strings. The sitemap lists them,
-and the table, the resort and area pages and the home page's list of countries link to them. That list
-(`#country-pages` in `index.html`) is every country in `assets/countries.js`, by its name in the page's language: drawn
+and the table, the resort and area pages, the home page and the table's list of countries link to them. That list
+(`#country-pages` in `resorts.html`) is every country in `assets/countries.js`, by its name in the page's language: drawn
 on deploy by `scripts/lists.mjs`, and by `assets/table.js` when the page wasn't built. A link to
 `/<English slug>` in a page goes to the country's page in the page's language once translated (`translate.mjs`).
 
