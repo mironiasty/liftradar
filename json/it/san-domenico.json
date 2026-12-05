@@ -14,8 +14,8 @@
     "lon": 8.1925
   },
   "website": "https://www.san-domenico.com/",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.941562+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T08:21:18.696042+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,18 +26,18 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 6
   },
   "slopes": {
-    "open": 0,
+    "open": 2,
     "total": 18,
-    "open_km": 0.0,
-    "total_km": 33
+    "open_km": null,
+    "total_km": 35
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 2,
       "total": 2
     },
     "chairlift": {
@@ -45,15 +45,15 @@
       "total": 3
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "other": {
-      "open": 0,
+      "open": 2,
       "total": 18,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -68,12 +68,12 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2300,
+        "upper_bound": 2500,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2300,
+        "lower_bound": 2500,
         "upper_bound": null,
         "period": "all_day"
       }
@@ -81,13 +81,14 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-04T00:00:00+01:00",
-    "valid_until": "2026-12-05T00:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-05T00:00:00+01:00",
+    "valid_until": "2026-12-06T00:00:00+01:00"
   },
   "sources": [
-    "https://www.skiinfo.fr/",
     "https://www.san-domenico.com/",
+    "https://www.visitossola.it/",
+    "https://www.skiinfo.fr/",
     "https://bollettini.aineva.it/"
   ],
   "source_details": {
@@ -102,6 +103,10 @@
       }
     ],
     "resort_info": [
+      {
+        "url": "https://www.visitossola.it/",
+        "attribution_required": null
+      },
       {
         "url": "https://www.skiinfo.fr/",
         "attribution_required": null

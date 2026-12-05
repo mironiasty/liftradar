@@ -13,89 +13,101 @@
   },
   "website": "https://www.flaine.com",
   "linked_area": "grand-massif",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.945649+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T08:21:18.702666+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 250,
+    "valley_cm": 23,
     "fresh_cm": null,
-    "last_snowfall": null,
-    "condition": null,
-    "stations": []
+    "last_snowfall": "2026-12-01",
+    "condition": "Fraîche",
+    "stations": [
+      {
+        "name": "FORUM",
+        "elevation_m": 1600,
+        "depth_cm": 23,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Fraîche"
+      },
+      {
+        "name": "GRANDES PLATIERES",
+        "elevation_m": 2500,
+        "depth_cm": 250,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Fraîche"
+      }
+    ]
   },
   "lifts": {
-    "open": 0,
+    "open": 8,
     "total": 23
   },
   "slopes": {
-    "open": 0,
+    "open": 18,
     "total": 60,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 146
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 3,
       "total": 3
     },
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 9
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 8
     },
     "gondola": {
-      "open": 0,
+      "open": 3,
       "total": 3
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 15,
       "total": 33,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 3,
       "total": 22,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
+  "details": "json/fr/flaine.details.json",
   "avalanche": {
     "region_id": "FR-01",
     "region": "Chablais",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2200,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",

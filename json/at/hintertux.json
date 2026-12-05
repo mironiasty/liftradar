@@ -17,7 +17,7 @@
   "website": "https://www.hintertuxergletscher.at",
   "ski_region": "zillertal",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.934142+01:00",
+  "fetched_at": "2026-12-05T08:21:18.684926+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 75,
@@ -31,7 +31,7 @@
         "elevation_m": 3250,
         "depth_cm": 75,
         "fresh_cm": null,
-        "temperature_c": 2.7,
+        "temperature_c": -3.8,
         "condition": "grippy/hard powder"
       },
       {
@@ -39,7 +39,7 @@
         "elevation_m": 2660,
         "depth_cm": 60,
         "fresh_cm": null,
-        "temperature_c": -2.4,
+        "temperature_c": -3.9,
         "condition": "grippy/hard powder"
       },
       {
@@ -47,14 +47,14 @@
         "elevation_m": 2100,
         "depth_cm": 40,
         "fresh_cm": null,
-        "temperature_c": 2.7,
+        "temperature_c": 0.0,
         "condition": "grippy"
       }
     ]
   },
   "lifts": {
     "open": 18,
-    "total": 21
+    "total": 22
   },
   "slopes": {
     "open": 19,
@@ -63,10 +63,6 @@
     "total_km": 64
   },
   "lifts_by_type": {
-    "cable_car": {
-      "open": 3,
-      "total": 3
-    },
     "chairlift": {
       "open": 4,
       "total": 6
@@ -76,8 +72,12 @@
       "total": 9
     },
     "gondola": {
-      "open": 3,
-      "total": 3
+      "open": 6,
+      "total": 6
+    },
+    "other": {
+      "open": 0,
+      "total": 1
     }
   },
   "slopes_by_difficulty": {
@@ -85,7 +85,7 @@
       "open": 0,
       "total": 5,
       "open_km": 0.0,
-      "total_km": 16
+      "total_km": null
     },
     "easy": {
       "open": 9,
@@ -101,12 +101,18 @@
     },
     "difficult": {
       "open": 0,
-      "total": 4,
+      "total": 3,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "other": {
+      "open": 0,
+      "total": 1,
       "open_km": 0.0,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-04T08:40:15+01:00",
+  "lifts_updated_at": "2026-12-04T17:05:45+01:00",
   "details": "json/at/hintertux.details.json",
   "avalanche": {
     "region_id": "AT-07-23-02",
@@ -130,9 +136,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:50:54+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://www.hintertuxergletscher.at/",

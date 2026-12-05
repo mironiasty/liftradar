@@ -14,15 +14,15 @@
     "lon": 9.1022
   },
   "website": "https://www.obersaxen-mundaun.ch",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.939307+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T08:21:18.692735+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 40,
+    "valley_cm": 25,
     "fresh_cm": null,
     "last_snowfall": "2026-11-24",
-    "condition": null,
+    "condition": "mainly: hard / partially: powder",
     "stations": [
       {
         "name": "Snow depth valley",
@@ -51,13 +51,13 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 5,
     "total": 17
   },
   "slopes": {
-    "open": 0,
+    "open": 4,
     "total": 49,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 120
   },
   "lifts_by_type": {
@@ -66,35 +66,35 @@
       "total": 2
     },
     "chairlift": {
-      "open": 0,
+      "open": 4,
       "total": 9
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 6
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 2,
       "total": 20,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 2,
       "total": 22,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 7,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-04T13:00:00+01:00",
+  "lifts_updated_at": "2026-12-05T08:16:00+01:00",
   "details": "json/ch/obersaxen-mundaun.details.json",
   "avalanche": {
     "region_id": "CH-5214",
@@ -112,13 +112,14 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",
-    "https://www.skiresort.com/",
+    "https://www.obersaxen-mundaun.ch/",
+    "https://www.graubuenden.ch/",
     "https://www.slf.ch/"
   ],
   "source_details": {
@@ -134,7 +135,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.obersaxen-mundaun.ch/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://www.graubuenden.ch/",
         "attribution_required": null
       }
     ]

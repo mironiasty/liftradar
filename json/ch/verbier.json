@@ -15,7 +15,7 @@
   "website": "https://www.verbier.ch",
   "linked_area": "4-vallees",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.939573+01:00",
+  "fetched_at": "2026-12-05T08:21:18.693137+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 91,
@@ -51,11 +51,11 @@
     ]
   },
   "lifts": {
-    "open": 5,
+    "open": 10,
     "total": 17
   },
   "slopes": {
-    "open": 6,
+    "open": 16,
     "total": 28,
     "open_km": null,
     "total_km": 103
@@ -70,7 +70,7 @@
       "total": 2
     },
     "chairlift": {
-      "open": 2,
+      "open": 6,
       "total": 6
     },
     "drag_lift": {
@@ -78,7 +78,7 @@
       "total": 3
     },
     "gondola": {
-      "open": 2,
+      "open": 3,
       "total": 4
     },
     "other": {
@@ -88,19 +88,19 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 1,
+      "open": 6,
       "total": 9,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 3,
+      "open": 7,
       "total": 8,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 2,
+      "open": 3,
       "total": 5,
       "open_km": null,
       "total_km": null
@@ -112,7 +112,7 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-04T13:43:00+01:00",
+  "lifts_updated_at": "2026-12-05T08:22:00+01:00",
   "details": "json/ch/verbier.details.json",
   "avalanche": {
     "region_id": "CH-4115",
@@ -128,12 +128,12 @@
       }
     ],
     "problems": [
-      "no_distinct_avalanche_problem",
-      "gliding_snow"
+      "gliding_snow",
+      "no_distinct_avalanche_problem"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",

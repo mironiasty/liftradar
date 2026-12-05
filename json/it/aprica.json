@@ -13,7 +13,7 @@
   },
   "website": "https://www.apricaonline.com/",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.941027+01:00",
+  "fetched_at": "2026-12-05T08:21:18.695281+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -24,18 +24,18 @@
     "stations": []
   },
   "lifts": {
-    "open": 6,
+    "open": 10,
     "total": 15
   },
   "slopes": {
-    "open": 8,
+    "open": 15,
     "total": 32,
     "open_km": null,
     "total_km": null
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 1,
+      "open": 3,
       "total": 4
     },
     "chairlift": {
@@ -43,7 +43,7 @@
       "total": 4
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 5
     },
     "gondola": {
@@ -53,15 +53,15 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 5,
+      "open": 7,
       "total": 12,
-      "open_km": 13.7,
+      "open_km": 23.6,
       "total_km": 27
     },
     "intermediate": {
-      "open": 2,
+      "open": 7,
       "total": 11,
-      "open_km": 2.8,
+      "open_km": 9.5,
       "total_km": 16
     },
     "difficult": {
@@ -88,12 +88,12 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2400,
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
@@ -102,9 +102,9 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-04T00:00:00+01:00",
-    "valid_until": "2026-12-05T00:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-05T00:00:00+01:00",
+    "valid_until": "2026-12-06T00:00:00+01:00"
   },
   "sources": [
     "https://www.apricaonline.com/",

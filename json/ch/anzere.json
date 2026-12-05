@@ -14,10 +14,10 @@
   },
   "website": "https://www.anzere.ch",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.938459+01:00",
+  "fetched_at": "2026-12-05T08:21:18.691440+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 130,
+    "mountain_cm": 125,
     "valley_cm": 5,
     "fresh_cm": null,
     "last_snowfall": "2026-11-28",
@@ -34,7 +34,7 @@
       {
         "name": "Pas de Maimbré",
         "elevation_m": 2362,
-        "depth_cm": 130,
+        "depth_cm": 125,
         "fresh_cm": null,
         "temperature_c": null,
         "condition": null
@@ -101,7 +101,7 @@
       "total_km": 1
     }
   },
-  "lifts_updated_at": "2026-12-04T08:24:00+01:00",
+  "lifts_updated_at": "2026-12-05T08:05:00+01:00",
   "details": "json/ch/anzere.details.json",
   "avalanche": {
     "region_id": "CH-4121",
@@ -117,16 +117,16 @@
       }
     ],
     "problems": [
-      "no_distinct_avalanche_problem",
-      "gliding_snow"
+      "gliding_snow",
+      "no_distinct_avalanche_problem"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",
-    "https://www.skiresort.com/",
+    "https://www.anzere.ch/",
     "https://www.slf.ch/"
   ],
   "source_details": {
@@ -142,7 +142,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.anzere.ch/",
         "attribution_required": null
       }
     ]

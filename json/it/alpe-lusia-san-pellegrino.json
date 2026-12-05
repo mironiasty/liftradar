@@ -18,7 +18,7 @@
   "website": "https://www.alpelusia.it",
   "ski_region": "dolomiti-superski",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.940180+01:00",
+  "fetched_at": "2026-12-05T08:21:18.694057+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 20,
@@ -33,9 +33,9 @@
     "total": 21
   },
   "slopes": {
-    "open": 20,
+    "open": 21,
     "total": 64,
-    "open_km": 24.5,
+    "open_km": 25.1,
     "total_km": 88
   },
   "lifts_by_type": {
@@ -58,9 +58,9 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 13,
+      "open": 14,
       "total": 27,
-      "open_km": 10.2,
+      "open_km": 10.9,
       "total_km": 30
     },
     "intermediate": {
@@ -76,34 +76,27 @@
       "total_km": 10
     }
   },
-  "lifts_updated_at": "2026-12-04T09:21:18.702808+01:00",
+  "lifts_updated_at": "2026-12-04T17:20:22.035938+01:00",
   "details": "json/it/alpe-lusia-san-pellegrino.details.json",
   "avalanche": {
     "region_id": "IT-32-TN-16",
     "region": "Fassa Valley",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2600,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2600,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:50:54+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://opendatahub.com/",

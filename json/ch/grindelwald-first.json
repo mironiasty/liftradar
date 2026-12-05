@@ -14,13 +14,13 @@
   },
   "website": "https://www.jungfrau.ch/de-ch/jungfrau-ski-region/",
   "ski_region": "jungfrau-ski-region",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.939761+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T08:21:18.693448+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 45,
+    "valley_cm": 0,
+    "fresh_cm": 0,
     "last_snowfall": null,
     "condition": null,
     "stations": [
@@ -43,18 +43,18 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 2,
     "total": 7
   },
   "slopes": {
-    "open": 0,
+    "open": 1,
     "total": 29,
-    "open_km": 0.0,
-    "total_km": 49
+    "open_km": null,
+    "total_km": 56
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 3
     },
     "drag_lift": {
@@ -62,7 +62,7 @@
       "total": 3
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
@@ -70,13 +70,13 @@
     "easy": {
       "open": 0,
       "total": 13,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 8,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
@@ -88,11 +88,11 @@
     "other": {
       "open": 0,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-04T05:10:05+01:00",
+  "lifts_updated_at": "2026-12-04T16:45:09+01:00",
   "details": "json/ch/grindelwald-first.details.json",
   "avalanche": {
     "region_id": "CH-1242",
@@ -108,16 +108,16 @@
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "gliding_snow"
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://www.jungfrau.ch/",
-    "https://www.skiresort.com/",
+    "https://grindelwald.swiss/",
+    "https://jungfrauregion.swiss/",
     "https://www.slf.ch/"
   ],
   "source_details": {
@@ -133,7 +133,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://grindelwald.swiss/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://jungfrauregion.swiss/",
         "attribution_required": null
       }
     ]

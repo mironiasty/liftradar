@@ -16,7 +16,7 @@
   "website": "https://www.ratschings-jaufen.it",
   "ski_region": "suedtirol-skiarena",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.940625+01:00",
+  "fetched_at": "2026-12-05T08:21:18.694672+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 30,
@@ -48,10 +48,10 @@
     "total": 7
   },
   "slopes": {
-    "open": 13,
+    "open": 14,
     "total": 25,
     "open_km": null,
-    "total_km": 29
+    "total_km": 28
   },
   "lifts_by_type": {
     "drag_lift": {
@@ -69,12 +69,18 @@
   "avalanche": {
     "region_id": "IT-32-BZ-04-02",
     "region": "Ratschings",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": 2600,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2600,
         "upper_bound": null,
         "period": "all_day"
       }
@@ -82,13 +88,13 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:50:54+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://opendatahub.com/",
-    "https://www.skiresort.com/",
+    "https://www.ratschings-jaufen.it/",
     "https://avalanche.report/"
   ],
   "source_details": {
@@ -104,7 +110,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.ratschings-jaufen.it/",
         "attribution_required": null
       }
     ]

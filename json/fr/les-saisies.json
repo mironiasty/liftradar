@@ -11,15 +11,15 @@
   },
   "website": "https://www.lessaisies.com",
   "linked_area": "espace-diamant",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.945281+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T08:21:18.702078+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 0,
+    "valley_cm": 57,
     "fresh_cm": null,
     "last_snowfall": "2026-11-23",
-    "condition": null,
+    "condition": "Douce",
     "stations": [
       {
         "name": "Sommet de Brichou",
@@ -40,26 +40,26 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 10,
     "total": 30
   },
   "slopes": {
-    "open": 0,
+    "open": 37,
     "total": 89,
-    "open_km": 0.0,
-    "total_km": 77
+    "open_km": null,
+    "total_km": 84
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 2,
       "total": 2
     },
     "chairlift": {
-      "open": 0,
+      "open": 6,
       "total": 15
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 12
     },
     "gondola": {
@@ -69,21 +69,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 28,
       "total": 64,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 8,
       "total": 20,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": 0.8,
       "total_km": 6
     }
   },
@@ -98,24 +98,24 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2200,
+        "upper_bound": 2500,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2200,
+        "lower_bound": 2500,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
+    "https://www.lessaisies.com/",
     "https://meteofrance.com/"
   ],
   "source_details": {
@@ -131,7 +131,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.lessaisies.com/",
         "attribution_required": null
       }
     ]

@@ -17,12 +17,12 @@
   },
   "website": "https://www.watles.net/",
   "ski_region": "suedtirol-skiarena",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.940682+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T08:21:18.694771+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 0,
+    "valley_cm": 0,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
@@ -46,22 +46,22 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 3
   },
   "slopes": {
-    "open": 0,
+    "open": 3,
     "total": 4,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 18
   },
   "lifts_by_type": {
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "other": {
-      "open": 0,
+      "open": 2,
       "total": 2
     }
   },
@@ -90,13 +90,13 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:50:54+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://opendatahub.com/",
-    "https://www.skiresort.com/",
+    "https://www.watles.net/",
     "https://avalanche.report/"
   ],
   "source_details": {
@@ -112,7 +112,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.watles.net/",
         "attribution_required": null
       }
     ]

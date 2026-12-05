@@ -17,24 +17,57 @@
   "website": "https://www.obereggen.com",
   "ski_region": "dolomiti-superski",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.940118+01:00",
+  "fetched_at": "2026-12-05T08:21:18.693954+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 50,
+    "valley_cm": 30,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "Mountain station",
+        "elevation_m": null,
+        "depth_cm": 50,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Valley station",
+        "elevation_m": null,
+        "depth_cm": 40,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Mountain station",
+        "elevation_m": null,
+        "depth_cm": 50,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Valley station",
+        "elevation_m": null,
+        "depth_cm": 30,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      }
+    ]
   },
   "lifts": {
     "open": 7,
     "total": 9
   },
   "slopes": {
-    "open": 9,
+    "open": 11,
     "total": 19,
-    "open_km": 12.3,
+    "open_km": 15.2,
     "total_km": 21
   },
   "lifts_by_type": {
@@ -53,19 +86,19 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 5,
+      "open": 6,
       "total": 8,
-      "open_km": 4.7,
+      "open_km": 5.8,
       "total_km": 8
     },
     "intermediate": {
-      "open": 4,
+      "open": 5,
       "total": 11,
-      "open_km": 7.6,
+      "open_km": 9.4,
       "total_km": 14
     }
   },
-  "lifts_updated_at": "2026-12-03T17:21:30.448813+01:00",
+  "lifts_updated_at": "2026-12-04T17:20:34.754948+01:00",
   "details": "json/it/obereggen.details.json",
   "avalanche": {
     "region_id": "IT-32-BZ-18-02",
@@ -83,9 +116,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:50:54+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://opendatahub.com/",

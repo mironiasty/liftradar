@@ -15,29 +15,29 @@
   },
   "website": "https://astuncandanchu.com",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.960071+01:00",
-  "status_from": "2026-12-03T08:40:38.917617+01:00",
+  "fetched_at": "2026-12-05T08:21:18.718055+01:00",
+  "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 50,
+    "valley_cm": 15,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 29,
+    "open": 24,
     "total": 38
   },
   "slopes": {
-    "open": 58,
+    "open": 54,
     "total": 116,
-    "open_km": 54.7,
+    "open_km": 50.4,
     "total_km": 101
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 6,
+      "open": 4,
       "total": 6
     },
     "chairlift": {
@@ -45,21 +45,21 @@
       "total": 12
     },
     "drag_lift": {
-      "open": 13,
+      "open": 10,
       "total": 20
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 41,
+      "open": 38,
       "total": 49,
-      "open_km": 34.3,
+      "open_km": 31.4,
       "total_km": 38
     },
     "intermediate": {
-      "open": 17,
+      "open": 16,
       "total": 37,
-      "open_km": 20.4,
+      "open_km": 19.0,
       "total_km": 37
     },
     "difficult": {
@@ -69,7 +69,8 @@
       "total_km": 26
     }
   },
-  "lifts_updated_at": "2026-12-02T16:09:24+01:00",
+  "lifts_updated_at": "2026-12-05T08:18:25+01:00",
+  "details": "json/es/astun-candanchu.details.json",
   "avalanche": null,
   "sources": [
     "https://candanchu.com/",
@@ -89,7 +90,5 @@
       }
     ]
   },
-  "errors": [
-    "status: ValueError: unknown state 'En proceso' of 'Debutantes III' (format changed?)"
-  ]
+  "errors": []
 }

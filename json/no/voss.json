@@ -15,7 +15,7 @@
   },
   "website": "https://www.vossresort.no/",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.958576+01:00",
+  "fetched_at": "2026-12-05T08:21:18.716601+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 50,
@@ -33,7 +33,7 @@
     "open": 7,
     "total": 24,
     "open_km": null,
-    "total_km": 45
+    "total_km": 40
   },
   "lifts_by_type": {
     "drag_lift": {
@@ -75,16 +75,16 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-04T06:52:27+01:00",
+  "lifts_updated_at": "2026-12-05T06:51:12+01:00",
   "details": "json/no/voss.details.json",
   "avalanche": {
     "region_id": "NO-3031",
     "region": "Voss",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
@@ -93,13 +93,13 @@
     "problems": [
       "wind_slab"
     ],
-    "published_at": "2026-12-03T15:36:50+01:00",
-    "valid_from": "2026-12-04T00:00:00+01:00",
-    "valid_until": "2026-12-04T23:59:59+01:00"
+    "published_at": "2026-12-04T15:30:16+01:00",
+    "valid_from": "2026-12-05T00:00:00+01:00",
+    "valid_until": "2026-12-05T23:59:59+01:00"
   },
   "sources": [
     "https://fnugg.no/voss/",
-    "https://www.skiresort.com/",
+    "https://www.vossresort.no/",
     "https://www.varsom.no/"
   ],
   "source_details": {
@@ -115,7 +115,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.vossresort.no/",
         "attribution_required": null
       }
     ]

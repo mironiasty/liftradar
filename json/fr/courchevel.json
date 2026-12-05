@@ -16,7 +16,7 @@
   "website": "https://www.courchevel.com",
   "linked_area": "les-3-vallees",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.945141+01:00",
+  "fetched_at": "2026-12-05T08:21:18.701853+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 92,
@@ -44,11 +44,11 @@
     ]
   },
   "lifts": {
-    "open": 4,
+    "open": 24,
     "total": 57
   },
   "slopes": {
-    "open": 19,
+    "open": 53,
     "total": 114,
     "open_km": null,
     "total_km": 150
@@ -59,31 +59,31 @@
       "total": 1
     },
     "carpet": {
-      "open": 0,
+      "open": 5,
       "total": 11
     },
     "chairlift": {
-      "open": 1,
+      "open": 8,
       "total": 16
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 20
     },
     "gondola": {
-      "open": 2,
+      "open": 8,
       "total": 9
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 10,
+      "open": 36,
       "total": 62,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 6,
+      "open": 14,
       "total": 40,
       "open_km": null,
       "total_km": null
@@ -106,24 +106,24 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": 2500,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2400,
+        "lower_bound": 2500,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
+    "https://www.courchevel.com/",
     "https://meteofrance.com/"
   ],
   "source_details": {
@@ -139,7 +139,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.courchevel.com/",
         "attribution_required": null
       }
     ]

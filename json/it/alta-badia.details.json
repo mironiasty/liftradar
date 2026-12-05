@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "alta-badia",
   "country": "it",
-  "fetched_at": "2026-12-04T13:41:27.939905+01:00",
-  "updated_at": "2026-12-04T09:21:21.834636+01:00",
+  "fetched_at": "2026-12-05T08:21:18.693661+01:00",
+  "updated_at": "2026-12-04T19:00:10.411870+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -251,7 +251,7 @@
       "ref": null,
       "name": "Ciampai",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": 587,
       "map_length_m": 620,
       "capacity_per_hour": 2200,
@@ -737,7 +737,7 @@
       "ref": null,
       "name": "La Rüa",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": 187,
       "map_length_m": 210,
       "capacity_per_hour": 2200,
@@ -1127,7 +1127,7 @@
       "name": "Altin",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 3200,
       "map_length_m": 3130,
       "map_bottom_m": 1397,
@@ -1187,7 +1187,7 @@
       "name": "Bamby",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1393,
       "map_length_m": 1920,
       "map_bottom_m": 1611,
@@ -1355,7 +1355,7 @@
       "name": "Ciampai",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 617,
       "map_length_m": 360,
       "map_bottom_m": 1954,
@@ -2202,18 +2202,6 @@
       "map_top_m": 1948
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:3_215747",
-      "ref": null,
-      "name": "Seggiovia Pralongiá",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 651,
-      "map_length_m": 1440,
-      "map_bottom_m": 1948,
-      "map_top_m": 2131
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:3_64461768",
       "ref": null,
       "name": "Seggiovia Pralongiá",
@@ -2224,6 +2212,18 @@
       "map_length_m": 800,
       "map_bottom_m": 1761,
       "map_top_m": 1875
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:3_215747",
+      "ref": null,
+      "name": "Seggiovia Pralongiá",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 651,
+      "map_length_m": 1440,
+      "map_bottom_m": 1948,
+      "map_top_m": 2131
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:3_215748",

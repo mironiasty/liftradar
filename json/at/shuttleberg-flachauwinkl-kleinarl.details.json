@@ -2,10 +2,55 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "shuttleberg-flachauwinkl-kleinarl",
   "country": "at",
-  "fetched_at": "2026-12-04T13:41:32.075468+01:00",
+  "fetched_at": "2026-12-05T08:21:22.129170+01:00",
   "updated_at": null,
   "source": "https://www.salzburgerland.com/",
   "lifts": [
+    {
+      "id": "lift-panorama-link",
+      "ref": null,
+      "name": "Panorama Link",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 3160,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1719,
+      "map_top_m": 1988,
+      "stations": null
+    },
+    {
+      "id": "lift-6-sb-champion-shuttle",
+      "ref": null,
+      "name": "6 SB Champion Shuttle",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1050,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 996,
+      "map_top_m": 1414,
+      "stations": null
+    },
+    {
+      "id": "lift-6-sb-absolut-shuttle",
+      "ref": null,
+      "name": "6 SB Absolut Shuttle",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1040,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1650,
+      "map_top_m": 1914,
+      "stations": null
+    },
     {
       "id": "lift-4-sb-bubble-shuttle",
       "ref": null,
@@ -19,21 +64,6 @@
       "top_m": null,
       "map_bottom_m": 1408,
       "map_top_m": 1914,
-      "stations": null
-    },
-    {
-      "id": "lift-panorama-link",
-      "ref": null,
-      "name": "Panorama Link",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 3160,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1719,
-      "map_top_m": 1988,
       "stations": null
     },
     {
@@ -67,21 +97,6 @@
       "stations": null
     },
     {
-      "id": "lift-6-sb-champion-shuttle",
-      "ref": null,
-      "name": "6 SB Champion Shuttle",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1050,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 996,
-      "map_top_m": 1414,
-      "stations": null
-    },
-    {
       "id": "lift-6-sb-lumberjack-shuttle",
       "ref": null,
       "name": "6 SB Lumberjack Shuttle",
@@ -109,21 +124,6 @@
       "top_m": null,
       "map_bottom_m": 1708,
       "map_top_m": 1921,
-      "stations": null
-    },
-    {
-      "id": "lift-6-sb-absolut-shuttle",
-      "ref": null,
-      "name": "6 SB Absolut Shuttle",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1040,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1650,
-      "map_top_m": 1914,
       "stations": null
     },
     {
@@ -189,6 +189,90 @@
   ],
   "slopes": [
     {
+      "id": "slope-beginners-area-kleinarl",
+      "ref": null,
+      "name": "Beginners Area Kleinarl",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 430,
+      "map_bottom_m": 989,
+      "map_top_m": 1030
+    },
+    {
+      "id": "slope-family-run-champion",
+      "ref": null,
+      "name": "Family Run Champion",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-schuttalm-piste",
+      "ref": null,
+      "name": "Schüttalm Piste",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-powder-piste",
+      "ref": null,
+      "name": "Powder Piste",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 830,
+      "map_bottom_m": 1709,
+      "map_top_m": 1846
+    },
+    {
+      "id": "slope-family-run-absolut-family",
+      "ref": null,
+      "name": "Family Run Absolut - Family",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 5250,
+      "map_bottom_m": 1307,
+      "map_top_m": 1914
+    },
+    {
+      "id": "slope-family-piste-blau",
+      "ref": null,
+      "name": "Family Piste blau",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-sunshine-piste",
+      "ref": null,
+      "name": "Sunshine Piste",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1300,
+      "map_bottom_m": 1027,
+      "map_top_m": 1273
+    },
+    {
       "id": "slope-furstwand-trail",
       "ref": null,
       "name": "Fürstwand Trail",
@@ -213,18 +297,6 @@
       "map_top_m": null
     },
     {
-      "id": "slope-beginners-area-kleinarl",
-      "ref": null,
-      "name": "Beginners Area Kleinarl",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 430,
-      "map_bottom_m": 989,
-      "map_top_m": 1030
-    },
-    {
       "id": "slope-champion-piste",
       "ref": null,
       "name": "Champion Piste",
@@ -241,18 +313,6 @@
       "ref": null,
       "name": "Black Trail",
       "difficulty": "ski_route",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-family-run-champion",
-      "ref": null,
-      "name": "Family Run Champion",
-      "difficulty": "easy",
       "colour": null,
       "status": "closed",
       "length_m": null,
@@ -285,18 +345,6 @@
       "map_top_m": null
     },
     {
-      "id": "slope-schuttalm-piste",
-      "ref": null,
-      "name": "Schüttalm Piste",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "slope-lumberjack-piste",
       "ref": null,
       "name": "Lumberjack Piste",
@@ -307,18 +355,6 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
-    },
-    {
-      "id": "slope-powder-piste",
-      "ref": null,
-      "name": "Powder Piste",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 830,
-      "map_bottom_m": 1709,
-      "map_top_m": 1846
     },
     {
       "id": "slope-powder-trail",
@@ -381,30 +417,6 @@
       "map_top_m": null
     },
     {
-      "id": "slope-family-run-absolut-family",
-      "ref": null,
-      "name": "Family Run Absolut - Family",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 5250,
-      "map_bottom_m": 1307,
-      "map_top_m": 1914
-    },
-    {
-      "id": "slope-family-piste-blau",
-      "ref": null,
-      "name": "Family Piste blau",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "slope-family-piste-rot",
       "ref": null,
       "name": "Family Piste rot",
@@ -439,18 +451,6 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
-    },
-    {
-      "id": "slope-sunshine-piste",
-      "ref": null,
-      "name": "Sunshine Piste",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1300,
-      "map_bottom_m": 1027,
-      "map_top_m": 1273
     },
     {
       "id": "slope-family-run-sunshine",

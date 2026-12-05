@@ -12,15 +12,15 @@
     "lon": -0.7395
   },
   "website": "https://www.lapierrestmartin.com",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.953777+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T08:21:18.711829+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 50,
+    "valley_cm": 25,
     "fresh_cm": null,
     "last_snowfall": "2026-11-27",
-    "condition": null,
+    "condition": "Dure",
     "stations": [
       {
         "name": "Pied de piste",
@@ -28,59 +28,59 @@
         "depth_cm": 25,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": "Dure"
       },
       {
         "name": "Sommet",
         "elevation_m": 2153,
-        "depth_cm": 30,
+        "depth_cm": 50,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": "Dure"
       }
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 6,
     "total": 11
   },
   "slopes": {
-    "open": 0,
+    "open": 16,
     "total": 26,
-    "open_km": 0.0,
-    "total_km": 29
+    "open_km": null,
+    "total_km": 37
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 2,
       "total": 2
     },
     "chairlift": {
-      "open": 0,
+      "open": 3,
       "total": 4
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 5
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 13,
       "total": 18,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 2,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -100,13 +100,13 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T15:00:00+01:00",
-    "valid_from": "2026-12-03T15:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
+    "https://www.lapierrestmartin.com/",
     "https://meteofrance.com/"
   ],
   "source_details": {
@@ -122,7 +122,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.lapierrestmartin.com/",
         "attribution_required": null
       }
     ]

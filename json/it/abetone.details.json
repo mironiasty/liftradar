@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "abetone",
   "country": "it",
-  "fetched_at": "2026-12-04T13:41:27.941066+01:00",
+  "fetched_at": "2026-12-05T08:21:18.695343+01:00",
   "updated_at": null,
   "source": "https://www.multipassabetone.it/",
   "lifts": [
@@ -82,21 +82,6 @@
       "stations": null
     },
     {
-      "id": "lift-tapis-roulant-ovovia",
-      "ref": null,
-      "name": "Tapis Roulant Ovovia",
-      "type": "carpet",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
-    {
       "id": "lift-seggiovia-biposto-villa-imperatori-selletta",
       "ref": null,
       "name": "Seggiovia biposto Villa Imperatori - Selletta",
@@ -124,21 +109,6 @@
       "top_m": null,
       "map_bottom_m": 1639,
       "map_top_m": 1850,
-      "stations": null
-    },
-    {
-      "id": "lift-telecabina-8-posti-casa-cantoniera-m-gomito",
-      "ref": null,
-      "name": "Telecabina 8 posti Casa cantoniera - M.Gomito",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
       "stations": null
     },
     {
@@ -184,81 +154,6 @@
       "top_m": null,
       "map_bottom_m": 1516,
       "map_top_m": 1887,
-      "stations": null
-    },
-    {
-      "id": "lift-seggiovia-quadriposto-val-di-luce-m-gomito",
-      "ref": null,
-      "name": "Seggiovia Quadriposto Val di Luce - M.Gomito",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-seggiovia-triposto-passo-d-annibale",
-      "ref": null,
-      "name": "Seggiovia Triposto Passo d'Annibale",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1020,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1516,
-      "map_top_m": 1796,
-      "stations": null
-    },
-    {
-      "id": "lift-seggiovia-quadriposto-passo-della-sprella",
-      "ref": null,
-      "name": "Seggiovia Quadriposto Passo della Sprella",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-sciovia-jolly",
-      "ref": null,
-      "name": "Sciovia Jolly",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 200,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1466,
-      "map_top_m": 1484,
-      "stations": null
-    },
-    {
-      "id": "lift-sciovia-abetina",
-      "ref": null,
-      "name": "Sciovia Abetina",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 340,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1492,
-      "map_top_m": 1569,
       "stations": null
     }
   ],
@@ -408,18 +303,6 @@
       "map_top_m": 1866
     },
     {
-      "id": "slope-zeno-3",
-      "ref": null,
-      "name": "Zeno 3",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 2600,
-      "map_length_m": 2440,
-      "map_bottom_m": 1354,
-      "map_top_m": 1886
-    },
-    {
       "id": "slope-campo-scuola-ovovia",
       "ref": null,
       "name": "Campo scuola Ovovia",
@@ -430,18 +313,6 @@
       "map_length_m": 150,
       "map_bottom_m": 1343,
       "map_top_m": 1362
-    },
-    {
-      "id": "slope-stadio-da-slalom",
-      "ref": null,
-      "name": "Stadio da Slalom",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 1300,
-      "map_length_m": 1850,
-      "map_bottom_m": 1349,
-      "map_top_m": 1718
     },
     {
       "id": "slope-raccordo-pulicchio-zeno3",
@@ -516,18 +387,6 @@
       "map_top_m": 1658
     },
     {
-      "id": "slope-passo-d-annibale",
-      "ref": null,
-      "name": "Passo d'Annibale",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 2550,
-      "map_length_m": 2180,
-      "map_bottom_m": 1515,
-      "map_top_m": 1796
-    },
-    {
       "id": "slope-tre-potenze",
       "ref": null,
       "name": "Tre Potenze",
@@ -550,42 +409,6 @@
       "map_length_m": 2040,
       "map_bottom_m": 1516,
       "map_top_m": 1883
-    },
-    {
-      "id": "slope-abetina",
-      "ref": null,
-      "name": "Abetina",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 390,
-      "map_length_m": 580,
-      "map_bottom_m": 1484,
-      "map_top_m": 1569
-    },
-    {
-      "id": "slope-jolly",
-      "ref": null,
-      "name": "Jolly",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 197,
-      "map_length_m": 230,
-      "map_bottom_m": 1466,
-      "map_top_m": 1489
-    },
-    {
-      "id": "slope-sprella",
-      "ref": null,
-      "name": "Sprella",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 570,
-      "map_length_m": 430,
-      "map_bottom_m": 1462,
-      "map_top_m": 1563
     }
   ],
   "bottom": {

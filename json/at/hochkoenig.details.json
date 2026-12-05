@@ -2,10 +2,25 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "hochkoenig",
   "country": "at",
-  "fetched_at": "2026-12-04T13:41:32.074716+01:00",
+  "fetched_at": "2026-12-05T08:21:22.128433+01:00",
   "updated_at": null,
   "source": "https://www.salzburgerland.com/",
   "lifts": [
+    {
+      "id": "lift-sonnbergbahn",
+      "ref": null,
+      "name": "Sonnbergbahn",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1280,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 826,
+      "map_top_m": 1160,
+      "stations": null
+    },
     {
       "id": "lift-abergbahn",
       "ref": null,
@@ -49,6 +64,66 @@
       "top_m": null,
       "map_bottom_m": 1267,
       "map_top_m": 1891,
+      "stations": null
+    },
+    {
+      "id": "lift-schwarzeckalmbahn",
+      "ref": null,
+      "name": "Schwarzeckalmbahn",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1880,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 896,
+      "map_top_m": 1434,
+      "stations": null
+    },
+    {
+      "id": "lift-sinalcobahn",
+      "ref": null,
+      "name": "Sinalcobahn",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 3550,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 896,
+      "map_top_m": 1629,
+      "stations": null
+    },
+    {
+      "id": "lift-hochmaisbahn",
+      "ref": null,
+      "name": "Hochmaisbahn",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2100,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 986,
+      "map_top_m": 1630,
+      "stations": null
+    },
+    {
+      "id": "lift-natrunbahn",
+      "ref": null,
+      "name": "Natrunbahn",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1450,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 805,
+      "map_top_m": 1162,
       "stations": null
     },
     {
@@ -112,21 +187,6 @@
       "stations": null
     },
     {
-      "id": "lift-sonnbergbahn",
-      "ref": null,
-      "name": "Sonnbergbahn",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1280,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 826,
-      "map_top_m": 1160,
-      "stations": null
-    },
-    {
       "id": "lift-karlift",
       "ref": null,
       "name": "Karlift",
@@ -142,36 +202,6 @@
       "stations": null
     },
     {
-      "id": "lift-schwarzeckalmbahn",
-      "ref": null,
-      "name": "Schwarzeckalmbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1880,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 896,
-      "map_top_m": 1434,
-      "stations": null
-    },
-    {
-      "id": "lift-sinalcobahn",
-      "ref": null,
-      "name": "Sinalcobahn",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 3550,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 896,
-      "map_top_m": 1629,
-      "stations": null
-    },
-    {
       "id": "lift-ubungslift-hintermoos",
       "ref": null,
       "name": "Übungslift Hintermoos",
@@ -184,21 +214,6 @@
       "top_m": null,
       "map_bottom_m": 925,
       "map_top_m": 963,
-      "stations": null
-    },
-    {
-      "id": "lift-hochmaisbahn",
-      "ref": null,
-      "name": "Hochmaisbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2100,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 986,
-      "map_top_m": 1630,
       "stations": null
     },
     {
@@ -277,21 +292,6 @@
       "stations": null
     },
     {
-      "id": "lift-natrunbahn",
-      "ref": null,
-      "name": "Natrunbahn",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1450,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 805,
-      "map_top_m": 1162,
-      "stations": null
-    },
-    {
       "id": "lift-babylift-hinterreit",
       "ref": null,
       "name": "Babylift Hinterreit",
@@ -356,7 +356,7 @@
       "ref": null,
       "name": "L Wastlhöhelift (Wastlhöhe,Dienten)",
       "type": "drag_lift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 990,
       "capacity_per_hour": null,
@@ -371,7 +371,7 @@
       "ref": null,
       "name": "M Bürglalmbahn",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1760,
       "capacity_per_hour": null,
@@ -379,6 +379,21 @@
       "top_m": null,
       "map_bottom_m": 1073,
       "map_top_m": 1651,
+      "stations": null
+    },
+    {
+      "id": "lift-n-gabuhelbahn",
+      "ref": null,
+      "name": "N Gabühelbahn",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1620,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1071,
+      "map_top_m": 1618,
       "stations": null
     },
     {
@@ -397,26 +412,11 @@
       "stations": null
     },
     {
-      "id": "lift-n-gabuhelbahn",
-      "ref": null,
-      "name": "N Gabühelbahn",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1620,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1071,
-      "map_top_m": 1618,
-      "stations": null
-    },
-    {
       "id": "lift-a-kabinenbahn-karbachalm-schneeberg-muhlbach",
       "ref": null,
       "name": "A Kabinenbahn Karbachalm (Schneeberg,Mühlbach)",
       "type": "gondola",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1910,
       "capacity_per_hour": null,
@@ -431,7 +431,7 @@
       "ref": null,
       "name": "C 6er Sesselbahn Fellersbach (Schneeberg,Mühlbach)a",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1540,
       "capacity_per_hour": null,
@@ -446,7 +446,7 @@
       "ref": null,
       "name": "E 8er Kabinenbahn Kings Cab (Schneeberg, Mühlbach)",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
@@ -549,6 +549,30 @@
   ],
   "slopes": [
     {
+      "id": "slope-steilhangabfahrt",
+      "ref": null,
+      "name": "Steilhangabfahrt",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1860,
+      "map_bottom_m": 806,
+      "map_top_m": 1101
+    },
+    {
+      "id": "slope-sonnbergabfahrt",
+      "ref": null,
+      "name": "Sonnbergabfahrt",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1450,
+      "map_bottom_m": 824,
+      "map_top_m": 1162
+    },
+    {
       "id": "slope-familienabfahrt-aberg",
       "ref": null,
       "name": "Familienabfahrt Aberg",
@@ -571,6 +595,54 @@
       "map_length_m": 870,
       "map_bottom_m": 1174,
       "map_top_m": 1317
+    },
+    {
+      "id": "slope-schwarzeckalmabfahrt",
+      "ref": null,
+      "name": "Schwarzeckalmabfahrt",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2240,
+      "map_bottom_m": 893,
+      "map_top_m": 1434
+    },
+    {
+      "id": "slope-hintermoosabfahrt",
+      "ref": null,
+      "name": "Hintermoosabfahrt",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 4420,
+      "map_bottom_m": 895,
+      "map_top_m": 1625
+    },
+    {
+      "id": "slope-familienabfahrt-hinterthal",
+      "ref": null,
+      "name": "Familienabfahrt Hinterthal",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 3060,
+      "map_bottom_m": 986,
+      "map_top_m": 1630
+    },
+    {
+      "id": "slope-hochmaisabfahrt",
+      "ref": null,
+      "name": "Hochmaisabfahrt",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 940,
+      "map_bottom_m": 986,
+      "map_top_m": 1313
     },
     {
       "id": "slope-simmerllift-familienabfahrt",
@@ -609,18 +681,6 @@
       "map_top_m": 1163
     },
     {
-      "id": "slope-steilhangabfahrt",
-      "ref": null,
-      "name": "Steilhangabfahrt",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1860,
-      "map_bottom_m": 806,
-      "map_top_m": 1101
-    },
-    {
       "id": "slope-natrunschleppliftabfahrt",
       "ref": null,
       "name": "Natrunschleppliftabfahrt",
@@ -631,18 +691,6 @@
       "map_length_m": 910,
       "map_bottom_m": 801,
       "map_top_m": 939
-    },
-    {
-      "id": "slope-sonnbergabfahrt",
-      "ref": null,
-      "name": "Sonnbergabfahrt",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1450,
-      "map_bottom_m": 824,
-      "map_top_m": 1162
     },
     {
       "id": "slope-steile-viererabfahrt",
@@ -717,18 +765,6 @@
       "map_top_m": 1585
     },
     {
-      "id": "slope-schwarzeckalmabfahrt",
-      "ref": null,
-      "name": "Schwarzeckalmabfahrt",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2240,
-      "map_bottom_m": 893,
-      "map_top_m": 1434
-    },
-    {
       "id": "slope-ahornabfahrt",
       "ref": null,
       "name": "Ahornabfahrt",
@@ -741,18 +777,6 @@
       "map_top_m": 1452
     },
     {
-      "id": "slope-hintermoosabfahrt",
-      "ref": null,
-      "name": "Hintermoosabfahrt",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 4420,
-      "map_bottom_m": 895,
-      "map_top_m": 1625
-    },
-    {
       "id": "slope-ubungslift-hintermoos",
       "ref": null,
       "name": "Übungslift Hintermoos",
@@ -763,30 +787,6 @@
       "map_length_m": 490,
       "map_bottom_m": 925,
       "map_top_m": 963
-    },
-    {
-      "id": "slope-familienabfahrt-hinterthal",
-      "ref": null,
-      "name": "Familienabfahrt Hinterthal",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 3060,
-      "map_bottom_m": 986,
-      "map_top_m": 1630
-    },
-    {
-      "id": "slope-hochmaisabfahrt",
-      "ref": null,
-      "name": "Hochmaisabfahrt",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 940,
-      "map_bottom_m": 986,
-      "map_top_m": 1313
     },
     {
       "id": "slope-faschingabfahrt",
@@ -945,6 +945,18 @@
       "map_top_m": null
     },
     {
+      "id": "slope-skiweg-wastlhohe-dienten",
+      "ref": null,
+      "name": "Skiweg Wastlhöhe (Dienten)",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 3630,
+      "map_bottom_m": 1134,
+      "map_top_m": 1596
+    },
+    {
       "id": "slope-13a-trassenabfahrt-zachhofalm-dienten",
       "ref": null,
       "name": "13a Trassenabfahrt Zachhofalm (Dienten)",
@@ -955,6 +967,30 @@
       "map_length_m": 1770,
       "map_bottom_m": 1282,
       "map_top_m": 1732
+    },
+    {
+      "id": "slope-14-burglalmabfahrt-wastlhohe-dienten",
+      "ref": null,
+      "name": "14 Bürglalmabfahrt (Wastlhöhe,Dienten)",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 4570,
+      "map_bottom_m": 1073,
+      "map_top_m": 1729
+    },
+    {
+      "id": "slope-21-gabuhelabfahrt",
+      "ref": null,
+      "name": "21 Gabühelabfahrt",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2220,
+      "map_bottom_m": 1076,
+      "map_top_m": 1630
     },
     {
       "id": "slope-liebenauabfahrten-kollmannsegg-dienten",
@@ -969,6 +1005,18 @@
       "map_top_m": null
     },
     {
+      "id": "slope-14-abfahrt-wastlhohe-dienten",
+      "ref": null,
+      "name": "14 Abfahrt Wastlhöhe (Dienten)",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 3860,
+      "map_bottom_m": 1464,
+      "map_top_m": 1732
+    },
+    {
       "id": "slope-umfahrung-zachhofalm-steilhang-dienten",
       "ref": null,
       "name": "Umfahrung Zachhofalm Steilhang (Dienten)",
@@ -981,18 +1029,6 @@
       "map_top_m": null
     },
     {
-      "id": "slope-skiweg-wastlhohe-dienten",
-      "ref": null,
-      "name": "Skiweg Wastlhöhe (Dienten)",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 3630,
-      "map_bottom_m": 1134,
-      "map_top_m": 1596
-    },
-    {
       "id": "slope-13-familienabfahrt-zachhofalm-dienten",
       "ref": null,
       "name": "13 Familienabfahrt Zachhofalm (Dienten)",
@@ -1003,18 +1039,6 @@
       "map_length_m": 2180,
       "map_bottom_m": 1278,
       "map_top_m": 1732
-    },
-    {
-      "id": "slope-14-burglalmabfahrt-wastlhohe-dienten",
-      "ref": null,
-      "name": "14 Bürglalmabfahrt (Wastlhöhe,Dienten)",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 4570,
-      "map_bottom_m": 1073,
-      "map_top_m": 1729
     },
     {
       "id": "slope-14a-skiweg-burglalm-dienten",
@@ -1039,18 +1063,6 @@
       "map_length_m": 470,
       "map_bottom_m": 1548,
       "map_top_m": 1581
-    },
-    {
-      "id": "slope-21-gabuhelabfahrt",
-      "ref": null,
-      "name": "21 Gabühelabfahrt",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2220,
-      "map_bottom_m": 1076,
-      "map_top_m": 1630
     },
     {
       "id": "slope-skiweg-zachhof-babylift-dorf-dienten",
@@ -1089,16 +1101,16 @@
       "map_top_m": 1181
     },
     {
-      "id": "slope-14-abfahrt-wastlhohe-dienten",
+      "id": "slope-1-karbachalmabfahrt-muhlbach-schneeberg",
       "ref": null,
-      "name": "14 Abfahrt Wastlhöhe (Dienten)",
+      "name": "1 Karbachalmabfahrt (Mühlbach, Schneeberg)",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
-      "map_length_m": 3860,
-      "map_bottom_m": 1464,
-      "map_top_m": 1732
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-1-schneebergabfahrt-muhlbach-schneeberg",
@@ -1111,6 +1123,30 @@
       "map_length_m": 5470,
       "map_bottom_m": 1306,
       "map_top_m": 1821
+    },
+    {
+      "id": "slope-1a-easy-route-schneeberg-muhlbach",
+      "ref": null,
+      "name": "1a Easy Route (Schneeberg,Mühlbach)",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-4-kings-corner-muhlbach",
+      "ref": null,
+      "name": "4 Kings Corner (Mühlbach)",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1600,
+      "map_bottom_m": 1323,
+      "map_top_m": 1742
     },
     {
       "id": "slope-11-dacheggabfahrten-kollmannsegg-dienten",
@@ -1149,18 +1185,6 @@
       "map_top_m": null
     },
     {
-      "id": "slope-1-karbachalmabfahrt-muhlbach-schneeberg",
-      "ref": null,
-      "name": "1 Karbachalmabfahrt (Mühlbach, Schneeberg)",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "slope-1-ostabfahrt-muhlbach-schneeberg",
       "ref": null,
       "name": "1 Ostabfahrt (Mühlbach, Schneeberg)",
@@ -1171,18 +1195,6 @@
       "map_length_m": 3100,
       "map_bottom_m": 922,
       "map_top_m": 1660
-    },
-    {
-      "id": "slope-1a-easy-route-schneeberg-muhlbach",
-      "ref": null,
-      "name": "1a Easy Route (Schneeberg,Mühlbach)",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
     },
     {
       "id": "slope-2-schneebergabfahrt-muhlbach-schneeberg",
@@ -1207,18 +1219,6 @@
       "map_length_m": 1410,
       "map_bottom_m": 1423,
       "map_top_m": 1816
-    },
-    {
-      "id": "slope-4-kings-corner-muhlbach",
-      "ref": null,
-      "name": "4 Kings Corner (Mühlbach)",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1600,
-      "map_bottom_m": 1323,
-      "map_top_m": 1742
     },
     {
       "id": "slope-ubungswiese-arturhaus-mitterberg-hochkeil-muhlbach",

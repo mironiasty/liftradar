@@ -14,8 +14,8 @@
     "lon": 8.4392
   },
   "website": "https://www.alpin.no",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.958610+01:00",
+  "status": "no_report",
+  "fetched_at": "2026-12-05T08:21:18.716632+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -30,9 +30,9 @@
     "total": 8
   },
   "slopes": {
-    "open": 0,
+    "open": null,
     "total": 18,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 16
   },
   "lifts_by_type": {
@@ -47,29 +47,28 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": null,
       "total": 13,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": null,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": null,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
   "lifts_updated_at": "2026-05-26T11:26:51+02:00",
   "avalanche": null,
   "sources": [
-    "https://fnugg.no/vraadal/",
-    "https://www.skiresort.com/"
+    "https://fnugg.no/vraadal/"
   ],
   "source_details": {
     "conditions": [
@@ -78,12 +77,7 @@
         "attribution_required": true
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.skiresort.com/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

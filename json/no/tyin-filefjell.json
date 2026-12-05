@@ -15,50 +15,50 @@
     "lon": 8.2356
   },
   "website": "https://www.tyinfilefjell.no",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.958796+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T08:21:18.716811+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
+    "mountain_cm": 20,
     "valley_cm": null,
-    "fresh_cm": null,
+    "fresh_cm": 5,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "Variable forhold",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 5
   },
   "slopes": {
-    "open": 0,
+    "open": 2,
     "total": 17,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 17
   },
   "lifts_by_type": {
     "other": {
-      "open": 0,
+      "open": 3,
       "total": 5
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 13,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 1,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -80,13 +80,13 @@
     "problems": [
       "wind_slab"
     ],
-    "published_at": "2026-12-03T15:36:50+01:00",
-    "valid_from": "2026-12-04T00:00:00+01:00",
-    "valid_until": "2026-12-04T23:59:59+01:00"
+    "published_at": "2026-12-04T15:30:16+01:00",
+    "valid_from": "2026-12-05T00:00:00+01:00",
+    "valid_until": "2026-12-05T23:59:59+01:00"
   },
   "sources": [
     "https://fnugg.no/tyin/",
-    "https://www.skiresort.com/",
+    "https://www.tyinfilefjell.no/",
     "https://www.varsom.no/"
   ],
   "source_details": {
@@ -102,7 +102,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.tyinfilefjell.no/",
         "attribution_required": null
       }
     ]

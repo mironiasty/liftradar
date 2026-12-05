@@ -14,15 +14,15 @@
     "lon": 5.9296
   },
   "website": "https://www.ledevoluy.com",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.945961+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T08:21:18.703097+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 60,
+    "valley_cm": 20,
     "fresh_cm": null,
     "last_snowfall": "2026-11-26",
-    "condition": null,
+    "condition": "Fraîche",
     "stations": [
       {
         "name": "Station",
@@ -51,46 +51,50 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 5,
     "total": 22
   },
   "slopes": {
-    "open": 0,
-    "total": 52,
-    "open_km": 0.0,
+    "open": 5,
+    "total": 55,
+    "open_km": null,
     "total_km": 100
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 2
     },
     "chairlift": {
-      "open": 0,
-      "total": 6
+      "open": 2,
+      "total": 5
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 14
+    },
+    "gondola": {
+      "open": 1,
+      "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
-      "total": 36,
-      "open_km": 0.0,
+      "open": 3,
+      "total": 35,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
-      "total": 13,
-      "open_km": 0.0,
+      "open": 2,
+      "total": 14,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
-      "total": 3,
-      "open_km": 0.0,
+      "total": 6,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -110,13 +114,13 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
+    "https://www.ledevoluy.com/",
     "https://meteofrance.com/"
   ],
   "source_details": {
@@ -132,7 +136,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.ledevoluy.com/",
         "attribution_required": null
       }
     ]

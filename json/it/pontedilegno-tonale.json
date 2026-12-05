@@ -18,7 +18,7 @@
   "website": "https://www.pontedilegnotonale.com",
   "ski_region": "skirama",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.940406+01:00",
+  "fetched_at": "2026-12-05T08:21:18.694409+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 30,
@@ -29,13 +29,13 @@
     "stations": []
   },
   "lifts": {
-    "open": 14,
+    "open": 21,
     "total": 29
   },
   "slopes": {
-    "open": 14,
+    "open": 21,
     "total": 46,
-    "open_km": 18.8,
+    "open_km": 29.5,
     "total_km": 68
   },
   "lifts_by_type": {
@@ -44,7 +44,7 @@
       "total": 4
     },
     "chairlift": {
-      "open": 4,
+      "open": 11,
       "total": 17
     },
     "drag_lift": {
@@ -58,21 +58,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 9,
-      "total": 15,
-      "open_km": 11.8,
-      "total_km": 19
+      "open": 10,
+      "total": 14,
+      "open_km": 12.2,
+      "total_km": 18
     },
     "intermediate": {
-      "open": 4,
-      "total": 24,
-      "open_km": 5.8,
-      "total_km": 39
+      "open": 9,
+      "total": 25,
+      "open_km": 13.2,
+      "total_km": 41
     },
     "difficult": {
-      "open": 1,
+      "open": 2,
       "total": 7,
-      "open_km": 1.1,
+      "open_km": 4.2,
       "total_km": 10
     }
   },
@@ -87,12 +87,12 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2400,
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
@@ -101,9 +101,9 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-04T00:00:00+01:00",
-    "valid_until": "2026-12-05T00:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-05T00:00:00+01:00",
+    "valid_until": "2026-12-06T00:00:00+01:00"
   },
   "sources": [
     "https://www.visittrentino.info/",

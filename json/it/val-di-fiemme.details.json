@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "val-di-fiemme",
   "country": "it",
-  "fetched_at": "2026-12-04T13:41:27.940010+01:00",
-  "updated_at": "2026-12-04T10:00:10.637025+01:00",
+  "fetched_at": "2026-12-05T08:21:18.693795+01:00",
+  "updated_at": "2026-12-05T07:00:11.203391+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -359,7 +359,7 @@
       "ref": null,
       "name": "Pala Santa",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": 1188,
       "map_length_m": 1210,
       "capacity_per_hour": 1800,
@@ -398,7 +398,7 @@
       "ref": null,
       "name": "Plateau",
       "type": "drag_lift",
-      "status": "closed",
+      "status": "open",
       "length_m": 911,
       "map_length_m": 920,
       "capacity_per_hour": 720,
@@ -1119,7 +1119,19 @@
       "map_top_m": 1943
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:8_40572336",
+      "id": "urn:odhactivitypoi:dss:slope:8_40572338",
+      "ref": null,
+      "name": "Verbindungspiste",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 600,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:8_40572339",
       "ref": null,
       "name": "Verbindungspiste",
       "difficulty": "intermediate",
@@ -1143,19 +1155,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:8_40572338",
-      "ref": null,
-      "name": "Verbindungspiste",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 600,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "urn:odhactivitypoi:dss:slope:8_40572339",
+      "id": "urn:odhactivitypoi:dss:slope:8_40572336",
       "ref": null,
       "name": "Verbindungspiste",
       "difficulty": "intermediate",

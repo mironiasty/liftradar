@@ -16,7 +16,7 @@
   "website": "https://www.schilthorn.ch",
   "ski_region": "jungfrau-ski-region",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.939776+01:00",
+  "fetched_at": "2026-12-05T08:21:18.693468+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 54,
@@ -44,14 +44,14 @@
     ]
   },
   "lifts": {
-    "open": 6,
+    "open": 9,
     "total": 13
   },
   "slopes": {
-    "open": 7,
+    "open": 10,
     "total": 27,
     "open_km": null,
-    "total_km": 54
+    "total_km": 56
   },
   "lifts_by_type": {
     "cable_car": {
@@ -59,7 +59,7 @@
       "total": 2
     },
     "chairlift": {
-      "open": 3,
+      "open": 6,
       "total": 7
     },
     "drag_lift": {
@@ -73,15 +73,15 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 3,
+      "open": 5,
       "total": 9,
-      "open_km": 7.3,
+      "open_km": 11.5,
       "total_km": 22
     },
     "intermediate": {
-      "open": 2,
+      "open": 3,
       "total": 8,
-      "open_km": 1.8,
+      "open_km": 4.1,
       "total_km": 21
     },
     "difficult": {
@@ -97,7 +97,7 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-04T07:15:15+01:00",
+  "lifts_updated_at": "2026-12-05T07:20:07+01:00",
   "details": "json/ch/muerren-schilthorn.details.json",
   "avalanche": {
     "region_id": "CH-1234",
@@ -113,16 +113,16 @@
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "gliding_snow"
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://www.jungfrau.ch/",
-    "https://www.skiresort.com/",
+    "https://muerren.swiss/",
+    "https://schilthorn.ch/",
     "https://www.slf.ch/"
   ],
   "source_details": {
@@ -138,7 +138,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://muerren.swiss/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://schilthorn.ch/",
         "attribution_required": null
       }
     ]

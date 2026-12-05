@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "zermatt",
   "country": "ch",
-  "fetched_at": "2026-12-04T13:41:27.939658+01:00",
-  "updated_at": "2026-12-04T13:40:00+01:00",
+  "fetched_at": "2026-12-05T08:21:18.693300+01:00",
+  "updated_at": "2026-12-05T08:22:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -86,7 +86,7 @@
       "ref": null,
       "name": "3S • Matterhorn Glacier Ride I",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1690,
       "capacity_per_hour": null,
@@ -101,7 +101,7 @@
       "ref": null,
       "name": "3S • Matterhorn Glacier Ride II",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 2240,
       "capacity_per_hour": null,
@@ -116,7 +116,7 @@
       "ref": null,
       "name": "V • Furggsattel",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 2590,
       "capacity_per_hour": null,
@@ -266,7 +266,7 @@
       "ref": null,
       "name": "A1 • Zermatt - Sunnegga",
       "type": "funicular",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1550,
       "capacity_per_hour": null,
@@ -281,7 +281,7 @@
       "ref": null,
       "name": "A2 • Sunnegga - Blauherd",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1240,
       "capacity_per_hour": null,
@@ -296,7 +296,7 @@
       "ref": null,
       "name": "A3 • Blauherd - Rothorn",
       "type": "cable_car",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1160,
       "capacity_per_hour": null,
@@ -319,21 +319,6 @@
       "top_m": null,
       "map_bottom_m": 2221,
       "map_top_m": 2599,
-      "stations": null
-    },
-    {
-      "id": "lift-b-eisfluh",
-      "ref": null,
-      "name": "B • Eisfluh",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 360,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2188,
-      "map_top_m": 2261,
       "stations": null
     },
     {
@@ -364,6 +349,36 @@
       "top_m": null,
       "map_bottom_m": 2035,
       "map_top_m": 2429,
+      "stations": null
+    },
+    {
+      "id": "lift-leisee-shuttle",
+      "ref": null,
+      "name": "Leisee-Shuttle",
+      "type": "funicular",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 70,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2244,
+      "map_top_m": 2281,
+      "stations": null
+    },
+    {
+      "id": "lift-b-eisfluh",
+      "ref": null,
+      "name": "B • Eisfluh",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 360,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2188,
+      "map_top_m": 2261,
       "stations": null
     },
     {
@@ -409,21 +424,6 @@
       "top_m": null,
       "map_bottom_m": null,
       "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-leisee-shuttle",
-      "ref": null,
-      "name": "Leisee-Shuttle",
-      "type": "funicular",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 70,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2244,
-      "map_top_m": 2281,
       "stations": null
     },
     {
@@ -549,6 +549,30 @@
   ],
   "slopes": [
     {
+      "id": "slope-51-weisse-perle",
+      "ref": null,
+      "name": "51 • Weisse Perle",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": 6000,
+      "map_length_m": 1110,
+      "map_bottom_m": 2281,
+      "map_top_m": 2501
+    },
+    {
+      "id": "slope-61-skiweg",
+      "ref": null,
+      "name": "61 • Skiweg",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": 1400,
+      "map_length_m": 1290,
+      "map_bottom_m": 2431,
+      "map_top_m": 2581
+    },
+    {
       "id": "slope-63-sandiger-boden",
       "ref": null,
       "name": "63 • Sandiger Boden",
@@ -595,6 +619,18 @@
       "map_length_m": 1060,
       "map_bottom_m": 2774,
       "map_top_m": 2915
+    },
+    {
+      "id": "slope-70-schusspiste",
+      "ref": null,
+      "name": "70 • Schusspiste",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": 1300,
+      "map_length_m": 840,
+      "map_bottom_m": 2653,
+      "map_top_m": 2837
     },
     {
       "id": "slope-71-theodulgletscher",
@@ -650,7 +686,7 @@
       "name": "80.1 • Testa Grigia",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -727,18 +763,6 @@
       "map_length_m": 1810,
       "map_bottom_m": 1622,
       "map_top_m": 1870
-    },
-    {
-      "id": "slope-51-weisse-perle",
-      "ref": null,
-      "name": "51 • Weisse Perle",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 6000,
-      "map_length_m": 1110,
-      "map_bottom_m": 2281,
-      "map_top_m": 2501
     },
     {
       "id": "slope-51-weisse-perle-zufahrt-hirli",
@@ -861,18 +885,6 @@
       "map_top_m": 2441
     },
     {
-      "id": "slope-61-skiweg",
-      "ref": null,
-      "name": "61 • Skiweg",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 1400,
-      "map_length_m": 1290,
-      "map_bottom_m": 2431,
-      "map_top_m": 2581
-    },
-    {
       "id": "slope-62-furgg-furi",
       "ref": null,
       "name": "62 • Furgg - Furi",
@@ -919,18 +931,6 @@
       "map_length_m": 4900,
       "map_bottom_m": 2435,
       "map_top_m": 3066
-    },
-    {
-      "id": "slope-70-schusspiste",
-      "ref": null,
-      "name": "70 • Schusspiste",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 1300,
-      "map_length_m": 840,
-      "map_bottom_m": 2653,
-      "map_top_m": 2837
     },
     {
       "id": "slope-74-gandegghutte",
@@ -1017,6 +1017,66 @@
       "map_top_m": 3446
     },
     {
+      "id": "slope-6-easy-run",
+      "ref": null,
+      "name": "6 • Easy run",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "closed",
+      "length_m": 2600,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-7-standard",
+      "ref": null,
+      "name": "7 • Standard",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "open",
+      "length_m": 2900,
+      "map_length_m": 2320,
+      "map_bottom_m": 2275,
+      "map_top_m": 2578
+    },
+    {
+      "id": "slope-11-rotweng-unten",
+      "ref": null,
+      "name": "11 • Rotweng unten",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": 1300,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-11-rotweng-oben",
+      "ref": null,
+      "name": "11 • Rotweng oben",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": 1600,
+      "map_length_m": 2320,
+      "map_bottom_m": 2578,
+      "map_top_m": 2994
+    },
+    {
+      "id": "slope-19-fluhalp",
+      "ref": null,
+      "name": "19 • Fluhalp",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": 3500,
+      "map_length_m": 3450,
+      "map_bottom_m": 2232,
+      "map_top_m": 2793
+    },
+    {
       "id": "slope-1-untere-national",
       "ref": null,
       "name": "1 • Untere National",
@@ -1089,40 +1149,16 @@
       "map_top_m": 2275
     },
     {
-      "id": "slope-6-easy-run",
+      "id": "slope-6-easy-run-2",
       "ref": null,
       "name": "6 • Easy run",
       "difficulty": "intermediate",
       "colour": "red",
       "status": "closed",
       "length_m": 900,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-6-easy-run-2",
-      "ref": null,
-      "name": "6 • Easy run",
-      "difficulty": "easy",
-      "colour": "blue",
-      "status": "closed",
-      "length_m": 2600,
       "map_length_m": 2410,
       "map_bottom_m": 2034,
       "map_top_m": 2263
-    },
-    {
-      "id": "slope-7-standard",
-      "ref": null,
-      "name": "7 • Standard",
-      "difficulty": "easy",
-      "colour": "blue",
-      "status": "closed",
-      "length_m": 2900,
-      "map_length_m": 2320,
-      "map_bottom_m": 2275,
-      "map_top_m": 2578
     },
     {
       "id": "slope-8-obere-national",
@@ -1159,30 +1195,6 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
-    },
-    {
-      "id": "slope-11-rotweng-unten",
-      "ref": null,
-      "name": "11 • Rotweng unten",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 1300,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-11-rotweng-oben",
-      "ref": null,
-      "name": "11 • Rotweng oben",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 1600,
-      "map_length_m": 2320,
-      "map_bottom_m": 2578,
-      "map_top_m": 2994
     },
     {
       "id": "slope-12-schneehuhn",
@@ -1281,18 +1293,6 @@
       "map_top_m": 2366
     },
     {
-      "id": "slope-19-fluhalp",
-      "ref": null,
-      "name": "19 • Fluhalp",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 3500,
-      "map_length_m": 3450,
-      "map_bottom_m": 2232,
-      "map_top_m": 2793
-    },
-    {
       "id": "slope-19a-morane-umfahrung",
       "ref": null,
       "name": "19a • Moräne Umfahrung",
@@ -1305,6 +1305,18 @@
       "map_top_m": null
     },
     {
+      "id": "slope-29-kelle",
+      "ref": null,
+      "name": "29 • Kelle",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": 3000,
+      "map_length_m": 3100,
+      "map_bottom_m": 2433,
+      "map_top_m": 2931
+    },
+    {
       "id": "slope-36-gornergrat",
       "ref": null,
       "name": "36 • Gornergrat",
@@ -1315,6 +1327,18 @@
       "map_length_m": 2940,
       "map_bottom_m": 2557,
       "map_top_m": 3091
+    },
+    {
+      "id": "slope-44-hohtalli",
+      "ref": null,
+      "name": "44 • Hohtälli",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": 3700,
+      "map_length_m": 3160,
+      "map_bottom_m": 2909,
+      "map_top_m": 3273
     },
     {
       "id": "slope-45-iglupiste",
@@ -1375,18 +1399,6 @@
       "map_length_m": 2420,
       "map_bottom_m": 2645,
       "map_top_m": 3161
-    },
-    {
-      "id": "slope-29-kelle",
-      "ref": null,
-      "name": "29 • Kelle",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 3000,
-      "map_length_m": 3100,
-      "map_bottom_m": 2433,
-      "map_top_m": 2931
     },
     {
       "id": "slope-29-kelle-schwarz",
@@ -1555,18 +1567,6 @@
       "map_length_m": 2230,
       "map_bottom_m": 1631,
       "map_top_m": 1838
-    },
-    {
-      "id": "slope-44-hohtalli",
-      "ref": null,
-      "name": "44 • Hohtälli",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 3700,
-      "map_length_m": 3160,
-      "map_bottom_m": 2909,
-      "map_top_m": 3273
     }
   ],
   "bottom": {
