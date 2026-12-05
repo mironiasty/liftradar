@@ -141,6 +141,8 @@ node("translate.mjs", out);
 // The Today page's day files and each day's page (DEVELOPMENT.md "Today page"), from the history files and the
 // translated today.html.
 node("changes.mjs", out);
+// The home page drawn in each language (DEVELOPMENT.md "Home page"), from the data and the day files just written.
+node("home.mjs", out);
 // Each country's page in each language, from the data's index (DEVELOPMENT.md "Country pages").
 node("countries.mjs", out);
 // Each resort's page in each language, at /resort/<country>/<id> (DEVELOPMENT.md "Resort pages"), and each ski
@@ -167,7 +169,7 @@ const left = [...html(), ...scripts].filter((path) => pageLinkLeft(readFileSync(
 if (left.length) throw new Error(`Links to .html pages left in ${left.join(", ")}: add the page to PAGES`);
 
 // The lists that follow the data, in every language (scripts/lists.mjs): the sources described (--sources) in
-// sources.html, the countries in index.html. Without them the pages lack them, so the site doesn't go out.
+// sources.html, the countries in resorts.html. Without them the pages lack them, so the site doesn't go out.
 node("lists.mjs", out, sourcesPage);
 
 // Scripts keep their top-level names (esbuild leaves them alone when not bundling): the pages share them from

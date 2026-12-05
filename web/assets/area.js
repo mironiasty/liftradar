@@ -99,7 +99,8 @@ function tiles(group, members) {
 // country to its own page.
 /** @param {IndexResort[]} members */
 function places(members) {
-  const filterLink = (text, params) => el("a", { class: "where", href: `./?${new URLSearchParams(params)}` }, text);
+  const filterLink = (text, params) =>
+    el("a", { class: "where", href: `resorts.html?${new URLSearchParams(params)}` }, text);
   const countries = [...new Set(members.map((r) => r.country))];
   const regions = [...new Map(members.filter((r) => r.region).map((r) => [`${r.country}/${r.region}`, r])).values()];
   return [

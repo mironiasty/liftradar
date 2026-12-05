@@ -131,7 +131,8 @@ function statusNote(r) {
 function header(r) {
   const status = statusKey(r);
   // The region opens the list of all resorts filtered to it, the country its own page.
-  const filterLink = (text, params) => el("a", { class: "where", href: `./?${new URLSearchParams(params)}` }, text);
+  const filterLink = (text, params) =>
+    el("a", { class: "where", href: `resorts.html?${new URLSearchParams(params)}` }, text);
   const where = [
     r.region ? filterLink(r.region, { country: r.country, region: r.region }) : null,
     el("a", { class: "where", href: countryPagePath(r.country) }, countryName(r.country)),

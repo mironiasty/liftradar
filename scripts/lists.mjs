@@ -4,7 +4,7 @@
 // them themselves when the page wasn't built (npm run dev):
 // - sources.html: the sources described (liftradar-fetcher's data/sources_page.json, sources-page.mjs), by sources.js's
 //   prerender() (prerender.mjs); DEVELOPMENT.md "Sources page".
-// - index.html: the countries' pages (assets/countries.js), a flag and the name each, as table.js draws them;
+// - resorts.html: the countries' pages (assets/countries.js), a flag and the name each, as table.js draws them;
 //   DEVELOPMENT.md "Country pages".
 //
 //   node scripts/lists.mjs <site directory> <the fetcher's sources_page.json>
@@ -49,7 +49,7 @@ for (const language of ["en", ...languages().map((l) => l.language)]) {
   const drawn = await drawer(readFileSync(page, "utf8"), read)(`${prefix(language)}/sources`);
   fill(page, '<div id="described"></div>', `<div id="described">${drawn}</div>`);
   fill(
-    join(dir, "index.html"),
+    join(dir, "resorts.html"),
     '<ul id="country-pages"></ul>',
     `<ul id="country-pages">${countryItems(language)}</ul>`,
   );

@@ -1,3 +1,16 @@
 # Redirects on Cloudflare (DEVELOPMENT.md "Ski tiles"): the ski tiles moved to their own Worker, and apps
 # released before the move still ask here.
 /ski/* https://tiles.liftradar.eu/ski/:splat 302
+# The home page's draft was at /home before it became the first page (DEVELOPMENT.md "Home page").
+/home / 301
+/home.html / 301
+/cs/home /cs/ 301
+/de/home /de/ 301
+/fr/home /fr/ 301
+/it/home /it/ 301
+/pl/home /pl/ 301
+/cs/home.html /cs/ 301
+/de/home.html /de/ 301
+/fr/home.html /fr/ 301
+/it/home.html /it/ 301
+/pl/home.html /pl/ 301

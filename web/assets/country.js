@@ -313,7 +313,7 @@ function regionsCard(code, resorts) {
     const tableLink = name
       ? el(
           "a",
-          { class: "more", href: `./?${new URLSearchParams({ country: code, region: name })}` },
+          { class: "more", href: `resorts.html?${new URLSearchParams({ country: code, region: name })}` },
           t("In the table"),
         )
       : "";
