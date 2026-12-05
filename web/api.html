@@ -188,14 +188,10 @@
   </ul>
   <h3 id="credit" data-i18n>Sources and credit</h3>
   <ul>
-    <li data-i18n="api-source-details"><code>source_details</code> lists the sources a report was built from, each once, by its website's home
-      page, where you can find the same data (not the addresses LiftRadar reads it from); a page is listed instead where
-      it's a credit or licence page, or where the source's terms ask for a link to it (the resort's page at Fnugg).
-      <code>conditions</code> give current values, <code>resort_info</code> only what stays the same (the size of the ski area). <code>attribution_required</code>
-      is <code>true</code> where the source's terms ask for a credit, <code>false</code> where they don't and <code>null</code>
-      where we haven't checked: treat it as <code>true</code>. <code>sources</code> is deprecated: it lists the same addresses as
-      plain URLs, and will be removed.</li>
-    <li data-i18n><code>errors</code> is deprecated too, and will be removed: don't rely on it.</li>
+    <li data-i18n="api-source-details">Each report lists its sources in <code>source_details</code>: <code>conditions</code> for the
+      current values, <code>resort_info</code> for what stays the same. Where <code>attribution_required</code> is
+      <code>true</code> (or <code>null</code>: not checked yet), the source asks for a credit: link to its <code>url</code>.</li>
+    <li data-i18n><code>sources</code> and <code>errors</code> are deprecated and will be removed.</li>
   </ul>
   <h3 data-i18n>Groups and names</h3>
   <ul>
@@ -492,8 +488,9 @@ curl -s -o /dev/null -w '%{http_code}\n' -H 'If-None-Match: "&lt;etag&gt;"' http
     <li data-i18n="api-user-agent">From a server or an app, send a <code>User-Agent</code> that names it and how to reach you
       (<code>MyApp/1.0 (+https://example.com)</code>, or with an email): then we can tell you before anything changes,
       or if your reads cause trouble, rather than block them.</li>
-    <li data-i18n="api-credit">Credit the sources whose <code>attribution_required</code> isn't <code>false</code> (see <a href="#credit">Sources and credit</a>), Open-Meteo for the weather, and OpenSkiData
-      (© OpenStreetMap contributors, ODbL) for the <code>map_…</code> values.</li>
+    <li data-i18n="api-credit">Credit the sources whose <code>attribution_required</code> is <code>true</code> or <code>null</code>
+      (<a href="#credit">Sources and credit</a>), Open-Meteo for the weather, and OpenSkiData (© OpenStreetMap
+      contributors, ODbL) for the <code>map_…</code> values.</li>
   </ul>
 
   <h2 id="licence" data-i18n>Licence</h2>
