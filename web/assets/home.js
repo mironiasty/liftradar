@@ -1,6 +1,11 @@
 // The home page (home.html, a draft): a search that stays at hand, what's new on the slopes today (from the build's
-// day files, experimental/changes/, see DEVELOPMENT.md "Today page"), shortcuts to the map, the comparison and the
-// stats, and the countries at a glance (json/index.json, with json/stats.json for each one's season so far).
+// day files, experimental/changes/, see DEVELOPMENT.md "Today page"), shortcuts to the map, the comparison, the
+// stats and the API, and the countries at a glance (json/index.json, with json/stats.json for each one's season so
+// far). The build draws what's the same for everyone (drawPage(), by scripts/home.mjs); the browser then only adds
+// what's the visitor's own or needs the whole index: the favourites, the search's results and the small map.
+
+// Set by the build (scripts/home.mjs), which draws the page with prerender().
+const PRERENDERING = Boolean(window.PRERENDER);
 
 const CHANGES_URL = "/experimental/changes";
 // Resorts the search shows; the rest are in the table.
@@ -123,8 +128,10 @@ function move(step) {
   options[active].scrollIntoView({ block: "nearest" });
 }
 
-search.addEventListener("input", showResults);
-search.addEventListener("focus", showResults);
+// The results need the whole index, read the first time they're asked for (loadData()).
+const searchNow = () => loadData().then(showResults, () => {});
+search.addEventListener("input", searchNow);
+search.addEventListener("focus", searchNow);
 search.addEventListener("keydown", (event) => {
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
@@ -157,10 +164,12 @@ document.addEventListener("keydown", (event) => {
   }
 });
 // The bar gets a background once it sticks to the top.
-new IntersectionObserver(([entry]) => finder.classList.toggle("stuck", entry.intersectionRatio < 1), {
-  threshold: [1],
-  rootMargin: "-1px 0px 0px 0px",
-}).observe(finder);
+if (!PRERENDERING) {
+  new IntersectionObserver(([entry]) => finder.classList.toggle("stuck", entry.intersectionRatio < 1), {
+    threshold: [1],
+    rootMargin: "-1px 0px 0px 0px",
+  }).observe(finder);
+}
 
 // ---- Sparklines ----
 
@@ -462,17 +471,25 @@ async function loadJson(/** @type {string} */ url) {
   return response.json();
 }
 
-Promise.all([loadIndex(), loadGroups().catch(() => ({}))]).then(async ([index, groups]) => {
+/** @type {Promise<Index> | undefined} */
+let indexLoad;
+// json/index.json, read once.
+const theIndex = () => (indexLoad ??= loadIndex());
+
+/** @param {Index} index */
+function useIndex(index) {
   resorts = index.resorts;
-  for (const r of resorts) {
-    searchTexts.set(r, resortSearchText(r, groups));
-    byKey.set(resortKey(r), r);
-  }
+  for (const r of resorts) byKey.set(resortKey(r), r);
+}
+
+// What's the same for everyone: the update time, the day's news, the countries, the sparklines, and the comparison and
+// the API's sample for a visitor without favourites. Drawn at build time (prerender()), or here when the page wasn't.
+async function drawPage() {
+  const index = await theIndex();
+  useIndex(index);
   document.getElementById("title-row").append(updatedPill(index));
   document.getElementById("all-table").textContent = t("All {n} resorts in one table →", { n: number(resorts.length) });
-  if (search.value) showResults();
   showFavorites();
-  miniMap(resorts).catch(() => {});
   const stats = await loadJson("/json/stats.json").catch(() => null);
   const sparks = stats ? openByCountry(stats) : new Map();
   showCountries(sparks);
@@ -486,7 +503,54 @@ Promise.all([loadIndex(), loadGroups().catch(() => ({}))]).then(async ([index, g
   const today = /** @type {HTMLElement} */ (document.querySelector(".today"));
   if (day) showToday(day);
   else today.hidden = true;
-});
+  return day;
+}
+
+/** @type {Promise<void> | undefined} */
+let dataLoad;
+// In the browser: the whole index and the groups (the search's aliases), read once, then what's the visitor's own
+// (the favourites, the comparison and the API's sample from them) and the small map.
+function loadData() {
+  dataLoad ??= Promise.all([theIndex(), loadGroups().catch(() => ({}))]).then(([index, groups]) => {
+    useIndex(index);
+    for (const r of resorts) searchTexts.set(r, resortSearchText(r, groups));
+    showFavorites();
+    miniMap(resorts).catch(() => {});
+  });
+  return dataLoad;
+}
+
+// The page at build time (scripts/home.mjs): the inside of <main> as HTML, its title and description (today's
+// numbers in a sentence, for search results).
+// biome-ignore lint/correctness/noUnusedVariables: scripts/home.mjs calls it
+async function prerender() {
+  const day = await drawPage();
+  const open = resorts.filter((r) => statusKey(r) === "open");
+  const km = open.reduce((sum, r) => sum + (r.slopes?.open_km ?? 0), 0);
+  const lifts = open.reduce((sum, r) => sum + (r.lifts?.open ?? 0), 0);
+  return {
+    html: /** @type {HTMLElement} */ (document.querySelector("main")).innerHTML,
+    title: document.title,
+    description: t(
+      "{open} of {n} ski resorts across Europe are open, with {lifts} lifts and {km} km of slopes: the day's news, fresh snow and every resort, from the resorts' own reports, updated three times a day.",
+      { open: number(open.length), n: number(resorts.length), lifts: number(lifts), km: number(Math.round(km)) },
+    ),
+    day: day?.day ?? null,
+  };
+}
+
+if (!PRERENDERING) {
+  if (document.querySelector("main")?.dataset.built !== undefined) {
+    // Drawn at build time: only its update time's popover to open and close here.
+    const menu = document.querySelector(".updated-menu");
+    if (menu) closeOnOutside(/** @type {HTMLDetailsElement} */ (menu));
+  } else {
+    drawPage().catch(() => {});
+  }
+  // The rest once the page is shown, or at once for a visitor with favourites, which are near the top.
+  if (favorites().length) loadData().catch(() => {});
+  else (window.requestIdleCallback ?? setTimeout)(() => loadData().catch(() => {}));
+}
 
 // The resort pages' back link returns here.
 rememberBack(t("Home"));

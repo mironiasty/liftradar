@@ -113,10 +113,21 @@ countries, to their pages; Enter opens the table with the search at its results,
 searches (the table with its filters set), the day's news from the Today page's latest day file
 (`experimental/changes/<day>.json`, see [Today page](#today-page)): its totals against the day before and a few of
 its notable events (`notable()` in `assets/changes.js`, at most four of a kind), the map, the comparison (the
-visitor's favourites, else the two biggest open areas) and the stats, and the biggest countries (each one's open
+visitor's favourites, else the two biggest open areas), the stats and the API (a resort's file as it is now, cut
+short: the first favourite, else the biggest open area), and the biggest countries (each one's open
 resorts, lifts and km, and its open resorts over the last 30 days from `json/stats.json`). On a phone it shows less:
 fewer news rows and tiles, and the countries as rows without graphs. Both it and the table draw the small map with
 `miniMap()` in `assets/common.js`.
+
+The build draws it in each language (`scripts/home.mjs`, after `changes.mjs`, with `home.js` run as for the other
+drawn pages, [Resort pages](#resort-pages)): what's the same for everyone (`drawPage()`: the update time, the day's
+news, the countries and their graphs, the comparison and the API's sample for a visitor without favourites) is in
+the HTML, marked `main[data-built]`, with today's numbers in its description. In the browser `home.js` doesn't draw
+those again: it reads the index and the groups (`loadData()`) once the page is shown, or at once for a visitor with
+favourites, for what's the visitor's own (the favourites, and the comparison and the sample from them), the small
+map, and the search's results (which wait for it the first time). Unbuilt (a page that failed to draw goes out as it
+is) it draws everything itself. The dev server draws it as it's asked for. Its address is `/home` (`canonical`,
+`hreflang`) until it's the first page; it has a `WebSite` and a `Dataset` (the API) in JSON-LD.
 
 ## App links
 

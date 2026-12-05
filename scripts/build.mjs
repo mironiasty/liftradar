@@ -141,6 +141,8 @@ node("translate.mjs", out);
 // The Today page's day files and each day's page (DEVELOPMENT.md "Today page"), from the history files and the
 // translated today.html.
 node("changes.mjs", out);
+// The home page drawn in each language (DEVELOPMENT.md "Home page draft"), from the data and the day files just written.
+node("home.mjs", out);
 // Each country's page in each language, from the data's index (DEVELOPMENT.md "Country pages").
 node("countries.mjs", out);
 // Each resort's page in each language, at /resort/<country>/<id> (DEVELOPMENT.md "Resort pages"), and each ski

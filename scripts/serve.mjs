@@ -8,7 +8,7 @@
 // --sources: liftradar-fetcher's data/sources_page.json, for the sources page; its checkout next to this repo when left
 //         out (sources-page.mjs).
 // Each request reads the files again, so an edit shows on reload. /cs/, /de/, /fr/, /it/ and /pl/ are translated as they're
-// asked for, from i18n/, the Today page's day files and pages made (scripts/changes.mjs), the country pages and the resorts' own pages built (scripts/countries.mjs, resorts.mjs). As on Cloudflare, /about serves about.html, and a missing file 404.html. Only this computer
+// asked for, from i18n/, the Today page's day files and pages made (scripts/changes.mjs), the home page, the country pages and the resorts' own pages built (scripts/home.mjs, countries.mjs, resorts.mjs). As on Cloudflare, /about serves about.html, and a missing file 404.html. Only this computer
 // can reach it. The 3D engine is unpacked first when it isn't here yet.
 
 import { execFileSync } from "node:child_process";
@@ -20,6 +20,8 @@ import { parseArgs } from "node:util";
 import { areaPageFor } from "./areas.mjs";
 import { CHANGES_DIR, changesFile, dayPage, dayPageAddress, feedFile } from "./changes.mjs";
 import { countryPageFor, countryPaths } from "./countries.mjs";
+import { homePage } from "./home.mjs";
+import { reader } from "./prerender.mjs";
 import { resortPageFor } from "./resorts.mjs";
 import { FETCHER_SOURCES_PAGE, SOURCES_PAGE } from "./sources-page.mjs";
 import { languages, PAGES, translatePage } from "./translate.mjs";
@@ -94,6 +96,20 @@ async function find(path) {
         : translatePage("today.html", language, strings);
     const all = ["en", ...languages().map((l) => l.language)];
     return { body: dayPage(html, language, date, all), type: TYPES[".html"] };
+  }
+  // The home page (/home, /pl/home), drawn from the data as the build does (home.mjs); as it is when that fails.
+  const home = path.match(/^(?:\/([a-z]{2}))?\/home(?:\.html)?$/);
+  if (home) {
+    const language = home[1] ?? "en";
+    const strings = languages().find((l) => l.language === language)?.strings;
+    if (language !== "en" && !strings) return null;
+    const html =
+      language === "en" ? readFileSync(join(web, "home.html"), "utf8") : translatePage("home.html", language, strings);
+    const drawn = await homePage(html, language, reader(data)).catch((error) => {
+      console.warn(`home: ${error instanceof Error ? error.message : error}`);
+      return null;
+    });
+    return { body: drawn ?? html, type: TYPES[".html"] };
   }
   // The sources page's descriptions, from the fetcher's checkout (sources-page.mjs).
   if (path === `/${SOURCES_PAGE}`) {
