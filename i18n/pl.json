@@ -196,7 +196,6 @@
   "We read the reports three times a day, at about 08:20, 09:40 and 13:40 CET.": "Raporty odczytujemy trzy razy dziennie, około 8:20, 9:40 i 13:40 CET.",
   "Collected since {date}.": "Dane zbierane od {date}.",
   "Map of all resorts →": "Mapa wszystkich ośrodków →",
-  "Show them on the map →": "Pokaż je na mapie →",
   "Official website": "Oficjalna strona",
   "Linked ski area": "Połączony teren narciarski",
   "Linked resorts": "Połączone ośrodki",
@@ -963,7 +962,6 @@
     "text": "Podawaj jako źródło te strony, których <code>attribution_required</code> nie jest <code>false</code> (zob. <a href=\"#credit\">Źródła i ich podawanie</a>), Open-Meteo przy pogodzie i OpenSkiData (© współtwórcy OpenStreetMap, ODbL) przy wartościach <code>map_…</code>.",
     "en": "8f32b298"
   },
-  "Questions, or a use we should know about: miron [at] liftradar.eu.": "Pytania albo zastosowanie, o którym warto nam wiedzieć: miron [at] liftradar.eu.",
   "API changes": "Zmiany w API",
   "<strong>3 December 2026</strong>: the data changes three times a day, at about 08:20, 09:40 and 13:40 CET.": "<strong>3 grudnia 2026</strong>: dane zmieniają się trzy razy dziennie, około 08:20, 09:40 i 13:40 CET.",
   "<strong>2 December 2026</strong>: each country's changes as an <a href=\"#feeds\">Atom feed</a>, and the MCP server's tool for what changed on a day (experimental).": "<strong>2 grudnia 2026</strong>: zmiany w każdym kraju jako <a href=\"#feeds\">kanał Atom</a> i narzędzie serwera MCP pokazujące, co zmieniło się danego dnia (eksperymentalne).",
@@ -975,5 +973,14 @@
     "text": "Nowe pola i pliki mogą się pojawić w każdej chwili: pomijaj to, czego nie znasz. Zanim zmienimy albo usuniemy coś z tej strony, napiszemy do wszystkich, którzy dali nam znać, że korzystają z API, więc daj znać: miron [at] liftradar.eu. Każda zmiana jest wymieniona tutaj.",
     "en": "7cfce407"
   },
-  "<strong>4 December 2026</strong>: the <a href=\"#experimental\">experimental files</a> are listed, each marked as such; the ski tiles and <code>json/sources.json</code> are no longer part of the API.": "<strong>4 grudnia 2026</strong>: wymienione są <a href=\"#experimental\">pliki eksperymentalne</a>, każdy z takim oznaczeniem; kafelki narciarskie i <code>json/sources.json</code> nie są już częścią API."
+  "<strong>4 December 2026</strong>: the <a href=\"#experimental\">experimental files</a> are listed, each marked as such; the ski tiles and <code>json/sources.json</code> are no longer part of the API.": "<strong>4 grudnia 2026</strong>: wymienione są <a href=\"#experimental\">pliki eksperymentalne</a>, każdy z takim oznaczeniem; kafelki narciarskie i <code>json/sources.json</code> nie są już częścią API.",
+  "The data is under CC BY 4.0, as far as the rights in it are ours: see <a href=\"api.html#licence\">Licence</a>.": "Dane są na licencji CC BY 4.0, w zakresie praw, które do nich mamy: zobacz <a href=\"api.html#licence\">Licencja</a>.",
+  "Licence": "Licencja",
+  "<strong>5 December 2026</strong>: the data is under a <a href=\"#licence\">licence</a>, CC BY 4.0.": "<strong>5 grudnia 2026</strong>: dane są na <a href=\"#licence\">licencji</a> CC BY 4.0.",
+  "api-licence": {
+    "text": "Dane LiftRadar są na licencji <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>: używaj ich do czegokolwiek, podając „LiftRadar (liftradar.eu)”. Licencja obejmuje prawa, które do nich mamy; ośrodki i dostawcy danych, z których czytamy, mogą mieć prawa do publikowanych przez siebie wartości, więc podawaj ich tak, jak opisuje <a href=\"#credit\">Źródła i ich podawanie</a>, a przed użyciem komercyjnym sprawdź ich warunki. Pogoda pochodzi z Open-Meteo (CC BY 4.0), wartości <code>map_…</code> z OpenSkiData (ODbL). Jeśli korzystasz z danych, daj nam znać: uprzedzimy cię przed każdą zmianą, a o użyciu komercyjnym i tak chętnie się dowiemy: miron [at] liftradar.eu.",
+    "en": "80933497"
+  },
+  "Using the data? Tell us at miron [at] liftradar.eu, and we'll let you know before anything changes.": "Korzystasz z danych? Napisz na miron [at] liftradar.eu, a uprzedzimy cię przed każdą zmianą.",
+  "Questions, or using the data and want to hear before anything changes: miron [at] liftradar.eu.": "Pytania albo korzystasz z danych i chcesz wiedzieć o zmianach z wyprzedzeniem: miron [at] liftradar.eu."
 }
