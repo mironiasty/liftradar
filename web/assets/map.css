@@ -265,6 +265,19 @@ h1 {
 .hint:empty {
   display: none;
 }
+.in-table:not([hidden]) {
+  display: block;
+}
+.in-table {
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.in-table:hover {
+  text-decoration: underline;
+}
 .filter-head {
   display: flex;
   align-items: baseline;

@@ -1,7 +1,8 @@
 // map.html: every resort with a location as a marker, coloured by status;
 // the number on a marker is the value chosen in the options panel (open lifts
-// by default). A click shows the report. The panel's filters (status, country and region, size)
-// choose which resorts show, apart from what the markers show; they're kept in the address.
+// by default). A click shows the report. The panel's filters (status, country and region, and the sliders: the table's,
+// RANGE_FILTERS in common.js) choose which resorts show, apart from what the markers show; they're kept in the address
+// as the table keeps them (FILTER_PARAMS), and the table's link and this one's carry them across.
 // Resorts with a ski area in the ski tiles (assets/ski.js) also show it, and the pistes and lifts
 // appear when zoomed in (before that, the lifts joining an area's parts show as lines in its colour);
 // from there, the area takes the marker's place: hovering it names the
@@ -304,6 +305,12 @@ function show(map, [index, ski]) {
   };
   const controls = filterPanel(markers, filter, applyFilter);
   applyFilter(false);
+  loadElevations()
+    .then((loaded) => {
+      elevations = loaded;
+      applyFilter(false);
+    })
+    .catch(() => {});
   if (!WANTED && (filter.countries.size || filter.regions.size))
     fitTo(
       map,
@@ -323,15 +330,14 @@ function show(map, [index, ski]) {
  *   sizes: Record<string, [number, number]> }} MapFilter
  */
 
-// The sizes the map can be filtered by, all of the whole area (whether a resort is open is the status's
-// filter). The sliders go by these steps rather than evenly: most resorts are small (half have 7 lifts or
-// fewer, the largest 85), so even steps would leave them all in the slider's first quarter. A slider's
-// last place is "no upper limit".
-const SIZES = {
-  lifts: { label: t("Lifts"), value: (r) => r.lifts?.total, steps: [0, 3, 5, 10, 15, 20, 30, 40, 60] },
-  slopes: { label: t("Slopes"), value: (r) => r.slopes?.total, steps: [0, 5, 10, 15, 20, 30, 50, 80, 120] },
-  km: { label: t("Slope length (km)"), value: (r) => r.slopes?.total_km, steps: [0, 5, 10, 20, 40, 60, 100, 150, 200] },
-};
+// The sliders, the table's (RANGE_FILTERS in common.js): the area's size, then today's values. The highest point and
+// the vertical drop need the ski tiles' elevations, loaded after the map (none without the tiles).
+/** @type {EndElevations} */
+let elevations = {};
+/** @type {Record<string, { label: string, value: (r: IndexResort) => number | null | undefined, steps: number[], f: RangeFilter }>} */
+const SIZES = Object.fromEntries(
+  RANGE_FILTERS.map((f) => [f.param, { label: f.label, value: (r) => f.get(r, elevations), steps: f.steps, f }]),
+);
 /** @returns {[number, number]} */
 const anySize = (key) => [0, SIZES[key].steps.length];
 const sizeActive = (filter, key) => filter.sizes[key][0] > 0 || filter.sizes[key][1] < SIZES[key].steps.length;
@@ -373,50 +379,40 @@ function passes(filter, { r, status }, except = "") {
   return true;
 }
 
-// "any", "10+", "≤ 40" or "10–40".
-function sizeText(key, [low, high]) {
-  const { steps } = SIZES[key];
-  if (high === steps.length) return low ? `${steps[low]}+` : t("any");
-  return low ? `${steps[low]}–${steps[high]}` : `≤ ${steps[high]}`;
-}
+const sizeText = (key, range) => rangeText(SIZES[key].f, range);
 
-// The filters in the address, so a filtered map can be linked to: map.html?status=open&country=at,ch
-// &region=it:Lombardia&lifts=10-40 (sizes as from-to, either end left out when open).
+// The filters in the address, so a filtered map can be linked to, as the table's (FILTER_PARAMS in common.js):
+// map.html?status=open&country=at,ch&region=it:Lombardia&lifts=10-40.
 /** @returns {MapFilter} */
 function readFilter() {
   const params = new URLSearchParams(location.search);
-  const list = (name) => (params.get(name) ?? "").split(",").filter(Boolean);
+  const { countries, regions } = readPlaces(params);
   /** @type {MapFilter} */
   const filter = {
-    status: new Set(list("status").filter((s) => STATUS[s])),
-    // Country codes only: anything else (?country=aut) would stop the page in countryName().
-    countries: new Set(list("country").filter((c) => /^[a-z]{2}$/.test(c))),
-    regions: new Set(params.getAll("region")),
+    status: new Set((params.get("status") ?? "").split(",").filter((s) => STATUS[s])),
+    countries,
+    regions,
     sizes: {},
   };
-  for (const [key, { steps }] of Object.entries(SIZES)) {
-    const [from, to] = (params.get(key) ?? "-").split("-");
-    const low = from ? steps.indexOf(Number(from)) : 0;
-    const high = to ? steps.indexOf(Number(to)) : steps.length;
-    filter.sizes[key] = low >= 0 && high > low ? [low, high] : anySize(key);
-  }
+  for (const [key, { f }] of Object.entries(SIZES)) filter.sizes[key] = readRange(f, params.get(key)) ?? anySize(key);
   return filter;
 }
 
 /** @param {MapFilter} filter */
 function writeFilter(filter) {
   const params = new URLSearchParams(location.search);
-  const set = (name, values) => (values.length ? params.set(name, values.join(",")) : params.delete(name));
-  set("status", [...filter.status]);
-  set("country", [...filter.countries]);
-  params.delete("region");
-  for (const region of filter.regions) params.append("region", region);
-  for (const [key, { steps }] of Object.entries(SIZES)) {
-    const [low, high] = filter.sizes[key];
-    set(key, sizeActive(filter, key) ? [`${low ? steps[low] : ""}-${high < steps.length ? steps[high] : ""}`] : []);
-  }
-  const query = params.toString();
+  writeFilters(params, {
+    status: filter.status,
+    countries: filter.countries,
+    regions: filter.regions,
+    ranges: new Map(Object.keys(SIZES).flatMap((key) => (sizeActive(filter, key) ? [[key, filter.sizes[key]]] : []))),
+  });
+  const query = filterQuery(params);
   history.replaceState(history.state, "", `${location.pathname}${query ? `?${query}` : ""}${location.hash}`);
+  // The table with the same filters: the header's link, and the panel's while a filter is on.
+  const table = withFilters("./");
+  for (const link of document.querySelectorAll("a.to-table")) link.setAttribute("href", table);
+  /** @type {HTMLElement} */ (document.getElementById("in-table")).hidden = !filterActive(filter);
 }
 
 // The map moved to the resorts shown (after choosing a country or region).
@@ -572,8 +568,9 @@ function filterPanel(markers, filter, apply) {
 
   // Sizes: a slider with two handles each.
   const sizes = /** @type {HTMLElement} */ (document.getElementById("sizes"));
+  const conditions = /** @type {HTMLElement} */ (document.getElementById("conditions"));
   const sizeHint = /** @type {HTMLElement} */ (document.getElementById("size-hint"));
-  for (const [key, { label, steps }] of Object.entries(SIZES)) {
+  for (const [key, { label, steps, f }] of Object.entries(SIZES)) {
     const output = el("output", {});
     const range = el("div", { class: "range" });
     const handle = (name) =>
@@ -594,7 +591,9 @@ function filterPanel(markers, filter, apply) {
     };
     low.addEventListener("input", () => read(low));
     high.addEventListener("input", () => read(high));
-    sizes.append(el("div", { class: "size" }, el("div", { class: "size-head" }, el("span", {}, label), output), range));
+    (f.size ? sizes : conditions).append(
+      el("div", { class: "size" }, el("div", { class: "size-head" }, el("span", {}, label), output), range),
+    );
     updates.push(() => {
       const [from, to] = filter.sizes[key];
       low.value = String(from);
@@ -612,7 +611,7 @@ function filterPanel(markers, filter, apply) {
     const missing = markers.filter(
       (m) => passes(filter, m, "sizes") && active.some((key) => SIZES[key].value(m.r) == null),
     ).length;
-    sizeHint.textContent = missing ? t("{n} resorts without this size hidden", { n: missing }) : "";
+    sizeHint.textContent = missing ? t("{n} resorts without this value hidden", { n: missing }) : "";
   });
 
   // The count on the filters' button, and "Clear", while a filter is on.
@@ -654,7 +653,7 @@ function filterPanel(markers, filter, apply) {
       if (sizeActive(filter, key))
         chips.push(
           removable(
-            `${SIZES[key].label} ${sizeText(key, filter.sizes[key])}`,
+            `${SIZES[key].label}: ${sizeText(key, filter.sizes[key])}`,
             () => (filter.sizes[key] = anySize(key)),
           ),
         );
