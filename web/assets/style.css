@@ -1049,6 +1049,9 @@ button.fav:focus-visible {
 .recent li:first-child {
   border-top: 0;
 }
+.recent li[hidden] {
+  display: none;
+}
 .recent time {
   flex: none;
   width: 4.2em;

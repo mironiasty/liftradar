@@ -17,6 +17,15 @@ const RECENT_ROWS = 8;
  * @typedef {{ country: string, days: string[], events: RecentChange[] }} RecentChanges
  */
 
+// "Show all" in a "Latest changes" card (recentCard), drawn here or at build time: shows its list's hidden rows. (No
+// document when scripts/changes.mjs reads this file for its words.)
+globalThis.document?.addEventListener("click", (event) => {
+  const more = event.target instanceof Element && event.target.closest(".recent-more");
+  if (!more) return;
+  for (const row of more.parentElement?.querySelectorAll(".recent li[hidden]") ?? []) row.hidden = false;
+  more.remove();
+});
+
 // Lift names, the first few: "Giggijoch, Gaislachkogl I and 3 more".
 /** @param {[string, string, 1?][]} lifts @param {number} [shown] */
 function liftNames(lifts, shown = 3) {
@@ -119,17 +128,14 @@ function recentCard(events, resorts, { link, linkText, feed, names = true }) {
       );
     });
   if (!rows.length) return null;
-  const list = el("ol", { class: "recent" }, ...rows.slice(0, RECENT_ROWS));
-  const rest = rows.slice(RECENT_ROWS);
-  const more = rest.length
-    ? el("button", { class: "recent-more", type: "button" }, t("Show all ({n})", { n: rows.length }))
-    : "";
-  if (more) {
-    more.addEventListener("click", () => {
-      list.append(...rest);
-      more.remove();
-    });
-  }
+  // Every row in the page, those after RECENT_ROWS hidden: the card may be drawn at build time, so "Show all" works
+  // from the page alone (the listener below), not from rows kept here.
+  for (const row of rows.slice(RECENT_ROWS)) row.setAttribute("hidden", "");
+  const list = el("ol", { class: "recent" }, ...rows);
+  const more =
+    rows.length > RECENT_ROWS
+      ? el("button", { class: "recent-more", type: "button" }, t("Show all ({n})", { n: rows.length }))
+      : "";
   return el(
     "section",
     { class: "card", "data-part": "recent" },
