@@ -17,7 +17,7 @@ export type Source = (string | null)
  */
 export type Lifts = (DetailsLift[] | null)
 /**
- * The source's id, stable between runs; where the source has none, made from the name
+ * The source's id, stable between runs; where the source has none, made from the name. Unique among the file's lifts and slopes: a source id that a lift and a slope share gets `lift-` or `slope-` in front
  */
 export type Id1 = string
 /**
@@ -59,7 +59,7 @@ export type Lon = number
  */
 export type Slopes = (DetailsSlope[] | null)
 /**
- * The source's id, stable between runs; where the source has none, made from the name
+ * The source's id, stable between runs; where the source has none, made from the name. Unique among the file's lifts and slopes: a source id that a lift and a slope share gets `lift-` or `slope-` in front
  */
 export type Id2 = string
 /**
