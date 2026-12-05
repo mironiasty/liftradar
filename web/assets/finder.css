@@ -1,0 +1,464 @@
+/* The resort finder's own styles (finder.html), after style.css. */
+main {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+.title-row {
+  margin: 20px 0 4px;
+}
+h1.page {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.lede {
+  margin: 0;
+  color: var(--muted);
+}
+.card {
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+/* The trip's filters in a panel beside the results, as the map's filters (map.css: the chips, the rows of buttons,
+   the countries with their regions, the active filters), on the page rather than over a map. */
+.finder-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  margin-top: 20px;
+}
+.panel {
+  position: sticky;
+  top: 16px;
+  color: var(--fg);
+  font-size: 0.85rem;
+}
+.panel summary {
+  display: none;
+}
+.panel-body {
+  box-sizing: border-box;
+  max-height: calc(100vh - 32px);
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.panel h3 {
+  margin: 14px 0 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.filter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.filter-head h3 {
+  margin-top: 0;
+}
+.clear {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.clear:hover {
+  text-decoration: underline;
+}
+.badge-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.hint {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.panel [hidden] {
+  display: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: var(--muted);
+}
+.chip[aria-pressed="true"] {
+  background: var(--chip);
+  border-color: transparent;
+  color: var(--fg);
+  font-weight: 500;
+}
+.chip:focus-visible,
+.seg button:focus-visible,
+.panel summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.count {
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--c);
+}
+.chip[aria-pressed="true"] .dot {
+  background: var(--c);
+}
+
+.seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--chip);
+}
+.seg button {
+  padding: 3px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+.dates {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 8px;
+  margin-top: 8px;
+}
+.dates label {
+  display: contents;
+}
+.dates span {
+  align-self: center;
+}
+.dates input {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.weight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.weight + .weight {
+  margin-top: 6px;
+}
+.weight .seg button {
+  padding: 3px 9px;
+}
+
+.place-search {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.place-search:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+.places,
+.places ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.places {
+  max-height: 240px;
+  margin-top: 6px;
+  padding-right: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.places .place,
+.places .regions li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+}
+.places .regions li {
+  padding-left: 22px;
+}
+.places li[hidden] {
+  display: none;
+}
+.places label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  cursor: pointer;
+}
+.places .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.places input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.places .count {
+  font-size: 0.78rem;
+}
+.expand {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.expand::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: 0 auto;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+.expand[aria-expanded="true"]::before {
+  transform: rotate(45deg);
+}
+.expand:hover {
+  background: var(--chip);
+  color: var(--fg);
+}
+
+/* The places and the status chosen, over the results, each removable. */
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.active-filters[hidden] {
+  display: none;
+}
+.active-filters .chip {
+  padding: 3px 6px 3px 9px;
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+.active-filters .x {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+/* A phone: the panel over the results, a button that opens it, as the map's. */
+@media (max-width: 800px) {
+  .finder-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
+    position: static;
+  }
+  .panel summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--bg);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+  .panel summary::-webkit-details-marker {
+    display: none;
+  }
+  .panel-body {
+    max-height: none;
+    margin-top: 8px;
+  }
+}
+
+/* The results: a card each, its criteria as bars with why. */
+.results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.results {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.result-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.place {
+  color: var(--muted);
+  font-weight: 700;
+  min-width: 1.5em;
+}
+.result-name {
+  display: grid;
+  flex: 1;
+}
+.result-name a {
+  color: var(--fg);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.result-name small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+/* The score in a ring filled as far as it goes (--p, from finder.js). */
+.score {
+  --p: 0%;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--p), var(--line) 0);
+}
+.score b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+/* Last minute: the best day to go, by the forecast. */
+.best-day {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--open-bg);
+  color: var(--open);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.parts {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.parts li {
+  display: grid;
+  grid-template-columns: 9em 80px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.parts .why {
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .parts li {
+    grid-template-columns: 1fr 80px;
+  }
+  .parts .why {
+    grid-column: 1 / -1;
+  }
+}
+/* "Show more", under the list. */
+.more {
+  display: block;
+  margin: 14px auto 0;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

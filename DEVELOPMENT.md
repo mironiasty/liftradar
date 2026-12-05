@@ -30,7 +30,9 @@ and the short way to run it, is in the [README](README.md).
     (`st-anton-am-arlberg`, `lech-zuers`, `warth-schroecken`) are gone.
 - **Website** (branch `main`, this): `index.html` (the home page, `/`: see [Home page](#home-page)), `resorts.html`
   (`/resorts`, the table of every resort, "Resorts" in the menu, with its "More filters": see
-  [Filters](#filters)), `map.html` (map),
+  [Filters](#filters)),
+  `finder.html` (a draft: the resorts ranked for a trip, not yet linked: see [Resort finder](#resort-finder)),
+  `map.html` (map),
   `/resort/<country>/<resort>` (one resort: all its data, its area on the map and
   its history, as graphs and as a timeline of what changed; a page built for each resort, see
   [Resort pages](#resort-pages); the old `resort.html?r=<country>/<resort>` sends the visitor there),
@@ -134,6 +136,58 @@ favourites, for what's the visitor's own (the favourites, and the comparison and
 map, and the search's results (which wait for it the first time). Unbuilt (a page that failed to draw goes out as it
 is) it draws everything itself. The dev server draws it as it's asked for. It has a `WebSite` and a `Dataset` (the
 API) in JSON-LD.
+
+## Resort finder
+
+`finder.html` (`assets/finder.js`, `assets/finder.css`) is a draft: the resorts ranked for a trip, at `/finder` in each
+language, not linked from the site yet (`noindex`, not in the sitemap). Drawn in the browser only, from
+`json/index.json`, `json/groups.json` and the ski tiles' `elevations.json` (see [Ski tiles](#ski-tiles)); then, for a
+last-minute trip or one that starts within the forecast's days, the `.weather.json` of the best 50 (last minute) or
+30 (or of all those shown, if more), which are ranked again with it, before the rest. It shows 20 at first, and 20
+more at each "Show more". Last minute (the default) has no date: for each resort it takes the days of the
+forecast still ahead whose weather suits the trip best (`weatherScore()`: fresh snow and sunshine as much as the visitor
+weighed them, and the wind), the earliest of equals, and shows them on its card. Otherwise the trip is a range of
+dates, from one day to another (at most 14 days, a weekend at first), each end keeping the other on its side.
+
+The filters are the map's (see `filterPanel()` in `assets/map.js`), in a panel beside the results (over them on a
+phone, closed at first): rows of buttons for when, how long (last minute), the resort's size and each priority, two
+dates for a range, chips for who's going (`GROUPS`: with kids, a mixed group, advanced friends, each setting the
+levels, the size and the priorities, pressed while the levels and size are its own; with kids also `kids=1`, pressed
+while it's set, and pressed again unsets it), for who skis and for the
+status, and the countries with a count each and their regions under them, a search over both, "Clear", and the
+places and status chosen as removable chips over the results. Its styles are a copy of `map.css`'s, laid out on the
+page rather than over a map. They're kept in the address by the map's names where they're the same
+(`?days=3&level=beginner,advanced&size=small&country=at&region=fr:Savoie&status=open&snow=2` for last minute;
+`from=2026-12-12&to=2026-12-15` instead of `days` for a range of dates).
+
+Each criterion scores a resort 0 to 1, and its score is their mean, weighed by what the visitor chose ("doesn't
+matter" 0, "matters" 1, "very important" 2.5); a criterion without data counts 0.4, and the card says so.
+
+- Slopes for you (1.5, with a level chosen): the map's km of each difficulty (`gradient_by_difficulty`) and how steep
+  the runs are (`gradient.km_by_band`), against what each level wants; for a mixed group the level it suits least counts.
+- Sure snow: the runs' km above 2000 m from October to December and in April and May, above 1500 m otherwise, both as
+  a share and in km (60 km is the most: a big area with a third of it high has more good snow than a small one all
+  high), and their median elevation; at the ends of the season, the share facing north too; for a trip within 14
+  days, the snow on the mountain now as much.
+- Size (1, or 1.5 for cozy or big): the km of slopes, the whole linked area's for one of its members. Enough (the
+  default): against what the trip's length wants (20 km for a day, 50 for two or three, 100 for four and more). Big:
+  the more the better (10 km none of it, 100 km two thirds, 300 km all). Cozy: all of it up to 40 km (half at 5 km),
+  then less, none from 150 km. Only the best member of a linked area is listed.
+- Off the glacier (1.5, with kids): the data has no glaciers, so a resort named one (Gletscher, glacier, ghiacciaio…,
+  with its top above 2500 m) scores none; one with 5% or more of its runs' km above 3000 m, less the more (15% is
+  none); others a little less for slopes high up (from a median of 2200 m; 3400 m is half of it).
+- Fresh snow (for those who want powder; only with the forecast): the snow forecast at the top in the 3 days before
+  and during the trip, and for a trip that starts today or tomorrow the fresh snow reported now; each cm a little less
+  than the one before, with no most (20 cm is half of it, 40 cm three quarters, 80 cm nearly all).
+- Sunshine: the forecast's mean hours of sun on the trip's days at the top (8 h is the most), and a quarter the share
+  of slopes facing south; without the forecast, that share alone.
+- Open now (for a trip within 7 days, last minute from the days chosen for the resort; 2 within 2 days, else 1): the
+  share of lifts open, none when closed, 0.15 without a report from the resort.
+- Wind (1, for everyone, only with the forecast): the strongest gusts at the top on the trip's days, from 50 km/h
+  (none) to 100 (all), times how high the top is (a third at 1000 m and under, all of it from 2500 m), so a strong wind
+  ranks a high resort a little lower, as its upper lifts are the first to stop.
+
+The score shows in a ring that fills as far as it goes.
 
 ## App links
 
