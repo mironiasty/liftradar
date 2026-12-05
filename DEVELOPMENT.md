@@ -193,7 +193,9 @@ The score shows in a ring that fills as far as it goes.
 
 The phone apps (TrailRider's repo, `apps/liftradar`) open the site's pages they can show, when the site vouches for
 them: the first page (`/`), `/resort?r=<country>/<id>[&view=3d]` and `/resort/<country>/<id>` (the apps read the
-resort from the path from their next version on; the one before opens its first screen), the 3D page (`/3d?r=…`), the map (`/map[?r=…]`)
+resort from the path from their next version on; the one before opens its first screen), the 3D page (`/3d?r=…`), the map (`/map[?r=…]`,
+with the filters of [Filters](#filters): a link with them replaces the app's), the table (`/resorts`, with its filters: the
+apps' Resorts tab, on the same filters as their map; an app from before it: on Android the browser, on iOS the app as it was)
 and the Today page (`/today`, each day's `/changes/<day>`, but not the feeds beside them, `/changes/<country>.xml`; the
 apps' Today tab; an app from before it: on Android the browser, on iOS the app as it was), in each language (`/pl/`, `/pl/resort`, `/pl/resort/<country>/<id>`…) and as `.html`. Not the site's other pages (about, stats, the API, the JSON
 files), which a link still opens in the browser. `.well-known/apple-app-site-association` does it for iOS (the company team's app
