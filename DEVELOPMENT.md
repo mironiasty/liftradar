@@ -195,7 +195,7 @@ The phone apps (TrailRider's repo, `apps/liftradar`) open the site's pages they 
 them: the first page (`/`), `/resort?r=<country>/<id>[&view=3d]` and `/resort/<country>/<id>` (the apps read the
 resort from the path from their next version on; the one before opens its first screen), the 3D page (`/3d?r=…`), the map (`/map[?r=…]`)
 and the Today page (`/today`, each day's `/changes/<day>`, but not the feeds beside them, `/changes/<country>.xml`; the
-apps' Today tab; an app from before it: on Android the browser, on iOS the app as it was), in each language (`/pl/`, `/pl/resort`…) and as `.html`. Not the site's other pages (about, stats, the API, the JSON
+apps' Today tab; an app from before it: on Android the browser, on iOS the app as it was), in each language (`/pl/`, `/pl/resort`, `/pl/resort/<country>/<id>`…) and as `.html`. Not the site's other pages (about, stats, the API, the JSON
 files), which a link still opens in the browser. `.well-known/apple-app-site-association` does it for iOS (the company team's app
 ID, `85CCW66723.eu.liftradar.app`; `_headers` serves it as JSON), once the app has the Associated Domains
 capability. Android's `.well-known/assetlinks.json` names the app (`eu.liftradar.app`) by the SHA-256 fingerprint of
@@ -365,7 +365,7 @@ Another language needs its own `i18n/<language>.json`, an entry in `LANGUAGES` i
 the language menu of each page's header (and of `scripts/country.html`), its `hreflang` alternates, its flag in
 `assets/style.css` (`.lang-menu a[hreflang]`), its country slugs in `assets/countries.js`, and its paths in
 `.well-known/apple-app-site-association` once the app knows the language (`languages` in its `DeepLink.swift`: until
-then, its links would open an app that can't read them; `/cs/` isn't there yet); `<html lang>` then sets the dates, numbers and country names. Each language
+then, its links would open an app that can't read them; the apps read `/cs/` from 1.7.0 on); `<html lang>` then sets the dates, numbers and country names. Each language
 adds about 2,000 files to the site, which Cloudflare limits to 20,000 (see the resort images above).
 
 ## Country pages
