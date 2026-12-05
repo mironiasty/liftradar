@@ -119,8 +119,8 @@ its notable events (`notable()` in `assets/changes.js`, at most four of a kind),
 visitor's favourites, else the two biggest open areas), the stats and the API (a resort's file as it is now, cut
 short: the first favourite, else the biggest open area), and the biggest countries (each one's open
 resorts, lifts and km, and its open resorts over the last 30 days from `json/stats.json`), the biggest resorts
-today (the most open km, then the biggest of the others when fewer are open), every linked ski area and ski region
-from `json/groups.json` (each to its page, with how many of its resorts are open) and where the data comes from. On
+today (the most open km, then the biggest of the others when fewer are open), every ski region
+(a shared pass) from `json/groups.json` (each to its page, with how many of its resorts are open) and where the data comes from. On
 a phone it shows less: fewer news rows, tiles and big resorts, and the countries as rows without graphs. Both it and the table draw the small map with
 `miniMap()` in `assets/common.js`.
 

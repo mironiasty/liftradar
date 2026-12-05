@@ -365,36 +365,19 @@ summary:focus-visible {
   margin: 8px 0 0;
   font-size: 0.8rem;
 }
-/* The chosen country's page, after the count. */
+/* The map with the table's filters, beside the count. */
 .on-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--accent);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
 }
-.on-map:hover {
+.on-map:hover span {
   text-decoration: underline;
 }
-#country-page {
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-#country-page:hover {
-  text-decoration: underline;
-}
-/* The resorts shown, on the map (map.html?resorts=table): beside their count. */
-.on-map {
-  color: var(--accent);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.on-map:hover {
-  text-decoration: underline;
-}
-/* When the data was fetched (the chip is in style.css), over the search so the country and region fit beside it. */
-
 /* Table. On wide screens the page scrolls and the header sticks; on narrow ones the
    table scrolls sideways and the resort column sticks. */
 /* The table on a card over the sky, as the apps' list. */

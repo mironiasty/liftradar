@@ -20,6 +20,7 @@ body {
 .presets {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
   margin-top: 4px;
 }
@@ -579,16 +580,21 @@ section {
   margin: 4px 0 0;
   font-size: 0.9rem;
 }
+/* The card: the list, then the link to the table under it. */
+.ranking-card {
+  margin: 12px 0 0;
+  padding: 6px 18px 14px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
 .ranking {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 28px;
-  margin: 12px 0 0;
-  padding: 6px 18px;
+  margin: 0 0 12px;
+  padding: 0;
   list-style: none;
-  border-radius: var(--radius);
-  background: var(--bg);
-  box-shadow: var(--shadow);
   counter-reset: rank;
 }
 .ranking li {
@@ -656,8 +662,23 @@ section {
   padding: 0;
   list-style: none;
 }
+.area-chips li {
+  min-width: 0;
+  max-width: 100%;
+}
+/* A long name ends in "…" rather than taking two lines. */
 .area-chips .pill {
   gap: 7px;
+  max-width: 100%;
+}
+.area-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.area-dot,
+.area-chips .muted {
+  flex: none;
 }
 .area-dot {
   width: 8px;

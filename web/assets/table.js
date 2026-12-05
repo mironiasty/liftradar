@@ -13,8 +13,7 @@ const statusGroup = document.getElementById("status");
 const count = document.getElementById("count");
 // The map with the same filters (but the search and the order, which it hasn't).
 const onMap = /** @type {HTMLAnchorElement} */ (document.getElementById("on-map"));
-// The chosen country's own page (country.html), linked beside the count.
-const countryPage = document.getElementById("country-page");
+const onMapText = /** @type {HTMLElement} */ (document.getElementById("on-map-text"));
 const empty = document.getElementById("empty");
 const favoritesSection = document.getElementById("favorites");
 const favoriteCards = document.getElementById("fav-cards");
@@ -356,11 +355,6 @@ function filter() {
   empty.hidden = shown > 0;
   // fnugg's credit, with its data: all countries, or Norway.
   fnuggCreditLine.hidden = Boolean(country) && country !== "no";
-  countryPage.hidden = !country;
-  if (country) {
-    countryPage.href = countryPagePath(country);
-    countryPage.textContent = t("{country} at a glance →", { country: countryName(country) });
-  }
   saveState();
 }
 
@@ -383,7 +377,7 @@ function saveState() {
   } catch {}
   const mapFiltered = [...FILTER_PARAMS, ...ADVANCED.map((f) => f.param)].some((name) => params.has(name));
   onMap.href = withFilters("map.html");
-  onMap.textContent = mapFiltered ? t("Show them on the map →") : t("Map of all resorts →");
+  onMapText.textContent = mapFiltered ? t("Show them on the map →") : t("Map of all resorts →");
 }
 
 function option(value, label) {

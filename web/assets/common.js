@@ -88,9 +88,6 @@ function canonicalTo(path) {
 }
 // sessionStorage key of the resort list's last filters and order (its query string), set by table.js.
 const LIST_KEY = "resort-list";
-// sessionStorage key of the resorts the table shows, as "country/id" keys, for the map to show only them
-// (map.html?resorts=table), set by table.js as the visitor follows its link to the map.
-const MAP_RESORTS_KEY = "map-resorts";
 // sessionStorage key of the page the back link returns to, { path, label, lang }, set by rememberBack().
 const BACK_KEY = "back-to";
 // Where the back link of the pages this one leads to returns (a resort's, an area's): this page, called `label`.

@@ -433,7 +433,7 @@ function showBiggest() {
 // Rows in the biggest resorts' list.
 const BIGGEST = 12;
 
-// Every linked ski area and ski region (json/groups.json), each to its page, with how many of its resorts are open;
+// Every ski region (json/groups.json, kind "region": a shared pass), each to its page, with how many of its resorts are open;
 // the most open first.
 /** @param {Groups["groups"]} groups */
 function showAreas(groups) {
@@ -457,14 +457,13 @@ function showAreas(groups) {
             "a",
             { class: "pill", href: areaPage(key) },
             el("span", { class: `area-dot${open ? " open" : ""}` }),
-            g.name,
+            el("span", { class: "area-name" }, g.name),
             el("span", { class: "muted" }, `${open}/${members.length}`),
           ),
         ),
       ),
     );
   };
-  chips("linked", "areas-linked");
   chips("region", "areas-region");
 }
 
