@@ -6,7 +6,7 @@ are ready. (How it works on our side: `DEVELOPMENT.md` "Webhooks".)
 ## Subscribing
 
 We give you the subscriptions' address, `https://liftradar.eu/webhooks/<…>/subscriptions`. Keep it to yourself:
-it isn't published. Have your endpoint answer our challenge (below), then:
+it isn't published. Opened (`GET`), it gives this whole process in short, as JSON. Have your endpoint answer our challenge (below), then:
 
 ```sh
 curl -X POST https://liftradar.eu/webhooks/<…>/subscriptions \
@@ -51,7 +51,7 @@ challenge wasn't answered, `429` too many attempts (try again in an hour).
 
 ## What you get
 
-After each update of the data (about 08:20, 09:40 and 13:40 Vienna time; sometimes more often) we `POST` to your address
+After each update of the data (about 08:20, 09:40 and 13:40 CET; sometimes more often) we `POST` to your address
 the resorts that changed since what you've had that day, and where to read each one: nothing more. Read the resort's
 file for its status, lifts, slopes and snow. What counts as a change is what the site's Today page
 (`https://liftradar.eu/changes/<day>`) lists, filtered by the countries, resorts and kinds of change you asked for.

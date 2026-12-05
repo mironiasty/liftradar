@@ -2,7 +2,7 @@
 // /webhooks/<WEBHOOK_PATH>/, an address we give out rather than publish: its part WEBHOOK_PATH is a Worker secret, so
 // it isn't in this public repo either. Another /webhooks/<…>/ is the site's 404.
 //
-//   GET    …/subscriptions        what it is and how to subscribe
+//   GET    …/subscriptions        the whole process, step by step (guide)
 //   POST   …/subscriptions        {"url", "countries"?, "resorts"?, "what"?}: we POST {"type": "verify", "challenge"}
 //                                 to the url, and add it only when it answers with the challenge; the answer has its
 //                                 id and secret
@@ -15,13 +15,16 @@
 
 import {
   checkSubscription,
+  FAIL_DAYS,
   hex,
   removeSubscriber,
+  SIGNATURE_HEADER,
   STATE_KEY,
   SUB_PREFIX,
   sameText,
   subscribers,
   urlKey,
+  WHAT,
 } from "./webhooks.js";
 
 /** @typedef {import("./webhooks.js").WebhookEnv} WebhookEnv */
@@ -52,10 +55,7 @@ export async function handleSubscriptions(request, env, part, rest) {
     (rest.length <= 1 && !rest[0]) ||
     (rest.length === 1 && rest[0] === "subscriptions" && request.method === "GET")
   ) {
-    return Response.json({
-      about: "LiftRadar's webhook: POST which resorts changed to your server after each update of the data.",
-      subscribe: `POST ${base} with {"url": "https://…", "countries"?: [...], "resorts"?: [...], "what"?: [...]}`,
-    });
+    return Response.json(guide(base));
   }
   if (rest[0] !== "subscriptions" || rest.length > 2) return error(404, "Not found");
   if (rest.length === 1) {
@@ -91,6 +91,94 @@ export async function handleSubscriptions(request, env, part, rest) {
         }
       : null,
   });
+}
+
+/** What each kind of change (`what`) means, for the guide. @type {Record<string, string>} */
+const KINDS = {
+  new: "in the data from this day",
+  season: "opened for the season",
+  reopen: "open again",
+  closed: "closed after an open day",
+  closed_day: "closed for one day between open days",
+  change: "more or fewer lifts or slopes open",
+  list: "the resort's list of lifts or slopes changed",
+  snow: "fresh snow, from 10 cm",
+  lifts: "lifts started or stopped, where the resort lists them",
+};
+
+/**
+ * The whole process, step by step: the answer to GET on the address (docs/webhooks.md says the same, at length).
+ * @param {string} base the subscriptions' address
+ */
+export function guide(base) {
+  const example = "https://example.com/liftradar-hook";
+  return {
+    about:
+      "LiftRadar's webhook: after each update of the data we POST to your server which resorts changed. Keep this address to yourself: it isn't published.",
+    steps: [
+      {
+        step: "1. Answer the challenge",
+        detail:
+          'Before adding your url we POST it the body below. Answer 2xx within 10 seconds with {"challenge": "<the same>"}, or the challenge as plain text. Redirects aren\'t followed.',
+        we_send: { type: "verify", version: 1, challenge: "9f2c4e…" },
+        you_answer: { challenge: "9f2c4e…" },
+      },
+      {
+        step: "2. Subscribe",
+        request: `POST ${base}`,
+        headers: { "Content-Type": "application/json" },
+        body: { url: example, countries: ["at", "ch"], resorts: ["at/soelden"], what: ["season", "reopen", "snow"] },
+        detail: `url: your endpoint, https with a domain name (no IP address or port), at most ${PER_HOST} per domain. countries, resorts (<country>/<id>, as in https://liftradar.eu/json/<country>/<id>.json) and what (the kinds below) are optional filters: left out, you get everything; with both countries and resorts, an event of either comes.`,
+      },
+      {
+        step: "3. Keep the secret",
+        detail:
+          "The answer (201) has your subscription: its id, its address (subscription) and secret. The secret signs what we send you and is the only way to manage the subscription; it isn't shown again.",
+        example: { id: "0b8e5c1a-…", url: example, secret: "4be1…", subscription: `${base}/0b8e5c1a-…` },
+      },
+      {
+        step: "4. Receive the changes",
+        detail:
+          "After each update of the data (about 08:20, 09:40 and 13:40 CET; sometimes more often) we POST your url the resorts that changed since what you've had that day, filtered as you asked, each once with the address of its file: read it for the status, lifts, slopes and snow. A resort comes again the same day when a later update has something new for it. Nothing new, nothing sent. A POST with type ping is a test: answer it like any other.",
+        headers: {
+          "Content-Type": "application/json",
+          "User-Agent": USER_AGENT,
+          "X-LiftRadar-Delivery": "5b0c3c1e-…",
+          [SIGNATURE_HEADER]: "t=1796370600,v1=3f1c…",
+        },
+        body: {
+          type: "changes",
+          version: 1,
+          day: "2026-12-04",
+          updated: "2026-12-04T08:40:12+01:00",
+          resorts: [{ country: "at", id: "soelden", json: "https://liftradar.eu/json/at/soelden.json" }],
+          delivery: "5b0c3c1e-…",
+        },
+      },
+      {
+        step: "5. Check the signature",
+        detail: `${SIGNATURE_HEADER} is t=<unix time>,v1=<signature>: the hex HMAC-SHA256, with your secret, of "<t>.<the body exactly as received>". Check it, and that t is within 5 minutes, before trusting the request.`,
+      },
+      {
+        step: "6. Answer",
+        detail: `Answer any 2xx within 10 seconds; do longer work after answering. Anything else (an error, a redirect, no answer) counts as failed: the same resorts come again, with any since, at the next update. Changes not delivered by the end of the day are dropped, and a subscription whose deliveries all fail for ${FAIL_DAYS} days is removed: subscribe again.`,
+      },
+    ],
+    what: Object.fromEntries(WHAT.map((kind) => [kind, KINDS[kind] ?? kind])),
+    manage: {
+      status: `GET ${base}/<id> with Authorization: Bearer <secret>: its settings and how the last deliveries went`,
+      unsubscribe: `DELETE ${base}/<id> with Authorization: Bearer <secret>`,
+      change: "unsubscribe and subscribe again",
+    },
+    errors: {
+      400: "a bad request",
+      409: `already subscribed, or ${PER_HOST} subscriptions for the domain already`,
+      422: "the url didn't answer the challenge",
+      429: "too many attempts: try again in an hour",
+    },
+    format: "https://liftradar.eu/api",
+    note: "LiftRadar is not an official source: reports can be late or wrong. Link to the resort's page or its own website rather than presenting the data as certain.",
+  };
 }
 
 /**

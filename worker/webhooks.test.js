@@ -6,7 +6,7 @@ import { createHmac } from "node:crypto";
 import { test } from "node:test";
 import worker from "./mcp.js";
 import { PER_HOST, PER_IP_HOUR } from "./subscribe.js";
-import { dispatch, FAIL_DAYS, STATE_KEY, SUB_PREFIX } from "./webhooks.js";
+import { dispatch, FAIL_DAYS, STATE_KEY, SUB_PREFIX, WHAT } from "./webhooks.js";
 
 const DAY = "2026-12-04";
 const event = (c, id, what, more = {}) => ({ c, id, what, lifts: [3, 20], slopes: [4, 30], km: 8, ...more });
@@ -311,7 +311,7 @@ test("subscribe: another /webhooks/ address is the site's 404", async () => {
   assert.equal(await none.text(), "404 page");
 });
 
-test("subscribe: the address opened with GET says what it is and how to subscribe", async () => {
+test("subscribe: the address opened with GET gives the whole process, every kind described", async () => {
   const { call } = subscribeSetup();
   for (const response of [
     await call(""),
@@ -319,7 +319,12 @@ test("subscribe: the address opened with GET says what it is and how to subscrib
   ]) {
     assert.equal(response.status, 200);
     const info = await response.json();
-    assert.match(info.subscribe, /^POST https:\/\/liftradar\.eu\/webhooks\/hidden-part\/subscriptions /);
+    assert.equal(info.steps[1].request, "POST https://liftradar.eu/webhooks/hidden-part/subscriptions");
+    assert.deepEqual(Object.keys(info.what), WHAT);
+    assert.ok(
+      Object.values(info.what).every((meaning, i) => meaning !== WHAT[i]),
+      "every kind is described",
+    );
   }
   assert.equal((await call("", { method: "PUT" })).status, 405);
 });
