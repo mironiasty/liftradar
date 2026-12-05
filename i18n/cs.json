@@ -439,8 +439,8 @@
     "en": "38588686"
   },
   "api-source-details": {
-    "text": "<code>source_details</code> uvádí zdroje, ze kterých hlášení vzniklo, každý jednou, jako hlavní stránku jeho webu, kde lze najít stejná data (ne adresy, ze kterých je LiftRadar stahuje); místo ní je uvedena konkrétní stránka, když jde o stránku s poděkováním nebo licencí, nebo když podmínky zdroje vyžadují odkaz na ni (stránka střediska ve Fnugg). <code>conditions</code> dávají aktuální hodnoty, <code>resort_info</code> jen to, co se nemění (velikost lyžařské oblasti). <code>attribution_required</code> je <code>true</code>, když podmínky zdroje vyžadují jeho uvedení, <code>false</code>, když ne, a <code>null</code>, když jsme to zatím neověřili: berte to jako <code>true</code>. <code>sources</code> je zastaralé: uvádí stejné adresy jako prosté adresy URL a bude odstraněno.",
-    "en": "83ac53c5"
+    "text": "Každé hlášení uvádí své zdroje v <code>source_details</code>: <code>conditions</code> pro aktuální hodnoty, <code>resort_info</code> pro to, co se nemění. Kde je <code>attribution_required</code> <code>true</code> (nebo <code>null</code>: zatím neověřeno), zdroj žádá o uvedení: odkažte na jeho <code>url</code>.",
+    "en": "368325f0"
   },
   "in preparation": "v přípravě",
   "unknown": "neznámý",
@@ -959,7 +959,6 @@
   },
   "Units": "Jednotky",
   "Sources and credit": "Zdroje a jejich uvádění",
-  "<code>errors</code> is deprecated too, and will be removed: don't rely on it.": "<code>errors</code> je také zastaralé a bude odstraněno: nespoléhejte na něj.",
   "Groups and names": "Skupiny a názvy",
   "<code>open</code>, <code>closed</code> or <code>no_report</code>, and when its values were read (the report's <code>status_from</code>, or else its <code>fetched_at</code>)": "<code>open</code>, <code>closed</code> nebo <code>no_report</code> a kdy byly hodnoty přečteny (<code>status_from</code> zprávy, jinak její <code>fetched_at</code>)",
   "Daily totals per region over the last 365 days: resorts tracked and open, and their open lifts, slopes and km (<a href=\"/schema/stats.schema.json\">schema</a>).": "Denní součty za každý region za posledních 365 dní: sledovaná a otevřená střediska a jejich otevřené vleky, sjezdovky a km (<a href=\"/schema/stats.schema.json\">schéma</a>).",
@@ -974,8 +973,8 @@
   "An address with no file (a resort id that doesn't exist, say) gets a 404 with the site's HTML page, not JSON: check the status before you parse.": "Adresa bez souboru (třeba neexistující id střediska) vrátí 404 se stránkou HTML webu, ne JSON: před parsováním zkontrolujte stav.",
   "There's no key and no quota: read each file at most once an hour, as above.": "Není klíč ani kvóta: každý soubor čtěte nejvýš jednou za hodinu, jak je uvedeno výše.",
   "api-credit": {
-    "text": "Uvádějte zdroje, jejichž <code>attribution_required</code> není <code>false</code> (viz <a href=\"#credit\">Zdroje a jejich uvádění</a>), Open-Meteo u počasí a OpenSkiData (© přispěvatelé OpenStreetMap, ODbL) u hodnot <code>map_…</code>.",
-    "en": "8f32b298"
+    "text": "Uvádějte zdroje, jejichž <code>attribution_required</code> je <code>true</code> nebo <code>null</code> (<a href=\"#credit\">Zdroje a jejich uvádění</a>), Open-Meteo u počasí a OpenSkiData (© přispěvatelé OpenStreetMap, ODbL) u hodnot <code>map_…</code>.",
+    "en": "a11e314e"
   },
   "API changes": "Změny API",
   "<strong>3 December 2026</strong>: the data changes three times a day, at about 08:20, 09:40 and 13:40 CET.": "<strong>3. prosince 2026</strong>: data se mění třikrát denně, kolem 08:20, 09:40 a 13:40 SEČ.",
@@ -1084,5 +1083,6 @@
   "api-user-agent": {
     "text": "Ze serveru nebo aplikace posílejte <code>User-Agent</code>, který ji pojmenuje a řekne, jak vás zastihnout (<code>MyApp/1.0 (+https://example.com)</code> nebo s e-mailem): pak vás můžeme upozornit před změnami nebo vám napsat, když vaše čtení dělá potíže, místo abychom ho blokovali.",
     "en": "cf02d6da"
-  }
+  },
+  "<code>sources</code> and <code>errors</code> are deprecated and will be removed.": "<code>sources</code> a <code>errors</code> jsou zastaralé a budou odstraněny."
 }

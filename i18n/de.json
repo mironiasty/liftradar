@@ -416,8 +416,8 @@
     "en": "38588686"
   },
   "api-source-details": {
-    "text": "<code>source_details</code> listet die Quellen, aus denen ein Bericht erstellt wurde, jede einmal, mit der Startseite ihrer Website, auf der dieselben Daten zu finden sind (nicht die Adressen, von denen LiftRadar sie abruft); stattdessen eine Seite, wenn es eine Seite mit Quellenangabe oder Lizenz ist oder die Bedingungen der Quelle einen Link darauf verlangen (die Seite des Skigebiets bei Fnugg). <code>conditions</code> liefern aktuelle Werte, <code>resort_info</code> nur, was gleich bleibt (die Größe des Skigebiets). <code>attribution_required</code> ist <code>true</code>, wenn die Bedingungen der Quelle eine Nennung verlangen, <code>false</code>, wenn nicht, und <code>null</code>, wenn wir es noch nicht geprüft haben: behandeln Sie es als <code>true</code>. <code>sources</code> ist veraltet: es listet dieselben Adressen als einfache URLs und wird entfernt.",
-    "en": "83ac53c5"
+    "text": "Jeder Bericht nennt seine Quellen in <code>source_details</code>: <code>conditions</code> für die aktuellen Werte, <code>resort_info</code> für das, was gleich bleibt. Wo <code>attribution_required</code> <code>true</code> ist (oder <code>null</code>: noch nicht geprüft), möchte die Quelle genannt werden: verlinke ihre <code>url</code>.",
+    "en": "368325f0"
   },
   "in preparation": "in Vorbereitung",
   "unknown": "unbekannt",
@@ -912,7 +912,6 @@
   },
   "Units": "Einheiten",
   "Sources and credit": "Quellen und Nennung",
-  "<code>errors</code> is deprecated too, and will be removed: don't rely on it.": "<code>errors</code> ist ebenfalls veraltet und wird entfernt: Verlass dich nicht darauf.",
   "Groups and names": "Gruppen und Namen",
   "<code>open</code>, <code>closed</code> or <code>no_report</code>, and when its values were read (the report's <code>status_from</code>, or else its <code>fetched_at</code>)": "<code>open</code>, <code>closed</code> oder <code>no_report</code>, und wann die Werte gelesen wurden (das <code>status_from</code> des Berichts, sonst sein <code>fetched_at</code>)",
   "Daily totals per region over the last 365 days: resorts tracked and open, and their open lifts, slopes and km (<a href=\"/schema/stats.schema.json\">schema</a>).": "Tägliche Summen je Region über die letzten 365 Tage: erfasste und geöffnete Skigebiete und ihre geöffneten Lifte, Pisten und km (<a href=\"/schema/stats.schema.json\">Schema</a>).",
@@ -927,8 +926,8 @@
   "An address with no file (a resort id that doesn't exist, say) gets a 404 with the site's HTML page, not JSON: check the status before you parse.": "Eine Adresse ohne Datei (etwa eine Skigebiets-id, die es nicht gibt) liefert 404 mit der HTML-Seite der Website, nicht JSON: Prüf den Status, bevor du parst.",
   "There's no key and no quota: read each file at most once an hour, as above.": "Es gibt keinen Schlüssel und kein Kontingent: Lies jede Datei höchstens einmal pro Stunde, wie oben.",
   "api-credit": {
-    "text": "Nenne die Quellen, deren <code>attribution_required</code> nicht <code>false</code> ist (siehe <a href=\"#credit\">Quellen und Nennung</a>), Open-Meteo für das Wetter und OpenSkiData (© OpenStreetMap-Mitwirkende, ODbL) für die Werte <code>map_…</code>.",
-    "en": "8f32b298"
+    "text": "Nenne die Quellen, deren <code>attribution_required</code> <code>true</code> oder <code>null</code> ist (<a href=\"#credit\">Quellen und Nennung</a>), Open-Meteo für das Wetter und OpenSkiData (© OpenStreetMap-Mitwirkende, ODbL) für die Werte <code>map_…</code>.",
+    "en": "a11e314e"
   },
   "API changes": "Änderungen der API",
   "<strong>3 December 2026</strong>: the data changes three times a day, at about 08:20, 09:40 and 13:40 CET.": "<strong>3. Dezember 2026</strong>: Die Daten ändern sich dreimal täglich, gegen 08:20, 09:40 und 13:40 MEZ.",
@@ -1035,5 +1034,6 @@
   "api-user-agent": {
     "text": "Sende von einem Server oder einer App einen <code>User-Agent</code>, der sie nennt und sagt, wie wir dich erreichen (<code>MyApp/1.0 (+https://example.com)</code> oder mit einer E-Mail-Adresse): Dann können wir dir vor Änderungen Bescheid geben oder dir schreiben, wenn deine Abrufe Probleme machen, statt sie zu sperren.",
     "en": "cf02d6da"
-  }
+  },
+  "<code>sources</code> and <code>errors</code> are deprecated and will be removed.": "<code>sources</code> und <code>errors</code> sind veraltet und werden entfernt."
 }

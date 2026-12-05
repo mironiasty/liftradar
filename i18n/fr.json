@@ -417,8 +417,8 @@
     "en": "38588686"
   },
   "api-source-details": {
-    "text": "<code>source_details</code> liste les sources dont un bulletin est issu, chacune une fois, par la page d'accueil de son site, où l'on trouve les mêmes données (et non les adresses où LiftRadar les récupère) ; une page est donnée à la place s'il s'agit d'une page de crédits ou de licence, ou si les conditions de la source demandent un lien vers elle (la page de la station sur Fnugg). <code>conditions</code> donnent les valeurs actuelles, <code>resort_info</code> seulement ce qui ne change pas (la taille du domaine skiable). <code>attribution_required</code> vaut <code>true</code> si les conditions de la source demandent d'être citée, <code>false</code> sinon et <code>null</code> si nous ne l'avons pas vérifié : traitez-le comme <code>true</code>. <code>sources</code> est obsolète : il liste les mêmes adresses en simples URL et sera supprimé.",
-    "en": "83ac53c5"
+    "text": "Chaque rapport liste ses sources dans <code>source_details</code> : <code>conditions</code> pour les valeurs actuelles, <code>resort_info</code> pour ce qui ne change pas. Là où <code>attribution_required</code> vaut <code>true</code> (ou <code>null</code> : pas encore vérifié), la source demande à être citée : mettez un lien vers son <code>url</code>.",
+    "en": "368325f0"
   },
   "in preparation": "en préparation",
   "unknown": "inconnu",
@@ -913,7 +913,6 @@
   },
   "Units": "Unités",
   "Sources and credit": "Sources et crédit",
-  "<code>errors</code> is deprecated too, and will be removed: don't rely on it.": "<code>errors</code> est obsolète lui aussi et sera supprimé : ne comptez pas dessus.",
   "Groups and names": "Groupes et noms",
   "<code>open</code>, <code>closed</code> or <code>no_report</code>, and when its values were read (the report's <code>status_from</code>, or else its <code>fetched_at</code>)": "<code>open</code>, <code>closed</code> ou <code>no_report</code>, et quand les valeurs ont été lues (le <code>status_from</code> du bulletin, sinon son <code>fetched_at</code>)",
   "Daily totals per region over the last 365 days: resorts tracked and open, and their open lifts, slopes and km (<a href=\"/schema/stats.schema.json\">schema</a>).": "Totaux quotidiens par région sur les 365 derniers jours : stations suivies et ouvertes, et leurs remontées, pistes et km ouverts (<a href=\"/schema/stats.schema.json\">schéma</a>).",
@@ -928,8 +927,8 @@
   "An address with no file (a resort id that doesn't exist, say) gets a 404 with the site's HTML page, not JSON: check the status before you parse.": "Une adresse sans fichier (un id de station qui n'existe pas, par exemple) renvoie un 404 avec la page HTML du site, pas du JSON : vérifiez le statut avant d'analyser.",
   "There's no key and no quota: read each file at most once an hour, as above.": "Il n'y a ni clé ni quota : lisez chaque fichier au plus une fois par heure, comme ci-dessus.",
   "api-credit": {
-    "text": "Créditez les sources dont l'<code>attribution_required</code> n'est pas <code>false</code> (voir <a href=\"#credit\">Sources et crédit</a>), Open-Meteo pour la météo, et OpenSkiData (© contributeurs d'OpenStreetMap, ODbL) pour les valeurs <code>map_…</code>.",
-    "en": "8f32b298"
+    "text": "Créditez les sources dont l'<code>attribution_required</code> vaut <code>true</code> ou <code>null</code> (<a href=\"#credit\">Sources et crédit</a>), Open-Meteo pour la météo, et OpenSkiData (© contributeurs d'OpenStreetMap, ODbL) pour les valeurs <code>map_…</code>.",
+    "en": "a11e314e"
   },
   "API changes": "Changements de l'API",
   "<strong>3 December 2026</strong>: the data changes three times a day, at about 08:20, 09:40 and 13:40 CET.": "<strong>3 décembre 2026</strong> : les données changent trois fois par jour, vers 08:20, 09:40 et 13:40 CET.",
@@ -1036,5 +1035,6 @@
   "api-user-agent": {
     "text": "Depuis un serveur ou une application, envoyez un <code>User-Agent</code> qui la nomme et dit comment vous joindre (<code>MyApp/1.0 (+https://example.com)</code>, ou avec un e-mail) : nous pourrons alors vous prévenir avant un changement, ou vous écrire si vos lectures posent problème, plutôt que de les bloquer.",
     "en": "cf02d6da"
-  }
+  },
+  "<code>sources</code> and <code>errors</code> are deprecated and will be removed.": "<code>sources</code> et <code>errors</code> sont obsolètes et seront supprimés."
 }

@@ -417,8 +417,8 @@
     "en": "38588686"
   },
   "api-source-details": {
-    "text": "<code>source_details</code> elenca le fonti da cui è stato creato un bollettino, ognuna una volta, con la pagina iniziale del suo sito, dove si trovano gli stessi dati (non gli indirizzi da cui LiftRadar li legge); al suo posto una pagina, se è una pagina di crediti o di licenza o se i termini della fonte chiedono un link a essa (la pagina della località su Fnugg). <code>conditions</code> danno i valori attuali, <code>resort_info</code> solo ciò che non cambia (le dimensioni del comprensorio). <code>attribution_required</code> è <code>true</code> se i termini della fonte chiedono di citarla, <code>false</code> se non lo chiedono e <code>null</code> se non l'abbiamo ancora verificato: trattatelo come <code>true</code>. <code>sources</code> è deprecato: elenca gli stessi indirizzi come semplici URL e verrà rimosso.",
-    "en": "83ac53c5"
+    "text": "Ogni report elenca le sue fonti in <code>source_details</code>: <code>conditions</code> per i valori attuali, <code>resort_info</code> per ciò che non cambia. Dove <code>attribution_required</code> è <code>true</code> (o <code>null</code>: non ancora verificato), la fonte chiede di essere citata: metti un link al suo <code>url</code>.",
+    "en": "368325f0"
   },
   "in preparation": "in preparazione",
   "unknown": "sconosciuto",
@@ -913,7 +913,6 @@
   },
   "Units": "Unità",
   "Sources and credit": "Fonti e citazione",
-  "<code>errors</code> is deprecated too, and will be removed: don't rely on it.": "Anche <code>errors</code> è deprecato e sarà rimosso: non farci affidamento.",
   "Groups and names": "Gruppi e nomi",
   "<code>open</code>, <code>closed</code> or <code>no_report</code>, and when its values were read (the report's <code>status_from</code>, or else its <code>fetched_at</code>)": "<code>open</code>, <code>closed</code> o <code>no_report</code>, e quando sono stati letti i valori (lo <code>status_from</code> del bollettino, altrimenti il suo <code>fetched_at</code>)",
   "Daily totals per region over the last 365 days: resorts tracked and open, and their open lifts, slopes and km (<a href=\"/schema/stats.schema.json\">schema</a>).": "Totali giornalieri per regione negli ultimi 365 giorni: stazioni seguite e aperte, e i loro impianti, piste e km aperti (<a href=\"/schema/stats.schema.json\">schema</a>).",
@@ -928,8 +927,8 @@
   "An address with no file (a resort id that doesn't exist, say) gets a 404 with the site's HTML page, not JSON: check the status before you parse.": "Un indirizzo senza file (un id di stazione che non esiste, per esempio) restituisce un 404 con la pagina HTML del sito, non JSON: controlla lo stato prima di fare il parsing.",
   "There's no key and no quota: read each file at most once an hour, as above.": "Non c'è né chiave né quota: leggi ogni file al massimo una volta all'ora, come sopra.",
   "api-credit": {
-    "text": "Cita le fonti il cui <code>attribution_required</code> non è <code>false</code> (vedi <a href=\"#credit\">Fonti e citazione</a>), Open-Meteo per il meteo e OpenSkiData (© contributori di OpenStreetMap, ODbL) per i valori <code>map_…</code>.",
-    "en": "8f32b298"
+    "text": "Cita le fonti il cui <code>attribution_required</code> è <code>true</code> o <code>null</code> (<a href=\"#credit\">Fonti e citazione</a>), Open-Meteo per il meteo e OpenSkiData (© contributori di OpenStreetMap, ODbL) per i valori <code>map_…</code>.",
+    "en": "a11e314e"
   },
   "API changes": "Modifiche all'API",
   "<strong>3 December 2026</strong>: the data changes three times a day, at about 08:20, 09:40 and 13:40 CET.": "<strong>3 dicembre 2026</strong>: i dati cambiano tre volte al giorno, verso le 08:20, 09:40 e 13:40 CET.",
@@ -1036,5 +1035,6 @@
   "api-user-agent": {
     "text": "Da un server o da un'app, invia uno <code>User-Agent</code> che la nomini e dica come contattarti (<code>MyApp/1.0 (+https://example.com)</code>, o con un'email): così possiamo avvisarti prima di una modifica, o scriverti se le tue letture creano problemi, invece di bloccarle.",
     "en": "cf02d6da"
-  }
+  },
+  "<code>sources</code> and <code>errors</code> are deprecated and will be removed.": "<code>sources</code> e <code>errors</code> sono deprecati e saranno rimossi."
 }
