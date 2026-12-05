@@ -476,7 +476,7 @@ have a change of the [Today page](#today-page) they haven't had, each with the a
 more (`worker/webhooks.js`), so what they read is the resorts' files, a public contract, not the Today page's
 experimental events. Not on the site yet: `docs/webhooks.md` describes it for subscribers (subscribing, what they
 get, the signature), a draft that goes on `api.html` once the webhooks are ready. They subscribe themselves at an
-address we give out on request (`worker/subscribe.js`; `GET` on it says what it is), or we add them by hand. The
+address we give out on request (`worker/subscribe.js`; `GET` on it gives the whole process in short, as JSON: `guide()`, kept in step with `docs/webhooks.md`), or we add them by hand. The
 kinds of change (`what`, their filter) are those of `experimental/changes/<day>.json`: a kind added or renamed there
 goes in `docs/webhooks.md` too.
 
