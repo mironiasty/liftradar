@@ -195,7 +195,8 @@ The phone apps (TrailRider's repo, `apps/liftradar`) open the site's pages they 
 them: the first page (`/`), `/resort?r=<country>/<id>[&view=3d]` and `/resort/<country>/<id>` (the apps read the
 resort from the path from their next version on; the one before opens its first screen), the 3D page (`/3d?r=…`), the map (`/map[?r=…]`)
 and the Today page (`/today`, each day's `/changes/<day>`, but not the feeds beside them, `/changes/<country>.xml`; the
-apps' Today tab; an app from before it: on Android the browser, on iOS the app as it was), in each language (`/pl/`, `/pl/resort`, `/pl/resort/<country>/<id>`…) and as `.html`. Not the site's other pages (about, stats, the API, the JSON
+apps' Today tab; an app from before it: on Android the browser, on iOS the app as it was), a ski area's page
+(`/area/<id>`, `/area?g=<id>`: the apps' area page from their next version on; one before opens its first screen), in each language (`/pl/`, `/pl/resort`, `/pl/resort/<country>/<id>`…) and as `.html`. Not the site's other pages (about, stats, the API, the JSON
 files), which a link still opens in the browser. `.well-known/apple-app-site-association` does it for iOS (the company team's app
 ID, `85CCW66723.eu.liftradar.app`; `_headers` serves it as JSON), once the app has the Associated Domains
 capability. Android's `.well-known/assetlinks.json` names the app (`eu.liftradar.app`) by the SHA-256 fingerprint of

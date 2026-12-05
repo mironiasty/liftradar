@@ -48,6 +48,16 @@
             "/": "/changes/????-??-??.html"
           },
           {
+            "/": "/area",
+            "comment": "A ski area's page, /area/<id> or ?g=<id>: the app's area page; not /areas"
+          },
+          {
+            "/": "/area/*"
+          },
+          {
+            "/": "/area.html"
+          },
+          {
             "/": "/cs",
             "comment": "The same pages in the site's other languages (DEVELOPMENT.md \"Translations\"); listed, not /<lang>/*, so that about, stats and the like stay the site's"
           },
@@ -86,6 +96,15 @@
           },
           {
             "/": "/cs/changes/????-??-??.html"
+          },
+          {
+            "/": "/cs/area"
+          },
+          {
+            "/": "/cs/area/*"
+          },
+          {
+            "/": "/cs/area.html"
           },
           {
             "/": "/de"
@@ -127,6 +146,15 @@
             "/": "/de/changes/????-??-??.html"
           },
           {
+            "/": "/de/area"
+          },
+          {
+            "/": "/de/area/*"
+          },
+          {
+            "/": "/de/area.html"
+          },
+          {
             "/": "/fr"
           },
           {
@@ -164,6 +192,15 @@
           },
           {
             "/": "/fr/changes/????-??-??.html"
+          },
+          {
+            "/": "/fr/area"
+          },
+          {
+            "/": "/fr/area/*"
+          },
+          {
+            "/": "/fr/area.html"
           },
           {
             "/": "/it"
@@ -205,6 +242,15 @@
             "/": "/it/changes/????-??-??.html"
           },
           {
+            "/": "/it/area"
+          },
+          {
+            "/": "/it/area/*"
+          },
+          {
+            "/": "/it/area.html"
+          },
+          {
             "/": "/pl"
           },
           {
@@ -242,6 +288,15 @@
           },
           {
             "/": "/pl/changes/????-??-??.html"
+          },
+          {
+            "/": "/pl/area"
+          },
+          {
+            "/": "/pl/area/*"
+          },
+          {
+            "/": "/pl/area.html"
           }
         ]
       }
