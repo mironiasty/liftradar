@@ -108,6 +108,7 @@
       </li>
       <li class="gap"><a href="#polling" data-i18n>Polling</a></li>
       <li><a href="#limits" data-i18n>Errors and limits</a></li>
+      <li><a href="#licence" data-i18n>Licence</a></li>
       <li><a href="#api-changes" data-i18n>API changes</a></li>
       <li><a href="#contact" data-i18n>Contact</a></li>
     </ul>
@@ -491,11 +492,19 @@ curl -s -o /dev/null -w '%{http_code}\n' -H 'If-None-Match: "&lt;etag&gt;"' http
       (© OpenStreetMap contributors, ODbL) for the <code>map_…</code> values.</li>
   </ul>
 
+  <h2 id="licence" data-i18n>Licence</h2>
+  <p data-i18n="api-licence">The LiftRadar data is under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use it for
+    anything, crediting "LiftRadar (liftradar.eu)". That covers the rights we have in it; the resorts and data providers
+    we read may have rights in the values they publish, so credit them as <a href="#credit">Sources and credit</a> says,
+    and check their terms before a commercial use. The weather is Open-Meteo's (CC BY 4.0), the <code>map_…</code>
+    values OpenSkiData's (ODbL). If you use the data commercially, please tell us: miron [at] liftradar.eu.</p>
+
   <h2 id="api-changes" data-i18n>API changes</h2>
   <p data-i18n="api-changes-log">New fields and files can appear at any time: ignore what you don't know. Before we change or remove
     anything on this page, we write to everyone who has told us they use the API, so tell us: miron [at] liftradar.eu.
     Every change is listed here.</p>
   <ul>
+    <li data-i18n><strong>5 December 2026</strong>: the data is under a <a href="#licence">licence</a>, CC BY 4.0.</li>
     <li data-i18n><strong>4 December 2026</strong>: the <a href="#experimental">experimental files</a> are listed, each marked
       as such; the ski tiles and <code>json/sources.json</code> are no longer part of the API.</li>
     <li data-i18n><strong>3 December 2026</strong>: the data changes three times a day, at about 08:20, 09:40 and 13:40 CET.</li>
