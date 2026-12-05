@@ -15,8 +15,8 @@
     "lon": 23.2921
   },
   "website": "https://skivitosha.com",
-  "status": "no_report",
-  "fetched_at": "2026-12-05T08:22:39.336207+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-05T09:42:35.128650+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -31,26 +31,64 @@
     "total": 12
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 14,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 20
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "lifts_by_type": {
+    "chairlift": {
+      "open": 0,
+      "total": 2
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 7
+    },
+    "gondola": {
+      "open": 0,
+      "total": 1
+    },
+    "other": {
+      "open": 0,
+      "total": 2
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 8,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 4,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 2,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
   "lifts_updated_at": null,
+  "details": "json/bg/vitosha.details.json",
   "avalanche": null,
   "sources": [
     "https://skivitosha.com/",
     "https://www.skiresort.com/"
   ],
   "source_details": {
-    "conditions": [],
-    "resort_info": [
+    "conditions": [
       {
         "url": "https://skivitosha.com/",
         "attribution_required": null
-      },
+      }
+    ],
+    "resort_info": [
       {
         "url": "https://www.skiresort.com/",
         "attribution_required": null

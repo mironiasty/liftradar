@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "grossarltal-dorfgastein",
   "country": "at",
-  "fetched_at": "2026-12-05T08:21:22.128465+01:00",
+  "fetched_at": "2026-12-05T09:42:38.525140+01:00",
   "updated_at": null,
   "source": "https://www.salzburgerland.com/",
   "lifts": [
@@ -22,10 +22,10 @@
       "stations": null
     },
     {
-      "id": "lift-39-wengerhochalmbahn",
+      "id": "lift-37-gipfelbahn-fulseck-ii",
       "ref": null,
-      "name": "39 Wengerhochalmbahn",
-      "type": "chairlift",
+      "name": "37 Gipfelbahn Fulseck II",
+      "type": "gondola",
       "status": "open",
       "length_m": null,
       "map_length_m": null,
@@ -37,9 +37,9 @@
       "stations": null
     },
     {
-      "id": "lift-40-gipfelexpress-fulseck",
+      "id": "lift-39-wengerhochalmbahn",
       "ref": null,
-      "name": "40 Gipfelexpress Fulseck",
+      "name": "39 Wengerhochalmbahn",
       "type": "chairlift",
       "status": "open",
       "length_m": null,
@@ -172,10 +172,10 @@
       "stations": null
     },
     {
-      "id": "lift-37-gipfelbahn-fulseck-ii",
+      "id": "lift-40-gipfelexpress-fulseck",
       "ref": null,
-      "name": "37 Gipfelbahn Fulseck II",
-      "type": "gondola",
+      "name": "40 Gipfelexpress Fulseck",
+      "type": "chairlift",
       "status": "closed",
       "length_m": null,
       "map_length_m": null,
@@ -340,6 +340,18 @@
       "ref": null,
       "name": "Schuhflickerpiste",
       "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-fulseck",
+      "ref": null,
+      "name": "Fulseck",
+      "difficulty": "intermediate",
       "colour": null,
       "status": "open",
       "length_m": null,
@@ -520,18 +532,6 @@
       "ref": null,
       "name": "3a Familien",
       "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-fulseck",
-      "ref": null,
-      "name": "Fulseck",
-      "difficulty": "intermediate",
       "colour": null,
       "status": "closed",
       "length_m": null,

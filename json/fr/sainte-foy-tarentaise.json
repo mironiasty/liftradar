@@ -13,8 +13,8 @@
     "lon": 6.8849
   },
   "website": "https://www.saintefoy-tarentaise.com",
-  "status": "no_report",
-  "fetched_at": "2026-12-04T08:52:26.741915+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-05T09:42:35.097475+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -29,9 +29,9 @@
     "total": 6
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 25,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 43
   },
   "lifts_by_type": {
@@ -46,21 +46,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
+      "open": 0,
       "total": 9,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": null,
+      "open": 0,
       "total": 12,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 14
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 4,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 4
     }
   },
@@ -74,20 +74,20 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": 2500,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2400,
+        "lower_bound": 2500,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
@@ -98,7 +98,7 @@
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://meteofrance.com/",

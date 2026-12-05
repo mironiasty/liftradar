@@ -14,9 +14,9 @@
     "lon": 20.4093
   },
   "website": "https://www.laskowa-ski.pl",
-  "status": "no_report",
-  "fetched_at": "2026-12-04T09:40:52.264654+01:00",
-  "status_from": "2026-12-02T09:00:52.672723+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-05T09:42:35.095406+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -27,15 +27,19 @@
   },
   "lifts": {
     "open": 0,
-    "total": 3
+    "total": 4
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 4,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 4
   },
   "lifts_by_type": {
+    "carpet": {
+      "open": 0,
+      "total": 1
+    },
     "chairlift": {
       "open": 0,
       "total": 1
@@ -47,33 +51,34 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
+      "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 1
     },
     "intermediate": {
-      "open": null,
+      "open": 0,
       "total": 2,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 3
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 1
     }
   },
   "lifts_updated_at": null,
+  "details": "json/pl/laskowa-kamionna.details.json",
   "avalanche": null,
   "sources": [
-    "https://www.laskowa-ski.pl/"
+    "https://laskowa-ski.pl/"
   ],
   "source_details": {
     "conditions": [
       {
-        "url": "https://www.laskowa-ski.pl/",
+        "url": "https://laskowa-ski.pl/",
         "attribution_required": null
       }
     ],

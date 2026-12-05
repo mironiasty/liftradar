@@ -13,13 +13,13 @@
     "lon": 9.6534
   },
   "website": "https://arosalenzerheide.swiss",
-  "status": "no_report",
-  "fetched_at": "2026-12-04T08:52:26.735657+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-05T09:42:35.080024+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 35,
-    "valley_cm": 20,
-    "fresh_cm": 0,
+    "mountain_cm": null,
+    "valley_cm": null,
+    "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
     "stations": [
@@ -34,7 +34,7 @@
       {
         "name": "Arosa (SLF)",
         "elevation_m": 1845,
-        "depth_cm": 20,
+        "depth_cm": 19,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -46,9 +46,9 @@
     "total": 4
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 10,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 19
   },
   "lifts_by_type": {
@@ -63,21 +63,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
+      "open": 0,
       "total": 4,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 10
     },
     "intermediate": {
-      "open": null,
+      "open": 0,
       "total": 5,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 8
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 2
     }
   },
@@ -98,9 +98,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",
@@ -110,7 +110,7 @@
     "conditions": [
       {
         "url": "https://infosnow.ch/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://www.slf.ch/en/services-and-products/slf-data-service",

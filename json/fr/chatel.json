@@ -14,7 +14,7 @@
   "website": "https://www.chatel.com",
   "linked_area": "portes-du-soleil",
   "status": "closed",
-  "fetched_at": "2026-12-04T08:52:26.742426+01:00",
+  "fetched_at": "2026-12-05T09:42:35.098818+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,13 +26,13 @@
   },
   "lifts": {
     "open": 0,
-    "total": 52
+    "total": 56
   },
   "slopes": {
     "open": 0,
-    "total": 98,
+    "total": 69,
     "open_km": null,
-    "total_km": 117
+    "total_km": 120
   },
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
@@ -40,37 +40,31 @@
   "avalanche": {
     "region_id": "FR-01",
     "region": "Chablais",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2200,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
+    "https://www.chatel.com/",
     "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://meteofrance.com/",
@@ -79,7 +73,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.chatel.com/",
         "attribution_required": null
       }
     ]

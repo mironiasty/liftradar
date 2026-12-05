@@ -14,15 +14,15 @@
   },
   "website": "https://www.veysonnaz.ch",
   "linked_area": "4-vallees",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.939499+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T09:42:35.081717+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 15,
+    "valley_cm": 60,
     "fresh_cm": null,
     "last_snowfall": "2026-11-22",
-    "condition": null,
+    "condition": "mainly: powder / partially: hard",
     "stations": [
       {
         "name": "in place",
@@ -51,13 +51,13 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 10
   },
   "slopes": {
-    "open": 0,
+    "open": 3,
     "total": 9,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 10
   },
   "lifts_by_type": {
@@ -70,29 +70,29 @@
       "total": 1
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 6
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": 0.5,
       "total_km": 1
     },
     "intermediate": {
-      "open": 0,
+      "open": 2,
       "total": 7,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-04T13:30:00+01:00",
+  "lifts_updated_at": "2026-12-05T09:30:00+01:00",
   "details": "json/ch/veysonnaz.details.json",
   "avalanche": {
     "region_id": "CH-4115",
@@ -108,12 +108,12 @@
       }
     ],
     "problems": [
-      "no_distinct_avalanche_problem",
-      "gliding_snow"
+      "gliding_snow",
+      "no_distinct_avalanche_problem"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",
@@ -123,7 +123,7 @@
     "conditions": [
       {
         "url": "https://infosnow.ch/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://www.slf.ch/",

@@ -13,20 +13,20 @@
     "lon": 9.6067
   },
   "website": "https://www.tschiertschen.ch",
-  "status": "no_report",
-  "fetched_at": "2026-12-04T08:52:26.736146+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-05T09:42:35.081822+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 36,
-    "valley_cm": 20,
-    "fresh_cm": 0,
+    "mountain_cm": null,
+    "valley_cm": null,
+    "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
     "stations": [
       {
         "name": "Plang Bi (SLF)",
         "elevation_m": 2495,
-        "depth_cm": 36,
+        "depth_cm": 37,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -34,7 +34,7 @@
       {
         "name": "Arosa (SLF)",
         "elevation_m": 1845,
-        "depth_cm": 20,
+        "depth_cm": 19,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -46,9 +46,9 @@
     "total": 6
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 16,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 32
   },
   "lifts_by_type": {
@@ -67,27 +67,27 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
+      "open": 0,
       "total": 5,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 12
     },
     "intermediate": {
-      "open": null,
+      "open": 0,
       "total": 9,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 16
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 2
     },
     "ski_route": {
-      "open": null,
+      "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
@@ -108,20 +108,20 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",
     "https://www.slf.ch/en/services-and-products/slf-data-service",
-    "https://www.skiresort.com/"
+    "https://www.tschiertschen.ch/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://infosnow.ch/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://www.slf.ch/en/services-and-products/slf-data-service",
@@ -130,7 +130,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.tschiertschen.ch/",
         "attribution_required": null
       }
     ]

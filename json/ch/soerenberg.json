@@ -15,11 +15,11 @@
   },
   "website": "https://www.soerenberg.ch",
   "status": "open",
-  "fetched_at": "2026-12-05T08:21:18.692908+01:00",
+  "fetched_at": "2026-12-05T09:42:35.081542+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 44,
-    "valley_cm": null,
+    "valley_cm": 0,
     "fresh_cm": 0,
     "last_snowfall": null,
     "condition": null,
@@ -28,6 +28,14 @@
         "name": "Rotschalp (SLF)",
         "elevation_m": 1875,
         "depth_cm": 44,
+        "fresh_cm": 0,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Sörenberg (SLF)",
+        "elevation_m": 1150,
+        "depth_cm": 0,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -82,7 +90,7 @@
       "total_km": 7
     }
   },
-  "lifts_updated_at": "2026-12-05T08:15:00+01:00",
+  "lifts_updated_at": "2026-12-05T09:30:00+01:00",
   "details": "json/ch/soerenberg.details.json",
   "avalanche": {
     "region_id": "CH-2121",
@@ -112,7 +120,7 @@
     "conditions": [
       {
         "url": "https://infosnow.ch/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://www.slf.ch/en/services-and-products/slf-data-service",

@@ -13,8 +13,8 @@
   },
   "website": "https://www.vialattea.it/",
   "linked_area": "via-lattea",
-  "status": "closed",
-  "fetched_at": "2026-12-04T08:52:26.737024+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T09:42:35.085621+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -25,13 +25,13 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 10,
     "total": 19
   },
   "slopes": {
-    "open": 0,
+    "open": 37,
     "total": 83,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 114
   },
   "lifts_by_type": {
@@ -40,39 +40,39 @@
       "total": 1
     },
     "carpet": {
-      "open": 0,
+      "open": 3,
       "total": 5
     },
     "chairlift": {
-      "open": 0,
+      "open": 4,
       "total": 7
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 5
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 18,
       "total": 31,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 15,
       "total": 38,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 4,
       "total": 14,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -87,12 +87,12 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2300,
+        "upper_bound": 2500,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2300,
+        "lower_bound": 2500,
         "upper_bound": null,
         "period": "all_day"
       }
@@ -100,9 +100,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-04T00:00:00+01:00",
-    "valid_until": "2026-12-05T00:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-05T00:00:00+01:00",
+    "valid_until": "2026-12-06T00:00:00+01:00"
   },
   "sources": [
     "https://montgenevre.com/",

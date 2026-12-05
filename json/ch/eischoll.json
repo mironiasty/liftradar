@@ -14,7 +14,7 @@
   },
   "website": "https://www.eischoll.ch",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.185498+01:00",
+  "fetched_at": "2026-12-05T09:42:35.079455+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,7 +26,7 @@
       {
         "name": "Chiematte (SLF)",
         "elevation_m": 2205,
-        "depth_cm": 69,
+        "depth_cm": 68,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -95,20 +95,20 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",
     "https://www.slf.ch/en/services-and-products/slf-data-service",
-    "https://www.skiresort.com/"
+    "https://www.eischoll.ch/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://infosnow.ch/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://www.slf.ch/en/services-and-products/slf-data-service",
@@ -117,7 +117,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.eischoll.ch/",
         "attribution_required": null
       }
     ]

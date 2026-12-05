@@ -15,7 +15,7 @@
   },
   "website": "https://www.crans-montana.ch",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.938629+01:00",
+  "fetched_at": "2026-12-05T09:42:35.079341+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 120,
@@ -43,11 +43,11 @@
     ]
   },
   "lifts": {
-    "open": 5,
+    "open": 8,
     "total": 24
   },
   "slopes": {
-    "open": 5,
+    "open": 7,
     "total": 73,
     "open_km": null,
     "total_km": 140
@@ -58,7 +58,7 @@
       "total": 4
     },
     "chairlift": {
-      "open": 1,
+      "open": 3,
       "total": 7
     },
     "drag_lift": {
@@ -66,7 +66,7 @@
       "total": 9
     },
     "gondola": {
-      "open": 2,
+      "open": 3,
       "total": 3
     },
     "other": {
@@ -82,7 +82,7 @@
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 2,
       "total": 36,
       "open_km": null,
       "total_km": null
@@ -106,7 +106,7 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-04T13:30:00+01:00",
+  "lifts_updated_at": "2026-12-05T09:30:00+01:00",
   "details": "json/ch/crans-montana.details.json",
   "avalanche": {
     "region_id": "CH-4121",
@@ -122,12 +122,12 @@
       }
     ],
     "problems": [
-      "no_distinct_avalanche_problem",
-      "gliding_snow"
+      "gliding_snow",
+      "no_distinct_avalanche_problem"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",
@@ -138,7 +138,7 @@
     "conditions": [
       {
         "url": "https://infosnow.ch/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://www.slf.ch/",

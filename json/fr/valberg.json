@@ -12,8 +12,8 @@
     "lon": 6.9301
   },
   "website": "https://www.valberg.com",
-  "status": "no_report",
-  "fetched_at": "2026-12-04T08:52:26.753240+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-05T09:42:35.111980+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -28,9 +28,9 @@
     "total": 21
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 56,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 65
   },
   "lifts_by_type": {
@@ -49,21 +49,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
+      "open": 0,
       "total": 22,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": null,
+      "open": 0,
       "total": 28,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 6,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
@@ -82,9 +82,9 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
@@ -95,7 +95,7 @@
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://meteofrance.com/",

@@ -15,14 +15,14 @@
   },
   "website": "https://www.ledevoluy.com",
   "status": "open",
-  "fetched_at": "2026-12-05T08:21:18.703097+01:00",
+  "fetched_at": "2026-12-05T09:42:35.099399+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 60,
     "valley_cm": 20,
     "fresh_cm": null,
     "last_snowfall": "2026-11-26",
-    "condition": "Fraîche",
+    "condition": "Conditions variables",
     "stations": [
       {
         "name": "Station",
@@ -30,7 +30,7 @@
         "depth_cm": 20,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": "Conditions variables"
       },
       {
         "name": "Sommarel",
@@ -38,7 +38,7 @@
         "depth_cm": 60,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": "Conditions variables"
       },
       {
         "name": "Jas",
@@ -46,23 +46,23 @@
         "depth_cm": 60,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": "Conditions variables"
       }
     ]
   },
   "lifts": {
-    "open": 5,
+    "open": 4,
     "total": 22
   },
   "slopes": {
-    "open": 5,
+    "open": 12,
     "total": 55,
     "open_km": null,
     "total_km": 100
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 1,
+      "open": 0,
       "total": 2
     },
     "chairlift": {
@@ -80,13 +80,13 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 3,
+      "open": 9,
       "total": 35,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 2,
+      "open": 3,
       "total": 14,
       "open_km": null,
       "total_km": null
@@ -127,7 +127,7 @@
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://meteofrance.com/",

@@ -11,7 +11,7 @@
   },
   "website": "https://www.annaberg.info",
   "status": "closed",
-  "fetched_at": "2026-12-03T08:40:38.898026+01:00",
+  "fetched_at": "2026-12-05T09:42:35.073098+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -70,6 +70,7 @@
   "avalanche": null,
   "sources": [
     "https://www.intermaps.com/",
+    "https://www.mostviertel.at/",
     "https://www.skiresort.com/",
     "https://www.annaberg.info/"
   ],
@@ -77,10 +78,14 @@
     "conditions": [
       {
         "url": "https://www.intermaps.com/",
-        "attribution_required": null
+        "attribution_required": true
       }
     ],
     "resort_info": [
+      {
+        "url": "https://www.mostviertel.at/",
+        "attribution_required": null
+      },
       {
         "url": "https://www.skiresort.com/",
         "attribution_required": null

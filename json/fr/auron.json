@@ -12,8 +12,8 @@
     "lon": 6.931
   },
   "website": "https://hiver.auron.com",
-  "status": "closed",
-  "fetched_at": "2026-12-04T08:52:26.753951+01:00",
+  "status": "no_report",
+  "fetched_at": "2026-12-05T09:42:35.113819+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -25,12 +25,12 @@
   },
   "lifts": {
     "open": 0,
-    "total": 19
+    "total": 16
   },
   "slopes": {
-    "open": 0,
+    "open": null,
     "total": 45,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 135
   },
   "lifts_by_type": null,
@@ -50,11 +50,12 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
+    "https://hiver.auron.com/",
     "https://www.skiinfo.fr/",
     "https://www.skiresort.com/",
     "https://meteofrance.com/"
@@ -67,6 +68,10 @@
       }
     ],
     "resort_info": [
+      {
+        "url": "https://hiver.auron.com/",
+        "attribution_required": null
+      },
       {
         "url": "https://www.skiinfo.fr/",
         "attribution_required": null

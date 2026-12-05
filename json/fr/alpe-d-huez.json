@@ -16,7 +16,7 @@
   },
   "website": "https://www.alpedhuez.com",
   "status": "open",
-  "fetched_at": "2026-12-04T13:41:27.954110+01:00",
+  "fetched_at": "2026-12-05T09:42:35.113295+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 175,
@@ -28,7 +28,7 @@
       {
         "name": "Alpe d'Huez",
         "elevation_m": 1800,
-        "depth_cm": 64,
+        "depth_cm": 60,
         "fresh_cm": null,
         "temperature_c": null,
         "condition": "Douce"
@@ -44,18 +44,18 @@
       {
         "name": "Villard",
         "elevation_m": 1650,
-        "depth_cm": 25,
+        "depth_cm": 20,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Douce"
+        "condition": "Dure"
       },
       {
         "name": "Auris",
         "elevation_m": 1600,
-        "depth_cm": 28,
+        "depth_cm": 15,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Douce"
+        "condition": "Dure"
       },
       {
         "name": "Oz",
@@ -63,7 +63,7 @@
         "depth_cm": 15,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Douce"
+        "condition": "Dure"
       },
       {
         "name": "Vaujany – Montfrais",
@@ -76,7 +76,7 @@
       {
         "name": "Dôme des Rousses",
         "elevation_m": 2810,
-        "depth_cm": 118,
+        "depth_cm": 115,
         "fresh_cm": null,
         "temperature_c": null,
         "condition": "Douce"
@@ -84,33 +84,51 @@
     ]
   },
   "lifts": {
-    "open": 4,
-    "total": 4
+    "open": 37,
+    "total": 44
   },
   "slopes": {
-    "open": 16,
-    "total": 16,
+    "open": 47,
+    "total": 54,
     "open_km": null,
     "total_km": 250
   },
   "lifts_by_type": {
+    "cable_car": {
+      "open": 3,
+      "total": 3
+    },
+    "carpet": {
+      "open": 8,
+      "total": 10
+    },
     "chairlift": {
-      "open": 2,
-      "total": 2
+      "open": 9,
+      "total": 13
+    },
+    "drag_lift": {
+      "open": 7,
+      "total": 7
     },
     "gondola": {
-      "open": 2,
-      "total": 2
+      "open": 10,
+      "total": 11
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 13,
-      "total": 13,
+      "open": 34,
+      "total": 39,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
+      "open": 10,
+      "total": 12,
+      "open_km": null,
+      "total_km": null
+    },
+    "difficult": {
       "open": 3,
       "total": 3,
       "open_km": null,
@@ -128,20 +146,20 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 3000,
+        "upper_bound": 2800,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 3000,
+        "lower_bound": 2800,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T15:00:00+01:00",
-    "valid_from": "2026-12-03T15:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://live.aten-altitude.com/",
@@ -153,7 +171,7 @@
     "conditions": [
       {
         "url": "https://live.aten-altitude.com/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://meteofrance.com/",

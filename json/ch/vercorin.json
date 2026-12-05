@@ -13,11 +13,11 @@
     "lon": 7.5342
   },
   "website": "https://www.vercorin.ch",
-  "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.186417+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T09:42:35.082014+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
+    "mountain_cm": 60,
     "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-22",
@@ -34,22 +34,22 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 4,
     "total": 9
   },
   "slopes": {
-    "open": 0,
+    "open": 3,
     "total": 14,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 35
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "chairlift": {
@@ -57,25 +57,25 @@
       "total": 1
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 5
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 2,
       "total": 4,
-      "open_km": 0.0,
+      "open_km": 9.2,
       "total_km": 14
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": 1.8,
       "total_km": 12
     },
     "difficult": {
@@ -87,11 +87,11 @@
     "ski_route": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-03T17:45:00+01:00",
+  "lifts_updated_at": "2026-12-05T08:53:00+01:00",
   "details": "json/ch/vercorin.details.json",
   "avalanche": {
     "region_id": "CH-4122",
@@ -109,20 +109,20 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",
-    "https://www.skiresort.com/",
+    "https://www.vercorin.ch/",
     "https://www.slf.ch/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://infosnow.ch/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://www.slf.ch/",
@@ -131,7 +131,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.vercorin.ch/",
         "attribution_required": null
       }
     ]

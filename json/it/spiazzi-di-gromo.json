@@ -14,7 +14,7 @@
   },
   "website": "https://www.spiazzidigromo.it/",
   "status": "no_report",
-  "fetched_at": "2026-12-04T08:52:26.738157+01:00",
+  "fetched_at": "2026-12-05T09:42:35.088901+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -32,7 +32,7 @@
     "open": null,
     "total": 7,
     "open_km": null,
-    "total_km": 18
+    "total_km": 15
   },
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
@@ -46,12 +46,12 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2400,
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
@@ -60,11 +60,12 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-04T00:00:00+01:00",
-    "valid_until": "2026-12-05T00:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-05T00:00:00+01:00",
+    "valid_until": "2026-12-06T00:00:00+01:00"
   },
   "sources": [
+    "https://www.spiazzidigromo.it/",
     "https://www.skiinfo.fr/",
     "https://bollettini.aineva.it/"
   ],
@@ -76,6 +77,10 @@
       }
     ],
     "resort_info": [
+      {
+        "url": "https://www.spiazzidigromo.it/",
+        "attribution_required": null
+      },
       {
         "url": "https://www.skiinfo.fr/",
         "attribution_required": null

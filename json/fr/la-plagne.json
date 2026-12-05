@@ -16,70 +16,96 @@
   },
   "website": "https://www.la-plagne.com",
   "linked_area": "paradiski",
-  "status": "no_report",
-  "fetched_at": "2026-12-04T08:52:26.741856+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T09:42:35.097317+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 140,
+    "valley_cm": 20,
     "fresh_cm": null,
     "last_snowfall": null,
-    "condition": null,
-    "stations": []
+    "condition": "Douce",
+    "stations": [
+      {
+        "name": "Station",
+        "elevation_m": 2000,
+        "depth_cm": 70,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Douce"
+      },
+      {
+        "name": "Village",
+        "elevation_m": 1250,
+        "depth_cm": 20,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Croutée"
+      },
+      {
+        "name": "LIVE 3000",
+        "elevation_m": 3000,
+        "depth_cm": 140,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Douce"
+      }
+    ]
   },
   "lifts": {
-    "open": 0,
+    "open": 8,
     "total": 77
   },
   "slopes": {
-    "open": null,
+    "open": 22,
     "total": 139,
     "open_km": null,
     "total_km": 225
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 0,
+      "open": 1,
       "total": 3
     },
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 5
     },
     "chairlift": {
-      "open": 0,
+      "open": 4,
       "total": 29
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 27
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 13
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
+      "open": 21,
       "total": 87,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": null,
+      "open": 1,
       "total": 33,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 19,
       "open_km": null,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
+  "details": "json/fr/la-plagne.details.json",
   "avalanche": {
     "region_id": "FR-10",
     "region": "Vanoise",
@@ -89,31 +115,31 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": 2500,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2400,
+        "lower_bound": 2500,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
+    "https://www.la-plagne.com/",
     "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://meteofrance.com/",
@@ -122,7 +148,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.la-plagne.com/",
         "attribution_required": null
       }
     ]

@@ -15,7 +15,7 @@
   "website": "https://www.montepopolo.at",
   "ski_region": "ski-amade",
   "status": "closed",
-  "fetched_at": "2026-12-04T13:41:32.074777+01:00",
+  "fetched_at": "2026-12-05T09:42:38.525187+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -63,12 +63,13 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-04T10:31:54+01:00",
+  "lifts_updated_at": "2026-12-05T09:25:59+01:00",
   "details": "json/at/eben-monte-popolo.details.json",
   "avalanche": null,
   "sources": [
     "https://www.salzburgerland.com/",
     "https://www.intermaps.com/",
+    "https://www.montepopolo.at/",
     "https://www.skiresort.com/",
     "https://www.skiinfo.fr/"
   ],
@@ -80,10 +81,14 @@
       },
       {
         "url": "https://www.intermaps.com/",
-        "attribution_required": null
+        "attribution_required": true
       }
     ],
     "resort_info": [
+      {
+        "url": "https://www.montepopolo.at/",
+        "attribution_required": null
+      },
       {
         "url": "https://www.skiresort.com/",
         "attribution_required": null

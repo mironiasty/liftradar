@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "zieleniec",
   "country": "pl",
-  "fetched_at": "2026-12-05T08:21:18.700408+01:00",
+  "fetched_at": "2026-12-05T09:42:35.094710+01:00",
   "updated_at": null,
   "source": "https://zieleniec.pl/",
   "lifts": [
@@ -79,6 +79,21 @@
       "top_m": null,
       "map_bottom_m": 882,
       "map_top_m": 923,
+      "stations": null
+    },
+    {
+      "id": "lift-n10b-antek-ii",
+      "ref": null,
+      "name": "N10B Antek II",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 110,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 879,
+      "map_top_m": 896,
       "stations": null
     },
     {
@@ -337,21 +352,6 @@
       "stations": null
     },
     {
-      "id": "lift-n10b-antek-ii",
-      "ref": null,
-      "name": "N10B Antek II",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 110,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 879,
-      "map_top_m": 896,
-      "stations": null
-    },
-    {
       "id": "lift-m4-mieszko-s1",
       "ref": null,
       "name": "M4 Mieszko S1",
@@ -577,6 +577,18 @@
       "colour": null,
       "status": "open",
       "length_m": 280,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-n10b",
+      "ref": null,
+      "name": "N10B",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 100,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -901,18 +913,6 @@
       "colour": null,
       "status": "closed",
       "length_m": 140,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-n10b",
-      "ref": null,
-      "name": "N10B",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 100,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null

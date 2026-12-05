@@ -17,13 +17,13 @@
   },
   "website": "https://www.rittnerhorn.com/",
   "ski_region": "suedtirol-skiarena",
-  "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.187512+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T09:42:35.085379+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 10,
+    "valley_cm": 5,
+    "fresh_cm": 20,
     "last_snowfall": "2026-11-24",
     "condition": null,
     "stations": [
@@ -32,7 +32,7 @@
         "elevation_m": null,
         "depth_cm": 10,
         "fresh_cm": 20,
-        "temperature_c": -3.7,
+        "temperature_c": 3.1,
         "condition": null
       },
       {
@@ -40,19 +40,19 @@
         "elevation_m": null,
         "depth_cm": 5,
         "fresh_cm": 5,
-        "temperature_c": -3.2,
+        "temperature_c": 2.3,
         "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 1,
     "total": 3
   },
   "slopes": {
-    "open": 0,
+    "open": 3,
     "total": 7,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 13
   },
   "lifts_by_type": {
@@ -61,7 +61,7 @@
       "total": 2
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
@@ -82,13 +82,13 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T17:50:54+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://opendatahub.com/",
-    "https://www.skiresort.com/",
+    "https://www.ritten.com/",
     "https://avalanche.report/"
   ],
   "source_details": {
@@ -104,7 +104,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.ritten.com/",
         "attribution_required": null
       }
     ]

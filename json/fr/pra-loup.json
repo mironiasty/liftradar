@@ -16,7 +16,7 @@
   "website": "https://www.praloup.com",
   "linked_area": "espace-lumiere",
   "status": "closed",
-  "fetched_at": "2026-12-04T08:52:26.742671+01:00",
+  "fetched_at": "2026-12-05T09:42:35.099492+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -34,7 +34,7 @@
     "open": 0,
     "total": 57,
     "open_km": 0.0,
-    "total_km": 90
+    "total_km": 100
   },
   "lifts_by_type": {
     "carpet": {
@@ -89,20 +89,20 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
+    "https://www.praloup.com/",
     "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://meteofrance.com/",
@@ -111,7 +111,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.praloup.com/",
         "attribution_required": null
       }
     ]

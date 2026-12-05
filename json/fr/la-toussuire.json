@@ -14,15 +14,32 @@
   "website": "https://www.la-toussuire.com",
   "linked_area": "les-sybelles",
   "status": "closed",
-  "fetched_at": "2026-12-04T08:52:26.742052+01:00",
+  "fetched_at": "2026-12-05T09:42:35.097824+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 25,
+    "valley_cm": 20,
     "fresh_cm": null,
-    "last_snowfall": null,
-    "condition": null,
-    "stations": []
+    "last_snowfall": "2026-11-23",
+    "condition": "Fraîche",
+    "stations": [
+      {
+        "name": "LA TOUSSUIRE",
+        "elevation_m": 1750,
+        "depth_cm": 20,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Fraîche"
+      },
+      {
+        "name": "SYBELLES 2400",
+        "elevation_m": 2400,
+        "depth_cm": 25,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Fraîche"
+      }
+    ]
   },
   "lifts": {
     "open": 0,
@@ -82,20 +99,20 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2200,
+        "upper_bound": 2500,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2200,
+        "lower_bound": 2500,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
@@ -106,7 +123,7 @@
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://meteofrance.com/",

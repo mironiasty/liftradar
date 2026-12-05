@@ -19,15 +19,48 @@
   "website": "https://www.lesarcs.com",
   "linked_area": "paradiski",
   "status": "closed",
-  "fetched_at": "2026-12-04T08:52:26.741871+01:00",
+  "fetched_at": "2026-12-05T09:42:35.097359+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 150,
+    "valley_cm": 40,
     "fresh_cm": null,
-    "last_snowfall": null,
-    "condition": null,
-    "stations": []
+    "last_snowfall": "2026-11-23",
+    "condition": "Fraîche",
+    "stations": [
+      {
+        "name": "GRAND COL",
+        "elevation_m": 3000,
+        "depth_cm": 150,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Fraîche"
+      },
+      {
+        "name": "ARC 2000",
+        "elevation_m": 2000,
+        "depth_cm": 111,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Douce"
+      },
+      {
+        "name": "ARC 1800",
+        "elevation_m": 1800,
+        "depth_cm": 45,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Douce"
+      },
+      {
+        "name": "ARC 1600",
+        "elevation_m": 1600,
+        "depth_cm": 40,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": "Douce"
+      }
+    ]
   },
   "lifts": {
     "open": 0,
@@ -95,31 +128,31 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": 2500,
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2400,
+        "lower_bound": 2500,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
+    "https://www.lesarcs.com/",
     "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://meteofrance.com/",
@@ -128,7 +161,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.lesarcs.com/",
         "attribution_required": null
       }
     ]

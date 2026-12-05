@@ -2,34 +2,10 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "cortina-d-ampezzo",
   "country": "it",
-  "fetched_at": "2026-12-05T08:21:18.693612+01:00",
-  "updated_at": "2026-12-05T07:00:10.911238+01:00",
+  "fetched_at": "2026-12-05T09:42:35.083012+01:00",
+  "updated_at": "2026-12-05T09:21:22.969390+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
-    {
-      "id": "urn:odhactivitypoi:dss:lift:1_218",
-      "ref": null,
-      "name": "5 Torri",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": 946,
-      "map_length_m": null,
-      "capacity_per_hour": 1200,
-      "bottom_m": 2183,
-      "top_m": 2424,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": {
-        "bottom": {
-          "lat": 46.510898,
-          "lon": 12.041848
-        },
-        "top": {
-          "lat": 46.501079,
-          "lon": 12.041314
-        }
-      }
-    },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_217",
       "ref": null,
@@ -51,6 +27,30 @@
         "top": {
           "lat": 46.507845,
           "lon": 12.046797
+        }
+      }
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:lift:1_218",
+      "ref": null,
+      "name": "5 Torri",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": 946,
+      "map_length_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 2183,
+      "top_m": 2424,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.510898,
+          "lon": 12.041848
+        },
+        "top": {
+          "lat": 46.501079,
+          "lon": 12.041314
         }
       }
     },
@@ -818,7 +818,7 @@
       "name": "Averau",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1235,
       "map_length_m": 1470,
       "map_bottom_m": 2201,
@@ -1101,28 +1101,28 @@
       "map_top_m": 2167
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_215872",
-      "ref": null,
-      "name": "Donarié",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 601,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_1703176754",
       "ref": null,
       "name": "Donarié",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 601,
       "map_length_m": 660,
       "map_bottom_m": 1046,
       "map_top_m": 1146
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_215872",
+      "ref": null,
+      "name": "Donarié",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 601,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215873",
@@ -1130,7 +1130,7 @@
       "name": "Faloria Normale",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 2843,
       "map_length_m": 2370,
       "map_bottom_m": 1753,
@@ -1226,7 +1226,7 @@
       "name": "Lino Lacedelli",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1431,
       "map_length_m": 1280,
       "map_bottom_m": 1884,
@@ -1485,18 +1485,6 @@
       "map_top_m": 1491
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_1767515762",
-      "ref": null,
-      "name": "Rosà",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 656,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_215911",
       "ref": null,
       "name": "Rosà",
@@ -1507,6 +1495,18 @@
       "map_length_m": 1470,
       "map_bottom_m": 1452,
       "map_top_m": 1661
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_1767515762",
+      "ref": null,
+      "name": "Rosà",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 656,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215912",
@@ -1694,7 +1694,7 @@
       "name": "Tambres",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1524,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -1730,7 +1730,7 @@
       "name": "Tondi Normale",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1065,
       "map_length_m": 140,
       "map_bottom_m": 2227,

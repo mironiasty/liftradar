@@ -17,7 +17,7 @@
   "website": "https://www.corvatsch-diavolezza.ch",
   "ski_region": "engadin-st-moritz",
   "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.938642+01:00",
+  "fetched_at": "2026-12-05T09:42:35.079378+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -52,7 +52,7 @@
     "open": 0,
     "total": 13,
     "open_km": 0.0,
-    "total_km": 35
+    "total_km": 45
   },
   "lifts_by_type": {
     "cable_car": {
@@ -98,7 +98,7 @@
       "total_km": 3
     }
   },
-  "lifts_updated_at": "2026-12-04T13:30:00+01:00",
+  "lifts_updated_at": "2026-12-05T09:30:00+01:00",
   "details": "json/ch/diavolezza-lagalb.details.json",
   "avalanche": {
     "region_id": "CH-7112",
@@ -116,20 +116,20 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",
-    "https://www.skiresort.com/",
+    "https://www.corvatsch-diavolezza.ch/",
     "https://www.slf.ch/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://infosnow.ch/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://www.slf.ch/",
@@ -138,7 +138,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.corvatsch-diavolezza.ch/",
         "attribution_required": null
       }
     ]

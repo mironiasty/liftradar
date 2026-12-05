@@ -16,15 +16,56 @@
   },
   "website": "https://www.pitztaler-gletscher.at",
   "status": "open",
-  "fetched_at": "2026-12-05T08:21:18.685231+01:00",
+  "fetched_at": "2026-12-05T09:42:35.069943+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 120,
+    "valley_cm": 10,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "Tirols höchste Aussicht 3440",
+        "elevation_m": null,
+        "depth_cm": 120,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Bergstation Gletscherexpress",
+        "elevation_m": null,
+        "depth_cm": 110,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Talstation Gletscherexpress",
+        "elevation_m": null,
+        "depth_cm": 5,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Bergstation Grubenkopf",
+        "elevation_m": null,
+        "depth_cm": 15,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Bergstation Rifflseebahn",
+        "elevation_m": null,
+        "depth_cm": 10,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      }
+    ]
   },
   "lifts": {
     "open": 7,
@@ -107,29 +148,26 @@
     "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
-    "https://www.intermaps.com/",
     "https://www.pitztaler-gletscher.at/",
+    "https://www.intermaps.com/",
     "https://avalanche.report/"
   ],
   "source_details": {
     "conditions": [
       {
-        "url": "https://www.intermaps.com/",
+        "url": "https://www.pitztaler-gletscher.at/",
         "attribution_required": null
+      },
+      {
+        "url": "https://www.intermaps.com/",
+        "attribution_required": true
       },
       {
         "url": "https://avalanche.report/",
         "attribution_required": null
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.pitztaler-gletscher.at/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
-  "errors": [
-    "snow: ReadTimeout: "
-  ]
+  "errors": []
 }

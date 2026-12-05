@@ -14,8 +14,8 @@
   },
   "website": "https://www.avoriaz.com",
   "linked_area": "portes-du-soleil",
-  "status": "closed",
-  "fetched_at": "2026-12-04T13:41:27.954137+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-05T09:42:35.113488+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,34 +26,34 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 10,
     "total": 29
   },
   "slopes": {
-    "open": 0,
+    "open": 14,
     "total": 34,
-    "open_km": 0.0,
-    "total_km": 76
+    "open_km": null,
+    "total_km": 75
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 8,
       "total": 17
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 10
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 14,
       "total": 22,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
@@ -69,42 +69,36 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-04T13:41:33+01:00",
+  "lifts_updated_at": "2026-12-05T09:42:41+01:00",
   "details": "json/fr/avoriaz.details.json",
   "avalanche": {
     "region_id": "FR-01",
     "region": "Chablais",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2200,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T16:00:00+01:00",
+    "valid_from": "2026-12-04T16:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.intermaps.com/",
-    "https://www.skiinfo.fr/",
+    "https://www.avoriaz.com/",
     "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.intermaps.com/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://meteofrance.com/",
@@ -113,7 +107,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.avoriaz.com/",
         "attribution_required": null
       }
     ]

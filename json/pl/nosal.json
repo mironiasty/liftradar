@@ -14,7 +14,7 @@
   },
   "website": "https://nosal.pl",
   "status": "no_report",
-  "fetched_at": "2026-12-04T08:52:26.741482+01:00",
+  "fetched_at": "2026-12-05T09:42:35.096276+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -40,29 +40,22 @@
   "avalanche": {
     "region_id": "PL-12",
     "region": "Polskie Tatry",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
-      {
-        "level": "moderate",
-        "lower_bound": 1700,
-        "upper_bound": null,
-        "period": "all_day"
-      },
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 1700,
+        "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
       "no_distinct_avalanche_problem"
     ],
-    "published_at": "2026-12-03T17:17:00+01:00",
-    "valid_from": "2026-12-03T17:17:00+01:00",
-    "valid_until": "2026-12-04T20:00:00+01:00"
+    "published_at": "2026-12-04T17:05:00+01:00",
+    "valid_from": "2026-12-04T17:05:00+01:00",
+    "valid_until": "2026-12-05T20:00:00+01:00"
   },
   "sources": [
     "https://www.skiresort.com/",

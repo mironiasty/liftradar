@@ -13,8 +13,8 @@
     "lon": 2.1029
   },
   "website": "https://formigueres.fr",
-  "status": "no_report",
-  "fetched_at": "2026-12-04T08:52:26.753485+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-05T09:42:35.112409+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -29,9 +29,9 @@
     "total": 6
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 20,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 25
   },
   "lifts_by_type": {
@@ -50,21 +50,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
+      "open": 0,
       "total": 10,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": null,
+      "open": 0,
       "total": 9,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
@@ -83,20 +83,20 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-12-03T16:00:00+01:00",
-    "valid_from": "2026-12-03T16:00:00+01:00",
-    "valid_until": "2026-12-04T18:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T18:00:00+01:00"
   },
   "sources": [
     "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
+    "https://www.trio-pyrenees.com/",
     "https://meteofrance.com/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://meteofrance.com/",
@@ -105,7 +105,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.trio-pyrenees.com/",
         "attribution_required": null
       }
     ]

@@ -14,7 +14,7 @@
   },
   "website": "https://www.saint-bernard.ch/fr/destination/champex-lac-26/",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.185407+01:00",
+  "fetched_at": "2026-12-05T09:42:35.079218+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -95,23 +95,23 @@
       }
     ],
     "problems": [
-      "no_distinct_avalanche_problem",
-      "gliding_snow"
+      "gliding_snow",
+      "no_distinct_avalanche_problem"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",
-    "https://www.skiresort.com/",
+    "https://www.saint-bernard.ch/",
     "https://www.slf.ch/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://infosnow.ch/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://www.slf.ch/",
@@ -120,7 +120,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.saint-bernard.ch/",
         "attribution_required": null
       }
     ]

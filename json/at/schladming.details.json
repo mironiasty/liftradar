@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "schladming",
   "country": "at",
-  "fetched_at": "2026-12-05T08:21:18.687496+01:00",
+  "fetched_at": "2026-12-05T09:42:35.073411+01:00",
   "updated_at": null,
   "source": "https://www.schladming-dachstein.at/",
   "lifts": [
@@ -804,18 +804,6 @@
       "map_top_m": 1820
     },
     {
-      "id": "slope-wm-damenstrecke-unten",
-      "ref": null,
-      "name": "WM Damenstrecke unten",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 4930,
-      "map_bottom_m": 743,
-      "map_top_m": 1820
-    },
-    {
       "id": "slope-streicherabfahrt",
       "ref": null,
       "name": "Streicherabfahrt",
@@ -970,6 +958,18 @@
       "map_length_m": 2110,
       "map_bottom_m": 1332,
       "map_top_m": 1595
+    },
+    {
+      "id": "slope-wm-damenstrecke-unten",
+      "ref": null,
+      "name": "WM Damenstrecke unten",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 4930,
+      "map_bottom_m": 743,
+      "map_top_m": 1820
     },
     {
       "id": "slope-jagerabfahrt",

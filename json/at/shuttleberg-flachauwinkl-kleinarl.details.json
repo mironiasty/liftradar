@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "shuttleberg-flachauwinkl-kleinarl",
   "country": "at",
-  "fetched_at": "2026-12-05T08:21:22.129170+01:00",
+  "fetched_at": "2026-12-05T09:42:38.526378+01:00",
   "updated_at": null,
   "source": "https://www.salzburgerland.com/",
   "lifts": [
@@ -22,6 +22,21 @@
       "stations": null
     },
     {
+      "id": "lift-beginnerlift-kleinarl",
+      "ref": null,
+      "name": "Beginnerlift Kleinarl",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 120,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 989,
+      "map_top_m": 1004,
+      "stations": null
+    },
+    {
       "id": "lift-6-sb-champion-shuttle",
       "ref": null,
       "name": "6 SB Champion Shuttle",
@@ -34,6 +49,36 @@
       "top_m": null,
       "map_bottom_m": 996,
       "map_top_m": 1414,
+      "stations": null
+    },
+    {
+      "id": "lift-6-sb-lumberjack-shuttle",
+      "ref": null,
+      "name": "6 SB Lumberjack Shuttle",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2060,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1266,
+      "map_top_m": 1893,
+      "stations": null
+    },
+    {
+      "id": "lift-6-sb-powder-shuttle",
+      "ref": null,
+      "name": "6 SB Powder Shuttle",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 950,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1708,
+      "map_top_m": 1921,
       "stations": null
     },
     {
@@ -52,6 +97,36 @@
       "stations": null
     },
     {
+      "id": "lift-6-sb-family-shuttle",
+      "ref": null,
+      "name": "6 SB Family Shuttle",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1660,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1306,
+      "map_top_m": 1789,
+      "stations": null
+    },
+    {
+      "id": "lift-6-sb-sunshine-shuttle",
+      "ref": null,
+      "name": "6 SB Sunshine Shuttle",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1330,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1027,
+      "map_top_m": 1302,
+      "stations": null
+    },
+    {
       "id": "lift-4-sb-bubble-shuttle",
       "ref": null,
       "name": "4 SB Bubble Shuttle",
@@ -67,21 +142,6 @@
       "stations": null
     },
     {
-      "id": "lift-beginnerlift-kleinarl",
-      "ref": null,
-      "name": "Beginnerlift Kleinarl",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 120,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 989,
-      "map_top_m": 1004,
-      "stations": null
-    },
-    {
       "id": "lift-forderband-k-magic-carpet",
       "ref": null,
       "name": "Förderband K Magic Carpet",
@@ -94,66 +154,6 @@
       "top_m": null,
       "map_bottom_m": null,
       "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-6-sb-lumberjack-shuttle",
-      "ref": null,
-      "name": "6 SB Lumberjack Shuttle",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2060,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1266,
-      "map_top_m": 1893,
-      "stations": null
-    },
-    {
-      "id": "lift-6-sb-powder-shuttle",
-      "ref": null,
-      "name": "6 SB Powder Shuttle",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 950,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1708,
-      "map_top_m": 1921,
-      "stations": null
-    },
-    {
-      "id": "lift-6-sb-family-shuttle",
-      "ref": null,
-      "name": "6 SB Family Shuttle",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1660,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1306,
-      "map_top_m": 1789,
-      "stations": null
-    },
-    {
-      "id": "lift-6-sb-sunshine-shuttle",
-      "ref": null,
-      "name": "6 SB Sunshine Shuttle",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1330,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1027,
-      "map_top_m": 1302,
       "stations": null
     },
     {
@@ -188,6 +188,18 @@
     }
   ],
   "slopes": [
+    {
+      "id": "slope-lumberjack",
+      "ref": null,
+      "name": "Lumberjack",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
     {
       "id": "slope-beginners-area-kleinarl",
       "ref": null,
@@ -261,6 +273,18 @@
       "map_top_m": null
     },
     {
+      "id": "slope-family-piste-rot",
+      "ref": null,
+      "name": "Family Piste rot",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 600,
+      "map_bottom_m": 1615,
+      "map_top_m": 1681
+    },
+    {
       "id": "slope-sunshine-piste",
       "ref": null,
       "name": "Sunshine Piste",
@@ -277,18 +301,6 @@
       "ref": null,
       "name": "Fürstwand Trail",
       "difficulty": "ski_route",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-lumberjack",
-      "ref": null,
-      "name": "Lumberjack",
-      "difficulty": "intermediate",
       "colour": null,
       "status": "closed",
       "length_m": null,
@@ -415,18 +427,6 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
-    },
-    {
-      "id": "slope-family-piste-rot",
-      "ref": null,
-      "name": "Family Piste rot",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 600,
-      "map_bottom_m": 1615,
-      "map_top_m": 1681
     },
     {
       "id": "slope-family-trail",

@@ -14,7 +14,7 @@
   },
   "website": "https://www.airolo.ch",
   "status": "closed",
-  "fetched_at": "2026-12-03T19:56:57.185256+01:00",
+  "fetched_at": "2026-12-05T09:42:35.078719+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,15 +26,7 @@
       {
         "name": "Vallascia (SLF)",
         "elevation_m": 2268,
-        "depth_cm": 22,
-        "fresh_cm": 0,
-        "temperature_c": null,
-        "condition": null
-      },
-      {
-        "name": "Pesciüm (SLF)",
-        "elevation_m": 1770,
-        "depth_cm": 29,
+        "depth_cm": 21,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -106,21 +98,20 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-03T17:00:00+01:00",
-    "valid_from": "2026-12-03T17:00:00+01:00",
-    "valid_until": "2026-12-04T17:00:00+01:00"
+    "published_at": "2026-12-04T17:00:00+01:00",
+    "valid_from": "2026-12-04T17:00:00+01:00",
+    "valid_until": "2026-12-05T17:00:00+01:00"
   },
   "sources": [
     "https://infosnow.ch/",
     "https://www.slf.ch/en/services-and-products/slf-data-service",
-    "https://www.airolo.ch/",
-    "https://www.skiresort.com/"
+    "https://www.airolo.ch/"
   ],
   "source_details": {
     "conditions": [
       {
         "url": "https://infosnow.ch/",
-        "attribution_required": null
+        "attribution_required": true
       },
       {
         "url": "https://www.slf.ch/en/services-and-products/slf-data-service",
@@ -131,12 +122,7 @@
         "attribution_required": null
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.skiresort.com/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

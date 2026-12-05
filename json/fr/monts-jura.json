@@ -16,8 +16,8 @@
     "lon": 5.9407
   },
   "website": "https://www.monts-jura.com",
-  "status": "no_report",
-  "fetched_at": "2026-12-05T08:21:18.711962+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-05T09:42:35.112599+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -32,9 +32,9 @@
     "total": 19
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 36,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 36
   },
   "lifts_by_type": {
@@ -57,21 +57,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
+      "open": 0,
       "total": 23,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 24
     },
     "intermediate": {
-      "open": null,
+      "open": 0,
       "total": 10,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 11
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 3,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 2
     }
   },
@@ -84,7 +84,7 @@
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
-        "attribution_required": null
+        "attribution_required": true
       }
     ],
     "resort_info": []
