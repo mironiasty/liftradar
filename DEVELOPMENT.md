@@ -164,10 +164,11 @@ API) in JSON-LD.
 
 `finder.html` (`assets/finder.js`, `assets/finder.css`) is a draft: the resorts ranked for a trip, at `/finder` in each
 language, not linked from the site yet (`noindex`, not in the sitemap). Drawn in the browser only, from
-`json/index.json`, `json/groups.json` and the ski tiles' `elevations.json` (see [Ski tiles](#ski-tiles)); then, for a
-last-minute trip or one that starts within the forecast's days, the `.weather.json` of every resort left when the
-places chosen leave 150 or fewer, else of the best 100 (last minute) or 60 (or of all those shown, if more), which are
-ranked again with it, before the rest. It shows 20 at first, and 20 more at each "Show more". Last minute (the
+`json/index.json`, `json/groups.json` and the ski tiles' `elevations.json` (see [Ski tiles](#ski-tiles)); then the
+resort file (`json/<country>/<id>.json`, for its `season`) and, for a last-minute trip or one that starts within the
+forecast's 14 days, the `.weather.json` of every resort left when the places chosen leave 150 or fewer, else of the
+best 100 (last minute) or 60 (or of all those shown, if more), which are ranked again with them, before the rest,
+those closed on all of the trip's days by their season left out (the count says how many). It shows 20 at first, and 20 more at each "Show more". Last minute (the
 default) has no date: a weekend is the nearest (Saturday and Sunday; on a Sunday, today); for a day or a week, for each
 resort it takes the days of the forecast still ahead whose weather suits the trip best (`weatherScore()`: fresh snow
 and sunshine as much as the visitor weighed them, the wind, and with kids mild weather), the earliest of equals, and
@@ -214,6 +215,9 @@ matter" 0, "matters" 1, "very important" 2.5); a criterion without data counts 0
 - Open now (for a trip within 7 days, last minute from the days chosen for the resort; 2 within 2 days, else 1): the
   mean of the share of lifts open and of the slopes open (in km, else counted), none when closed, 0.15 without a
   report from the resort.
+- Season (2, where the resort announced its first or last day, `season` in its file): the share of the trip's days
+  (last minute, the days chosen for the resort) between them, an unknown one left open; none, and the resort is left
+  out.
 - Wind (1, for everyone, only with the forecast): the strongest gusts at the top on the trip's days, from 50 km/h
   (none) to 100 (all), times how high the top is (a third at 1000 m and under, all of it from 2500 m), so a strong wind
   ranks a high resort a little lower, as its upper lifts are the first to stop.

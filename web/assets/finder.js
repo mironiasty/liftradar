@@ -55,6 +55,11 @@ const MAX_DAYS = 14;
 // All of them, when the places chosen leave no more than ALL_FORECASTS (a region or two, a small country).
 const FORECAST_FOR = { lastMinute: 100, date: 60 };
 const ALL_FORECASTS = 150;
+// The forecast's days, today among them.
+const FORECAST_DAYS = 14;
+// The season the resort announced: how much of the trip it covers weighs a lot, and a resort closed on all the trip's
+// days is left out.
+const SEASON_WEIGHT = 2;
 const SHOWN = 20;
 
 const CRITERIA = {
@@ -65,6 +70,7 @@ const CRITERIA = {
   powder: t("Fresh snow"),
   wind: t("Wind"),
   now: t("Open now"),
+  season: t("Season"),
   high: t("Not too high"),
   mild: t("Weather for kids"),
 };
@@ -116,6 +122,20 @@ function nearestWeekend() {
 async function json(url) {
   const response = await fetch(url);
   return response.ok ? response.json() : null;
+}
+
+/** @type {Map<string, Promise<Resort | null>>} */
+const resorts = new Map();
+// A resort's own file, for the season it announced (index.json doesn't have it).
+/** @param {IndexResort} r */
+function resortOf(r) {
+  const key = resortKey(r);
+  if (!resorts.has(key))
+    resorts.set(
+      key,
+      json(resortPath(r)).catch(() => null),
+    );
+  return /** @type {Promise<Resort | null>} */ (resorts.get(key));
 }
 
 /** @type {Map<string, Promise<ResortWeather | null>>} */
@@ -361,6 +381,30 @@ function mild(w) {
   };
 }
 
+// Season: the share of the trip's days within the season the resort announced (its first and last day, either
+// unknown left open); none of them, and the resort is left out. Without the dates it doesn't count.
+/** @param {Resort | null} resort @param {string} from @param {number} days @returns {Part | null} */
+function season(resort, from, days) {
+  const opens = resort?.season?.opens?.date;
+  const closes = resort?.season?.closes?.date;
+  if (!opens && !closes) return null;
+  const end = addDays(from, days - 1);
+  let inside = 0;
+  for (let i = 0; i < days; i++) {
+    const day = addDays(from, i);
+    if ((!opens || day >= opens) && (!closes || day <= closes)) inside++;
+  }
+  const why =
+    opens && opens > from
+      ? t("the season opens on {day}", { day: dayName(opens) })
+      : closes && closes < end
+        ? t("the season ends on {day}", { day: dayName(closes) })
+        : closes
+          ? t("open until {day}", { day: dayName(closes) })
+          : t("the season has begun");
+  return { score: inside / days, why };
+}
+
 // Open now, for a trip within the week: the share of lifts running and of the slopes open (in km, else counted), as
 // much each, none when it's closed.
 /** @param {Candidate} c @returns {Part} */
@@ -480,8 +524,8 @@ function forecastOfTrip(c, weather, trip) {
 
 // --- ranking ------------------------------------------------------------------------------------------------------
 
-/** @param {Candidate} c @param {Trip} trip @param {Weather | null} [weather] @returns {Ranked} */
-function rank(c, trip, weather) {
+/** @param {Candidate} c @param {Trip} trip @param {Weather | null} [weather] @param {Resort | null} [resort] @returns {Ranked} */
+function rank(c, trip, weather, resort) {
   // Last minute, from the days chosen for the resort: what is open now matters less for Friday than for today.
   const ahead = daysAhead(weather?.start ?? trip.from);
   /** @type {Record<string, Part>} */
@@ -513,6 +557,12 @@ function rank(c, trip, weather) {
       weights.mild = MILD_WEIGHT;
     }
   } else weights.powder = 0;
+  // The season, on the days chosen for the resort (last minute) or the trip's.
+  const inSeason = season(resort ?? null, weather?.start ?? trip.from, trip.days);
+  if (inSeason) {
+    parts.season = inSeason;
+    weights.season = SEASON_WEIGHT;
+  }
   let total = 0;
   let weight = 0;
   let unknown = false;
@@ -1049,6 +1099,7 @@ function card(x, place, trip) {
         key === "size" ||
         key === "high" ||
         key === "mild" ||
+        key === "season" ||
         key === "now" ||
         key === "wind" ||
         trip.weights[key],
@@ -1090,8 +1141,8 @@ function card(x, place, trip) {
   );
 }
 
-/** @param {Ranked[]} list @param {Trip} trip @param {boolean} checking @param {() => void} more */
-function render(list, trip, checking, more) {
+/** @param {Ranked[]} list @param {Trip} trip @param {boolean} checking @param {() => void} more @param {number} [closed] */
+function render(list, trip, checking, more, closed = 0) {
   const shown = list.slice(0, showing);
   const top = shown.slice(0, 3).map((x) => resortKey(x.c.r));
   const rest = Math.min(SHOWN, list.length - shown.length);
@@ -1103,7 +1154,8 @@ function render(list, trip, checking, more) {
         "p",
         { class: "muted" },
         t("{shown} of {n} resorts", { shown: shown.length, n: list.length }),
-        checking ? ` · ${t("checking the forecast…")}` : "",
+        checking ? ` · ${t("checking the forecast and the season…")}` : "",
+        closed ? ` · ${t("{n} closed on those days left out", { n: closed })}` : "",
       ),
       top.length > 1
         ? el("a", { class: "pill", href: comparePage(top) }, t("Compare the top {n}", { n: top.length }))
@@ -1133,24 +1185,25 @@ async function update(filter) {
     update(filter);
   };
   const ahead = daysAhead(trip.from);
-  const withForecast = trip.soon || (ahead >= 0 && ahead <= 6);
-  render(list, trip, withForecast, more);
-  if (!withForecast) return;
-  // The forecast of the best few, and of all those shown, then those ranked again with it; the ones further down,
-  // without it, stay after them.
+  const withForecast = trip.soon || (ahead >= 0 && ahead < FORECAST_DAYS);
+  render(list, trip, true, more);
+  // The forecast (within its days) and the season of the best few, and of all those shown, then those ranked again
+  // with them, the ones closed on all the trip's days left out; the ones further down, without them, stay after them.
   const best =
     list.length <= ALL_FORECASTS
       ? list
       : list.slice(0, Math.max(showing, trip.soon ? FORECAST_FOR.lastMinute : FORECAST_FOR.date));
-  const weathers = await Promise.all(best.map((x) => forecastOf(x.c.r)));
+  const [weathers, files] = await Promise.all([
+    Promise.all(best.map((x) => (withForecast ? forecastOf(x.c.r) : null))),
+    Promise.all(best.map((x) => resortOf(x.c.r))),
+  ]);
   if (mine !== run) return;
-  const again = best
-    .map((x, i) => {
-      const w = weathers[i];
-      return rank(x.c, trip, w ? forecastOfTrip(x.c, w, trip) : null);
-    })
-    .sort((a, b) => b.score - a.score);
-  render([...again, ...list.slice(best.length)], trip, false, more);
+  const checked = best.map((x, i) => {
+    const w = weathers[i];
+    return rank(x.c, trip, w ? forecastOfTrip(x.c, w, trip) : null, files[i]);
+  });
+  const again = checked.filter((x) => x.parts.season?.score !== 0).sort((a, b) => b.score - a.score);
+  render([...again, ...list.slice(best.length)], trip, false, more, checked.length - again.length);
 }
 
 async function start() {
