@@ -16,6 +16,7 @@
   },
   "javascript": {
     "globals": [
+      "FinderCore",
       "maplibregl",
       "mlcontour",
       "DATE_LOCALE",
@@ -148,7 +149,13 @@
   },
   "overrides": [
     {
-      "includes": ["web/assets/common.js", "web/assets/countries.js", "web/assets/ski.js", "web/assets/basemap.js"],
+      "includes": [
+        "web/assets/common.js",
+        "web/assets/countries.js",
+        "web/assets/ski.js",
+        "web/assets/basemap.js",
+        "web/assets/finder-core.js"
+      ],
       "linter": {
         "rules": {
           "correctness": {
