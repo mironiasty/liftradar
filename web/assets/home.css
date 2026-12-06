@@ -494,12 +494,19 @@ section {
 #mini-map {
   position: absolute;
   inset: 0;
-  background: var(--chip) url("/assets/mini-map-light.webp") center / cover;
+  background: var(--chip);
   pointer-events: none;
 }
+/* The relief in the theme's colours (miniMap() in common.js). */
+#mini-map .dark {
+  display: none;
+}
 @media (prefers-color-scheme: dark) {
-  #mini-map {
-    background-image: url("/assets/mini-map-dark.webp");
+  #mini-map .light {
+    display: none;
+  }
+  #mini-map .dark {
+    display: inline;
   }
 }
 #mini-map svg {
@@ -511,15 +518,38 @@ section {
   fill: none;
   stroke: var(--fg);
   stroke-opacity: 0.22;
-  stroke-width: 1.2;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
 }
+/* The resorts' dots (miniMap() in common.js): a halo in the page's colour keeps each apart from its neighbours. */
+#mini-map circle {
+  stroke: var(--bg);
+  stroke-opacity: 0.85;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+#mini-map circle:not(.open) {
+  fill-opacity: 0.6;
+}
+/* The map card's name: a small frosted pill on one line, so it covers little of the map. */
 .shortcut-label {
   position: relative;
   align-self: flex-start;
-  padding: 5px 12px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shortcut-label b {
+  font-size: 0.85rem;
 }
 .spark {
   display: block;
@@ -818,11 +848,10 @@ section {
     justify-content: flex-end;
   }
   .shortcut-label {
-    align-self: center;
-    padding: 3px 8px;
+    padding: 2px 8px;
   }
   .shortcut-label b {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
   }
   /* The countries as rows: name, open of all, bar. */
   .country-cards {

@@ -58,10 +58,12 @@ and the short way to run it, is in the [README](README.md).
   `about.html` and `assets/…` below are `web/about.html` and `web/assets/…` in the repo.
   The ski-area outlines, the resorts' points and the pistes and lifts on the map come from the ski
   tiles at `https://tiles.liftradar.eu/ski/`, built weekly and not kept in git; see [Ski tiles](#ski-tiles).
-  `assets/mini-map-light.webp`, `mini-map-dark.webp` and `mini-map.svg` are the shaded relief
-  and country borders of the small map in the table page's header, drawn by
-  `scripts/mini_map.py` from Terrain Tiles and Natural Earth (see the script); the page adds the
-  resort dots from the data. Redraw them only if resorts appear outside their frame.
+  `assets/mini-europe-light.webp`, `mini-europe-dark.webp` and `mini-europe.svg` are the shaded relief
+  and country borders of Europe for the small map on the home page's map card, drawn by
+  `scripts/mini_map.py` from Terrain Tiles and Natural Earth (see the script) in Europe's equal-area projection
+  (Lambert, as ETRS89-LAEA); the page adds the resort dots from the data in the same projection, each sized by its
+  km of slopes and with a halo that keeps it apart from its neighbours. On a computer the card shows all of it, on a
+  phone the part around the Alps. Redraw them only if resorts appear outside their frame.
 
 `.github/workflows/pages.yml` combines both with `scripts/build.mjs` (as `npm run build` does locally, see [Running locally](#running-locally)), which adds the 3D engine, generates the translated pages (see [Translations](#translations)), the sources page's list (see [Sources page](#sources-page)) and the sitemap, minifies `assets/*.js` and `*.css` with esbuild, compacts `json/index.json` and versions the asset links, and deploys to the Cloudflare Worker `liftradar`
 (the files, plus the MCP server at `/mcp`, see [MCP](#mcp); `wrangler.jsonc`; needs the `CLOUDFLARE_API_TOKEN` and
@@ -146,7 +148,7 @@ short: the first favourite, else the biggest open area), and the biggest countri
 resorts, lifts and km, and its open resorts over the last 30 days from `json/stats.json`), the biggest resorts
 today (the most open km, then the biggest of the others when fewer are open), every ski region
 (a shared pass) from `json/groups.json` (each to its page, with how many of its resorts are open) and where the data comes from. On
-a phone it shows less: fewer news rows, tiles and big resorts, and the countries as rows without graphs. Both it and the table draw the small map with
+a phone it shows less: fewer news rows, tiles and big resorts, and the countries as rows without graphs. It draws the small map with
 `miniMap()` in `assets/common.js`.
 
 The build draws it in each language (`scripts/home.mjs`, after `changes.mjs`, with `home.js` run as for the other
