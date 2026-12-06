@@ -164,7 +164,7 @@ API) in JSON-LD.
 
 ## Resort finder
 
-`finder.html` (`assets/finder.js`, `assets/finder.css`) is a draft: the resorts ranked for a trip, at `/finder` in each
+`finder.html` (`assets/finder-core.js`, `assets/finder.js`, `assets/finder.css`) is a draft: the resorts ranked for a trip, at `/finder` in each
 language, not linked from the site yet (`noindex`, not in the sitemap). Drawn in the browser only, from
 `json/index.json`, `json/groups.json` and the ski tiles' `elevations.json` (see [Ski tiles](#ski-tiles)); then the
 resort file (`json/<country>/<id>.json`, for its `season`) and, for a last-minute trip or one that starts within the
@@ -173,7 +173,7 @@ best 100 (last minute) or 60 (or of all those shown, if more), which are ranked 
 those closed on all of the trip's days by their season left out (the count says how many). It shows 20 at first, and 20 more at each "Show more". Last minute (the
 default) has no date, and a trip starts tomorrow at the earliest (`firstDay()`: nobody looks for today any more): a
 weekend is the next one not yet begun (`nextSaturday()`: Saturday and Sunday; on a Saturday or a Sunday, the following
-one); for a day or a week, for each resort it takes the days of the forecast from tomorrow whose weather suits the trip best (`weatherScore()`: fresh snow
+one); for a day or a week, for each resort it takes the days of the forecast from tomorrow (among those its season, when announced, has it open on) whose weather suits the trip best (`weatherScore()`: fresh snow
 and sunshine as much as the visitor weighed them, the wind, and with kids mild weather), the earliest of equals, and
 shows them on its card. Otherwise the trip is a range of
 dates, from one day to another (at most 14 days, a weekend at first), each end keeping the other on its side.
@@ -196,6 +196,19 @@ places and status chosen aren't repeated over the results: they're the panel's, 
 page rather than over a map. They're kept in the address by the map's names where they're the same
 (`?days=3&level=beginner,advanced&size=small&country=at&region=fr:Savoie&status=open&snow=2` for last minute;
 `from=2026-12-12&to=2026-12-15` instead of `days` for a range of dates).
+
+The ranking is `assets/finder-core.js` (`FinderCore`), on its own so the apps run the same file (JavaScriptCore on
+iOS, QuickJS on Android) and get the same results: no page, no fetching, no clock, no language. The page (`finder.js`)
+fetches, asks and draws, and passes it today's date in Vienna (as the Today page); the core gives the resorts ranked,
+each criterion's score and its whys as `{key, params}`, the key the English the translations know (the core's `t()`
+only makes them, so `translate.mjs` finds its strings), the params numbers, days (`yyyy-mm-dd`) or whys of their own,
+which the page formats (`say()`). A run, as the page and the apps do it: `candidates()` once, then for the answers
+`tripOf()`, `shortlist()`, `toCheck()` (whose forecast and resort file to read) and `rankAgain()` with them; equals are
+ordered by their key, so every engine sorts them alike. Its cases are in `scripts/finder-cases/`: the data of 26
+resorts of a day (`data.json`, with three made-up seasons), six trips (`cases.json`) and their results
+(`expected.json`, scores rounded to 10 decimals), which `scripts/finder-core.test.mjs` checks (`npm run check`) and
+the apps' tests check too. After a change to the rules, `node scripts/finder-cases.mjs` writes the results again: their
+diff is what the change does; `--from <data dir>` takes the data again from a data folder (with `ski/v1/`).
 
 Each criterion scores a resort 0 to 1, and its score is their mean, weighed by what the visitor chose ("doesn't
 matter" 0, "matters" 1, "very important" 2.5); a criterion without data counts 0.4, and the card says so.
