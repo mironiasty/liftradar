@@ -124,9 +124,13 @@ function forecastDays(point) {
         ),
         el(
           "div",
-          { class: `snowfall${snow >= 0.5 ? " some" : ""}`, title: t("Snowfall") },
-          el("span", { class: "bar", style: `height:${snow >= 0.5 ? Math.max(8, (100 * snow) / most) : 0}%` }),
-          el("span", { class: "amount" }, snow >= 0.5 ? `${Math.round(snow)} cm` : "–"),
+          { class: `snowfall${snow >= 0.5 ? " some" : snow > 0 ? " trace" : ""}`, title: t("Snowfall") },
+          el("span", {
+            class: "bar",
+            style: snow >= 0.5 ? `height:${Math.max(8, (100 * snow) / most)}%` : snow > 0 ? "height:3px" : "height:0",
+          }),
+          // Under half a centimetre: some, though not a whole one (and not in the week's total).
+          el("span", { class: "amount" }, snow >= 0.5 ? `${Math.round(snow)} cm` : snow > 0 ? "<1 cm" : "–"),
         ),
         el(
           "div",
