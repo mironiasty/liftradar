@@ -578,6 +578,7 @@ function rank(c, trip, weather, resort) {
 
 // --- the filters --------------------------------------------------------------------------------------------------
 
+// The trip's questions start unanswered (no days, no levels: 0 and empty), and no resort is ranked until they are.
 // The filters as the map has them (map.js): the countries chosen whole, and some regions of others,
 // "<country>:<region>"; and in the address by the same names, finder.html?country=at&region=fr:Savoie&status=open.
 /**
@@ -723,8 +724,8 @@ function readFilter() {
     from: start,
     // A weekend at first; at most MAX_DAYS.
     to: isDay(to) && to >= start && to <= addDays(start, MAX_DAYS - 1) ? to : addDays(start, 1),
-    days: DAYS.some(([n]) => n === days) ? days : 3,
-    levels: new Set(params.has("level") ? levels : ["intermediate"]),
+    days: DAYS.some(([n]) => n === days) ? days : 0,
+    levels: new Set(levels),
     // Country codes only: anything else would stop the page in countryName().
     countries: new Set(list("country").filter((c) => /^[a-z]{2}$/.test(c))),
     regions: new Set(params.getAll("region")),
@@ -738,12 +739,13 @@ function readFilter() {
 /** @param {TripFilter} filter */
 function writeFilter(filter) {
   const params = new URLSearchParams();
-  if (filter.soon) params.set("days", String(filter.days));
-  else {
+  if (filter.soon) {
+    if (filter.days) params.set("days", String(filter.days));
+  } else {
     params.set("from", filter.from);
     params.set("to", filter.to);
   }
-  params.set("level", [...filter.levels].join(","));
+  if (filter.levels.size) params.set("level", [...filter.levels].join(","));
   if (filter.countries.size) params.set("country", [...filter.countries].join(","));
   for (const region of filter.regions) params.append("region", region);
   for (const key of Object.keys(DEFAULT_WEIGHTS)) params.set(key, String(filter.weights[key]));
@@ -857,11 +859,11 @@ function filterPanel(filter, all, apply) {
     updates.push(() => chip.setAttribute("aria-pressed", String(pressed())));
   }
 
-  // Who's skiing: any of the levels, one at least.
+  // Who's skiing: any of the levels (none is the question unanswered).
   const levels = byId("levels");
   for (const [level, label] of Object.entries(LEVEL_LABELS)) {
     const chip = button("chip", label, () => {
-      if (filter.levels.has(level) && filter.levels.size > 1) filter.levels.delete(level);
+      if (filter.levels.has(level)) filter.levels.delete(level);
       else filter.levels.add(level);
       apply();
     });
@@ -1168,6 +1170,34 @@ function render(list, trip, checking, more, closed = 0) {
   );
 }
 
+// The questions a trip needs answered before the resorts are ranked for it, each with whether it is.
+/** @param {TripFilter} filter @returns {[string, boolean][]} */
+const questions = (filter) => [
+  [t("When, and for how long"), !filter.soon || filter.days > 0],
+  [t("Who's skiing"), filter.levels.size > 0],
+];
+const answered = (/** @type {TripFilter} */ filter) => questions(filter).every(([, done]) => done);
+
+// In the results' place until then: the questions, those answered ticked.
+/** @param {TripFilter} filter */
+function ask(filter) {
+  page.replaceChildren(
+    el(
+      "div",
+      { class: "ask" },
+      el("h2", {}, t("A few questions first")),
+      el("p", { class: "muted" }, t("Answer them in “Your trip”, and we rank the resorts for it.")),
+      el(
+        "ul",
+        {},
+        ...questions(filter).map(([question, done]) =>
+          el("li", done ? { class: "done" } : {}, el("span", { class: "tick", "aria-hidden": "true" }), question),
+        ),
+      ),
+    ),
+  );
+}
+
 /** @type {Candidate[]} */
 let pool = [];
 let run = 0;
@@ -1177,6 +1207,13 @@ let showing = SHOWN;
 /** @param {TripFilter} filter */
 async function update(filter) {
   writeFilter(filter);
+  const ready = answered(filter);
+  /** @type {HTMLButtonElement} */ (document.getElementById("show-results")).disabled = !ready;
+  if (!ready) {
+    run++;
+    ask(filter);
+    return;
+  }
   const trip = tripOf(filter);
   const mine = ++run;
   const list = shortlist(pool, filter);
@@ -1222,9 +1259,10 @@ async function start() {
     update(filter);
   };
   redraw = filterPanel(filter, pool, apply);
-  // On a phone the panel starts closed, as the map's, and its last button closes it and goes to the results.
+  // On a phone the panel starts closed, as the map's, once its questions are answered (a shared link); its last button
+  // closes it and goes to the results.
   const panel = /** @type {HTMLDetailsElement} */ (document.getElementById("panel"));
-  if (matchMedia("(max-width: 800px)").matches) panel.open = false;
+  if (matchMedia("(max-width: 800px)").matches && answered(filter)) panel.open = false;
   document.getElementById("show-results")?.addEventListener("click", () => {
     panel.open = false;
     panel.scrollIntoView({ behavior: "smooth", block: "start" });

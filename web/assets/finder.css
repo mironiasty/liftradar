@@ -422,6 +422,58 @@ h1.page {
     font-weight: 600;
     cursor: pointer;
   }
+  /* Until the trip's questions are answered. */
+  .show-results:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+/* Before the results: the trip's questions, a tick by those answered. */
+.ask {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.ask h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+.ask p {
+  margin: 0;
+}
+.ask ul {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+.ask li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ask .tick {
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+}
+.ask .done {
+  color: var(--muted);
+  font-weight: 400;
+}
+.ask .done .tick {
+  border-color: var(--open);
+  background:
+    var(--open)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
 }
 
 /* The results: a card each, its criteria as bars with why. */
