@@ -178,12 +178,15 @@ shows them on its card. Otherwise the trip is a range of
 dates, from one day to another (at most 14 days, a weekend at first), each end keeping the other on its side.
 
 No resort is ranked until two questions are answered (`questions()`): when (last minute with a day, a weekend or a
-week, or dates) and who skis (a level at least, or a kind of trip under "Who's going", which sets them). Until then the
-results' place lists the two, a tick by those answered, and on a phone the panel starts open and its "Show the
-resorts" is disabled; an address with both (a shared link) ranks at once.
+week, or dates) and who skis (a level at least). A visitor without them in the address gets the questions first, one
+at a time in place of the panel and the results (`questionsFirst()`): when (a day, the weekend, a week, or dates), who's
+going (a kind of trip from `GROUPS`, or the levels picked one by one) and where (all of Europe, or countries picked),
+then the results, the panel changing the answers (on a phone closed, its button showing them). An address with both (a
+shared link) ranks at once; a visitor who unpresses every level in the panel gets the two questions, ticked as
+they're answered, in the results' place, and on a phone a disabled "Show the resorts".
 
 The filters are the map's (see `filterPanel()` in `assets/map.js`), in a panel beside the results (over them on a
-phone, closed at first once the questions are answered): rows of buttons for when, how long (last minute), the resort's size and each priority, two
+phone, closed, its button showing the answers): rows of buttons for when, how long (last minute), the resort's size and each priority, two
 dates for a range, chips for who's going (`GROUPS`: with kids, a mixed group, advanced friends, each setting the
 levels, the size and the priorities, pressed while the levels and size are its own; with kids also `kids=1`, pressed
 while it's set, and pressed again unsets it), for who skis and for the

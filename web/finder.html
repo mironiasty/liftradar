@@ -88,9 +88,10 @@
     <h1 class="page" data-i18n>Find a resort</h1>
   </div>
   <p class="lede" data-i18n>Tell us about your trip, and we rank the resorts we follow by how well they suit it.</p>
-  <div class="finder-layout">
+  <section class="wizard" id="wizard" aria-label="Your trip" hidden></section>
+  <div class="finder-layout" id="finder-layout">
     <details class="panel" id="panel" open>
-      <summary><span data-i18n>Your trip</span><span class="badge-count" id="shown" aria-live="polite" hidden></span></summary>
+      <summary><span data-i18n>Your trip</span><span class="trip-summary" id="trip-summary"></span><span class="badge-count" id="shown" aria-live="polite" hidden></span></summary>
       <div class="panel-body">
         <div class="filter-head">
           <h3 id="when-title" data-i18n>When</h3>

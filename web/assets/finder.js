@@ -663,12 +663,16 @@ const SIZES = /** @type {[string, string, string][]} */ ([
 // One is pressed while the levels and the size are its own; "with kids" while the trip is with kids (kids=1), which
 // also ranks glaciers low, and pressed again is no longer.
 /**
- * @type {{ key: string, label: string, levels: string[], size: string, kids: boolean, weights: Record<string, number> }[]}
+ * @type {{
+ *   key: string, label: string, about: string, levels: string[], size: string, kids: boolean,
+ *   weights: Record<string, number>
+ * }[]}
  */
 const GROUPS = [
   {
     key: "kids",
     label: t("With kids"),
+    about: t("Beginners and intermediates: smaller resorts, not too high, in mild weather"),
     levels: ["beginner", "intermediate"],
     size: "small",
     kids: true,
@@ -677,6 +681,7 @@ const GROUPS = [
   {
     key: "mixed",
     label: t("Mixed group"),
+    about: t("From beginners to advanced: as many km as the trip wants"),
     levels: ["beginner", "intermediate", "advanced"],
     size: "any",
     kids: false,
@@ -685,12 +690,32 @@ const GROUPS = [
   {
     key: "friends",
     label: t("Advanced friends"),
+    about: t("Advanced and experts: big resorts and fresh snow"),
     levels: ["advanced", "expert"],
     size: "big",
     kids: false,
     weights: { snow: 1, powder: 2, sun: 0 },
   },
 ];
+// The kind of trip the filter is: with kids while it's set, else the one whose levels and size it has.
+/** @param {TripFilter} filter */
+const groupOf = (filter) =>
+  GROUPS.find((group) =>
+    group.kids
+      ? filter.kids
+      : !filter.kids &&
+        filter.size === group.size &&
+        filter.levels.size === group.levels.length &&
+        group.levels.every((l) => filter.levels.has(l)),
+  );
+/** @param {TripFilter} filter @param {(typeof GROUPS)[number]} group */
+function chooseGroup(filter, group) {
+  filter.levels = new Set(group.levels);
+  filter.size = group.size;
+  filter.kids = group.kids;
+  Object.assign(filter.weights, group.weights);
+}
+
 const WEIGHT_CRITERIA = /** @type {Record<string, string>} */ ({
   snow: t("Sure snow"),
   powder: t("Fresh snow"),
@@ -838,21 +863,10 @@ function filterPanel(filter, all, apply) {
   // Who's going: a kind of trip sets the levels, the size and what matters.
   const groups = byId("groups");
   for (const group of GROUPS) {
-    const pressed = () =>
-      group.kids
-        ? filter.kids
-        : !filter.kids &&
-          filter.size === group.size &&
-          filter.levels.size === group.levels.length &&
-          group.levels.every((l) => filter.levels.has(l));
+    const pressed = () => (group.kids ? filter.kids : groupOf(filter) === group);
     const chip = button("chip", group.label, () => {
       if (group.kids && filter.kids) filter.kids = false;
-      else {
-        filter.levels = new Set(group.levels);
-        filter.size = group.size;
-        filter.kids = group.kids;
-        Object.assign(filter.weights, group.weights);
-      }
+      else chooseGroup(filter, group);
       apply();
     });
     groups.append(chip);
@@ -1022,6 +1036,21 @@ function filterPanel(filter, all, apply) {
   openChip.append(el("span", { class: "dot", style: "--c: var(--open)" }), t("Open now"));
   byId("status").append(openChip);
   updates.push(() => openChip.setAttribute("aria-pressed", String(filter.open)));
+
+  // The answers on the panel's button (a phone's): when, who, where.
+  const summary = byId("trip-summary");
+  updates.push(() => {
+    const when = filter.soon
+      ? (DAYS.find(([n]) => n === filter.days)?.[1] ?? "")
+      : daysName({ start: filter.from, end: filter.to });
+    const who = groupOf(filter)?.label ?? [...filter.levels].map((level) => LEVEL_LABELS[level]).join(", ");
+    const places = [
+      ...[...filter.countries].map((country) => countryName(country)),
+      ...[...filter.regions].map((key) => key.slice(key.indexOf(":") + 1) || t("Other")),
+    ];
+    const where = places.length > 2 ? `${places[0]} +${places.length - 1}` : places.join(", ");
+    summary.textContent = [when, who, where].filter(Boolean).join(" · ");
+  });
 
   // "Clear" and the count on the panel's button, while a place or the status is chosen.
   const placed = () => filter.countries.size > 0 || filter.regions.size > 0 || filter.open;
@@ -1198,6 +1227,185 @@ function ask(filter) {
   );
 }
 
+// --- the questions first ------------------------------------------------------------------------------------------
+
+// A visitor without answers (no when, no levels in the address) gets the questions one at a time, in place of the
+// panel and the results: when, who, where. Then done() shows the results, and the panel changes the answers.
+/** @param {TripFilter} filter @param {Candidate[]} all @param {() => void} done */
+function questionsFirst(filter, all, done) {
+  const box = /** @type {HTMLElement} */ (document.getElementById("wizard"));
+  const layout = /** @type {HTMLElement} */ (document.getElementById("finder-layout"));
+  const STEPS = 3;
+  let first = true;
+  /** @param {number} n @param {(() => void) | null} back @param {string} title @param {...any} body */
+  const show = (n, back, title, ...body) => {
+    const heading = el("h2", { tabindex: "-1" }, title);
+    box.replaceChildren(
+      el("p", { class: "step" }, t("Question {n} of {total}", { n, total: STEPS })),
+      heading,
+      ...body,
+      back ? button("back", t("← Back"), back) : "",
+    );
+    // After an answer the next question takes the focus, and comes into view on a phone.
+    if (!first) {
+      heading.focus({ preventScroll: true });
+      if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" });
+    }
+    first = false;
+  };
+  /** @param {string} label @param {string} about @param {() => void} pick */
+  const option = (label, about, pick) => {
+    const node = button("option", "", pick);
+    node.append(el("b", {}, label), about ? el("span", {}, about) : "");
+    return node;
+  };
+  /** @param {string} label @param {() => void} next */
+  const nextButton = (label, next) => button("next", label, next);
+
+  const when = () =>
+    show(
+      1,
+      null,
+      t("When are you going?"),
+      el(
+        "div",
+        { class: "options" },
+        ...[
+          [1, t("For a day"), t("The best day of the next two weeks, by the forecast")],
+          [3, t("For the weekend"), t("The nearest one")],
+          [7, t("For a week"), t("The best days of the next two weeks, by the forecast")],
+        ].map(([days, label, about]) =>
+          option(/** @type {string} */ (label), /** @type {string} */ (about), () => {
+            filter.soon = true;
+            filter.days = /** @type {number} */ (days);
+            who();
+          }),
+        ),
+        option(t("I have dates"), t("Up to two weeks"), dates),
+      ),
+    );
+
+  const dates = () => {
+    const from = /** @type {HTMLInputElement} */ (el("input", { type: "date", value: filter.from, min: today() }));
+    const to = /** @type {HTMLInputElement} */ (el("input", { type: "date", value: filter.to, min: filter.from }));
+    // Each end keeps the other on its side, and the trip within MAX_DAYS.
+    from.addEventListener("change", () => {
+      if (!from.value) return;
+      to.min = from.value;
+      if (to.value < from.value) to.value = from.value;
+      if (to.value > addDays(from.value, MAX_DAYS - 1)) to.value = addDays(from.value, MAX_DAYS - 1);
+    });
+    to.addEventListener("change", () => {
+      if (to.value && to.value < from.value) from.value = to.value;
+    });
+    show(
+      1,
+      when,
+      t("When are you going?"),
+      el(
+        "div",
+        { class: "dates" },
+        el("label", {}, el("span", {}, t("From")), from),
+        el("label", {}, el("span", {}, t("To")), to),
+      ),
+      nextButton(t("Next"), () => {
+        if (!from.value || !to.value) return;
+        filter.soon = false;
+        filter.from = from.value;
+        filter.to = to.value > addDays(from.value, MAX_DAYS - 1) ? addDays(from.value, MAX_DAYS - 1) : to.value;
+        who();
+      }),
+    );
+  };
+
+  const who = () =>
+    show(
+      2,
+      when,
+      t("Who's going?"),
+      el(
+        "div",
+        { class: "options" },
+        ...GROUPS.map((group) =>
+          option(group.label, group.about, () => {
+            chooseGroup(filter, group);
+            where();
+          }),
+        ),
+        option(t("I'll pick the levels"), t("Who's skiing, from beginners to experts"), levels),
+      ),
+    );
+
+  const levels = () => {
+    filter.kids = false;
+    const next = nextButton(t("Next"), where);
+    const chips = Object.entries(LEVEL_LABELS).map(([level, label]) => {
+      const chip = button("chip", label, () => {
+        if (filter.levels.has(level)) filter.levels.delete(level);
+        else filter.levels.add(level);
+        draw();
+      });
+      return /** @type {[string, HTMLElement]} */ ([level, chip]);
+    });
+    const draw = () => {
+      for (const [level, chip] of chips) chip.setAttribute("aria-pressed", String(filter.levels.has(level)));
+      /** @type {HTMLButtonElement} */ (next).disabled = !filter.levels.size;
+    };
+    show(
+      2,
+      who,
+      t("Who's skiing?"),
+      el("p", { class: "muted" }, t("Pick more than one for a mixed group: a resort then has to suit everyone.")),
+      el("div", { class: "chips" }, ...chips.map(([, chip]) => chip)),
+      next,
+    );
+    draw();
+  };
+
+  const where = () => {
+    /** @type {Map<string, number>} */
+    const counts = new Map();
+    for (const c of all) counts.set(c.r.country, (counts.get(c.r.country) ?? 0) + 1);
+    const countries = [...counts.keys()].sort((a, b) => countryName(a).localeCompare(countryName(b), LANG));
+    const go = nextButton("", () => {
+      box.hidden = true;
+      layout.hidden = false;
+      done();
+    });
+    const chips = countries.map((country) => {
+      const chip = button("chip", "", () => {
+        if (filter.countries.has(country)) filter.countries.delete(country);
+        else filter.countries.add(country);
+        draw();
+      });
+      chip.append(
+        el("span", { class: "flag", "data-country": country, "aria-hidden": "true" }),
+        countryName(country),
+        el("span", { class: "count" }, String(counts.get(country))),
+      );
+      return /** @type {[string, HTMLElement]} */ ([country, chip]);
+    });
+    const draw = () => {
+      for (const [country, chip] of chips) chip.setAttribute("aria-pressed", String(filter.countries.has(country)));
+      go.textContent = filter.countries.size ? t("Show the resorts") : t("Show the resorts of all of Europe");
+    };
+    filter.regions.clear();
+    show(
+      3,
+      who,
+      t("Where?"),
+      el("p", { class: "muted" }, t("All of Europe, or only the countries you pick.")),
+      el("div", { class: "chips countries" }, ...chips.map(([, chip]) => chip)),
+      go,
+    );
+    draw();
+  };
+
+  layout.hidden = true;
+  box.hidden = false;
+  when();
+}
+
 /** @type {Candidate[]} */
 let pool = [];
 let run = 0;
@@ -1259,15 +1467,17 @@ async function start() {
     update(filter);
   };
   redraw = filterPanel(filter, pool, apply);
-  // On a phone the panel starts closed, as the map's, once its questions are answered (a shared link); its last button
+  // On a phone the panel is closed over the results, as the map's, its button showing the answers; its last button
   // closes it and goes to the results.
   const panel = /** @type {HTMLDetailsElement} */ (document.getElementById("panel"));
-  if (matchMedia("(max-width: 800px)").matches && answered(filter)) panel.open = false;
+  if (matchMedia("(max-width: 800px)").matches) panel.open = false;
   document.getElementById("show-results")?.addEventListener("click", () => {
     panel.open = false;
     panel.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  apply();
+  // The questions first, without answers in the address.
+  if (answered(filter)) apply();
+  else questionsFirst(filter, pool, apply);
 }
 
 start().catch((error) => page.replaceChildren(el("p", {}, t("Could not load the data ({message})", error))));

@@ -359,6 +359,10 @@ h1.page {
   .panel summary::-webkit-details-marker {
     display: none;
   }
+  /* The answers take its place: the count of resorts is over the results. */
+  .panel summary .badge-count {
+    display: none;
+  }
   .panel-body {
     max-height: none;
     margin-top: 8px;
@@ -427,6 +431,138 @@ h1.page {
     opacity: 0.45;
     cursor: default;
   }
+}
+
+/* The questions first, one at a time (finder.js, questionsFirst()), in place of the panel and the results. */
+.finder-layout[hidden],
+.wizard[hidden] {
+  display: none;
+}
+.wizard {
+  box-sizing: border-box;
+  max-width: 600px;
+  margin: 20px auto 0;
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.wizard .step {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.wizard h2 {
+  margin: 4px 0 16px;
+  font-size: 1.45rem;
+  outline: none;
+}
+.wizard > p.muted {
+  margin: -8px 0 14px;
+}
+.wizard .options {
+  display: grid;
+  gap: 10px;
+}
+.wizard .option {
+  display: grid;
+  gap: 3px;
+  padding: 14px 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--chip);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wizard .option b {
+  font-size: 1.05rem;
+}
+.wizard .option span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.wizard .option:hover,
+.wizard .option:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+.wizard .chips {
+  gap: 8px;
+}
+.wizard .chip {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+}
+.wizard .chip .flag {
+  flex: none;
+}
+.wizard .dates {
+  max-width: 320px;
+  gap: 10px 12px;
+}
+.wizard .dates input {
+  padding: 8px 10px;
+  font-size: 16px;
+}
+.wizard .next {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wizard .next:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.wizard .next:focus-visible,
+.wizard .back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.wizard .back {
+  margin-top: 14px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.wizard .back:hover {
+  color: var(--accent);
+}
+@media (max-width: 560px) {
+  .wizard {
+    margin-top: 14px;
+    padding: 18px 16px;
+  }
+  .wizard h2 {
+    font-size: 1.3rem;
+  }
+}
+/* The answers on the panel's button, on a phone. */
+.trip-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* Before the results: the trip's questions, a tick by those answered. */
