@@ -385,6 +385,23 @@ a.brand:focus-visible,
 .updated-menu {
   position: relative;
 }
+/* "Beta" by the name of a page still finding its feet (the finder: its title and the home page's banner). */
+.beta {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+h1 .beta {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
 /* A page's title with the update time's pill at its right (Today, Stats, a country's and an area's page; the home
    page's draft has it under its centred title): the pill's one place on the pages with a title. Under the title, still
    at the right, where there's no room. */
