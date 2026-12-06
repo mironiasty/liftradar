@@ -190,8 +190,8 @@ phone, closed, its button showing the answers): rows of buttons for when, how lo
 dates for a range, chips for who's going (`GROUPS`: with kids, a mixed group, advanced friends, each setting the
 levels, the size and the priorities, pressed while the levels and size are its own; with kids also `kids=1`, pressed
 while it's set, and pressed again unsets it), for who skis and for the
-status, and the countries with a count each and their regions under them, a search over both, "Clear", and the
-places and status chosen as removable chips over the results. Its styles are a copy of `map.css`'s, laid out on the
+status, and the countries with a count each and their regions under them, a search over both, and "Clear" (the
+places and status chosen aren't repeated over the results: they're the panel's, and on a phone its button shows them). Its styles are a copy of `map.css`'s, laid out on the
 page rather than over a map. They're kept in the address by the map's names where they're the same
 (`?days=3&level=beginner,advanced&size=small&country=at&region=fr:Savoie&status=open&snow=2` for last minute;
 `from=2026-12-12&to=2026-12-15` instead of `days` for a range of dates).

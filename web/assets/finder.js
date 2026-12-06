@@ -1083,32 +1083,6 @@ function filterPanel(filter, all, apply) {
     shown.hidden = clear.hidden = !placed();
   });
 
-  // The places and the status chosen, over the results, each with a button to remove it.
-  const bar = byId("active-filters");
-  /** @param {string} text @param {() => void} remove @param {string} [flag] */
-  const removable = (text, remove, flag = "") => {
-    const chip = button("chip on", "", () => {
-      remove();
-      apply();
-    });
-    chip.setAttribute("aria-label", t("Remove filter: {name}", { name: text }));
-    if (flag) chip.append(el("span", { class: "flag", "data-country": flag, "aria-hidden": "true" }));
-    chip.append(text, el("span", { class: "x", "aria-hidden": "true" }, "×"));
-    return chip;
-  };
-  updates.push(() => {
-    const chips = [];
-    if (filter.open) chips.push(removable(t("Open now"), () => (filter.open = false)));
-    for (const country of filter.countries)
-      chips.push(removable(countryName(country), () => filter.countries.delete(country), country));
-    for (const key of filter.regions) {
-      const at = key.indexOf(":");
-      chips.push(removable(key.slice(at + 1) || t("Other"), () => filter.regions.delete(key), key.slice(0, at)));
-    }
-    bar.replaceChildren(...chips);
-    bar.hidden = !chips.length;
-  });
-
   return () => {
     for (const update of updates) update();
   };

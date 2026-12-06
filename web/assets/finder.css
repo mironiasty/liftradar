@@ -289,32 +289,6 @@ h1.page {
   color: var(--fg);
 }
 
-/* The places and the status chosen, over the results, each removable. */
-.active-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-.active-filters[hidden] {
-  display: none;
-}
-.active-filters .chip {
-  padding: 3px 6px 3px 9px;
-  border: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-size: 0.8rem;
-  font-weight: 500;
-  box-shadow: var(--shadow);
-}
-.active-filters .x {
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1;
-  padding: 0 2px;
-}
-
 /* On a phone the panel's last button closes it and goes to the results. */
 .show-results {
   display: none;
