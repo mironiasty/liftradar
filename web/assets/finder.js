@@ -1058,24 +1058,6 @@ function filterPanel(filter, all, apply) {
     summary.textContent = [when, who, where].filter(Boolean).join(" · ");
   });
 
-  // "Clear" and the count on the panel's button, while a place or the status is chosen.
-  const placed = () => filter.countries.size > 0 || filter.regions.size > 0 || filter.open;
-  const clear = byId("clear");
-  clear.addEventListener("click", () => {
-    filter.countries.clear();
-    filter.regions.clear();
-    filter.open = false;
-    apply();
-  });
-  const shown = byId("shown");
-  updates.push(() => {
-    shown.textContent = t("{shown} of {total}", {
-      shown: all.filter((c) => counted(c) && inPlace(filter, c.r)).length,
-      total: all.length,
-    });
-    shown.hidden = clear.hidden = !placed();
-  });
-
   return () => {
     for (const update of updates) update();
   };

@@ -63,7 +63,11 @@ h1.page {
 .filter-head h3 {
   margin-top: 0;
 }
-.clear {
+/* "Start over": back to the questions, beside the first heading. */
+.restart {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 0;
   border: 0;
   background: none;
@@ -73,17 +77,12 @@ h1.page {
   font-weight: 600;
   cursor: pointer;
 }
-.clear:hover {
-  text-decoration: underline;
+.restart::before {
+  content: "↺";
+  font-size: 1.15em;
 }
-.badge-count {
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--bg);
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+.restart:hover {
+  text-decoration: underline;
 }
 .hint {
   margin: 6px 0 0;
@@ -332,10 +331,6 @@ h1.page {
   .panel summary::-webkit-details-marker {
     display: none;
   }
-  /* The answers take its place: the count of resorts is over the results. */
-  .panel summary .badge-count {
-    display: none;
-  }
   /* Part of the page, so a swipe on it scrolls the page. */
   .panel-body {
     max-height: none;
@@ -360,8 +355,11 @@ h1.page {
     flex: 1;
     padding: 8px 6px;
   }
+  /* The name over its choices, across the panel. */
   .weight {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: normal;
     gap: 4px;
   }
   .weight + .weight {
@@ -392,11 +390,15 @@ h1.page {
     font-size: 0.82rem;
   }
   .show-results {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
+    min-height: 48px;
     margin-top: 20px;
     padding: 12px;
     border: 0;
+    border-radius: 12px;
     background: var(--accent);
     color: var(--bg);
     font: inherit;
@@ -408,28 +410,6 @@ h1.page {
     opacity: 0.45;
     cursor: default;
   }
-}
-
-/* "Start over": back to the questions, at the panel's top. */
-.restart {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 4px;
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-}
-.restart::before {
-  content: "↺";
-  font-size: 1.1em;
-}
-.restart:hover {
-  text-decoration: underline;
 }
 
 /* The questions first, one at a time (finder.js, questionsFirst()), in place of the panel and the results. */

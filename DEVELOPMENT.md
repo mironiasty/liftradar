@@ -182,7 +182,7 @@ No resort is ranked until two questions are answered (`questions()`): when (last
 week, or dates) and who skis (a level at least). A visitor without them in the address gets the questions first, one
 at a time in place of the panel and the results (`questionsFirst()`): when (a day, the weekend, a week, or dates), who's
 going (a kind of trip from `GROUPS`, or the levels picked one by one), what matters (the priorities, the size and "only open now", set by who's going: a group's own, or `levelDefaults()` for the levels, as the group they're nearest) and where (all of Europe, or countries picked, each with its regions under it: the whole country or some of them),
-then the results, the panel changing the answers ("Start over", at its top, forgets them and asks again) (on a phone closed, its button showing them). An address with both (a
+then the results, the panel changing the answers ("Start over", beside its first heading, forgets them and asks again) (on a phone closed, its button showing them). An address with both (a
 shared link) ranks at once; a visitor who unpresses every level in the panel gets the two questions, ticked as
 they're answered, in the results' place, and on a phone a disabled "Show the resorts".
 
@@ -191,7 +191,7 @@ phone, closed, its button showing the answers): rows of buttons for when, how lo
 dates for a range, chips for who's going (`GROUPS`: with kids, a mixed group, advanced friends, each setting the
 levels, the size and the priorities, pressed while the levels and size are its own; with kids also `kids=1`, pressed
 while it's set, and pressed again unsets it), for who skis and for the
-status, and the countries with a count each and their regions under them, a search over both, and "Clear" (the
+status, and the countries with a count each and their regions under them, a search over both (the
 places and status chosen aren't repeated over the results: they're the panel's, and on a phone its button shows them). Its styles are a copy of `map.css`'s, laid out on the
 page rather than over a map. They're kept in the address by the map's names where they're the same
 (`?days=3&level=beginner,advanced&size=small&country=at&region=fr:Savoie&status=open&snow=2` for last minute;
