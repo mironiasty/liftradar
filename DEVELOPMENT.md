@@ -105,6 +105,25 @@ form above. The filters set show as chips over the table and over the map, each 
 table's panel opens; with `#results` (the home page's quick searches and its search's Enter) the page starts at the
 toolbar, past its title.
 
+## My region
+
+A visitor can make one place their region: a country, or one region of it, with the pin ("Set as my region") beside
+the place filter of the table, the map (in its bar of active filters, while one place is chosen), Today and Stats.
+It's kept only in the browser, like the favourites (`localStorage` `home-place`, `{"country": "at", "region":
+"Tirol"}`, `region` empty for a whole country), and the pin, filled ("My region"), forgets it again. The code is in
+`common.js` (`homePlace()`, `addHomePlace()`, `chosePlace()`, `homePlaceButton()`, `homePlaceMenu()`).
+
+- Those four pages open with it when their address names no place (`country=`, `region=`): it's put in their
+  params as `?country=at&region=Tirol` and so in the address, as if chosen there. An address with a place always
+  wins, so a shared link shows the same everywhere; the map opened on a resort (`?r=`) leaves it out, and so do the
+  pages the build draws (`window.PRERENDER`).
+- On every page, a filled pin in the header names it (before the links; on phones, where they fill the row, in a row
+  of its own under them, and on the map beside the update time); its menu turns it off for the visit ("See all of Europe on this
+  visit", `sessionStorage` `home-place-off`) or on again, and forgets it. Choosing "All countries" (or clearing the
+  map's places, or the table's "Show all") also turns it off for the visit, and choosing the region itself turns it
+  back on; another place changes nothing. Off, the header's pin stays, greyed and crossed out.
+- The table, searching, offers the matches the place leaves out ("3 more outside Tirol →"), which shows all places.
+
 ## Home page
 
 `index.html` (`assets/home.js`, `assets/home.css`) is the first page, `/` in each language (`/pl/`). Until December

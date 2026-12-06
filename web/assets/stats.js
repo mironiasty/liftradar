@@ -24,6 +24,8 @@ const tableBody = document.querySelector("#daily tbody");
 closeOnOutside(/** @type {HTMLDetailsElement} */ (document.querySelector(".updated-menu")));
 
 const saved = new URLSearchParams(location.search);
+// Without a place there, the visitor's region (common.js, "My region").
+addHomePlace(saved);
 /** @type {IndexResort[]} */
 let resorts = [];
 /** @type {Stats} */
@@ -282,14 +284,25 @@ function fillFilters() {
   const countries = [...new Set(resorts.map((r) => r.country))].sort((a, b) =>
     countryName(a).localeCompare(countryName(b), LANG),
   );
-  const showCountry = countryMenu(countryMenuNode, countries, (code) => choose(code));
+  const showCountry = countryMenu(countryMenuNode, countries, (code) => {
+    choose(code);
+    chosePlace(code ? { country: code, region: "" } : null);
+  });
   const choose = (code, region) => {
     country = code;
     showCountry(code);
     fillRegions(region);
     render();
+    pin.update();
   };
-  regionSelect.addEventListener("change", render);
+  regionSelect.addEventListener("change", () => {
+    render();
+    chosePlace({ country, region: regionSelect.value });
+  });
+  // The pin that makes the place chosen the visitor's region.
+  const pin = homePlaceButton(() => (country ? { country, region: regionSelect.value } : null));
+  regionSelect.after(pin.node);
+  regionSelect.addEventListener("change", pin.update);
   choose(countries.find((code) => code === saved.get("country")) ?? "", saved.get("region") ?? "");
 }
 

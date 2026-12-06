@@ -20,6 +20,8 @@ const updatedMenu = /** @type {HTMLDetailsElement} */ (document.querySelector(".
 closeOnOutside(updatedMenu);
 
 const saved = new URLSearchParams(location.search);
+// Without a place there, the visitor's region (common.js, "My region").
+addHomePlace(saved);
 // Set by the build (scripts/changes.mjs), which draws each day's page with prerender().
 const PRERENDERING = Boolean(window.PRERENDER);
 // The day in the address: /changes/2026-11-26 (or ?d=, as the dev server's page has it too); none at /today.
@@ -432,14 +434,26 @@ function fillFilters() {
   const countries = [...new Set(file.regions.filter((r) => r.tracked).map((r) => r.c))].sort((a, b) =>
     countryName(a).localeCompare(countryName(b), LANG),
   );
-  const showCountry = countryMenu(countryNode, countries, (code) => choose(code));
+  const showCountry = countryMenu(countryNode, countries, (code) => {
+    choose(code);
+    chosePlace(code ? { country: code, region: "" } : null);
+  });
   const choose = (/** @type {string} */ code, /** @type {string} */ region = "") => {
     country = code;
     showCountry(code);
     fillRegions(region);
     render();
+    pin.update();
   };
-  regionSelect.addEventListener("change", render);
+  regionSelect.addEventListener("change", () => {
+    render();
+    chosePlace({ country, region: regionSelect.value });
+  });
+  // The pin that makes the place chosen the visitor's region.
+  const pin = homePlaceButton(() => (country ? { country, region: regionSelect.value } : null));
+  // Not in the days' pages the build draws (the visitor's own).
+  if (!PRERENDERING) regionSelect.after(pin.node);
+  regionSelect.addEventListener("change", pin.update);
   favouritesButton.setAttribute("aria-pressed", String(onlyFavourites));
   favouritesButton.addEventListener("click", () => {
     onlyFavourites = !onlyFavourites;

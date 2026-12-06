@@ -224,6 +224,13 @@ select:focus {
   font: inherit;
   cursor: pointer;
 }
+/* "3 more outside Tirol →" after the count (table.js), while a search finds resorts the place leaves out. */
+.chip.outside {
+  color: var(--accent);
+}
+.chip.outside[hidden] {
+  display: none;
+}
 .chip:hover {
   border-color: var(--muted);
 }

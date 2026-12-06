@@ -39,6 +39,17 @@ let country = "";
 // map's address), as readPlaces() gives them: a chip over the table names them, and choosing a country replaces them.
 /** @type {{ countries: Set<string>, regions: Set<string> } | null} */
 let otherPlaces = null;
+// The place chosen in the menu and the region list, which the pin beside them can make the visitor's region.
+const pin = homePlaceButton(() =>
+  otherPlaces || !country ? null : { country, region: /** @type {HTMLSelectElement} */ (regionSelect).value },
+);
+regionSelect.after(pin.node);
+// A search's matches the place leaves out, as a button after the count that shows all places.
+const outside = el("button", { type: "button", class: "chip outside" });
+outside.hidden = true;
+count.after(outside);
+let showAllPlaces = () => {};
+outside.addEventListener("click", () => showAllPlaces());
 // Statuses chosen with the chips; none chosen shows every resort.
 const shownStatuses = new Set();
 // Each status chip's count element, by status.
@@ -174,15 +185,18 @@ function showActiveFilters() {
   const chips = ADVANCED.filter((f) => chosenAdvanced.has(f.param)).map((f) =>
     chip(`${f.label}: ${rangeText(f, chosenAdvanced.get(f.param))}`, () => chosenAdvanced.delete(f.param)),
   );
-  if (otherPlaces) {
-    const names = [
-      ...[...otherPlaces.countries].map(countryName),
-      ...[...otherPlaces.regions].map((key) => key.slice(3) || countryName(key.slice(0, 2))),
-    ];
-    chips.unshift(chip(names.join(", "), () => (otherPlaces = null)));
-  }
+  if (otherPlaces) chips.unshift(chip(otherPlaceNames().join(", "), () => (otherPlaces = null)));
   box.replaceChildren(...chips);
   box.hidden = !chips.length;
+}
+
+// The names of otherPlaces: countries, and regions (a country's name for its resorts without one).
+function otherPlaceNames() {
+  if (!otherPlaces) return [];
+  return [
+    ...[...otherPlaces.countries].map(countryName),
+    ...[...otherPlaces.regions].map((key) => key.slice(3) || countryName(key.slice(0, 2))),
+  ];
 }
 
 function clearAdvanced() {
@@ -198,6 +212,8 @@ const byKey = new Map();
 // &sort=-lifts_open; the filters as the map's, writeFilters()),
 // so going back to the list keeps them; resort.js's "All resorts" link reuses the last one (LIST_KEY).
 const saved = new URLSearchParams(location.search);
+// Without a place there, the visitor's region (common.js, "My region").
+addHomePlace(saved);
 
 // Same colours as the map.
 const STATUS = {
@@ -321,16 +337,18 @@ function filter() {
   const query = fold(search.value.trim());
   const region = regionSelect.value;
   let shown = 0;
+  let outsideShown = 0;
   // A chip counts the resorts the other filters leave, whichever statuses are chosen.
   const totals = {};
   for (const tr of rows) {
     const v = values.get(tr);
-    const matches =
-      (searchText.get(tr) ?? "").includes(query) &&
-      (otherPlaces
-        ? otherPlaces.countries.has(v.country) || otherPlaces.regions.has(`${v.country}:${v.regionName ?? ""}`)
-        : (!country || v.country === country) && (!region || v.regionName === region)) &&
-      matchesAdvanced(/** @type {IndexResort} */ (resortOf.get(tr)));
+    const inPlace = otherPlaces
+      ? otherPlaces.countries.has(v.country) || otherPlaces.regions.has(`${v.country}:${v.regionName ?? ""}`)
+      : (!country || v.country === country) && (!region || v.regionName === region);
+    const others =
+      (searchText.get(tr) ?? "").includes(query) && matchesAdvanced(/** @type {IndexResort} */ (resortOf.get(tr)));
+    const matches = inPlace && others;
+    if (query && !inPlace && others && (!shownStatuses.size || shownStatuses.has(v.status))) outsideShown++;
     if (matches) totals[v.status] = (totals[v.status] ?? 0) + 1;
     tr.hidden = !matches || (shownStatuses.size > 0 && !shownStatuses.has(v.status));
     if (!tr.hidden) shown++;
@@ -353,6 +371,14 @@ function filter() {
   count.textContent = filtered ? t("{shown} of {n} resorts", { shown, n }) : t("{n} resorts", { n });
   showResults.textContent = t("Show {n} resorts", { n: shown });
   empty.hidden = shown > 0;
+  outside.hidden = !outsideShown;
+  // Only with a place chosen: countryName() throws for none.
+  if (outsideShown)
+    outside.textContent = t("{n} more outside {place} →", {
+      n: outsideShown,
+      place: otherPlaces ? otherPlaceNames().join(", ") : placeName({ country, region }),
+    });
+  pin.update();
   // fnugg's credit, with its data: all countries, or Norway.
   fnuggCreditLine.hidden = Boolean(country) && country !== "no";
   saveState();
@@ -409,7 +435,12 @@ function fillFilters(resorts) {
   const showCountry = countryMenu(countryMenuNode, countries, (code) => {
     otherPlaces = null;
     chooseCountry(code);
+    chosePlace(code ? { country: code, region: "" } : null);
   });
+  showAllPlaces = () => {
+    otherPlaces = null;
+    chooseCountry("");
+  };
   const chooseCountry = (code, region) => {
     country = code;
     showCountry(code);
@@ -417,7 +448,10 @@ function fillFilters(resorts) {
     filter();
   };
   const savedStatuses = (saved.get("status") ?? "").split(",");
-  regionSelect.addEventListener("change", filter);
+  regionSelect.addEventListener("change", () => {
+    filter();
+    chosePlace({ country, region: /** @type {HTMLSelectElement} */ (regionSelect).value });
+  });
 
   for (const [status, { label, color }] of Object.entries(STATUS)) {
     if (!resorts.some((r) => statusOf(r) === status)) continue;
@@ -442,6 +476,7 @@ function fillFilters(resorts) {
     for (const chip of statusGroup.children) chip.setAttribute("aria-pressed", "false");
     clearAdvanced();
     chooseCountry("");
+    chosePlace(null);
   });
   search.value = saved.get("q") ?? "";
   // One country, or one region of one, is what the menu and the region list show; more are otherPlaces.
