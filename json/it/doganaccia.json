@@ -14,7 +14,7 @@
   },
   "website": "https://www.doganaccia2000.it/",
   "status": "open",
-  "fetched_at": "2026-12-05T13:41:26.718118+01:00",
+  "fetched_at": "2026-12-06T08:21:22.733731+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -35,19 +35,35 @@
     "total_km": 15
   },
   "lifts_by_type": {
+    "cable_car": {
+      "open": 1,
+      "total": 2
+    },
     "carpet": {
       "open": 1,
       "total": 2
     },
-    "other": {
-      "open": 2,
-      "total": 4
+    "drag_lift": {
+      "open": 1,
+      "total": 2
     }
   },
   "slopes_by_difficulty": {
-    "other": {
+    "easy": {
       "open": 2,
-      "total": 11,
+      "total": 6,
+      "open_km": null,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 3,
+      "open_km": null,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 2,
       "open_km": null,
       "total_km": null
     }
@@ -55,9 +71,7 @@
   "lifts_updated_at": null,
   "details": "json/it/doganaccia.details.json",
   "avalanche": null,
-  "sources": [
-    "https://www.doganaccia2000.it/"
-  ],
+  "sources": [],
   "source_details": {
     "conditions": [],
     "resort_info": [

@@ -17,11 +17,11 @@
   "website": "https://www.jasna.sk",
   "ski_region": "tatry-mountain-resorts",
   "status": "open",
-  "fetched_at": "2026-12-05T13:41:26.733431+01:00",
+  "fetched_at": "2026-12-06T08:21:22.748523+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 60,
+    "valley_cm": 30,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
@@ -46,13 +46,13 @@
       "open": 0,
       "total": 7
     },
+    "funicular": {
+      "open": 0,
+      "total": 1
+    },
     "gondola": {
       "open": 5,
       "total": 5
-    },
-    "other": {
-      "open": 0,
-      "total": 1
     }
   },
   "slopes_by_difficulty": {
@@ -99,14 +99,11 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-04T17:00:00+01:00",
-    "valid_from": "2026-12-05T00:00:00+01:00",
-    "valid_until": "2026-12-06T00:00:00+01:00"
+    "published_at": "2026-12-05T17:00:00+01:00",
+    "valid_from": "2026-12-06T00:00:00+01:00",
+    "valid_until": "2026-12-07T00:00:00+01:00"
   },
-  "sources": [
-    "https://www.jasna.sk/",
-    "https://www.laviny.sk/"
-  ],
+  "sources": [],
   "source_details": {
     "conditions": [
       {

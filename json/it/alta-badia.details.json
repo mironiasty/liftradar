@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "alta-badia",
   "country": "it",
-  "fetched_at": "2026-12-05T13:41:26.715751+01:00",
+  "fetched_at": "2026-12-06T08:21:22.731196+01:00",
   "updated_at": "2026-12-05T09:21:23.821877+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
@@ -883,12 +883,12 @@
       "type": "chairlift",
       "status": "open",
       "length_m": 1109,
-      "map_length_m": 1130,
+      "map_length_m": 1180,
       "capacity_per_hour": 1800,
       "bottom_m": 1714,
       "top_m": 2024,
-      "map_bottom_m": 1897,
-      "map_top_m": 2129,
+      "map_bottom_m": 1714,
+      "map_top_m": 2023,
       "stations": {
         "bottom": {
           "lat": 46.536033,
@@ -931,12 +931,12 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": 1079,
-      "map_length_m": 1180,
+      "map_length_m": 1130,
       "capacity_per_hour": 1800,
       "bottom_m": 1897,
       "top_m": 2130,
-      "map_bottom_m": 1714,
-      "map_top_m": 2023,
+      "map_bottom_m": 1897,
+      "map_top_m": 2129,
       "stations": null
     },
     {
@@ -1249,9 +1249,9 @@
       "colour": null,
       "status": "open",
       "length_m": 3300,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 580,
+      "map_bottom_m": 2032,
+      "map_top_m": 2193
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:3_215765",
@@ -1273,9 +1273,9 @@
       "colour": null,
       "status": "open",
       "length_m": 1668,
-      "map_length_m": 580,
-      "map_bottom_m": 2032,
-      "map_top_m": 2193
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:3_215734",
@@ -1507,18 +1507,6 @@
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:3_80533626",
-      "ref": null,
-      "name": "Collegamento Crep de Munt - Boé",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 294,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "urn:odhactivitypoi:dss:slope:3_1770213131",
       "ref": null,
       "name": "Collegamento Crep de Munt - Boé",
       "difficulty": "easy",
@@ -2041,9 +2029,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1288,
-      "map_length_m": 1240,
-      "map_bottom_m": 1897,
-      "map_top_m": 2112
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:3_215746",
@@ -2190,6 +2178,18 @@
       "map_top_m": 2028
     },
     {
+      "id": "urn:odhactivitypoi:dss:slope:3_64461767",
+      "ref": null,
+      "name": "Seggiovia Pralongiá",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1290,
+      "map_length_m": 1440,
+      "map_bottom_m": 1948,
+      "map_top_m": 2131
+    },
+    {
       "id": "urn:odhactivitypoi:dss:slope:3_215747",
       "ref": null,
       "name": "Seggiovia Pralongiá",
@@ -2197,9 +2197,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 651,
-      "map_length_m": 1440,
-      "map_bottom_m": 1948,
-      "map_top_m": 2131
+      "map_length_m": 1240,
+      "map_bottom_m": 1897,
+      "map_top_m": 2112
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:3_64461768",
@@ -2212,18 +2212,6 @@
       "map_length_m": 800,
       "map_bottom_m": 1761,
       "map_top_m": 1875
-    },
-    {
-      "id": "urn:odhactivitypoi:dss:slope:3_64461767",
-      "ref": null,
-      "name": "Seggiovia Pralongiá",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1290,
-      "map_length_m": 1410,
-      "map_bottom_m": 1711,
-      "map_top_m": 1948
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:3_215748",

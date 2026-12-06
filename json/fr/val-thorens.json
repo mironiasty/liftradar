@@ -15,7 +15,7 @@
   "website": "https://www.valthorens.com",
   "linked_area": "les-3-vallees",
   "status": "open",
-  "fetched_at": "2026-12-05T13:41:26.720908+01:00",
+  "fetched_at": "2026-12-06T08:21:22.736633+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 140,
@@ -47,7 +47,7 @@
     "total": 23
   },
   "slopes": {
-    "open": 59,
+    "open": 61,
     "total": 75,
     "open_km": null,
     "total_km": 150
@@ -82,13 +82,13 @@
       "total_km": null
     },
     "intermediate": {
-      "open": 20,
+      "open": 21,
       "total": 26,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 2,
+      "open": 3,
       "total": 7,
       "open_km": null,
       "total_km": null
@@ -99,32 +99,22 @@
   "avalanche": {
     "region_id": "FR-10",
     "region": "Vanoise",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2500,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2500,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-04T16:00:00+01:00",
-    "valid_from": "2026-12-04T16:00:00+01:00",
-    "valid_until": "2026-12-05T18:00:00+01:00"
+    "published_at": "2026-12-05T16:00:00+01:00",
+    "valid_from": "2026-12-05T16:00:00+01:00",
+    "valid_until": "2026-12-06T18:00:00+01:00"
   },
-  "sources": [
-    "https://www.lumiplan.com/",
-    "https://www.valthorens.com/",
-    "https://meteofrance.com/"
-  ],
+  "sources": [],
   "source_details": {
     "conditions": [
       {

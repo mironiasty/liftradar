@@ -16,7 +16,7 @@
   "website": "https://www.courchevel.com",
   "linked_area": "les-3-vallees",
   "status": "open",
-  "fetched_at": "2026-12-05T13:41:26.720869+01:00",
+  "fetched_at": "2026-12-06T08:21:22.736592+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 99,
@@ -44,7 +44,7 @@
     ]
   },
   "lifts": {
-    "open": 23,
+    "open": 24,
     "total": 57
   },
   "slopes": {
@@ -67,7 +67,7 @@
       "total": 16
     },
     "drag_lift": {
-      "open": 1,
+      "open": 2,
       "total": 20
     },
     "gondola": {
@@ -100,32 +100,22 @@
   "avalanche": {
     "region_id": "FR-10",
     "region": "Vanoise",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2500,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2500,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-04T16:00:00+01:00",
-    "valid_from": "2026-12-04T16:00:00+01:00",
-    "valid_until": "2026-12-05T18:00:00+01:00"
+    "published_at": "2026-12-05T16:00:00+01:00",
+    "valid_from": "2026-12-05T16:00:00+01:00",
+    "valid_until": "2026-12-06T18:00:00+01:00"
   },
-  "sources": [
-    "https://www.lumiplan.com/",
-    "https://www.courchevel.com/",
-    "https://meteofrance.com/"
-  ],
+  "sources": [],
   "source_details": {
     "conditions": [
       {

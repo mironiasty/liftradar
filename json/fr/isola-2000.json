@@ -13,12 +13,12 @@
   },
   "website": "https://isola2000.com",
   "status": "open",
-  "fetched_at": "2026-12-05T13:41:26.722028+01:00",
+  "fetched_at": "2026-12-06T08:21:22.737539+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 60,
     "valley_cm": 40,
-    "fresh_cm": 60,
+    "fresh_cm": null,
     "last_snowfall": "2026-12-04",
     "condition": "Fraîche",
     "stations": [
@@ -26,7 +26,7 @@
         "name": "STATION",
         "elevation_m": 2000,
         "depth_cm": 40,
-        "fresh_cm": 40,
+        "fresh_cm": null,
         "temperature_c": null,
         "condition": "Fraîche"
       },
@@ -34,7 +34,7 @@
         "name": "ALTITUDE",
         "elevation_m": 2603,
         "depth_cm": 60,
-        "fresh_cm": 60,
+        "fresh_cm": null,
         "temperature_c": null,
         "condition": "Fraîche"
       }
@@ -93,26 +93,28 @@
   "avalanche": {
     "region_id": "FR-23",
     "region": "Mercantour",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": 2400,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2400,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-04T16:00:00+01:00",
-    "valid_from": "2026-12-04T16:00:00+01:00",
-    "valid_until": "2026-12-05T18:00:00+01:00"
+    "published_at": "2026-12-05T16:00:00+01:00",
+    "valid_from": "2026-12-05T16:00:00+01:00",
+    "valid_until": "2026-12-06T18:00:00+01:00"
   },
-  "sources": [
-    "https://www.lumiplan.com/",
-    "https://www.skiinfo.fr/",
-    "https://meteofrance.com/"
-  ],
+  "sources": [],
   "source_details": {
     "conditions": [
       {

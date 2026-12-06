@@ -14,7 +14,7 @@
   },
   "website": "https://www.golte.si",
   "status": "no_report",
-  "fetched_at": "2026-12-05T13:41:26.737826+01:00",
+  "fetched_at": "2026-12-05T09:42:35.128170+01:00",
   "status_from": "2026-11-11T16:22:47.960389+01:00",
   "snow": {
     "mountain_cm": null,
@@ -54,10 +54,7 @@
     "valid_from": "2026-12-04T17:00:00+01:00",
     "valid_until": "2026-12-05T17:00:00+01:00"
   },
-  "sources": [
-    "https://www.golte.si/",
-    "https://meteo.arso.gov.si/"
-  ],
+  "sources": [],
   "source_details": {
     "conditions": [
       {
@@ -72,7 +69,5 @@
       }
     ]
   },
-  "errors": [
-    "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.golte.si/zima/smucanje/proge/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
-  ]
+  "errors": []
 }

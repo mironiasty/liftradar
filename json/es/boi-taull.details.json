@@ -2,25 +2,10 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "boi-taull",
   "country": "es",
-  "fetched_at": "2026-12-05T13:41:26.737454+01:00",
+  "fetched_at": "2026-12-06T08:21:22.752819+01:00",
   "updated_at": null,
   "source": "https://pirineu365.cat/",
   "lifts": [
-    {
-      "id": "lift-cinta-irgo",
-      "ref": null,
-      "name": "Cinta Irgo",
-      "type": "carpet",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
     {
       "id": "lift-cinta-viuet",
       "ref": null,
@@ -52,18 +37,18 @@
       "stations": null
     },
     {
-      "id": "lift-telecadira-resort-express",
+      "id": "lift-cinta-irgo",
       "ref": null,
-      "name": "Telecadira Resort Express",
-      "type": "chairlift",
-      "status": "closed",
+      "name": "Cinta Irgo",
+      "type": "carpet",
+      "status": "open",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 110,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 2045,
+      "map_top_m": 2064,
       "stations": null
     },
     {
@@ -73,12 +58,12 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1180,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 2048,
+      "map_top_m": 2278,
       "stations": null
     },
     {
@@ -88,12 +73,12 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 880,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 2051,
+      "map_top_m": 2311,
       "stations": null
     },
     {
@@ -103,12 +88,12 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1160,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 2176,
+      "map_top_m": 2553,
       "stations": null
     },
     {
@@ -118,27 +103,27 @@
       "type": "chairlift",
       "status": "open",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1080,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 2042,
+      "map_top_m": 2267,
       "stations": null
     },
     {
-      "id": "lift-teleesqui-edelweiss",
+      "id": "lift-telecadira-resort-express",
       "ref": null,
-      "name": "Teleesqui Edelweiss",
-      "type": "drag_lift",
+      "name": "Telecadira Resort Express",
+      "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 2260,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 2038,
+      "map_top_m": 2537,
       "stations": null
     },
     {
@@ -155,6 +140,21 @@
       "map_bottom_m": null,
       "map_top_m": null,
       "stations": null
+    },
+    {
+      "id": "lift-teleesqui-edelweiss",
+      "ref": null,
+      "name": "Teleesqui Edelweiss",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 120,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2256,
+      "map_top_m": 2281,
+      "stations": null
     }
   ],
   "slopes": [
@@ -166,9 +166,9 @@
       "colour": "green",
       "status": "open",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 410,
+      "map_bottom_m": 2046,
+      "map_top_m": 2124
     },
     {
       "id": "slope-basseta",
@@ -178,9 +178,9 @@
       "colour": "green",
       "status": "open",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 670,
+      "map_bottom_m": 2137,
+      "map_top_m": 2231
     },
     {
       "id": "slope-boulevard",
@@ -190,9 +190,9 @@
       "colour": "green",
       "status": "open",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1770,
+      "map_bottom_m": 2047,
+      "map_top_m": 2267
     },
     {
       "id": "slope-neret-i",
@@ -226,9 +226,9 @@
       "colour": "green",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 840,
+      "map_bottom_m": 2213,
+      "map_top_m": 2310
     },
     {
       "id": "slope-cervi",
@@ -238,9 +238,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 3150,
+      "map_bottom_m": 2187,
+      "map_top_m": 2537
     },
     {
       "id": "slope-ginebrell",
@@ -250,9 +250,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1200,
+      "map_bottom_m": 2050,
+      "map_top_m": 2236
     },
     {
       "id": "slope-junior",
@@ -262,9 +262,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1350,
+      "map_bottom_m": 2050,
+      "map_top_m": 2278
     },
     {
       "id": "slope-llevata",
@@ -274,9 +274,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 900,
+      "map_bottom_m": 2200,
+      "map_top_m": 2384
     },
     {
       "id": "slope-regalessia",
@@ -286,9 +286,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 3150,
+      "map_bottom_m": 2187,
+      "map_top_m": 2537
     },
     {
       "id": "slope-tub-de-llevata",
@@ -298,9 +298,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 640,
+      "map_bottom_m": 2222,
+      "map_top_m": 2326
     },
     {
       "id": "slope-border-cross",
@@ -310,9 +310,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 790,
+      "map_bottom_m": 2126,
+      "map_top_m": 2270
     },
     {
       "id": "slope-carena",
@@ -322,9 +322,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 930,
+      "map_bottom_m": 2154,
+      "map_top_m": 2310
     },
     {
       "id": "slope-carreretes",
@@ -334,9 +334,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 920,
+      "map_bottom_m": 2050,
+      "map_top_m": 2310
     },
     {
       "id": "slope-erta",
@@ -346,9 +346,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 750,
+      "map_bottom_m": 2230,
+      "map_top_m": 2410
     },
     {
       "id": "slope-falconera",
@@ -358,9 +358,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 630,
+      "map_bottom_m": 2320,
+      "map_top_m": 2550
     },
     {
       "id": "slope-forcall",
@@ -370,9 +370,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 750,
+      "map_bottom_m": 2042,
+      "map_top_m": 2175
     },
     {
       "id": "slope-gran-diagonal",
@@ -382,9 +382,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 130,
+      "map_bottom_m": 2057,
+      "map_top_m": 2071
     },
     {
       "id": "slope-mulleres",
@@ -394,9 +394,9 @@
       "colour": "red",
       "status": "open",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 430,
+      "map_bottom_m": 2175,
+      "map_top_m": 2268
     },
     {
       "id": "slope-pala-gran-diagonal",
@@ -406,9 +406,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 510,
+      "map_bottom_m": 2040,
+      "map_top_m": 2180
     },
     {
       "id": "slope-snow-park",
@@ -430,9 +430,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1490,
+      "map_bottom_m": 2176,
+      "map_top_m": 2551
     },
     {
       "id": "slope-vaques",
@@ -442,9 +442,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 960,
+      "map_bottom_m": 2050,
+      "map_top_m": 2310
     },
     {
       "id": "slope-vista-aran-collbirros",
@@ -454,9 +454,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 3440,
+      "map_bottom_m": 2057,
+      "map_top_m": 2747
     },
     {
       "id": "slope-vista-pallars",
@@ -466,9 +466,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 700,
+      "map_bottom_m": 2542,
+      "map_top_m": 2747
     },
     {
       "id": "slope-volta-del-tuc",
@@ -478,9 +478,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 560,
+      "map_bottom_m": 2434,
+      "map_top_m": 2503
     },
     {
       "id": "slope-bassada",
@@ -491,8 +491,8 @@
       "status": "closed",
       "length_m": null,
       "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_bottom_m": 2550,
+      "map_top_m": 2552
     },
     {
       "id": "slope-directa",
@@ -502,9 +502,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 560,
+      "map_bottom_m": 2144,
+      "map_top_m": 2267
     },
     {
       "id": "slope-estanyets",
@@ -514,9 +514,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1030,
+      "map_bottom_m": 2282,
+      "map_top_m": 2569
     },
     {
       "id": "slope-l-embut",
@@ -526,9 +526,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 540,
+      "map_bottom_m": 2285,
+      "map_top_m": 2486
     },
     {
       "id": "slope-l-eslalom",
@@ -538,9 +538,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 340,
+      "map_bottom_m": 2050,
+      "map_top_m": 2166
     },
     {
       "id": "slope-la-pala",
@@ -550,9 +550,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 310,
+      "map_bottom_m": 2426,
+      "map_top_m": 2536
     },
     {
       "id": "slope-lluqueta",
@@ -562,9 +562,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 570,
+      "map_bottom_m": 2250,
+      "map_top_m": 2444
     },
     {
       "id": "slope-marmotes",
@@ -574,9 +574,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 560,
+      "map_bottom_m": 2107,
+      "map_top_m": 2258
     },
     {
       "id": "slope-muntanyo",
@@ -586,9 +586,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 500,
+      "map_bottom_m": 2320,
+      "map_top_m": 2478
     },
     {
       "id": "slope-pica",
@@ -598,9 +598,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 340,
+      "map_bottom_m": 2308,
+      "map_top_m": 2426
     },
     {
       "id": "slope-raspa-roies",
@@ -610,9 +610,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1060,
+      "map_bottom_m": 2245,
+      "map_top_m": 2688
     },
     {
       "id": "slope-roques-altes",
@@ -622,9 +622,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 520,
+      "map_bottom_m": 2075,
+      "map_top_m": 2226
     },
     {
       "id": "slope-tora",
@@ -634,9 +634,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 480,
+      "map_bottom_m": 2271,
+      "map_top_m": 2447
     },
     {
       "id": "slope-vista-aneto",
@@ -646,9 +646,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1720,
+      "map_bottom_m": 2071,
+      "map_top_m": 2744
     },
     {
       "id": "slope-vista-cervi",
@@ -658,9 +658,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1100,
+      "map_bottom_m": 2277,
+      "map_top_m": 2744
     },
     {
       "id": "slope-vista-taull",
@@ -670,9 +670,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1390,
+      "map_bottom_m": 2259,
+      "map_top_m": 2747
     }
   ],
   "bottom": {

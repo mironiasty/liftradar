@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "livigno",
   "country": "it",
-  "fetched_at": "2026-12-05T13:41:26.716621+01:00",
+  "fetched_at": "2026-12-06T08:21:22.732118+01:00",
   "updated_at": null,
   "source": "https://www.livigno.eu/",
   "lifts": [
@@ -352,6 +352,36 @@
       "stations": null
     },
     {
+      "id": "lift-san-rocco",
+      "ref": null,
+      "name": "SAN ROCCO",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 410,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1880,
+      "map_top_m": 1935,
+      "stations": null
+    },
+    {
+      "id": "lift-san-rocco-2",
+      "ref": null,
+      "name": "SAN ROCCO",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 370,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1880,
+      "map_top_m": 1928,
+      "stations": null
+    },
+    {
       "id": "lift-blesaccia-i",
       "ref": null,
       "name": "BLESACCIA I",
@@ -439,36 +469,6 @@
       "top_m": null,
       "map_bottom_m": 2321,
       "map_top_m": 2791,
-      "stations": null
-    },
-    {
-      "id": "lift-san-rocco",
-      "ref": null,
-      "name": "SAN ROCCO",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 410,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1880,
-      "map_top_m": 1935,
-      "stations": null
-    },
-    {
-      "id": "lift-san-rocco-2",
-      "ref": null,
-      "name": "SAN ROCCO",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 370,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1880,
-      "map_top_m": 1928,
       "stations": null
     }
   ],

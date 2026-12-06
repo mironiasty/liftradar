@@ -7,7 +7,7 @@
       "description": "One lift as the source lists it.",
       "properties": {
         "id": {
-          "description": "The source's id, stable between runs; where the source has none, made from the name",
+          "description": "The source's id, stable between runs; where the source has none, made from the name. Unique among the file's lifts and slopes: a source id that a lift and a slope share gets `lift-` or `slope-` in front",
           "minLength": 1,
           "title": "Id",
           "type": "string"
@@ -186,7 +186,7 @@
       "description": "One slope or ski route as the source lists it.",
       "properties": {
         "id": {
-          "description": "The source's id, stable between runs; where the source has none, made from the name",
+          "description": "The source's id, stable between runs; where the source has none, made from the name. Unique among the file's lifts and slopes: a source id that a lift and a slope share gets `lift-` or `slope-` in front",
           "minLength": 1,
           "title": "Id",
           "type": "string"

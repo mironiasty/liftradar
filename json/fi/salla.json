@@ -14,11 +14,11 @@
   },
   "website": "https://salla.fi",
   "status": "open",
-  "fetched_at": "2026-12-05T13:41:26.734229+01:00",
+  "fetched_at": "2026-12-06T08:21:22.749345+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
-    "valley_cm": 23,
+    "valley_cm": 22,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
@@ -26,7 +26,7 @@
       {
         "name": "Salla kirkonkylä (FMI)",
         "elevation_m": null,
-        "depth_cm": 23,
+        "depth_cm": 22,
         "fresh_cm": null,
         "temperature_c": null,
         "condition": null
@@ -34,11 +34,11 @@
     ]
   },
   "lifts": {
-    "open": 1,
+    "open": 2,
     "total": 6
   },
   "slopes": {
-    "open": 1,
+    "open": 2,
     "total": 17,
     "open_km": null,
     "total_km": 10
@@ -66,11 +66,7 @@
   },
   "lifts_updated_at": null,
   "avalanche": null,
-  "sources": [
-    "https://ski.fi/",
-    "https://en.ilmatieteenlaitos.fi/open-data",
-    "https://www.skiresort.com/"
-  ],
+  "sources": [],
   "source_details": {
     "conditions": [
       {
@@ -89,7 +85,5 @@
       }
     ]
   },
-  "errors": [
-    "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://ski.salla.fi/aukioloajat-talvi/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
-  ]
+  "errors": []
 }

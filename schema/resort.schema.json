@@ -727,7 +727,7 @@
     },
     "sources": {
       "deprecated": true,
-      "description": "Deprecated: use `source_details`, which says which pages give current conditions and which only the resort's fixed information, and whether each asks for attribution.",
+      "description": "Deprecated, always empty, removed on 19 December 2026: use `source_details`, which says which pages give current conditions and which only the resort's fixed information, and whether each asks for attribution.",
       "items": {
         "type": "string"
       },
@@ -739,7 +739,7 @@
     },
     "errors": {
       "deprecated": true,
-      "description": "Deprecated, to be removed: what failed in this run. See the run logs in logs/ on the data branch.",
+      "description": "Deprecated, always empty, removed on 19 December 2026: what failed is in the run logs in logs/ on the data branch.",
       "items": {
         "type": "string"
       },

@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "val-gardena",
   "country": "it",
-  "fetched_at": "2026-12-05T13:41:26.715767+01:00",
-  "updated_at": "2026-12-05T13:21:19.491974+01:00",
+  "fetched_at": "2026-12-06T08:21:22.731212+01:00",
+  "updated_at": "2026-12-06T07:00:07.075767+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -170,7 +170,7 @@
       "ref": null,
       "name": "Cisles",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": 373,
       "map_length_m": 420,
       "capacity_per_hour": 1185,
@@ -451,12 +451,12 @@
       "type": "funicular",
       "status": "open",
       "length_m": 1010,
-      "map_length_m": null,
+      "map_length_m": 1330,
       "capacity_per_hour": 2000,
       "bottom_m": 1415,
       "top_m": 1552,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 1415,
+      "map_top_m": 1663,
       "stations": {
         "bottom": {
           "lat": 46.557208,
@@ -499,12 +499,12 @@
       "type": "gondola",
       "status": "closed",
       "length_m": 1416,
-      "map_length_m": null,
+      "map_length_m": 1520,
       "capacity_per_hour": 300,
       "bottom_m": 2070,
       "top_m": 2237,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 2185,
+      "map_top_m": 2686,
       "stations": {
         "bottom": {
           "lat": 46.509001,
@@ -802,12 +802,12 @@
       "type": "drag_lift",
       "status": "open",
       "length_m": 531,
-      "map_length_m": null,
+      "map_length_m": 550,
       "capacity_per_hour": 900,
       "bottom_m": 1786,
       "top_m": 1871,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 1780,
+      "map_top_m": 1865,
       "stations": {
         "bottom": {
           "lat": 46.534417,
@@ -874,12 +874,12 @@
       "type": "funicular",
       "status": "closed",
       "length_m": 2258,
-      "map_length_m": 2530,
+      "map_length_m": null,
       "capacity_per_hour": 800,
       "bottom_m": 1302,
       "top_m": 2122,
-      "map_bottom_m": 1275,
-      "map_top_m": 2099,
+      "map_bottom_m": null,
+      "map_top_m": null,
       "stations": {
         "bottom": {
           "lat": 46.57785,
@@ -2115,18 +2115,6 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:4_216177",
-      "ref": null,
-      "name": "Piz Sella 5",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "open",
-      "length_m": 1500,
-      "map_length_m": 880,
-      "map_bottom_m": 1870,
-      "map_top_m": 2032
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:4_216178",
       "ref": null,
       "name": "Piz Sella 5",
@@ -2137,6 +2125,18 @@
       "map_length_m": 310,
       "map_bottom_m": 1780,
       "map_top_m": 1870
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:4_216177",
+      "ref": null,
+      "name": "Piz Sella 5",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": 1500,
+      "map_length_m": 880,
+      "map_bottom_m": 1870,
+      "map_top_m": 2032
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:4_436693",
@@ -2379,18 +2379,6 @@
       "map_top_m": 2453
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:4_216110",
-      "ref": null,
-      "name": "Sef",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 450,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:4_216107",
       "ref": null,
       "name": "Sef",
@@ -2401,6 +2389,18 @@
       "map_length_m": 1740,
       "map_bottom_m": 1870,
       "map_top_m": 2154
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:4_216110",
+      "ref": null,
+      "name": "Sef",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 450,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:4_612312",
@@ -2535,18 +2535,6 @@
       "map_top_m": 1658
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:4_216098",
-      "ref": null,
-      "name": "Val Setus",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "open",
-      "length_m": 400,
-      "map_length_m": 370,
-      "map_bottom_m": 2235,
-      "map_top_m": 2284
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:4_216219",
       "ref": null,
       "name": "Val Setus",
@@ -2554,6 +2542,18 @@
       "colour": null,
       "status": "open",
       "length_m": 600,
+      "map_length_m": 370,
+      "map_bottom_m": 2235,
+      "map_top_m": 2284
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:4_216098",
+      "ref": null,
+      "name": "Val Setus",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": 400,
       "map_length_m": 660,
       "map_bottom_m": 2119,
       "map_top_m": 2252

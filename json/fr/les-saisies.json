@@ -12,7 +12,7 @@
   "website": "https://www.lessaisies.com",
   "linked_area": "espace-diamant",
   "status": "open",
-  "fetched_at": "2026-12-05T13:41:26.721010+01:00",
+  "fetched_at": "2026-12-06T08:21:22.736743+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 70,
@@ -44,7 +44,7 @@
     "total": 30
   },
   "slopes": {
-    "open": 35,
+    "open": 39,
     "total": 89,
     "open_km": null,
     "total_km": 84
@@ -69,13 +69,13 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 26,
+      "open": 28,
       "total": 64,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 8,
+      "open": 10,
       "total": 20,
       "open_km": null,
       "total_km": null
@@ -92,32 +92,22 @@
   "avalanche": {
     "region_id": "FR-05",
     "region": "Beaufortain",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2500,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2500,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-04T16:00:00+01:00",
-    "valid_from": "2026-12-04T16:00:00+01:00",
-    "valid_until": "2026-12-05T18:00:00+01:00"
+    "published_at": "2026-12-05T16:00:00+01:00",
+    "valid_from": "2026-12-05T16:00:00+01:00",
+    "valid_until": "2026-12-06T18:00:00+01:00"
   },
-  "sources": [
-    "https://www.lumiplan.com/",
-    "https://www.lessaisies.com/",
-    "https://meteofrance.com/"
-  ],
+  "sources": [],
   "source_details": {
     "conditions": [
       {

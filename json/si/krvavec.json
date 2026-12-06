@@ -13,72 +13,72 @@
     "lon": 14.5367
   },
   "website": "https://rtc-krvavec.si",
-  "status": "closed",
-  "fetched_at": "2026-12-05T13:41:26.737769+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-06T08:21:22.753146+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
+    "mountain_cm": 37,
     "valley_cm": null,
-    "fresh_cm": null,
+    "fresh_cm": 2,
     "last_snowfall": null,
     "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 6,
     "total": 13
   },
   "slopes": {
-    "open": 0,
+    "open": 6,
     "total": 24,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 30
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 2
     },
     "chairlift": {
-      "open": 0,
+      "open": 3,
       "total": 7
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 3
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 3,
       "total": 7,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 3,
       "total": 12,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "ski_route": {
       "open": 0,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-05T11:58:00+01:00",
+  "lifts_updated_at": "2026-12-06T07:52:00+01:00",
   "details": "json/si/krvavec.details.json",
   "avalanche": {
     "region_id": "SI-3",
@@ -96,14 +96,11 @@
     "problems": [
       "wind_slab"
     ],
-    "published_at": "2026-12-05T08:00:00+01:00",
-    "valid_from": "2026-12-04T17:00:00+01:00",
-    "valid_until": "2026-12-05T17:00:00+01:00"
+    "published_at": "2026-12-05T17:00:00+01:00",
+    "valid_from": "2026-12-05T17:00:00+01:00",
+    "valid_until": "2026-12-06T17:00:00+01:00"
   },
-  "sources": [
-    "https://rtc-krvavec.si/",
-    "https://meteo.arso.gov.si/"
-  ],
+  "sources": [],
   "source_details": {
     "conditions": [
       {
