@@ -520,6 +520,9 @@
   "Strongest gusts": "Stärkste Böen",
   "wind {speed} km/h": "Wind {speed} km/h",
   "freezing level {height} m": "Nullgradgrenze {height} m",
+  "Freezing level 9:00–17:00: {range} m": "Nullgradgrenze 9:00–17:00: {range} m",
+  "lowest in the night after: {height} m": "am niedrigsten in der Nacht danach: {height} m",
+  "More than a week ahead: less certain": "Mehr als eine Woche entfernt: weniger sicher",
   "at {time}": "um {time}",
   "Snow in 7 days": "Schnee in 7 Tagen",
   "Weather forecast": "Wetterprognose",
@@ -527,8 +530,8 @@
   "Weather data by Open-Meteo.com": "Wetterdaten von Open-Meteo.com",
   "Weather": "Wetter",
   "about-weather": {
-    "text": "Die Seiten der Skigebiete zeigen eine 7-Tage-Prognose von <a href=\"https://open-meteo.com/\">Open-Meteo</a>, dreimal täglich nach den neuen Läufen der Wettermodelle gelesen, getrennt von den Berichten: die Prognose eines Wettermodells für Berg und Tal des Skigebiets, oder nur für seinen Ort, wenn diese nicht bekannt sind. Sie ist nicht der Bericht des Skigebiets. Auch die aktuellen Werte stammen vom Modell, für die laufende Stunde, mit der Nullgradgrenze, wo das Modell eine angibt (nicht in Norwegen, Schweden und Finnland), und die Tage gelten in der Zeitzone des Skigebiets.",
-    "en": "f6fcfe3a"
+    "text": "Die Seiten der Skigebiete zeigen eine 14-Tage-Prognose von <a href=\"https://open-meteo.com/\">Open-Meteo</a>, dreimal täglich nach den neuen Läufen der Wettermodelle gelesen, getrennt von den Berichten: die Prognose eines Wettermodells für Berg und Tal des Skigebiets, oder nur für seinen Ort, wenn diese nicht bekannt sind. Sie ist nicht der Bericht des Skigebiets. Auch die aktuellen Werte stammen vom Modell, für die laufende Stunde, mit der Nullgradgrenze, wo das Modell eine angibt (nicht in Norwegen, Schweden und Finnland); jeder Tag zeigt die höchste Nullgradgrenze zwischen 9:00 und 17:00. Die Tage gelten in der Zeitzone des Skigebiets, und die mehr als eine Woche entfernten sind weniger sicher.",
+    "en": "ee2ca0c5"
   },
   "Could not load the ski area ({message}).": "Skigebietsverbund konnte nicht geladen werden ({message}).",
   "No ski area given.": "Kein Skigebietsverbund angegeben.",
@@ -876,8 +879,8 @@
     "en": "abeacbdb"
   },
   "api-weather": {
-    "text": "Die Modellvorhersage von Open-Meteo für Tal und Berg des Skigebiets (<code>points</code>: <code>bottom</code> und <code>top</code>, oder ein einziger Punkt <code>resort</code>, wo wir keinen der beiden kennen), nicht der Bericht des Skigebiets: <code>hours</code>, die nächsten 30 Stunden (Temperatur, WMO-Wettercode, Wind und Nullgradgrenze), und <code>days</code>, die nächsten 7 Tage (Höchst- und Tiefstwert, Neuschnee, Niederschlag, Böen und Sonnenstunden). Aktualisiert gegen 06:00, 12:00 und 18:00 MEZ; eine Vorhersage, die älter als 24 Stunden ist, wird nicht veröffentlicht. Unter CC BY 4.0: Nenne Open-Meteo, wie <code>attribution</code> es angibt. <code>now</code> ist veraltet: Nimm die gewünschte Stunde aus <code>hours</code>.",
-    "en": "30941a11"
+    "text": "Die Modellvorhersage von Open-Meteo für Tal und Berg des Skigebiets (<code>points</code>: <code>bottom</code> und <code>top</code>, oder ein einziger Punkt <code>resort</code>, wo wir keinen der beiden kennen), nicht der Bericht des Skigebiets: <code>hours</code>, die nächsten 72 Stunden (Temperatur, WMO-Wettercode, Wind und Nullgradgrenze), und <code>days</code>, die nächsten 14 Tage (Höchst- und Tiefstwert, Neuschnee, Niederschlag, Böen, Sonnenstunden und die Nullgradgrenze aus den Stunden: die niedrigste und höchste zwischen 9:00 und 17:00 und die niedrigste der folgenden Nacht). Aktualisiert gegen 06:00, 12:00 und 18:00 MEZ; eine Vorhersage, die älter als 24 Stunden ist, wird nicht veröffentlicht. Unter CC BY 4.0: Nenne Open-Meteo, wie <code>attribution</code> es angibt. <code>now</code> ist veraltet: Nimm die gewünschte Stunde aus <code>hours</code>.",
+    "en": "f046e3a4"
   },
   "api-lift-history": {
     "text": "Wann jeder Lift geöffnet und geschlossen hat, für die Skigebiete mit einer <a href=\"#details\">Detaildatei</a>, über diese und die letzte Saison, seit dem 21. November 2026: <code>lifts</code> (<code>id</code>, <code>ref</code>, <code>name</code>, <code>type</code>, <code>first_seen</code> und <code>last_seen</code> jedes Lifts, <code>null</code>, solange er aufgeführt wird) und <code>changes</code>, eine Liste pro Wert wie im <a href=\"#history\">Verlauf</a>: <code>time</code>, <code>lift</code> (seine <code>id</code>) und <code>status</code> (<code>open</code>, <code>closed</code> oder <code>preparation</code>): der Status jedes Lifts, als er zum ersten Mal aufgeführt wurde, und danach jede Änderung.",

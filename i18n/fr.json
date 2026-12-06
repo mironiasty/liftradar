@@ -521,6 +521,9 @@
   "Strongest gusts": "Rafales les plus fortes",
   "wind {speed} km/h": "vent {speed} km/h",
   "freezing level {height} m": "isotherme 0 °C à {height} m",
+  "Freezing level 9:00–17:00: {range} m": "Isotherme 0 °C 9:00–17:00 : {range} m",
+  "lowest in the night after: {height} m": "la plus basse la nuit suivante : {height} m",
+  "More than a week ahead: less certain": "À plus d'une semaine : moins sûr",
   "at {time}": "à {time}",
   "Snow in 7 days": "Neige sur 7 jours",
   "Weather forecast": "Prévisions météo",
@@ -528,8 +531,8 @@
   "Weather data by Open-Meteo.com": "Données météo : Open-Meteo.com",
   "Weather": "Météo",
   "about-weather": {
-    "text": "Les pages des stations montrent une prévision sur 7 jours d'<a href=\"https://open-meteo.com/\">Open-Meteo</a>, lue trois fois par jour après les nouveaux calculs des modèles météo, à part des bulletins : la prévision d'un modèle météo pour le haut et le bas de la station, ou pour sa seule position quand ils ne sont pas connus. Ce n'est pas le bulletin de la station. Les conditions actuelles viennent aussi du modèle, pour l'heure en cours, avec l'isotherme 0 °C là où le modèle en donne une (pas en Norvège, en Suède ni en Finlande), et les jours sont dans le fuseau horaire de la station.",
-    "en": "f6fcfe3a"
+    "text": "Les pages des stations montrent une prévision sur 14 jours d'<a href=\"https://open-meteo.com/\">Open-Meteo</a>, lue trois fois par jour après les nouveaux calculs des modèles météo, à part des bulletins : la prévision d'un modèle météo pour le haut et le bas de la station, ou pour sa seule position quand ils ne sont pas connus. Ce n'est pas le bulletin de la station. Les conditions actuelles viennent aussi du modèle, pour l'heure en cours, avec l'isotherme 0 °C là où le modèle en donne une (pas en Norvège, en Suède ni en Finlande) ; chaque jour montre l'isotherme 0 °C la plus haute entre 9:00 et 17:00. Les jours sont dans le fuseau horaire de la station, et ceux à plus d'une semaine sont moins sûrs.",
+    "en": "ee2ca0c5"
   },
   "Could not load the ski area ({message}).": "Impossible de charger le domaine ({message}).",
   "No ski area given.": "Aucun domaine indiqué.",
@@ -877,8 +880,8 @@
     "en": "abeacbdb"
   },
   "api-weather": {
-    "text": "La prévision du modèle d'Open-Meteo pour le bas et le haut de la station (<code>points</code> : <code>bottom</code> et <code>top</code>, ou un seul point <code>resort</code> quand nous ne connaissons ni l'un ni l'autre), pas le bulletin de la station : <code>hours</code>, les 30 prochaines heures (température, code météo WMO, vent et isotherme 0 °C), et <code>days</code>, les 7 prochains jours (maximum et minimum, chutes de neige, précipitations, rafales et ensoleillement). Mise à jour vers 06:00, 12:00 et 18:00 CET ; une prévision de plus de 24 heures n'est pas publiée. Sous CC BY 4.0 : créditez Open-Meteo, comme l'indique <code>attribution</code>. <code>now</code> est obsolète : prenez l'heure voulue dans <code>hours</code>.",
-    "en": "30941a11"
+    "text": "La prévision du modèle d'Open-Meteo pour le bas et le haut de la station (<code>points</code> : <code>bottom</code> et <code>top</code>, ou un seul point <code>resort</code> quand nous ne connaissons ni l'un ni l'autre), pas le bulletin de la station : <code>hours</code>, les 72 prochaines heures (température, code météo WMO, vent et isotherme 0 °C), et <code>days</code>, les 14 prochains jours (maximum et minimum, chutes de neige, précipitations, rafales, ensoleillement et l'isotherme 0 °C tirée des heures : la plus basse et la plus haute entre 9:00 et 17:00, et la plus basse de la nuit suivante). Mise à jour vers 06:00, 12:00 et 18:00 CET ; une prévision de plus de 24 heures n'est pas publiée. Sous CC BY 4.0 : créditez Open-Meteo, comme l'indique <code>attribution</code>. <code>now</code> est obsolète : prenez l'heure voulue dans <code>hours</code>.",
+    "en": "f046e3a4"
   },
   "api-lift-history": {
     "text": "Quand chaque remontée a ouvert et fermé, pour les stations qui ont un <a href=\"#details\">fichier de détails</a>, sur cette saison et la précédente, depuis le 21 novembre 2026 : <code>lifts</code> (l'<code>id</code>, le <code>ref</code>, le <code>name</code>, le <code>type</code>, le <code>first_seen</code> et le <code>last_seen</code> de chaque remontée, <code>null</code> tant qu'elle est listée) et <code>changes</code>, une liste par valeur comme dans l'<a href=\"#history\">historique</a> : <code>time</code>, <code>lift</code> (son <code>id</code>) et <code>status</code> (<code>open</code>, <code>closed</code> ou <code>preparation</code>) : l'état de chaque remontée quand elle a été listée la première fois, puis chaque changement.",
