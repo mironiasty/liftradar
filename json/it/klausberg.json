@@ -17,7 +17,7 @@
   "website": "https://www.skiworldahrntal.it",
   "ski_region": "suedtirol-skiarena",
   "status": "open",
-  "fetched_at": "2026-12-06T08:21:22.731859+01:00",
+  "fetched_at": "2026-12-06T09:40:42.139794+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 47,
@@ -53,47 +53,18 @@
     ]
   },
   "lifts": {
-    "open": 6,
-    "total": 8
+    "open": 7,
+    "total": 11
   },
   "slopes": {
-    "open": 16,
-    "total": 28,
+    "open": 18,
+    "total": 36,
     "open_km": null,
     "total_km": 42
   },
-  "lifts_by_type": {
-    "chairlift": {
-      "open": 2,
-      "total": 4
-    },
-    "gondola": {
-      "open": 4,
-      "total": 4
-    }
-  },
-  "slopes_by_difficulty": {
-    "easy": {
-      "open": 8,
-      "total": 10,
-      "open_km": null,
-      "total_km": null
-    },
-    "intermediate": {
-      "open": 5,
-      "total": 10,
-      "open_km": null,
-      "total_km": null
-    },
-    "difficult": {
-      "open": 3,
-      "total": 8,
-      "open_km": null,
-      "total_km": null
-    }
-  },
-  "lifts_updated_at": null,
-  "details": "json/it/klausberg.details.json",
+  "lifts_by_type": null,
+  "slopes_by_difficulty": null,
+  "lifts_updated_at": "2026-12-02T07:47:38.597000+01:00",
   "avalanche": {
     "region_id": "IT-32-BZ-11",
     "region": "Durreck Range",
@@ -128,15 +99,16 @@
         "attribution_required": null
       },
       {
-        "url": "https://www.skiworldahrntal.it/",
-        "attribution_required": null
-      },
-      {
         "url": "https://avalanche.report/",
         "attribution_required": null
       }
     ],
-    "resort_info": []
+    "resort_info": [
+      {
+        "url": "https://www.skiworldahrntal.it/",
+        "attribution_required": null
+      }
+    ]
   },
   "errors": []
 }

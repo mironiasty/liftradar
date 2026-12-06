@@ -13,44 +13,44 @@
     "lon": 16.0582
   },
   "website": "https://www.sulitjelma-fjellandsby.no/",
-  "status": "closed",
-  "fetched_at": "2026-12-05T09:42:35.126526+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-06T09:40:42.156658+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
+    "mountain_cm": 25,
     "valley_cm": null,
-    "fresh_cm": null,
+    "fresh_cm": 0,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "Våt snø",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 2,
     "total": 2
   },
   "slopes": {
-    "open": 0,
+    "open": 2,
     "total": 8,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 7
   },
   "lifts_by_type": {
     "other": {
-      "open": 0,
+      "open": 2,
       "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 2,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -70,12 +70,11 @@
       }
     ],
     "problems": [
-      "wind_slab",
-      "wet_snow"
+      "wind_slab"
     ],
-    "published_at": "2026-12-04T15:30:15+01:00",
-    "valid_from": "2026-12-05T00:00:00+01:00",
-    "valid_until": "2026-12-05T23:59:59+01:00"
+    "published_at": "2026-12-05T15:26:22+01:00",
+    "valid_from": "2026-12-06T00:00:00+01:00",
+    "valid_until": "2026-12-06T23:59:59+01:00"
   },
   "sources": [],
   "source_details": {

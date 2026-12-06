@@ -2,10 +2,25 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "port-aine",
   "country": "es",
-  "fetched_at": "2026-12-06T08:21:22.752805+01:00",
+  "fetched_at": "2026-12-06T09:40:42.157228+01:00",
   "updated_at": null,
   "source": "https://pirineu365.cat/",
   "lifts": [
+    {
+      "id": "lift-cinta-de-la-font-i",
+      "ref": null,
+      "name": "Cinta de la Font I",
+      "type": "carpet",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 120,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1976,
+      "map_top_m": 1990,
+      "stations": null
+    },
     {
       "id": "lift-cinta-de-la-font-ii",
       "ref": null,
@@ -22,18 +37,18 @@
       "stations": null
     },
     {
-      "id": "lift-cinta-de-la-font-i",
+      "id": "lift-tc-roni",
       "ref": null,
-      "name": "Cinta de la Font I",
-      "type": "other",
-      "status": "open",
+      "name": "TC Roní",
+      "type": "chairlift",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": 120,
+      "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1976,
-      "map_top_m": 1990,
+      "map_bottom_m": null,
+      "map_top_m": null,
       "stations": null
     },
     {
@@ -52,18 +67,18 @@
       "stations": null
     },
     {
-      "id": "lift-tc-roni",
+      "id": "lift-tk-pla-de-l-olla",
       "ref": null,
-      "name": "TC Roní",
-      "type": "other",
+      "name": "TK Pla de l'Olla",
+      "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 310,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 2175,
+      "map_top_m": 2232,
       "stations": null
     },
     {
@@ -79,21 +94,6 @@
       "top_m": null,
       "map_bottom_m": null,
       "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-tk-pla-de-l-olla",
-      "ref": null,
-      "name": "TK Pla de l'Olla",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 310,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2175,
-      "map_top_m": 2232,
       "stations": null
     },
     {
