@@ -410,6 +410,28 @@ h1.page {
   }
 }
 
+/* "Start over": back to the questions, at the panel's top. */
+.restart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.restart::before {
+  content: "↺";
+  font-size: 1.1em;
+}
+.restart:hover {
+  text-decoration: underline;
+}
+
 /* The questions first, one at a time (finder.js, questionsFirst()), in place of the panel and the results. */
 .finder-layout[hidden],
 .wizard[hidden] {

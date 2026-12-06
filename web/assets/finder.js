@@ -734,9 +734,8 @@ const WEIGHT_CHOICES = [
   [t("a lot"), t("very important")],
 ];
 
-/** @returns {TripFilter} */
-function readFilter() {
-  const params = new URLSearchParams(location.search);
+/** The filter in an address's parameters (the page's, by default). @returns {TripFilter} */
+function readFilter(params = new URLSearchParams(location.search)) {
   const list = (/** @type {string} */ name) => (params.get(name) ?? "").split(",").filter(Boolean);
   const from = params.get("from") ?? "";
   /** @type {Record<string, number>} */
@@ -1592,9 +1591,16 @@ async function start() {
     panel.open = false;
     panel.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  // The questions first, without answers in the address.
+  // The questions first, without answers in the address; "Start over" forgets the answers and asks again.
+  const begin = () => questionsFirst(filter, pool, apply);
+  document.getElementById("restart")?.addEventListener("click", () => {
+    Object.assign(filter, readFilter(new URLSearchParams()));
+    writeFilter(filter);
+    begin();
+    scrollTo({ top: 0 });
+  });
   if (answered(filter)) apply();
-  else questionsFirst(filter, pool, apply);
+  else begin();
 }
 
 start().catch((error) => page.replaceChildren(el("p", {}, t("Could not load the data ({message})", error))));
