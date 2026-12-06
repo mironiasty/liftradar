@@ -787,6 +787,43 @@ function picker(resorts, keys, groups) {
 
 let drawing = 0;
 
+// The head's title: with resorts chosen, their names as the heading, "Sölden vs Zermatt", each with its status's dot
+// and its flag and a link to its page, under a small "Compare resorts" with the compare icon; without, that alone.
+/** @param {Column[]} columns @returns {HTMLElement[]} */
+function headTitle(columns) {
+  if (!columns.length) return [el("h1", {}, t("Compare resorts"))];
+  const kicker = el("p", { class: "kicker" });
+  kicker.innerHTML =
+    '<span class="kicker-icon"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"' +
+    ' stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 5h7.5V2l5 5-5 5V9H2z"/>' +
+    '<path d="M22 15h-7.5v-3l-5 5 5 5v-3H22z"/></svg></span>';
+  kicker.append(t("Compare resorts"));
+  const title = el("h1", { class: "versus", "data-count": String(columns.length) });
+  columns.forEach((c, i) => {
+    if (i) title.append(el("span", { class: "vs", "aria-hidden": "true" }, t("vs|versus")), " ");
+    const name = c.r?.name ?? c.key;
+    title.append(
+      el(
+        "span",
+        { class: "contender" },
+        c.r
+          ? el("span", {
+              class: "dot",
+              "data-status": statusKey(c.r),
+              title: capitalized(STATUS_LABELS[statusKey(c.r)]),
+            })
+          : "",
+        c.r ? el("a", { href: resortPage(c.r) }, name) : name,
+        c.r ? el("span", { class: "flag", "data-country": c.r.country, title: countryName(c.r.country) }) : "",
+      ),
+      " ",
+    );
+  });
+  // For screen readers, the names joined as a sentence instead of the "vs" between them.
+  title.setAttribute("aria-label", `${t("Compare resorts")}: ${columns.map((c) => c.r?.name ?? c.key).join(", ")}`);
+  return [kicker, title];
+}
+
 async function show() {
   const run = ++drawing;
   const keys = requested();
@@ -823,9 +860,9 @@ async function show() {
   page.replaceChildren(
     el(
       "header",
-      { class: "resort-head" },
+      { class: "resort-head compare-head" },
       backLink(),
-      el("h1", {}, t("Compare resorts")),
+      ...headTitle(columns),
       el(
         "p",
         { class: "meta" },

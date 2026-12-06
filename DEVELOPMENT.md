@@ -44,7 +44,9 @@ and the short way to run it, is in the [README](README.md).
   `compare.html?r=<country>/<resort>,…` (two to four resorts side by side, `assets/compare.js`, drawn in the browser
   only: today's numbers from `json/index.json`, then each resort's file and history and the ski tiles' `elevations.json`
   for its lifts by type, slopes by difficulty, elevations, steepness and season so far; linked from the resort page's
-  "Compare", the area page's resorts and the table's favourites),
+  "Compare", the area page's resorts, the table's favourites and the table's "Compare" column: its toggles choose up to
+  four resorts, kept in `localStorage` (`compare`) like the favourites, and while any are chosen a bar held at the
+  bottom of the window names them, each a link to its page with a × to take it out, and opens the comparison),
   `3d.html?r=<country>/<resort>` (the resort in 3D, as a diorama), `api.html` (the JSON files, for developers: each file, its main fields and an example, then the experimental files
   (`.details.json`, `.weather.json`, `.lifts.json`, `experimental/changes/`), which can change without notice; with
   `openapi.json`: the same in OpenAPI 3.1, the experimental ones tagged "Experimental" and `x-experimental`, referring to
