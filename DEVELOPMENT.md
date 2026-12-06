@@ -220,7 +220,8 @@ resort from the path from their next version on; the one before opens its first 
 with the filters of [Filters](#filters): a link with them replaces the app's), the table (`/resorts`, with its filters: the
 apps' Resorts tab, on the same filters as their map; an app from before it: on Android the browser, on iOS the app as it was)
 and the Today page (`/today`, each day's `/changes/<day>`, but not the feeds beside them, `/changes/<country>.xml`; the
-apps' Today tab; an app from before it: on Android the browser, on iOS the app as it was), in each language (`/pl/`, `/pl/resort`, `/pl/resort/<country>/<id>`…) and as `.html`. Not the site's other pages (about, stats, the API, the JSON
+apps' Today tab; an app from before it: on Android the browser, on iOS the app as it was), a ski area's page
+(`/area/<id>`, `/area?g=<id>`: the apps' area page from their next version on; one before opens its first screen), in each language (`/pl/`, `/pl/resort`, `/pl/resort/<country>/<id>`…) and as `.html`. Not the site's other pages (about, stats, the API, the JSON
 files), which a link still opens in the browser. `.well-known/apple-app-site-association` does it for iOS (the company team's app
 ID, `85CCW66723.eu.liftradar.app`; `_headers` serves it as JSON), once the app has the Associated Domains
 capability. Android's `.well-known/assetlinks.json` names the app (`eu.liftradar.app`) by the SHA-256 fingerprint of
