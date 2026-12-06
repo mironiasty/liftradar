@@ -222,6 +222,9 @@ const samePlace = (a, b) => Boolean(a && b && a.country === b.country && a.regio
 const placeName = (place) => [place.region, countryName(place.country)].filter(Boolean).join(", ");
 /** @type {(() => void)[]} */
 const homePlaceListeners = [];
+// Called when the visitor's region changes, or is turned off or on, here or in another tab.
+/** @param {() => void} listener */
+const onHomePlaceChange = (listener) => homePlaceListeners.push(listener);
 function homePlaceChanged() {
   for (const listener of homePlaceListeners) listener();
 }

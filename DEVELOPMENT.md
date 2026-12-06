@@ -122,6 +122,10 @@ It's kept only in the browser, like the favourites (`localStorage` `home-place`,
   visit", `sessionStorage` `home-place-off`) or on again, and forgets it. Choosing "All countries" (or clearing the
   map's places, or the table's "Show all") also turns it off for the visit, and choosing the region itself turns it
   back on; another place changes nothing. Off, the header's pin stays, greyed and crossed out.
+- The home page stays about all of Europe, with a card for the region at the top ("Your region today", `home.js`
+  `showRegion()`: its totals, its biggest resorts, links to the table, Today and the map there). Its other links to
+  the table and Today, and its search, carry `country=all` while the region is on, which no page takes as a place, so
+  they show all of Europe as the page does.
 - The table, searching, offers the matches the place leaves out ("3 more outside Tirol →"), which shows all places.
 
 ## Home page
