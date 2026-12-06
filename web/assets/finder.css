@@ -45,7 +45,6 @@ h1.page {
   max-height: calc(100vh - 32px);
   padding: 14px;
   overflow-y: auto;
-  overscroll-behavior: contain;
   border-radius: 14px;
   background: var(--bg);
   box-shadow: var(--shadow);
@@ -359,8 +358,10 @@ h1.page {
   .panel summary::-webkit-details-marker {
     display: none;
   }
+  /* Part of the page, so a swipe on it scrolls the page. */
   .panel-body {
     max-height: none;
+    overflow: visible;
     margin-top: 8px;
     padding: 16px;
   }
@@ -396,8 +397,10 @@ h1.page {
     padding: 8px 10px;
     font-size: 16px;
   }
+  /* Its end passes a swipe on to the page, which a finger can't scroll past it otherwise. */
   .places {
     max-height: 320px;
+    overscroll-behavior: auto;
   }
   .places .place,
   .places .regions li {

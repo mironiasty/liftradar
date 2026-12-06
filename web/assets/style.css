@@ -537,11 +537,11 @@ a.brand:focus-visible,
 .lang-menu a[hreflang="pl"]::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0h2v1H0z'/%3E%3Cpath fill='%23dc143c' d='M0 1h2v1H0z'/%3E%3C/svg%3E");
 }
-/* Phones: one row on every page, with smaller links, and only their icons where labels don't fit.
-   The text stays for screen readers. */
+/* Phones and narrow windows: the links show only their icons (their labels don't fit beside the name), the text
+   staying for screen readers. Where the name and the icons don't fit one row (the app's link adds one), the links go
+   under the name. */
 @media (max-width: 720px) {
   .site-header {
-    flex-wrap: nowrap;
     justify-content: space-between;
     padding-bottom: 10px;
   }
@@ -550,33 +550,6 @@ a.brand:focus-visible,
     flex-wrap: nowrap;
     gap: 4px;
   }
-  .site-header .pill {
-    height: 28px;
-    gap: 4px;
-    padding: 0 8px 0 6px;
-    font-size: 0.78rem;
-  }
-  .site-header .pill svg {
-    width: 14px;
-    height: 14px;
-  }
-  .site-header .brand {
-    min-width: 0;
-    gap: 7px;
-  }
-  .site-header .brand svg {
-    width: 28px;
-    height: 28px;
-  }
-  .site-header .brand b {
-    font-size: 1.05rem;
-  }
-  /* It wraps where the links leave too little room. */
-  .site-header .brand small {
-    font-size: 0.55rem;
-  }
-}
-@media (max-width: 560px) {
   .site-header .pill {
     justify-content: center;
     width: 32px;
@@ -595,10 +568,18 @@ a.brand:focus-visible,
     gap: 5px;
     padding: 0 8px;
   }
-}
-@media (max-width: 340px) {
+  .site-header .brand {
+    gap: 7px;
+  }
+  .site-header .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .site-header .brand b {
+    font-size: 1.05rem;
+  }
   .site-header .brand small {
-    display: none;
+    font-size: 0.55rem;
   }
 }
 
