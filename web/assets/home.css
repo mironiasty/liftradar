@@ -227,6 +227,27 @@ section {
   text-decoration: underline;
 }
 
+/* The visitor's region (home.js, "My region"): its totals, its biggest resorts, and links to the pages with it. */
+.my-region h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.my-region h2 svg {
+  flex: none;
+  color: var(--accent);
+}
+.my-region h2 small {
+  margin-left: 0;
+}
+.region-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+}
+
 /* Favourites: a row of small cards. */
 .fav-row {
   display: flex;

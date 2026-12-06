@@ -871,6 +871,126 @@ button.fav:focus-visible {
   height: 48px;
 }
 
+/* "My region" (common.js): the pin beside the place filter of the table, the map, Today and Stats, filled once the
+   place chosen is the visitor's region; and the pin in the header while they have one, with its menu. */
+.pill.pin-place,
+.pill.home-place {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pill.pin-place[hidden] {
+  display: none;
+}
+.pill.pin-place[aria-pressed="true"],
+.pill.home-place {
+  background: var(--accent);
+  color: var(--bg);
+}
+.pill.pin-place[aria-pressed="true"] svg,
+.pill.home-place svg {
+  color: inherit;
+}
+.pill.pin-place[aria-pressed="true"]:hover,
+.pill.home-place:hover {
+  color: var(--bg);
+  box-shadow:
+    inset 0 0 0 1.5px var(--fg),
+    var(--shadow);
+}
+/* Off for this visit: the pin stays, greyed and crossed out. */
+.pill.home-place.off {
+  background: var(--bg);
+  color: var(--muted);
+}
+.pill.home-place.off span {
+  text-decoration: line-through;
+}
+.pill.home-place.off:hover {
+  color: var(--accent);
+}
+.home-place-menu {
+  position: relative;
+}
+/* Phones: the header's row is full with the links' icons, so the pin goes under them, at the right, with its name,
+   in room the header leaves for it. */
+@media (max-width: 720px) {
+  .site-header:has(.home-place-menu) {
+    position: relative;
+    padding-bottom: 46px;
+  }
+  .site-header .home-place-menu {
+    position: absolute;
+    right: 0;
+    bottom: 10px;
+  }
+  .site-header .pill.home-place {
+    width: auto;
+    gap: 5px;
+    padding: 0 11px 0 8px;
+    font-size: 0.8rem;
+  }
+}
+.pill.home-place {
+  list-style: none;
+}
+.pill.home-place::-webkit-details-marker {
+  display: none;
+}
+.home-place-menu > div {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1100;
+  display: grid;
+  gap: 4px;
+  width: min(290px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 4px 24px rgba(10, 30, 60, 0.22);
+  font-size: 0.85rem;
+}
+.home-place-menu p {
+  margin: 0 4px 4px;
+  color: var(--fg);
+}
+.home-place-menu p.muted {
+  margin: 4px 4px 0;
+  color: var(--muted);
+}
+.home-place-menu button {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--chip);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.home-place-menu button:hover,
+.home-place-menu button:focus-visible {
+  color: var(--accent);
+}
+/* Phones: the pin beside the filters keeps its icon, its words for screen readers. */
+@media (max-width: 560px) {
+  .pill.pin-place span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pill.pin-place {
+    padding: 0 10px;
+  }
+}
+
 /* The country menu of the table and stats pages: like the language menu, as a <select> can't show flags. */
 .country-menu {
   position: relative;

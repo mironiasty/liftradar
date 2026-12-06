@@ -107,7 +107,7 @@ function showResults() {
         { class: "opt r-all" },
         el(
           "a",
-          { href: `resorts.html?${new URLSearchParams({ q: raw })}#results` },
+          { href: everywhere(`resorts.html?${new URLSearchParams({ q: raw })}#results`) },
           found.length > RESULTS
             ? t("Show all {n} in the table →", { n: found.length })
             : t("In the table, with more filters →"),
@@ -143,7 +143,7 @@ search.addEventListener("keydown", (event) => {
     const query = search.value.trim();
     if (active >= 0 && options[active]) location.href = options[active].href;
     else if (found.length === 1) location.href = found[0].href;
-    else if (query) location.href = `resorts.html?${new URLSearchParams({ q: query })}#results`;
+    else if (query) location.href = everywhere(`resorts.html?${new URLSearchParams({ q: query })}#results`);
   } else if (event.key === "Escape") {
     search.value = "";
     showResults();
@@ -396,38 +396,45 @@ function showCountries(sparks) {
 
 // The resorts with the most km of slopes open, then, when fewer are open, the biggest of the others.
 function showBiggest() {
-  const open = resorts
+  document.getElementById("biggest")?.append(...biggestFirst(resorts).slice(0, BIGGEST).map(rankRow));
+}
+
+// The open resorts with the most km of slopes open first, then the others by their size.
+/** @param {IndexResort[]} list */
+function biggestFirst(list) {
+  const open = list
     .filter((r) => statusKey(r) === "open" && (r.slopes?.open_km ?? 0) > 0)
     .sort((a, b) => (b.slopes?.open_km ?? 0) - (a.slopes?.open_km ?? 0));
-  const rest = resorts
+  const rest = list
     .filter((r) => !open.includes(r) && (r.slopes?.total_km ?? 0) > 0)
     .sort((a, b) => (b.slopes?.total_km ?? 0) - (a.slopes?.total_km ?? 0));
-  const shown = [...open, ...rest].slice(0, BIGGEST);
-  document.getElementById("biggest")?.append(
-    ...shown.map((r) => {
-      const isOpen = statusKey(r) === "open";
-      return el(
-        "li",
-        {},
-        dot(r),
-        el(
-          "span",
-          { class: "rk-name" },
-          el("a", { href: resortPage(r) }, r.name),
-          el("span", { class: "rk-where" }, flag(r.country), r.region ?? countryName(r.country)),
-        ),
-        el(
-          "span",
-          { class: "rk-numbers" },
-          ...(isOpen
-            ? [
-                el("b", {}, `${number(Math.round(r.slopes?.open_km ?? 0))} km`),
-                el("span", { class: "muted" }, `${pair(r.lifts?.open, r.lifts?.total)} ${t("lifts")}`),
-              ]
-            : [el("span", { class: "muted" }, STATUS_LABELS[statusKey(r)])]),
-        ),
-      );
-    }),
+  return [...open, ...rest];
+}
+
+// A row of a ranking: the resort, where it is, and its km open and lifts (its status when it isn't open).
+/** @param {IndexResort} r */
+function rankRow(r) {
+  const isOpen = statusKey(r) === "open";
+  return el(
+    "li",
+    {},
+    dot(r),
+    el(
+      "span",
+      { class: "rk-name" },
+      el("a", { href: resortPage(r) }, r.name),
+      el("span", { class: "rk-where" }, flag(r.country), r.region ?? countryName(r.country)),
+    ),
+    el(
+      "span",
+      { class: "rk-numbers" },
+      ...(isOpen
+        ? [
+            el("b", {}, `${number(Math.round(r.slopes?.open_km ?? 0))} km`),
+            el("span", { class: "muted" }, `${pair(r.lifts?.open, r.lifts?.total)} ${t("lifts")}`),
+          ]
+        : [el("span", { class: "muted" }, STATUS_LABELS[statusKey(r)])]),
+    ),
   );
 }
 // Rows in the biggest resorts' list.
@@ -466,6 +473,85 @@ function showAreas(groups) {
   };
   chips("region", "areas-region");
 }
+
+// ---- The visitor's region (common.js, "My region") ----
+
+// Rows in the region's list.
+const REGION_ROWS = 6;
+
+// The rest of the page is about all of Europe, so with a region its links to the table and Today say so
+// (country=all, which no page takes as a place), and only the region's card leads to the pages with it.
+/** @param {string} href */
+function everywhere(href) {
+  const [path, hash] = href.split("#");
+  const [page, query = ""] = path.split("?");
+  const params = new URLSearchParams(query);
+  params.delete("country");
+  if (homePlace() && !homePlaceOff()) params.set("country", "all");
+  return `${page}${params.size ? `?${params}` : ""}${hash === undefined ? "" : `#${hash}`}`;
+}
+function linksEverywhere() {
+  for (const link of document.querySelectorAll(".presets a, .today .more, .news-more a, .biggest .more, #all-table"))
+    link.setAttribute("href", everywhere(/** @type {string} */ (link.getAttribute("href"))));
+}
+
+// The region's card at the top, from the index: its totals now, its biggest resorts open, and links to the table,
+// Today and the map there. None while the region is off for this visit, or without resorts there.
+function showRegion() {
+  linksEverywhere();
+  const box = /** @type {HTMLElement} */ (document.getElementById("my-region"));
+  const place = homePlace();
+  const here =
+    place && !homePlaceOff()
+      ? resorts.filter((r) => r.country === place.country && (!place.region || r.region === place.region))
+      : [];
+  box.hidden = !place || !here.length;
+  if (!place || !here.length) return box.replaceChildren();
+  const totals = openTotals(here);
+  const snow = highest(here, (r) => r.snow.fresh_cm, true);
+  const params = new URLSearchParams({ country: place.country });
+  if (place.region) params.set("region", place.region);
+  const onMap = place.region ? `region=${place.country}:${place.region}` : `country=${place.country}`;
+  const title = el("h2", {}, t("Your region today"), " ", el("small", {}, placeName(place)));
+  title.insertAdjacentHTML("afterbegin", PIN_ICON);
+  box.replaceChildren(
+    el(
+      "section",
+      { "aria-label": `${t("Your region today")}: ${placeName(place)}` },
+      el(
+        "div",
+        { class: "section-head" },
+        title,
+        el("a", { class: "more", href: `today.html?${params}` }, t("All of today's changes →")),
+      ),
+      el(
+        "div",
+        { class: "tiles" },
+        tile(t("Open resorts"), number(totals.open), t("of {n} we follow", { n: here.length })),
+        tile(t("Open lifts"), number(totals.liftsOpen)),
+        tile(t("Open slopes"), `${number(Math.round(totals.kmOpen))} km`),
+        snow
+          ? tile(t("Most fresh snow"), `${snow.v} cm`, el("a", { href: resortPage(snow.r) }, snow.r.name))
+          : tile(t("Most fresh snow"), "–", t("No fresh snow reported")),
+      ),
+      el(
+        "div",
+        { class: "ranking-card" },
+        el("ol", { class: "ranking" }, ...biggestFirst(here).slice(0, REGION_ROWS).map(rankRow)),
+        el(
+          "p",
+          { class: "region-links" },
+          el("a", { class: "more", href: `resorts.html?${params}#results` }, t("All in the table →")),
+          el("a", { class: "more", href: `map.html?${onMap}` }, t("Show them on the map →")),
+        ),
+      ),
+    ),
+  );
+}
+onHomePlaceChange(() => {
+  if (resorts.length) showRegion();
+  else linksEverywhere();
+});
 
 // ---- Favourites and the comparison ----
 
@@ -580,6 +666,7 @@ async function drawPage() {
   const today = /** @type {HTMLElement} */ (document.querySelector(".today"));
   if (day) showToday(day);
   else today.hidden = true;
+  if (!PRERENDERING) linksEverywhere();
   return day;
 }
 
@@ -592,6 +679,7 @@ function loadData() {
     useIndex(index);
     for (const r of resorts) searchTexts.set(r, resortSearchText(r, groups));
     showFavorites();
+    showRegion();
     miniMap(resorts).catch(() => {});
   });
   return dataLoad;
@@ -624,8 +712,9 @@ if (!PRERENDERING) {
   } else {
     drawPage().catch(() => {});
   }
-  // The rest once the page is shown, or at once for a visitor with favourites, which are near the top.
-  if (favorites().length) loadData().catch(() => {});
+  // The rest once the page is shown, or at once for a visitor with favourites or a region, which are near the top.
+  linksEverywhere();
+  if (favorites().length || homePlace()) loadData().catch(() => {});
   else (window.requestIdleCallback ?? setTimeout)(() => loadData().catch(() => {}));
 }
 

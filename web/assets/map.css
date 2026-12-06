@@ -57,6 +57,30 @@ h1 {
     grid-area: 1 / 2;
     margin: 0;
   }
+  /* The visitor's region (style.css, "My region") under the links, in the update time's row at the right, as small. */
+  .site-header {
+    position: relative;
+  }
+  .site-header:has(.home-place-menu) {
+    padding-bottom: 6px;
+  }
+  .site-header .home-place-menu {
+    position: absolute;
+    right: 12px;
+    bottom: 6px;
+  }
+  .site-header .pill.home-place {
+    width: auto;
+    height: auto;
+    gap: 5px;
+    padding: 2px 9px;
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+  .site-header .pill.home-place svg {
+    width: 11px;
+    height: 11px;
+  }
 }
 /* The links as icons sooner than on the other pages (style.css, 560px), so the update time keeps its room. */
 @media (max-width: 1000px) {

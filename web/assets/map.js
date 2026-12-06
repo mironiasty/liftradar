@@ -286,8 +286,15 @@ function show(map, [index, ski]) {
   // The filters, from the address; a country or region asked for there is where the map opens
   // (unless ?r= asks for a resort).
   const filter = readFilter();
+  let lastPlaces = placesKey(filter);
   const applyFilter = (fit = false) => {
     const active = filterActive(filter);
+    // A place chosen here: none turns the visitor's region off for this visit, theirs back on.
+    if (placesKey(filter) !== lastPlaces) {
+      lastPlaces = placesKey(filter);
+      const place = singlePlace(filter);
+      if (place || !(filter.countries.size + filter.regions.size)) chosePlace(place);
+    }
     for (const m of markers) m.passes = passes(filter, m);
     showMarkers();
     if (ski) {
@@ -342,6 +349,18 @@ const SIZES = Object.fromEntries(
 const anySize = (key) => [0, SIZES[key].steps.length];
 const sizeActive = (filter, key) => filter.sizes[key][0] > 0 || filter.sizes[key][1] < SIZES[key].steps.length;
 const regionKey = (r) => `${r.country}:${r.region ?? ""}`;
+/** @param {MapFilter} filter */
+const placesKey = (filter) => [...filter.countries, "|", ...filter.regions].join(",");
+// The one country, or one region of one, chosen; null for none or several (or the resorts without a region).
+/** @param {MapFilter} filter @returns {Place | null} */
+function singlePlace(filter) {
+  if (filter.countries.size + filter.regions.size !== 1) return null;
+  const [country] = filter.countries;
+  if (country) return { country, region: "" };
+  const [key] = filter.regions;
+  const region = key.slice(3);
+  return region ? { country: key.slice(0, 2), region } : null;
+}
 
 /** @param {MapFilter} filter */
 function filterActive(filter) {
@@ -386,6 +405,8 @@ const sizeText = (key, range) => rangeText(SIZES[key].f, range);
 /** @returns {MapFilter} */
 function readFilter() {
   const params = new URLSearchParams(location.search);
+  // Without a place there, the visitor's region (common.js, "My region"); not when it opens on a resort (?r=).
+  if (!WANTED) addHomePlace(params);
   const { countries, regions } = readPlaces(params);
   /** @type {MapFilter} */
   const filter = {
@@ -627,8 +648,10 @@ function filterPanel(markers, filter, apply) {
     shown.hidden = clear.hidden = !filterActive(filter);
   });
 
-  // The active filters over the map, each with a button to remove it.
+  // The active filters over the map, each with a button to remove it, and the pin that makes the place chosen the
+  // visitor's region.
   const bar = /** @type {HTMLElement} */ (document.getElementById("active-filters"));
+  const pin = homePlaceButton(() => singlePlace(filter));
   const removable = (text, remove, flag = "") => {
     const chip = button("chip on", "", () => {
       remove();
@@ -657,6 +680,8 @@ function filterPanel(markers, filter, apply) {
             () => (filter.sizes[key] = anySize(key)),
           ),
         );
+    pin.update();
+    if (!pin.node.hidden) chips.push(pin.node);
     bar.replaceChildren(...chips);
     bar.hidden = !chips.length;
   });
