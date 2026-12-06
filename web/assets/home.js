@@ -217,6 +217,10 @@ function delta(value, before, digits = 0) {
 /** @param {any} day the day's file */
 function showToday(day) {
   const sum = (/** @type {(r: any) => number} */ f) => day.regions.reduce((a, r) => a + f(r), 0);
+  // The day before's figure, over the regions it had too: a region new today (a country just added) has no `prev`,
+  // and its resorts aren't a change.
+  const before = (/** @type {(r: any) => number} */ f) =>
+    day.regions.reduce((a, r) => a + (r.prev ? f(r.prev) : f(r)), 0);
   const open = sum((r) => r.open);
   const tracked = sum((r) => r.tracked);
   const lifts = sum((r) => r.lifts);
@@ -239,7 +243,7 @@ function showToday(day) {
         number(open),
         delta(
           open,
-          sum((r) => r.prev.open),
+          before((r) => r.open),
         ),
       ],
       t("of {n} we follow", { n: tracked }),
@@ -248,14 +252,14 @@ function showToday(day) {
       number(lifts),
       delta(
         lifts,
-        sum((r) => r.prev.lifts),
+        before((r) => r.lifts),
       ),
     ]),
     tile(t("Open slopes"), [
       `${number(km)} km`,
       delta(
         km,
-        sum((r) => r.prev.km),
+        before((r) => r.km),
       ),
     ]),
     tile(t("Opened today"), number(openings), t("for the season or again")),
