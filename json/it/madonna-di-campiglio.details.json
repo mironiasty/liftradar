@@ -2,9 +2,9 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "madonna-di-campiglio",
   "country": "it",
-  "fetched_at": "2026-12-06T08:21:22.731709+01:00",
+  "fetched_at": "2026-12-06T13:41:30.188095+01:00",
   "updated_at": null,
-  "source": "https://www.visittrentino.info/",
+  "source": "https://www.ski.it/",
   "lifts": [
     {
       "id": "lift-groste-1",
@@ -660,6 +660,18 @@
       "map_top_m": 1858
     },
     {
+      "id": "slope-centenario",
+      "ref": null,
+      "name": "Centenario",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": 550,
+      "map_length_m": 570,
+      "map_bottom_m": 1531,
+      "map_top_m": 1698
+    },
+    {
       "id": "slope-variante-genziana",
       "ref": null,
       "name": "Variante Genziana",
@@ -802,18 +814,6 @@
       "map_length_m": 840,
       "map_bottom_m": 1541,
       "map_top_m": 1728
-    },
-    {
-      "id": "slope-centenario",
-      "ref": null,
-      "name": "Centenario",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 550,
-      "map_length_m": 570,
-      "map_bottom_m": 1531,
-      "map_top_m": 1698
     }
   ],
   "bottom": {

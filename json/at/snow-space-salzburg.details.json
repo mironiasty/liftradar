@@ -2,9 +2,9 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "snow-space-salzburg",
   "country": "at",
-  "fetched_at": "2026-12-06T08:21:27.088782+01:00",
+  "fetched_at": "2026-12-06T13:41:33.933587+01:00",
   "updated_at": null,
-  "source": "https://www.salzburgerland.com/",
+  "source": "https://www.skiamade.com/",
   "lifts": [
     {
       "id": "lift-starjet-1",
@@ -262,6 +262,21 @@
       "stations": null
     },
     {
+      "id": "lift-15-kogelalmbahn",
+      "ref": null,
+      "name": "15 Kogelalmbahn",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 470,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1743,
+      "map_top_m": 1857,
+      "stations": null
+    },
+    {
       "id": "lift-seilbahn-flying-mozart-1",
       "ref": null,
       "name": "Seilbahn Flying Mozart 1",
@@ -439,21 +454,6 @@
       "top_m": null,
       "map_bottom_m": 1743,
       "map_top_m": 1976,
-      "stations": null
-    },
-    {
-      "id": "lift-15-kogelalmbahn",
-      "ref": null,
-      "name": "15 Kogelalmbahn",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 470,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1743,
-      "map_top_m": 1857,
       "stations": null
     },
     {

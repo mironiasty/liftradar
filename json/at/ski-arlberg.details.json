@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "ski-arlberg",
   "country": "at",
-  "fetched_at": "2026-12-06T09:40:42.135899+01:00",
+  "fetched_at": "2026-12-06T13:41:30.182257+01:00",
   "updated_at": null,
   "source": "https://www.skiarlberg.at/",
   "lifts": [
@@ -64,6 +64,21 @@
       "top_m": null,
       "map_bottom_m": 1840,
       "map_top_m": 2326,
+      "stations": null
+    },
+    {
+      "id": "lift-mattunbahn",
+      "ref": null,
+      "name": "Mattunbahn",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 590,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1665,
+      "map_top_m": 1876,
       "stations": null
     },
     {
@@ -217,21 +232,6 @@
       "stations": null
     },
     {
-      "id": "lift-zammermoosbahn",
-      "ref": null,
-      "name": "Zammermoosbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1630,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1677,
-      "map_top_m": 2178,
-      "stations": null
-    },
-    {
       "id": "lift-albonabahn-ii",
       "ref": null,
       "name": "Albonabahn II",
@@ -379,21 +379,6 @@
       "top_m": null,
       "map_bottom_m": 1765,
       "map_top_m": 1871,
-      "stations": null
-    },
-    {
-      "id": "lift-mattunbahn",
-      "ref": null,
-      "name": "Mattunbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 590,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1665,
-      "map_top_m": 1876,
       "stations": null
     },
     {
@@ -577,6 +562,21 @@
       "stations": null
     },
     {
+      "id": "lift-zammermoosbahn",
+      "ref": null,
+      "name": "Zammermoosbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1630,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1677,
+      "map_top_m": 2178,
+      "stations": null
+    },
+    {
       "id": "lift-auenfeldjet",
       "ref": null,
       "name": "Auenfeldjet",
@@ -712,21 +712,6 @@
       "stations": null
     },
     {
-      "id": "lift-schlosskopfbahn",
-      "ref": null,
-      "name": "Schlosskopfbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1430,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1430,
-      "map_top_m": 1768,
-      "stations": null
-    },
-    {
       "id": "lift-seekopfbahn",
       "ref": null,
       "name": "Seekopfbahn",
@@ -829,21 +814,6 @@
       "top_m": null,
       "map_bottom_m": 1779,
       "map_top_m": 1914,
-      "stations": null
-    },
-    {
-      "id": "lift-zugerbergbahn",
-      "ref": null,
-      "name": "Zugerbergbahn",
-      "type": "gondola",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1480,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1485,
-      "map_top_m": 2096,
       "stations": null
     },
     {
@@ -982,6 +952,21 @@
       "stations": null
     },
     {
+      "id": "lift-schlosskopfbahn",
+      "ref": null,
+      "name": "Schlosskopfbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1430,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1430,
+      "map_top_m": 1768,
+      "stations": null
+    },
+    {
       "id": "lift-schuttbodenlift",
       "ref": null,
       "name": "Schüttbodenlift",
@@ -1039,6 +1024,21 @@
       "top_m": null,
       "map_bottom_m": 1450,
       "map_top_m": 1531,
+      "stations": null
+    },
+    {
+      "id": "lift-zugerbergbahn",
+      "ref": null,
+      "name": "Zugerbergbahn",
+      "type": "gondola",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1480,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1485,
+      "map_top_m": 2096,
       "stations": null
     },
     {

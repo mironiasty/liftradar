@@ -15,8 +15,8 @@
     "lon": 12.5702
   },
   "website": "https://www.steinplatte.tirol",
-  "status": "closed",
-  "fetched_at": "2026-12-06T09:43:59.497163+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-06T13:43:18.496925+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -27,18 +27,57 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 6,
     "total": 14
   },
   "slopes": {
-    "open": 0,
-    "total": 22,
-    "open_km": 0.0,
+    "open": 14,
+    "total": 23,
+    "open_km": 31.6,
     "total_km": 42
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": "2026-12-05T17:03:00+01:00",
+  "lifts_by_type": {
+    "chairlift": {
+      "open": 5,
+      "total": 9
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 3
+    },
+    "gondola": {
+      "open": 1,
+      "total": 2
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 7,
+      "total": 11,
+      "open_km": 17.0,
+      "total_km": 26
+    },
+    "intermediate": {
+      "open": 6,
+      "total": 8,
+      "open_km": 13.4,
+      "total_km": 16
+    },
+    "difficult": {
+      "open": 1,
+      "total": 2,
+      "open_km": 1.2,
+      "total_km": 3
+    },
+    "ski_route": {
+      "open": 0,
+      "total": 2,
+      "open_km": 0.0,
+      "total_km": 4
+    }
+  },
+  "lifts_updated_at": null,
+  "details": "json/at/steinplatte-winklmoosalm.details.json",
   "avalanche": {
     "region_id": "AT-07-06",
     "region": "Kaiser Mountains - Waidring Alps",
@@ -65,16 +104,15 @@
         "attribution_required": null
       },
       {
+        "url": "https://www.steinplatte.tirol/",
+        "attribution_required": null
+      },
+      {
         "url": "https://avalanche.report/",
         "attribution_required": null
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.steinplatte.tirol/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

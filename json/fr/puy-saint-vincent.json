@@ -14,20 +14,20 @@
     "lon": 6.4926
   },
   "website": "https://www.puysaintvincent.com",
-  "status": "closed",
-  "fetched_at": "2026-12-06T09:40:42.144776+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-06T13:41:30.206305+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 150,
+    "valley_cm": 20,
     "fresh_cm": null,
     "last_snowfall": "2026-11-25",
-    "condition": null,
+    "condition": "Fraîche",
     "stations": [
       {
         "name": "Station 1400",
         "elevation_m": 1400,
-        "depth_cm": 25,
+        "depth_cm": 20,
         "fresh_cm": null,
         "temperature_c": null,
         "condition": "Fraîche"
@@ -43,7 +43,7 @@
       {
         "name": "Station 1600",
         "elevation_m": 1600,
-        "depth_cm": 50,
+        "depth_cm": 40,
         "fresh_cm": null,
         "temperature_c": null,
         "condition": "Fraîche"
@@ -51,22 +51,22 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 4,
     "total": 11
   },
   "slopes": {
-    "open": 0,
+    "open": 10,
     "total": 36,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 75
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 3,
       "total": 8
     },
     "drag_lift": {
@@ -76,21 +76,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 6,
       "total": 22,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 3,
       "total": 11,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
