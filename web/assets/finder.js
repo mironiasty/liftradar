@@ -716,6 +716,19 @@ function chooseGroup(filter, group) {
   Object.assign(filter.weights, group.weights);
 }
 
+// The priorities and size for levels picked one by one, as the kind of trip they're nearest: beginners without the
+// advanced, as with kids (sunshine, a cozy resort); the advanced without beginners, as advanced friends (fresh snow,
+// a big one); else as a mixed group.
+/** @param {TripFilter} filter */
+function levelDefaults(filter) {
+  const low = filter.levels.has("beginner");
+  const high = filter.levels.has("advanced") || filter.levels.has("expert");
+  const like = low && !high ? "kids" : high && !low && !filter.levels.has("intermediate") ? "friends" : "mixed";
+  const group = /** @type {(typeof GROUPS)[number]} */ (GROUPS.find((g) => g.key === like));
+  filter.size = group.size;
+  Object.assign(filter.weights, group.weights);
+}
+
 const WEIGHT_CRITERIA = /** @type {Record<string, string>} */ ({
   snow: t("Sure snow"),
   powder: t("Fresh snow"),
@@ -1235,7 +1248,7 @@ function ask(filter) {
 function questionsFirst(filter, all, done) {
   const box = /** @type {HTMLElement} */ (document.getElementById("wizard"));
   const layout = /** @type {HTMLElement} */ (document.getElementById("finder-layout"));
-  const STEPS = 3;
+  const STEPS = 4;
   let first = true;
   /** @param {number} n @param {(() => void) | null} back @param {string} title @param {...any} body */
   const show = (n, back, title, ...body) => {
@@ -1329,7 +1342,7 @@ function questionsFirst(filter, all, done) {
         ...GROUPS.map((group) =>
           option(group.label, group.about, () => {
             chooseGroup(filter, group);
-            where();
+            matters();
           }),
         ),
         option(t("I'll pick the levels"), t("Who's skiing, from beginners to experts"), levels),
@@ -1338,7 +1351,10 @@ function questionsFirst(filter, all, done) {
 
   const levels = () => {
     filter.kids = false;
-    const next = nextButton(t("Next"), where);
+    const next = nextButton(t("Next"), () => {
+      levelDefaults(filter);
+      matters();
+    });
     const chips = Object.entries(LEVEL_LABELS).map(([level, label]) => {
       const chip = button("chip", label, () => {
         if (filter.levels.has(level)) filter.levels.delete(level);
@@ -1358,6 +1374,67 @@ function questionsFirst(filter, all, done) {
       el("p", { class: "muted" }, t("Pick more than one for a mixed group: a resort then has to suit everyone.")),
       el("div", { class: "chips" }, ...chips.map(([, chip]) => chip)),
       next,
+    );
+    draw();
+  };
+
+  // What matters: the priorities, the resort's size and whether it's open now, as the panel has them, already set by
+  // who's going (chooseGroup() or levelDefaults()).
+  const matters = () => {
+    /** @type {(() => void)[]} */
+    const draws = [];
+    /** @param {string} label @param {[any, string, string?][]} choices @param {() => any} current @param {(value: any) => void} choose */
+    const row = (label, choices, current, choose) => {
+      const group = el("div", { class: "seg", role: "group", "aria-label": label });
+      draws.push(
+        segment(group, choices, current, (value) => {
+          choose(value);
+          draw();
+        }),
+      );
+      return el("div", { class: "weight" }, el("span", {}, label), group);
+    };
+    const sizeAbout = el("p", { class: "hint" });
+    const openChip = button("chip", "", () => {
+      filter.open = !filter.open;
+      draw();
+    });
+    openChip.append(el("span", { class: "dot", style: "--c: var(--open)" }), t("Only the resorts open now"));
+    const draw = () => {
+      for (const update of draws) update();
+      sizeAbout.textContent = SIZES.find(([key]) => key === filter.size)?.[2] ?? "";
+      openChip.setAttribute("aria-pressed", String(filter.open));
+    };
+    show(
+      3,
+      who,
+      t("What matters?"),
+      el("p", { class: "muted" }, t("Set by who's going: change what you like.")),
+      el(
+        "div",
+        { class: "weights" },
+        ...Object.entries(WEIGHT_CRITERIA).map(([key, label]) =>
+          row(
+            label,
+            WEIGHT_CHOICES.map(([, title], i) => /** @type {[number, string]} */ ([i, title])),
+            () => filter.weights[key],
+            (value) => {
+              filter.weights[key] = value;
+            },
+          ),
+        ),
+        row(
+          t("Resort size"),
+          SIZES.map(([key, label]) => /** @type {[string, string]} */ ([key, label])),
+          () => filter.size,
+          (value) => {
+            filter.size = value;
+          },
+        ),
+      ),
+      sizeAbout,
+      el("div", { class: "chips" }, openChip),
+      nextButton(t("Next"), where),
     );
     draw();
   };
@@ -1462,8 +1539,8 @@ function questionsFirst(filter, all, done) {
         filter.countries.size || filter.regions.size ? t("Show the resorts") : t("Show the resorts of all of Europe");
     };
     show(
-      3,
-      who,
+      4,
+      matters,
       t("Where?"),
       el("p", { class: "muted" }, t("All of Europe, or only the countries you pick, and in them the regions.")),
       el("div", { class: "chips countries" }, ...chips),
