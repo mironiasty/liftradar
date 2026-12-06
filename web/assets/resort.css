@@ -702,8 +702,9 @@ td .lift {
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-/* Every other day tinted, so one day's temperatures don't run into the next's; today the full tint, outlined. */
-.day:nth-child(even) {
+/* Every other day tinted, so one day's temperatures don't run into the next's: tomorrow plain, the day after
+   tinted, and so on; today the full tint, outlined. */
+.day:nth-child(odd) {
   background: color-mix(in srgb, var(--chip) 55%, transparent);
 }
 .day.today {
