@@ -31,7 +31,7 @@ and the short way to run it, is in the [README](README.md).
 - **Website** (branch `main`, this): `index.html` (the home page, `/`: see [Home page](#home-page)), `resorts.html`
   (`/resorts`, the table of every resort, "Resorts" in the menu, with its "More filters": see
   [Filters](#filters)),
-  `finder.html` (a draft: the resorts ranked for a trip, linked from the home page only: see [Resort finder](#resort-finder)),
+  `finder.html` (in beta: the resorts ranked for a trip, linked from the home page: see [Resort finder](#resort-finder)),
   `map.html` (map),
   `/resort/<country>/<resort>` (one resort: all its data, its area on the map and
   its history, as graphs and as a timeline of what changed; a page built for each resort, see
@@ -166,9 +166,9 @@ API) in JSON-LD.
 
 ## Resort finder
 
-`finder.html` (`assets/finder.js`, `assets/finder.css`) is a draft: the resorts ranked for a trip, at `/finder` in each
-language, linked only from the home page's banner under the quick searches ("Not sure where to go yet?") and still
-`noindex`, not in the sitemap. Drawn in the browser only, from
+`finder.html` (`assets/finder.js`, `assets/finder.css`) is in beta ("Beta" by its title and on the home page's banner): the
+resorts ranked for a trip, at `/finder` in each language, linked from the home page's banner under the quick searches
+("Not sure where to go yet?") and in the sitemap. Drawn in the browser only, from
 `json/index.json`, `json/groups.json` and the ski tiles' `elevations.json` (see [Ski tiles](#ski-tiles)); then the
 resort file (`json/<country>/<id>.json`, for its `season`) and, for a last-minute trip or one that starts within the
 forecast's 14 days, the `.weather.json` of every resort left when the places chosen leave 150 or fewer, else of the
