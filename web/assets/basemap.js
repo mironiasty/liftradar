@@ -184,8 +184,8 @@ async function baseMap(container, options = {}, relief = {}) {
   });
   map.touchZoomRotate.disableRotation();
   // Icons a style names but its sprite lacks: drawn as nothing, rather than a warning each.
-  map.on("styleimagemissing", (e) => {
-    if (!map.hasImage(e.id)) map.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) });
+  map.setMissingStyleImageResolver((id) => {
+    if (!map.hasImage(id)) map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) });
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), relief.controls ?? "top-left");
   await new Promise((resolve) => map.once("load", resolve));

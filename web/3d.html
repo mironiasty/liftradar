@@ -23,7 +23,7 @@
 <link rel="alternate" hreflang="it" href="https://liftradar.eu/it/3d">
 <link rel="alternate" hreflang="pl" href="https://liftradar.eu/pl/3d">
 <link rel="alternate" hreflang="x-default" href="https://liftradar.eu/3d">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.css" crossorigin="anonymous" integrity="sha512-KIMsMWIdnoG9OwZa+oaIafmbDonqck1UCmq+/zcUi2aaZ97N9QE6TqpTM+n36EO40HGh64hU/375zxtjx7WTyQ==">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.4.1/dist/maplibre-gl.css" crossorigin="anonymous" integrity="sha384-Q5Blg3vUVAlUKqIPJYz7wGnz40Vwrx4pVuFVicI73+8c/26Zr5hhckfuIiIUflLE">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/3d.css">
 </head>
@@ -83,29 +83,34 @@
     </div>
   </details>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.js" crossorigin="anonymous" integrity="sha512-2CQ15eKGQFXMbdYigOqtulNip19/AwroCJMW00f6BaZlF1QiQyKsubw/TVPKzz0FdqU9V7ryADY6W2NYF2Fg9Q=="></script>
-<script src="/assets/i18n.js"></script>
-<script src="/assets/dom.js"></script>
-<script src="/assets/data.js"></script>
-<script src="/assets/pages.js"></script>
-<script src="/assets/format.js"></script>
-<script src="/assets/status.js"></script>
-<script src="/assets/filters.js"></script>
-<script src="/assets/favorites.js"></script>
-<script src="/assets/widgets.js"></script>
-<script src="/assets/home-place.js"></script>
-<script src="/assets/basemap.js"></script>
-<script src="/assets/ski.js"></script>
-<!-- The CDN files must be the ones pinned: the browser refuses them otherwise (maplibre-gl above, three.js here, which
-     assets/scene.js imports, and three.core.js, which it imports in turn). -->
+<!-- The CDN files must be the ones pinned: the browser refuses them otherwise. MapLibre GL JS is an ES module, which
+     assets/maplibre.js imports (and three.js, which assets/scene.js imports, and three.core.js, which it imports in turn). -->
 <script type="importmap">
 {
+  "imports": {
+    "maplibre-gl": "https://cdn.jsdelivr.net/npm/maplibre-gl@6.4.1/dist/maplibre-gl.mjs"
+  },
   "integrity": {
     "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.module.min.js": "sha512-F6gJHU01wmqHJCSeajo30HX2Rt2CHvPCaONRYovudSEky46Sr2xqM9YUm4gcrJn0sOLrs3HUb3Y6GTMXK5lMtQ==",
-    "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.js": "sha512-TeU5i/TRAQrBlAeoc8J+RjivF8BFwtV+G5B0Eh/GcMpIIQ/HikCVbutjYnXFDjai3AGaB7cLJ66ELWXciDSnxw=="
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.js": "sha512-TeU5i/TRAQrBlAeoc8J+RjivF8BFwtV+G5B0Eh/GcMpIIQ/HikCVbutjYnXFDjai3AGaB7cLJ66ELWXciDSnxw==",
+    "https://cdn.jsdelivr.net/npm/maplibre-gl@6.4.1/dist/maplibre-gl.mjs": "sha384-ZEPnMfN8RZc+VuGJWD9jEpjkXJqDSwBZ66IXRH7T0Be/2XwFByZDpJIREH3zPqAB",
+    "https://cdn.jsdelivr.net/npm/maplibre-gl@6.4.1/dist/maplibre-gl-shared.mjs": "sha384-XWb7kIXVtN5GCUk0iH+L55pX/uMSUVIAbVx9/RfelwfMQzTtw/UQDETr+882qhsN"
   }
 }
 </script>
+<script type="module" src="/assets/maplibre.js"></script>
+<script src="/assets/i18n.js" defer></script>
+<script src="/assets/dom.js" defer></script>
+<script src="/assets/data.js" defer></script>
+<script src="/assets/pages.js" defer></script>
+<script src="/assets/format.js" defer></script>
+<script src="/assets/status.js" defer></script>
+<script src="/assets/filters.js" defer></script>
+<script src="/assets/favorites.js" defer></script>
+<script src="/assets/widgets.js" defer></script>
+<script src="/assets/home-place.js" defer></script>
+<script src="/assets/basemap.js" defer></script>
+<script src="/assets/ski.js" defer></script>
 <script type="module" src="/assets/scene.js"></script>
 </body>
 </html>

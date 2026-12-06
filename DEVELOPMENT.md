@@ -864,12 +864,16 @@ job, after `lifts.js` (the lift types' icons and names, which the Today page loa
 then `resort.js`, which shows the resort with them (its `show()` runs as it loads, so it comes last). A name one of
 them takes from another goes in those globals too, and the file that defines it marks it
 `// biome-ignore lint/correctness/noUnusedVariables` with the file that uses it. The map and resort pages
-also load MapLibre GL JS 5 (from cdnjs; version 6 is only an ES module there), maplibre-contour
+also load MapLibre GL JS 6 (jsDelivr), an ES module: the page's import map names it `maplibre-gl`, and
+`assets/maplibre.js`, a module, makes it the global `maplibregl`; the scripts after it carry `defer`, so they run
+after it, in order (a module runs as a deferred script does). Then maplibre-contour
 (jsDelivr), `assets/basemap.js` (the base map: OpenFreeMap's Positron, or Fiord in dark mode, with
 labels in the page's language, peaks, and hillshading and contours from Terrain Tiles) and
 `assets/ski.js` (outlines, points, pistes and lifts from the ski tiles). Each file from a CDN carries its
-`integrity` hash (three.js's, and the `three.core.js` it imports, in `3d.html`'s import map), so the browser refuses
-anything else: a new version needs its new hash, from cdnjs's page of the file or
+`integrity` hash (MapLibre's module and the `maplibre-gl-shared.mjs` it imports, and on `3d.html` three.js's and the
+`three.core.js` it imports, in the page's import map), so the browser refuses anything else; MapLibre's worker,
+`maplibre-gl-worker.mjs`, loads from beside its module, outside the import map's reach. A new version needs its new
+hashes, from cdnjs's page of the file or
 `curl -s <url> | openssl dgst -sha384 -binary | openssl base64 -A`.
 
 `3d.html` also loads `assets/scene.js`, an ES module (it still sees the shared names). Where the browser
