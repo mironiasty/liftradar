@@ -1222,9 +1222,13 @@ async function start() {
     update(filter);
   };
   redraw = filterPanel(filter, pool, apply);
-  // On a phone the panel starts closed, as the map's.
-  if (matchMedia("(max-width: 800px)").matches)
-    /** @type {HTMLDetailsElement} */ (document.getElementById("panel")).open = false;
+  // On a phone the panel starts closed, as the map's, and its last button closes it and goes to the results.
+  const panel = /** @type {HTMLDetailsElement} */ (document.getElementById("panel"));
+  if (matchMedia("(max-width: 800px)").matches) panel.open = false;
+  document.getElementById("show-results")?.addEventListener("click", () => {
+    panel.open = false;
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   apply();
 }
 
