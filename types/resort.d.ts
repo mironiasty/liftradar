@@ -61,6 +61,15 @@ export type LiftsUpdatedAt = (string | null)
  * Experimental, may change or go away without notice: the path (from the site's root) of a file listing every lift and slope with its status (resort-details.schema.json). Left out when the resort's sources don't list them, or this run couldn't read them.
  */
 export type Details = string
+export type Date = string
+/**
+ * Where it was announced, for one read by hand from the resort's site; null for one from the report's own source (`source_details`)
+ */
+export type Source = (string | null)
+/**
+ * When it was read there, for one read by hand; null for the source's, read on every run
+ */
+export type Checked = (string | null)
 export type RegionId = string
 export type Region1 = string
 export type DangerLevel = (number | null)
@@ -75,7 +84,7 @@ export type PublishedAt = string
 export type ValidFrom = string
 export type ValidUntil = string
 /**
- * Deprecated: use `source_details`, which says which pages give current conditions and which only the resort's fixed information, and whether each asks for attribution.
+ * Deprecated, always empty, removed on 19 December 2026: use `source_details`, which says which pages give current conditions and which only the resort's fixed information, and whether each asks for attribution.
  */
 export type Sources = string[]
 export type Url = string
@@ -92,7 +101,7 @@ export type Conditions = SourceRef[]
  */
 export type ResortInfo = SourceRef[]
 /**
- * Deprecated, to be removed: what failed in this run. See the run logs in logs/ on the data branch.
+ * Deprecated, always empty, removed on 19 December 2026: what failed is in the run logs in logs/ on the data branch.
  */
 export type Errors = string[]
 
@@ -117,6 +126,10 @@ lifts_by_type: LiftsByType
 slopes_by_difficulty: SlopesByDifficulty
 lifts_updated_at: LiftsUpdatedAt
 details?: Details
+/**
+ * Experimental, may change without notice: the season's first and last day as the resort announced them (its source's, or read by hand from its site); null when neither is known
+ */
+season: (Season | null)
 avalanche: (Avalanche | null)
 sources: Sources
 source_details: SourceDetails
@@ -164,6 +177,28 @@ open: Open1
 total: Total1
 open_km: OpenKm
 total_km: TotalKm
+}
+/**
+ * Experimental: the season's first and last day as the resort announced them, this season's only (1 July to 30
+ * June). Announcements, not status: a resort can open earlier or later, and close earlier.
+ */
+export interface Season {
+/**
+ * The first day; often in the past
+ */
+opens: (SeasonDay | null)
+/**
+ * The last day; null until it's announced
+ */
+closes: (SeasonDay | null)
+}
+/**
+ * A day of the season as the resort announced it.
+ */
+export interface SeasonDay {
+date: Date
+source: Source
+checked: Checked
 }
 /**
  * The avalanche bulletin for the resort's warning region (micro-region).

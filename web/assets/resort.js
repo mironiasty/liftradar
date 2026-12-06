@@ -127,6 +127,29 @@ function statusNote(r) {
   return kept || null;
 }
 
+// The season's first and last day as the resort announced them (experimental `season`): announcements, not status.
+/** @param {Resort} r */
+function seasonCard(r) {
+  const season = r.season;
+  if (!season || !(season.opens || season.closes)) return null;
+  const day = (/** @type {string} */ date) => viennaTime(date, { dateStyle: "medium" });
+  const today = new Date().toISOString().slice(0, 10);
+  const lines = [
+    season.opens &&
+      (season.opens.date <= today
+        ? t("Opened {date}", { date: day(season.opens.date) })
+        : t("Opens {date}", { date: day(season.opens.date) })),
+    season.closes && t("Closes {date}", { date: day(season.closes.date) }),
+  ].filter(Boolean);
+  return el(
+    "section",
+    { class: "card", "data-part": "season" },
+    el("h2", {}, t("Season")),
+    el("p", {}, lines.join(" · ")),
+    el("p", { class: "meta" }, t("As the resort announced it: it can open later or close earlier.")),
+  );
+}
+
 /** @param {Resort} r */
 function header(r) {
   const status = statusKey(r);
@@ -533,6 +556,7 @@ async function render(r, { details = null, weather = null, built = false } = {})
           el("a", { class: "map-link", href: resortOnMap(r) }, t("Map of all resorts →")),
         ),
         ...(kept ? kept.side : [groupsBox, ...(PRERENDERING ? [nearbyBox] : [])]),
+        ...[seasonCard(r)].filter((card) => card !== null),
         ...(r.website
           ? [
               el(
