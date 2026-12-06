@@ -17,11 +17,14 @@ const page = /** @type {HTMLElement} */ (document.getElementById("page"));
  * @typedef {{ name: string, km: number, members: number }} Linked
  * @typedef {{ r: IndexResort, e: Elevations | undefined, km: number | null, linked: Linked | null }} Candidate
  * @typedef {{ score: number | null, why?: string }} Part
- * @typedef {{ start: string, end: string, snowCm: number, sunHours: number | null, gusts: number, top: number }} Weather
+ * @typedef {{ tempC: number | null, gusts: number | null, rainMm: number | null, sunHours: number | null }} Mild
+ * @typedef {{
+ *   start: string, end: string, snowCm: number, sunHours: number | null, gusts: number, top: number, mild: Mild
+ * }} Weather
  * @typedef {{ c: Candidate, score: number, parts: Record<string, Part>, unknown: boolean, weather?: Weather }} Ranked
  * @typedef {{
  *   soon: boolean, from: string, days: number, levels: string[], countries: string[], regions: string[],
- *   weights: Record<string, number>, size: string, kids: boolean, open: boolean
+ *   weights: Record<string, number>, size: string, kids: boolean, weekend: boolean, open: boolean
  * }} Trip
  */
 
@@ -31,8 +34,9 @@ const DEFAULT_WEIGHTS = { snow: 1, powder: 1, sun: 0 };
 // The size the visitor wants: a cozy resort, enough for the trip (the default), or a big one. It weighs 1, and 1.5 when
 // chosen, which is a wish of its own.
 const SIZE_WEIGHT = { small: 1.5, any: 1, big: 1.5 };
-// With kids, away from glaciers and high, cold slopes.
-const KIDS_WEIGHT = 1.5;
+// With kids: away from high resorts, and in mild weather, when the forecast is read.
+const HIGH_WEIGHT = 1.5;
+const MILD_WEIGHT = 1.5;
 // The criteria the visitor doesn't weigh: how well the slopes suit who skis, and, close to the trip, what's open
 // and the forecast, which a last-minute trip is chosen by.
 const LEVEL_WEIGHT = 1.5;
@@ -48,7 +52,9 @@ const sizeNeeded = (/** @type {number} */ days) => (days <= 1 ? 20 : days <= 3 ?
 // The longest range of dates.
 const MAX_DAYS = 14;
 // How many of the best get their forecast read, and how many are shown.
-const FORECAST_FOR = { lastMinute: 50, date: 30 };
+// All of them, when the places chosen leave no more than ALL_FORECASTS (a region or two, a small country).
+const FORECAST_FOR = { lastMinute: 100, date: 60 };
+const ALL_FORECASTS = 150;
 const SHOWN = 20;
 
 const CRITERIA = {
@@ -59,7 +65,8 @@ const CRITERIA = {
   powder: t("Fresh snow"),
   wind: t("Wind"),
   now: t("Open now"),
-  kids: t("Off the glacier"),
+  high: t("Not too high"),
+  mild: t("Weather for kids"),
 };
 
 // --- helpers ------------------------------------------------------------------------------------------------------
@@ -96,6 +103,11 @@ function nextSaturday() {
   const d = new Date();
   d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
   return isoDay(d);
+}
+// The nearest weekend, as its first day and how many days of it are left: Saturday and Sunday; on a Sunday, today.
+/** @returns {[string, number]} */
+function nearestWeekend() {
+  return new Date().getDay() === 0 ? [today(), 1] : [nextSaturday(), 2];
 }
 
 // --- the data -----------------------------------------------------------------------------------------------------
@@ -148,6 +160,43 @@ function candidates(index, elevations, groups) {
 
 // --- the criteria -------------------------------------------------------------------------------------------------
 
+// The snow line: the height above which the snow is sure, by latitude (1500 m in the middle of the Alps, at 46°;
+// 100 m lower for each degree north, so 1200 m in the Tatras, 300 m at the least in Scandinavia; higher to the south,
+// 1850 m in the Pyrenees, 2400 m in the Sierra Nevada), and by month: as it is in January and February, higher
+// towards the ends of the season (150 m in December and March, 450 m in November and April, 800 m in October and
+// May).
+/** @type {Record<number, number>} */
+const SEASON_LINE = {
+  1: 0,
+  2: 0,
+  3: 150,
+  4: 450,
+  5: 800,
+  6: 1000,
+  7: 1000,
+  8: 1000,
+  9: 1000,
+  10: 800,
+  11: 450,
+  12: 150,
+};
+/** @param {IndexResort} r @param {number} month */
+function snowLine(r, month) {
+  const lat = r.location?.lat ?? 46;
+  const line = Math.max(300, Math.min(2600, 1500 - 100 * (lat - 46)));
+  return 50 * Math.round(line / 50) + SEASON_LINE[month];
+}
+// The km of runs above a height, from the 500 m bands: a band the line crosses counts for its part above it.
+/** @param {Record<string, number>} bands @param {number} line */
+function kmAbove(bands, line) {
+  let km = 0;
+  for (const [band, value] of Object.entries(bands)) {
+    const low = Number(band);
+    km += value * clamp((low + 500 - line) / 500);
+  }
+  return km;
+}
+
 // Sure snow: how much of the slopes lie high, as a share and in km (a big area with a third of it high still has
 // more to ski on good snow than a small one all high; 60 km is the most), more so at the ends of the season, when
 // north-facing slopes keep their snow too; close to the trip, the snow there is now counts as much.
@@ -155,18 +204,15 @@ function candidates(index, elevations, groups) {
 function snow(c, trip) {
   const runs = c.e?.runs;
   const month = Number(trip.from.slice(5, 7));
-  const edge = [10, 11, 12, 4, 5].includes(month);
-  const line = edge ? 2000 : 1500;
+  const edge = SEASON_LINE[month] >= 450;
+  const line = snowLine(c.r, month);
   /** @type {string[]} */
   const why = [];
   let score = /** @type {number | null} */ (null);
   if (runs?.km) {
-    const highKm = sum(
-      runs.km_by_band,
-      Object.keys(runs.km_by_band).filter((band) => Number(band) >= line),
-    );
+    const highKm = kmAbove(runs.km_by_band, line);
     const high = highKm / runs.km;
-    score = 0.35 * high + 0.35 * clamp(highKm / 60) + 0.3 * clamp((runs.median - 1000) / 1500);
+    score = 0.35 * high + 0.35 * clamp(highKm / 60) + 0.3 * clamp((runs.median - line + 500) / 1500);
     why.push(
       t("{km} km of slopes above {line} m ({share}%)", { km: number(highKm), line, share: Math.round(100 * high) }),
     );
@@ -273,52 +319,89 @@ function level(c, trip) {
   };
 }
 
-// Off the glacier, for a trip with kids: cold, windy and high, it's no place for them. The data has no glaciers, so a
-// glacier is a resort named one (Gletscher, glacier, ghiacciaio…, with its top above 2500 m: Hesselbacher Gletscher is
-// a hill), none of it; or with its runs above 3000 m, less the more of them (15% of the km is none of it). Otherwise a
-// little less for slopes high up, from a median of 2200 m (3400 m is half of it).
+// Not too high, for a trip with kids: high up it's cold and windy, and on glaciers and the slopes under them it's no
+// place for them. By the share of the runs' km above 2500 m: up to 20% is fine, 60% none of it; and the share above
+// 3000 m, half as much again for each 10% (glaciers, mostly).
 /** @param {Candidate} c @returns {Part} */
-function kids(c) {
+function high(c) {
   const runs = c.e?.runs;
-  const top = c.e?.top?.[2];
-  if (/gletscher|glacier|ghiacciaio|ledovec|lodowiec/i.test(c.r.name) && (top ?? 0) >= 2500)
-    return { score: 0, why: t("a glacier") };
   if (!runs?.km) return { score: null };
-  const high = Object.entries(runs.km_by_band ?? {})
-    .filter(([band]) => Number(band) >= 3000)
-    .reduce((total, [, km]) => total + km, 0);
-  if (high / runs.km >= 0.05)
-    return {
-      score: 1 - clamp(high / runs.km / 0.15),
-      why: t("{km} km of slopes above 3000 m, on a glacier", { km: number(high) }),
-    };
-  const median = runs.median ?? 0;
+  const above2500 = kmAbove(runs.km_by_band, 2500) / runs.km;
+  const above3000 = kmAbove(runs.km_by_band, 3000) / runs.km;
+  const risk = clamp((above2500 - 0.2) / 0.4) + 0.5 * clamp(above3000 / 0.2);
+  const why = [
+    t("{share}% of slopes above 2500 m", { share: Math.round(100 * above2500) }),
+    above3000 >= 0.05 ? t("{share}% above 3000 m", { share: Math.round(100 * above3000) }) : "",
+  ];
+  return { score: 1 - clamp(risk), why: why.filter(Boolean).join(", ") };
+}
+
+// Weather for kids: mild days, from the forecast: warm enough by day (the mean of the highest temperatures at the
+// bottom and the top: -2 °C is fine, -12 °C none of it), little wind (the mean of the days' strongest gusts at the
+// top: 30 km/h is fine, 70 km/h none of it), dry (10 mm of rain or snow a day is none of it), and some sun (6 h).
+/** @param {Weather} w @returns {Part} */
+function mild(w) {
+  const { tempC, gusts, rainMm, sunHours } = w.mild;
+  const scored = /** @type {[number, number | null][]} */ ([
+    [0.35, tempC === null ? null : clamp((tempC + 12) / 10)],
+    [0.25, gusts === null ? null : clamp(1 - (gusts - 30) / 40)],
+    [0.25, rainMm === null ? null : clamp(1 - rainMm / 10)],
+    [0.15, sunHours === null ? null : clamp(sunHours / 6)],
+  ]);
+  const weight = scored.reduce((total, [k, v]) => total + (v === null ? 0 : k), 0);
+  if (!weight) return { score: null };
+  const why = [
+    tempC !== null ? t("{c} °C by day", { c: number(Math.round(tempC)) }) : "",
+    gusts !== null ? t("gusts around {kmh} km/h", { kmh: number(Math.round(gusts)) }) : "",
+    rainMm !== null && rainMm >= 1 ? t("{mm} mm of rain or snow a day", { mm: number(Math.round(rainMm)) }) : "",
+  ];
   return {
-    score: 1 - 0.5 * clamp((median - 2200) / 1200),
-    why: median > 2200 ? t("slopes high up, around {m} m", { m: number(median) }) : t("no glacier"),
+    score: scored.reduce((total, [k, v]) => total + k * (v ?? 0), 0) / weight,
+    why: why.filter(Boolean).join(", "),
   };
 }
 
-// Open now, for a trip within the week: the share of lifts running, none when it's closed.
+// Open now, for a trip within the week: the share of lifts running and of the slopes open (in km, else counted), as
+// much each, none when it's closed.
 /** @param {Candidate} c @returns {Part} */
 function now(c) {
   // No report from the resort: most often not open yet, or not following its lifts; little better than closed.
   if (c.r.status === "no_report") return { score: 0.15, why: t("no report from the resort") };
   if (c.r.status !== "open") return { score: 0, why: t("closed now") };
-  const lifts = c.r.lifts;
-  if (!lifts?.total) return { score: 0.7, why: t("open now") };
-  return { score: lifts.open / lifts.total, why: t("{open} of {total} lifts open", lifts) };
+  const { lifts, slopes } = c.r;
+  /** @type {[number, string][]} */
+  const shares = [];
+  if (lifts?.total) shares.push([lifts.open / lifts.total, t("{open} of {total} lifts open", lifts)]);
+  if (slopes?.total_km && present(slopes.open_km))
+    shares.push([
+      slopes.open_km / slopes.total_km,
+      t("{open} of {total} km of slopes open", { open: number(slopes.open_km), total: number(slopes.total_km) }),
+    ]);
+  else if (slopes?.total && present(slopes.open))
+    shares.push([slopes.open / slopes.total, t("{open} of {total} slopes open", slopes)]);
+  if (!shares.length) return { score: 0.7, why: t("open now") };
+  return {
+    score: shares.reduce((total, [share]) => total + share, 0) / shares.length,
+    why: shares.map(([, why]) => why).join(", "),
+  };
 }
 
 // The forecast at the top for the days from start: the snow in the 3 days before and on them, the mean hours of
 // sun, and the strongest gusts.
-/** @param {WeatherPoint} point @param {string} start @param {number} days @returns {Weather | null} */
-function forecastFrom(point, start, days) {
+// For kids, the mild weather of those days too, at the bottom and the top.
+/** @param {WeatherPoint} point @param {WeatherPoint | undefined} bottom @param {string} start @param {number} days @returns {Weather | null} */
+function forecastFrom(point, bottom, start, days) {
   const end = addDays(start, days - 1);
   const before = point.days.filter((d) => d.date >= addDays(start, -3) && d.date <= end);
   const during = point.days.filter((d) => d.date >= start && d.date <= end);
   if (!during.length) return null;
   const suns = during.map((d) => d.sunshine_h).filter(present);
+  /** @param {(number | null | undefined)[]} values */
+  const mean = (values) => {
+    const known = /** @type {number[]} */ (values.filter(present));
+    return known.length ? known.reduce((a, b) => a + b) / known.length : null;
+  };
+  const both = [...during, ...(bottom?.days ?? []).filter((d) => d.date >= start && d.date <= end)];
   return {
     start,
     end: during[during.length - 1].date,
@@ -326,6 +409,12 @@ function forecastFrom(point, start, days) {
     sunHours: suns.length ? suns.reduce((a, b) => a + b) / suns.length : null,
     gusts: Math.max(0, ...during.map((d) => d.wind_gusts_max_kmh ?? 0)),
     top: point.elevation_m,
+    mild: {
+      tempC: mean(both.map((d) => d.temperature_max_c)),
+      gusts: mean(during.map((d) => d.wind_gusts_max_kmh)),
+      rainMm: mean(both.map((d) => d.precipitation_mm)),
+      sunHours: suns.length ? suns.reduce((a, b) => a + b) / suns.length : null,
+    },
   };
 }
 
@@ -364,6 +453,7 @@ function weatherScore(c, w, trip) {
     [trip.weights.powder ?? 0, powder(c, w).score],
     [trip.weights.sun ?? 0, w.sunHours === null ? null : clamp(w.sunHours / 8)],
     [WIND_WEIGHT, wind(w).score],
+    [trip.kids ? MILD_WEIGHT : 0, mild(w).score],
   ]);
   const weight = scored.reduce((total, [k, s]) => total + (s === null ? 0 : k), 0);
   return weight ? scored.reduce((total, [k, s]) => total + k * (s ?? 0), 0) / weight : 0;
@@ -374,13 +464,14 @@ function weatherScore(c, w, trip) {
 /** @param {Candidate} c @param {ResortWeather} weather @param {Trip} trip @returns {Weather | null} */
 function forecastOfTrip(c, weather, trip) {
   const point = weather.points.find((p) => p.name === "top") ?? weather.points[0];
-  if (!trip.soon) return forecastFrom(point, trip.from, trip.days);
+  const bottom = weather.points.find((p) => p.name === "bottom");
+  if (!trip.soon || trip.weekend) return forecastFrom(point, bottom, trip.from, trip.days);
   const first = today();
   const starts = point.days.map((d) => d.date).filter((day) => day >= first);
   // A start that leaves the whole trip in the forecast, else today: a week is longer than what's left.
   const fitting = starts.filter((day) => starts.includes(addDays(day, trip.days - 1)));
   const options = (fitting.length ? fitting : starts.slice(0, 1))
-    .map((day) => forecastFrom(point, day, trip.days))
+    .map((day) => forecastFrom(point, bottom, day, trip.days))
     .filter(present)
     .map((w) => /** @type {[Weather, number]} */ ([w, weatherScore(c, w, trip)]));
   if (!options.length) return null;
@@ -400,13 +491,13 @@ function rank(c, trip, weather) {
     size: size(c, trip),
     sun: sun(c, weather?.sunHours ?? null),
   };
-  if (trip.kids) parts.kids = kids(c);
+  if (trip.kids) parts.high = high(c);
   /** @type {Record<string, number>} */
   const weights = {
     ...trip.weights,
     level: trip.levels.length ? LEVEL_WEIGHT : 0,
     size: SIZE_WEIGHT[trip.size],
-    kids: trip.kids ? KIDS_WEIGHT : 0,
+    high: trip.kids ? HIGH_WEIGHT : 0,
   };
   if (ahead <= 7) {
     parts.now = now(c);
@@ -417,6 +508,10 @@ function rank(c, trip, weather) {
     parts.powder = powder(c, weather);
     parts.wind = wind(weather);
     weights.wind = WIND_WEIGHT;
+    if (trip.kids) {
+      parts.mild = mild(weather);
+      weights.mild = MILD_WEIGHT;
+    }
   } else weights.powder = 0;
   let total = 0;
   let weight = 0;
@@ -454,13 +549,21 @@ const inPlace = (filter, r) =>
 
 /** @param {TripFilter} filter @returns {Trip} */
 function tripOf(filter) {
+  // Last minute: a day or a week on the best days of the forecast; a weekend, the nearest.
+  const weekend = filter.soon && filter.days === 3;
+  const [saturday, weekendDays] = nearestWeekend();
   /** @type {Record<string, number>} */
   const weights = {};
   for (const key of Object.keys(DEFAULT_WEIGHTS)) weights[key] = WEIGHTS[filter.weights[key]] ?? 0;
   return {
     soon: filter.soon,
-    from: filter.soon ? today() : filter.from,
-    days: filter.soon ? filter.days : Math.min(MAX_DAYS, daysBetween(filter.from, filter.to) + 1),
+    from: weekend ? saturday : filter.soon ? today() : filter.from,
+    days: weekend
+      ? weekendDays
+      : filter.soon
+        ? filter.days
+        : Math.min(MAX_DAYS, daysBetween(filter.from, filter.to) + 1),
+    weekend,
     levels: [...filter.levels],
     countries: [...filter.countries],
     regions: [...filter.regions],
@@ -942,7 +1045,13 @@ function card(x, place, trip) {
   const rows = Object.entries(x.parts)
     .filter(
       ([key]) =>
-        key === "level" || key === "size" || key === "kids" || key === "now" || key === "wind" || trip.weights[key],
+        key === "level" ||
+        key === "size" ||
+        key === "high" ||
+        key === "mild" ||
+        key === "now" ||
+        key === "wind" ||
+        trip.weights[key],
     )
     .map(([key, part]) =>
       el(
@@ -1029,7 +1138,10 @@ async function update(filter) {
   if (!withForecast) return;
   // The forecast of the best few, and of all those shown, then those ranked again with it; the ones further down,
   // without it, stay after them.
-  const best = list.slice(0, Math.max(showing, trip.soon ? FORECAST_FOR.lastMinute : FORECAST_FOR.date));
+  const best =
+    list.length <= ALL_FORECASTS
+      ? list
+      : list.slice(0, Math.max(showing, trip.soon ? FORECAST_FOR.lastMinute : FORECAST_FOR.date));
   const weathers = await Promise.all(best.map((x) => forecastOf(x.c.r)));
   if (mine !== run) return;
   const again = best
