@@ -104,16 +104,14 @@ const dayName = (day) =>
 /** A trip's days: "Sat 12 Dec", or "Sat 12 Dec – Mon 14 Dec". @param {{ start: string, end: string }} w */
 const daysName = (w) => (w.end > w.start ? `${dayName(w.start)} – ${dayName(w.end)}` : dayName(w.start));
 
-/** The next Saturday, or today on a Saturday. */
+// A trip starts tomorrow at the earliest: nobody looks for today any more.
+const firstDay = () => addDays(today(), 1);
+// The nearest weekend not yet begun: its Saturday (and Sunday). On a Saturday or a Sunday, the next one.
 function nextSaturday() {
   const d = new Date();
-  d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+  const day = d.getDay();
+  d.setDate(d.getDate() + (day === 6 ? 7 : day === 0 ? 6 : 6 - day));
   return isoDay(d);
-}
-// The nearest weekend, as its first day and how many days of it are left: Saturday and Sunday; on a Sunday, today.
-/** @returns {[string, number]} */
-function nearestWeekend() {
-  return new Date().getDay() === 0 ? [today(), 1] : [nextSaturday(), 2];
 }
 
 // --- the data -----------------------------------------------------------------------------------------------------
@@ -510,7 +508,7 @@ function forecastOfTrip(c, weather, trip) {
   const point = weather.points.find((p) => p.name === "top") ?? weather.points[0];
   const bottom = weather.points.find((p) => p.name === "bottom");
   if (!trip.soon || trip.weekend) return forecastFrom(point, bottom, trip.from, trip.days);
-  const first = today();
+  const first = firstDay();
   const starts = point.days.map((d) => d.date).filter((day) => day >= first);
   // A start that leaves the whole trip in the forecast, else today: a week is longer than what's left.
   const fitting = starts.filter((day) => starts.includes(addDays(day, trip.days - 1)));
@@ -578,6 +576,7 @@ function rank(c, trip, weather, resort) {
 
 // --- the filters --------------------------------------------------------------------------------------------------
 
+// The trip's questions start unanswered (no days, no levels: 0 and empty), and no resort is ranked until they are.
 // The filters as the map has them (map.js): the countries chosen whole, and some regions of others,
 // "<country>:<region>"; and in the address by the same names, finder.html?country=at&region=fr:Savoie&status=open.
 /**
@@ -599,20 +598,15 @@ const inPlace = (filter, r) =>
 
 /** @param {TripFilter} filter @returns {Trip} */
 function tripOf(filter) {
-  // Last minute: a day or a week on the best days of the forecast; a weekend, the nearest.
+  // Last minute: a day or a week on the best days of the forecast from tomorrow; a weekend, the next not yet begun.
   const weekend = filter.soon && filter.days === 3;
-  const [saturday, weekendDays] = nearestWeekend();
   /** @type {Record<string, number>} */
   const weights = {};
   for (const key of Object.keys(DEFAULT_WEIGHTS)) weights[key] = WEIGHTS[filter.weights[key]] ?? 0;
   return {
     soon: filter.soon,
-    from: weekend ? saturday : filter.soon ? today() : filter.from,
-    days: weekend
-      ? weekendDays
-      : filter.soon
-        ? filter.days
-        : Math.min(MAX_DAYS, daysBetween(filter.from, filter.to) + 1),
+    from: weekend ? nextSaturday() : filter.soon ? firstDay() : filter.from,
+    days: weekend ? 2 : filter.soon ? filter.days : Math.min(MAX_DAYS, daysBetween(filter.from, filter.to) + 1),
     weekend,
     levels: [...filter.levels],
     countries: [...filter.countries],
@@ -662,12 +656,16 @@ const SIZES = /** @type {[string, string, string][]} */ ([
 // One is pressed while the levels and the size are its own; "with kids" while the trip is with kids (kids=1), which
 // also ranks glaciers low, and pressed again is no longer.
 /**
- * @type {{ key: string, label: string, levels: string[], size: string, kids: boolean, weights: Record<string, number> }[]}
+ * @type {{
+ *   key: string, label: string, about: string, levels: string[], size: string, kids: boolean,
+ *   weights: Record<string, number>
+ * }[]}
  */
 const GROUPS = [
   {
     key: "kids",
     label: t("With kids"),
+    about: t("Beginners and intermediates: smaller resorts, not too high, in mild weather"),
     levels: ["beginner", "intermediate"],
     size: "small",
     kids: true,
@@ -676,6 +674,7 @@ const GROUPS = [
   {
     key: "mixed",
     label: t("Mixed group"),
+    about: t("From beginners to advanced: as many km as the trip wants"),
     levels: ["beginner", "intermediate", "advanced"],
     size: "any",
     kids: false,
@@ -684,12 +683,45 @@ const GROUPS = [
   {
     key: "friends",
     label: t("Advanced friends"),
+    about: t("Advanced and experts: big resorts and fresh snow"),
     levels: ["advanced", "expert"],
     size: "big",
     kids: false,
     weights: { snow: 1, powder: 2, sun: 0 },
   },
 ];
+// The kind of trip the filter is: with kids while it's set, else the one whose levels and size it has.
+/** @param {TripFilter} filter */
+const groupOf = (filter) =>
+  GROUPS.find((group) =>
+    group.kids
+      ? filter.kids
+      : !filter.kids &&
+        filter.size === group.size &&
+        filter.levels.size === group.levels.length &&
+        group.levels.every((l) => filter.levels.has(l)),
+  );
+/** @param {TripFilter} filter @param {(typeof GROUPS)[number]} group */
+function chooseGroup(filter, group) {
+  filter.levels = new Set(group.levels);
+  filter.size = group.size;
+  filter.kids = group.kids;
+  Object.assign(filter.weights, group.weights);
+}
+
+// The priorities and size for levels picked one by one, as the kind of trip they're nearest: beginners without the
+// advanced, as with kids (sunshine, a cozy resort); the advanced without beginners, as advanced friends (fresh snow,
+// a big one); else as a mixed group.
+/** @param {TripFilter} filter */
+function levelDefaults(filter) {
+  const low = filter.levels.has("beginner");
+  const high = filter.levels.has("advanced") || filter.levels.has("expert");
+  const like = low && !high ? "kids" : high && !low && !filter.levels.has("intermediate") ? "friends" : "mixed";
+  const group = /** @type {(typeof GROUPS)[number]} */ (GROUPS.find((g) => g.key === like));
+  filter.size = group.size;
+  Object.assign(filter.weights, group.weights);
+}
+
 const WEIGHT_CRITERIA = /** @type {Record<string, string>} */ ({
   snow: t("Sure snow"),
   powder: t("Fresh snow"),
@@ -702,9 +734,8 @@ const WEIGHT_CHOICES = [
   [t("a lot"), t("very important")],
 ];
 
-/** @returns {TripFilter} */
-function readFilter() {
-  const params = new URLSearchParams(location.search);
+/** The filter in an address's parameters (the page's, by default). @returns {TripFilter} */
+function readFilter(params = new URLSearchParams(location.search)) {
   const list = (/** @type {string} */ name) => (params.get(name) ?? "").split(",").filter(Boolean);
   const from = params.get("from") ?? "";
   /** @type {Record<string, number>} */
@@ -723,8 +754,8 @@ function readFilter() {
     from: start,
     // A weekend at first; at most MAX_DAYS.
     to: isDay(to) && to >= start && to <= addDays(start, MAX_DAYS - 1) ? to : addDays(start, 1),
-    days: DAYS.some(([n]) => n === days) ? days : 3,
-    levels: new Set(params.has("level") ? levels : ["intermediate"]),
+    days: DAYS.some(([n]) => n === days) ? days : 0,
+    levels: new Set(levels),
     // Country codes only: anything else would stop the page in countryName().
     countries: new Set(list("country").filter((c) => /^[a-z]{2}$/.test(c))),
     regions: new Set(params.getAll("region")),
@@ -738,12 +769,13 @@ function readFilter() {
 /** @param {TripFilter} filter */
 function writeFilter(filter) {
   const params = new URLSearchParams();
-  if (filter.soon) params.set("days", String(filter.days));
-  else {
+  if (filter.soon) {
+    if (filter.days) params.set("days", String(filter.days));
+  } else {
     params.set("from", filter.from);
     params.set("to", filter.to);
   }
-  params.set("level", [...filter.levels].join(","));
+  if (filter.levels.size) params.set("level", [...filter.levels].join(","));
   if (filter.countries.size) params.set("country", [...filter.countries].join(","));
   for (const region of filter.regions) params.append("region", region);
   for (const key of Object.keys(DEFAULT_WEIGHTS)) params.set(key, String(filter.weights[key]));
@@ -798,6 +830,7 @@ function filterPanel(filter, all, apply) {
   updates.push(() => {
     from.value = filter.from;
     to.value = filter.to;
+    from.min = firstDay();
     to.min = filter.from;
     byId("days-row").hidden = !filter.soon;
   });
@@ -836,32 +869,21 @@ function filterPanel(filter, all, apply) {
   // Who's going: a kind of trip sets the levels, the size and what matters.
   const groups = byId("groups");
   for (const group of GROUPS) {
-    const pressed = () =>
-      group.kids
-        ? filter.kids
-        : !filter.kids &&
-          filter.size === group.size &&
-          filter.levels.size === group.levels.length &&
-          group.levels.every((l) => filter.levels.has(l));
+    const pressed = () => (group.kids ? filter.kids : groupOf(filter) === group);
     const chip = button("chip", group.label, () => {
       if (group.kids && filter.kids) filter.kids = false;
-      else {
-        filter.levels = new Set(group.levels);
-        filter.size = group.size;
-        filter.kids = group.kids;
-        Object.assign(filter.weights, group.weights);
-      }
+      else chooseGroup(filter, group);
       apply();
     });
     groups.append(chip);
     updates.push(() => chip.setAttribute("aria-pressed", String(pressed())));
   }
 
-  // Who's skiing: any of the levels, one at least.
+  // Who's skiing: any of the levels (none is the question unanswered).
   const levels = byId("levels");
   for (const [level, label] of Object.entries(LEVEL_LABELS)) {
     const chip = button("chip", label, () => {
-      if (filter.levels.has(level) && filter.levels.size > 1) filter.levels.delete(level);
+      if (filter.levels.has(level)) filter.levels.delete(level);
       else filter.levels.add(level);
       apply();
     });
@@ -1021,48 +1043,19 @@ function filterPanel(filter, all, apply) {
   byId("status").append(openChip);
   updates.push(() => openChip.setAttribute("aria-pressed", String(filter.open)));
 
-  // "Clear" and the count on the panel's button, while a place or the status is chosen.
-  const placed = () => filter.countries.size > 0 || filter.regions.size > 0 || filter.open;
-  const clear = byId("clear");
-  clear.addEventListener("click", () => {
-    filter.countries.clear();
-    filter.regions.clear();
-    filter.open = false;
-    apply();
-  });
-  const shown = byId("shown");
+  // The answers on the panel's button (a phone's): when, who, where.
+  const summary = byId("trip-summary");
   updates.push(() => {
-    shown.textContent = t("{shown} of {total}", {
-      shown: all.filter((c) => counted(c) && inPlace(filter, c.r)).length,
-      total: all.length,
-    });
-    shown.hidden = clear.hidden = !placed();
-  });
-
-  // The places and the status chosen, over the results, each with a button to remove it.
-  const bar = byId("active-filters");
-  /** @param {string} text @param {() => void} remove @param {string} [flag] */
-  const removable = (text, remove, flag = "") => {
-    const chip = button("chip on", "", () => {
-      remove();
-      apply();
-    });
-    chip.setAttribute("aria-label", t("Remove filter: {name}", { name: text }));
-    if (flag) chip.append(el("span", { class: "flag", "data-country": flag, "aria-hidden": "true" }));
-    chip.append(text, el("span", { class: "x", "aria-hidden": "true" }, "×"));
-    return chip;
-  };
-  updates.push(() => {
-    const chips = [];
-    if (filter.open) chips.push(removable(t("Open now"), () => (filter.open = false)));
-    for (const country of filter.countries)
-      chips.push(removable(countryName(country), () => filter.countries.delete(country), country));
-    for (const key of filter.regions) {
-      const at = key.indexOf(":");
-      chips.push(removable(key.slice(at + 1) || t("Other"), () => filter.regions.delete(key), key.slice(0, at)));
-    }
-    bar.replaceChildren(...chips);
-    bar.hidden = !chips.length;
+    const when = filter.soon
+      ? (DAYS.find(([n]) => n === filter.days)?.[1] ?? "")
+      : daysName({ start: filter.from, end: filter.to });
+    const who = groupOf(filter)?.label ?? [...filter.levels].map((level) => LEVEL_LABELS[level]).join(", ");
+    const places = [
+      ...[...filter.countries].map((country) => countryName(country)),
+      ...[...filter.regions].map((key) => key.slice(key.indexOf(":") + 1) || t("Other")),
+    ];
+    const where = places.length > 2 ? `${places[0]} +${places.length - 1}` : places.join(", ");
+    summary.textContent = [when, who, where].filter(Boolean).join(" · ");
   });
 
   return () => {
@@ -1168,6 +1161,349 @@ function render(list, trip, checking, more, closed = 0) {
   );
 }
 
+// The questions a trip needs answered before the resorts are ranked for it, each with whether it is.
+/** @param {TripFilter} filter @returns {[string, boolean][]} */
+const questions = (filter) => [
+  [t("When, and for how long"), !filter.soon || filter.days > 0],
+  [t("Who's skiing"), filter.levels.size > 0],
+];
+const answered = (/** @type {TripFilter} */ filter) => questions(filter).every(([, done]) => done);
+
+// In the results' place until then: the questions, those answered ticked.
+/** @param {TripFilter} filter */
+function ask(filter) {
+  page.replaceChildren(
+    el(
+      "div",
+      { class: "ask" },
+      el("h2", {}, t("A few questions first")),
+      el("p", { class: "muted" }, t("Answer them in “Your trip”, and we rank the resorts for it.")),
+      el(
+        "ul",
+        {},
+        ...questions(filter).map(([question, done]) =>
+          el("li", done ? { class: "done" } : {}, el("span", { class: "tick", "aria-hidden": "true" }), question),
+        ),
+      ),
+    ),
+  );
+}
+
+// --- the questions first ------------------------------------------------------------------------------------------
+
+// A visitor without answers (no when, no levels in the address) gets the questions one at a time, in place of the
+// panel and the results: when, who, where. Then done() shows the results, and the panel changes the answers.
+/** @param {TripFilter} filter @param {Candidate[]} all @param {() => void} done */
+function questionsFirst(filter, all, done) {
+  const box = /** @type {HTMLElement} */ (document.getElementById("wizard"));
+  const layout = /** @type {HTMLElement} */ (document.getElementById("finder-layout"));
+  const STEPS = 4;
+  let first = true;
+  /** @param {number} n @param {(() => void) | null} back @param {string} title @param {...any} body */
+  const show = (n, back, title, ...body) => {
+    const heading = el("h2", { tabindex: "-1" }, title);
+    box.replaceChildren(
+      el("p", { class: "step" }, t("Question {n} of {total}", { n, total: STEPS })),
+      heading,
+      ...body,
+      back ? button("back", t("← Back"), back) : "",
+    );
+    // After an answer the next question takes the focus, and comes into view on a phone.
+    if (!first) {
+      heading.focus({ preventScroll: true });
+      if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" });
+    }
+    first = false;
+  };
+  /** @param {string} label @param {string} about @param {() => void} pick */
+  const option = (label, about, pick) => {
+    const node = button("option", "", pick);
+    node.append(el("b", {}, label), about ? el("span", {}, about) : "");
+    return node;
+  };
+  /** @param {string} label @param {() => void} next */
+  const nextButton = (label, next) => button("next", label, next);
+
+  const when = () =>
+    show(
+      1,
+      null,
+      t("When are you going?"),
+      el(
+        "div",
+        { class: "options" },
+        ...[
+          [1, t("For a day"), t("The best day of the next two weeks, by the forecast")],
+          [3, t("For the weekend"), daysName({ start: nextSaturday(), end: addDays(nextSaturday(), 1) })],
+          [7, t("For a week"), t("The best days of the next two weeks, by the forecast")],
+        ].map(([days, label, about]) =>
+          option(/** @type {string} */ (label), /** @type {string} */ (about), () => {
+            filter.soon = true;
+            filter.days = /** @type {number} */ (days);
+            who();
+          }),
+        ),
+        option(t("I have dates"), t("Up to two weeks"), dates),
+      ),
+    );
+
+  const dates = () => {
+    const from = /** @type {HTMLInputElement} */ (el("input", { type: "date", value: filter.from, min: firstDay() }));
+    const to = /** @type {HTMLInputElement} */ (el("input", { type: "date", value: filter.to, min: filter.from }));
+    // Each end keeps the other on its side, and the trip within MAX_DAYS.
+    from.addEventListener("change", () => {
+      if (!from.value) return;
+      to.min = from.value;
+      if (to.value < from.value) to.value = from.value;
+      if (to.value > addDays(from.value, MAX_DAYS - 1)) to.value = addDays(from.value, MAX_DAYS - 1);
+    });
+    to.addEventListener("change", () => {
+      if (to.value && to.value < from.value) from.value = to.value;
+    });
+    show(
+      1,
+      when,
+      t("When are you going?"),
+      el(
+        "div",
+        { class: "dates" },
+        el("label", {}, el("span", {}, t("From")), from),
+        el("label", {}, el("span", {}, t("To")), to),
+      ),
+      nextButton(t("Next"), () => {
+        if (!from.value || !to.value) return;
+        filter.soon = false;
+        filter.from = from.value;
+        filter.to = to.value > addDays(from.value, MAX_DAYS - 1) ? addDays(from.value, MAX_DAYS - 1) : to.value;
+        who();
+      }),
+    );
+  };
+
+  const who = () =>
+    show(
+      2,
+      when,
+      t("Who's going?"),
+      el(
+        "div",
+        { class: "options" },
+        ...GROUPS.map((group) =>
+          option(group.label, group.about, () => {
+            chooseGroup(filter, group);
+            matters();
+          }),
+        ),
+        option(t("I'll pick the levels"), t("Who's skiing, from beginners to experts"), levels),
+      ),
+    );
+
+  const levels = () => {
+    filter.kids = false;
+    const next = nextButton(t("Next"), () => {
+      levelDefaults(filter);
+      matters();
+    });
+    const chips = Object.entries(LEVEL_LABELS).map(([level, label]) => {
+      const chip = button("chip", label, () => {
+        if (filter.levels.has(level)) filter.levels.delete(level);
+        else filter.levels.add(level);
+        draw();
+      });
+      return /** @type {[string, HTMLElement]} */ ([level, chip]);
+    });
+    const draw = () => {
+      for (const [level, chip] of chips) chip.setAttribute("aria-pressed", String(filter.levels.has(level)));
+      /** @type {HTMLButtonElement} */ (next).disabled = !filter.levels.size;
+    };
+    show(
+      2,
+      who,
+      t("Who's skiing?"),
+      el("p", { class: "muted" }, t("Pick more than one for a mixed group: a resort then has to suit everyone.")),
+      el("div", { class: "chips" }, ...chips.map(([, chip]) => chip)),
+      next,
+    );
+    draw();
+  };
+
+  // What matters: the priorities, the resort's size and whether it's open now, as the panel has them, already set by
+  // who's going (chooseGroup() or levelDefaults()).
+  const matters = () => {
+    /** @type {(() => void)[]} */
+    const draws = [];
+    /** @param {string} label @param {[any, string, string?][]} choices @param {() => any} current @param {(value: any) => void} choose */
+    const row = (label, choices, current, choose) => {
+      const group = el("div", { class: "seg", role: "group", "aria-label": label });
+      draws.push(
+        segment(group, choices, current, (value) => {
+          choose(value);
+          draw();
+        }),
+      );
+      return el("div", { class: "weight" }, el("span", {}, label), group);
+    };
+    const sizeAbout = el("p", { class: "hint" });
+    const openChip = button("chip", "", () => {
+      filter.open = !filter.open;
+      draw();
+    });
+    openChip.append(el("span", { class: "dot", style: "--c: var(--open)" }), t("Only the resorts open now"));
+    const draw = () => {
+      for (const update of draws) update();
+      sizeAbout.textContent = SIZES.find(([key]) => key === filter.size)?.[2] ?? "";
+      openChip.setAttribute("aria-pressed", String(filter.open));
+    };
+    show(
+      3,
+      who,
+      t("What matters?"),
+      el("p", { class: "muted" }, t("Set by who's going: change what you like.")),
+      el(
+        "div",
+        { class: "weights" },
+        ...Object.entries(WEIGHT_CRITERIA).map(([key, label]) =>
+          row(
+            label,
+            WEIGHT_CHOICES.map(([, title], i) => /** @type {[number, string]} */ ([i, title])),
+            () => filter.weights[key],
+            (value) => {
+              filter.weights[key] = value;
+            },
+          ),
+        ),
+        row(
+          t("Resort size"),
+          SIZES.map(([key, label]) => /** @type {[string, string]} */ ([key, label])),
+          () => filter.size,
+          (value) => {
+            filter.size = value;
+          },
+        ),
+      ),
+      sizeAbout,
+      el("div", { class: "chips" }, openChip),
+      nextButton(t("Next"), where),
+    );
+    draw();
+  };
+
+  // Where: the countries, and under each one picked its regions, as the panel keeps them: a country whole in
+  // filter.countries, some of its regions in filter.regions ("<country>:<region>"), all of them back to whole.
+  const where = () => {
+    /** @type {Map<string, Map<string, number>>} */
+    const counts = new Map();
+    for (const c of all) {
+      const regions = counts.get(c.r.country) ?? new Map();
+      regions.set(c.r.region ?? "", (regions.get(c.r.region ?? "") ?? 0) + 1);
+      counts.set(c.r.country, regions);
+    }
+    const countries = [...counts.keys()].sort((a, b) => countryName(a).localeCompare(countryName(b), LANG));
+    const go = nextButton("", () => {
+      box.hidden = true;
+      layout.hidden = false;
+      done();
+    });
+    /** @param {string} country */
+    const regionsOf = (country) => [...filter.regions].filter((key) => key.startsWith(`${country}:`));
+    /** @param {string} country */
+    const picked = (country) => filter.countries.has(country) || regionsOf(country).length > 0;
+    /** @type {(() => void)[]} */
+    const draws = [];
+    const blocks = [];
+    const chips = countries.map((country) => {
+      const regions = /** @type {Map<string, number>} */ (counts.get(country));
+      const chip = button("chip", "", () => {
+        if (picked(country)) {
+          filter.countries.delete(country);
+          for (const key of regionsOf(country)) filter.regions.delete(key);
+        } else filter.countries.add(country);
+        draw();
+      });
+      chip.append(
+        el("span", { class: "flag", "data-country": country, "aria-hidden": "true" }),
+        countryName(country),
+        el("span", { class: "count" }, String([...regions.values()].reduce((x, y) => x + y, 0))),
+      );
+      draws.push(() => chip.setAttribute("aria-pressed", String(picked(country))));
+      // Its regions, once it's picked: the whole country, or the regions pressed.
+      if (regions.size > 1) {
+        const keys = [...regions.keys()].sort((x, y) => x.localeCompare(y, LANG));
+        const whole = button("chip", t("The whole country"), () => {
+          for (const key of regionsOf(country)) filter.regions.delete(key);
+          filter.countries.add(country);
+          draw();
+        });
+        const regionChips = keys.map((region) => {
+          const key = `${country}:${region}`;
+          const regionChip = button("chip", "", () => {
+            if (filter.regions.has(key)) {
+              filter.regions.delete(key);
+              if (!regionsOf(country).length) filter.countries.add(country);
+            } else {
+              filter.countries.delete(country);
+              filter.regions.add(key);
+              if (regionsOf(country).length === keys.length) {
+                for (const k of regionsOf(country)) filter.regions.delete(k);
+                filter.countries.add(country);
+              }
+            }
+            draw();
+          });
+          regionChip.append(region || t("Other"), el("span", { class: "count" }, String(regions.get(region))));
+          draws.push(() => regionChip.setAttribute("aria-pressed", String(filter.regions.has(key))));
+          return regionChip;
+        });
+        const block = el(
+          "div",
+          { class: "regions-of" },
+          el(
+            "p",
+            {},
+            el("span", { class: "flag", "data-country": country, "aria-hidden": "true" }),
+            t("Regions of {country}", { country: countryName(country) }),
+          ),
+          el(
+            "div",
+            {
+              class: "chips",
+              role: "group",
+              "aria-label": t("Regions of {country}", { country: countryName(country) }),
+            },
+            whole,
+            ...regionChips,
+          ),
+        );
+        draws.push(() => {
+          block.hidden = !picked(country);
+          whole.setAttribute("aria-pressed", String(filter.countries.has(country)));
+        });
+        blocks.push(block);
+      }
+      return chip;
+    });
+    const draw = () => {
+      for (const update of draws) update();
+      go.textContent =
+        filter.countries.size || filter.regions.size ? t("Show the resorts") : t("Show the resorts of all of Europe");
+    };
+    show(
+      4,
+      matters,
+      t("Where?"),
+      el("p", { class: "muted" }, t("All of Europe, or only the countries you pick, and in them the regions.")),
+      el("div", { class: "chips countries" }, ...chips),
+      ...blocks,
+      go,
+    );
+    draw();
+  };
+
+  layout.hidden = true;
+  box.hidden = false;
+  when();
+}
+
 /** @type {Candidate[]} */
 let pool = [];
 let run = 0;
@@ -1177,6 +1513,13 @@ let showing = SHOWN;
 /** @param {TripFilter} filter */
 async function update(filter) {
   writeFilter(filter);
+  const ready = answered(filter);
+  /** @type {HTMLButtonElement} */ (document.getElementById("show-results")).disabled = !ready;
+  if (!ready) {
+    run++;
+    ask(filter);
+    return;
+  }
   const trip = tripOf(filter);
   const mine = ++run;
   const list = shortlist(pool, filter);
@@ -1222,14 +1565,24 @@ async function start() {
     update(filter);
   };
   redraw = filterPanel(filter, pool, apply);
-  // On a phone the panel starts closed, as the map's, and its last button closes it and goes to the results.
+  // On a phone the panel is closed over the results, as the map's, its button showing the answers; its last button
+  // closes it and goes to the results.
   const panel = /** @type {HTMLDetailsElement} */ (document.getElementById("panel"));
   if (matchMedia("(max-width: 800px)").matches) panel.open = false;
   document.getElementById("show-results")?.addEventListener("click", () => {
     panel.open = false;
     panel.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  apply();
+  // The questions first, without answers in the address; "Start over" forgets the answers and asks again.
+  const begin = () => questionsFirst(filter, pool, apply);
+  document.getElementById("restart")?.addEventListener("click", () => {
+    Object.assign(filter, readFilter(new URLSearchParams()));
+    writeFilter(filter);
+    begin();
+    scrollTo({ top: 0 });
+  });
+  if (answered(filter)) apply();
+  else begin();
 }
 
 start().catch((error) => page.replaceChildren(el("p", {}, t("Could not load the data ({message})", error))));

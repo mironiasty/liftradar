@@ -63,7 +63,11 @@ h1.page {
 .filter-head h3 {
   margin-top: 0;
 }
-.clear {
+/* "Start over": back to the questions, beside the first heading. */
+.restart {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 0;
   border: 0;
   background: none;
@@ -73,17 +77,12 @@ h1.page {
   font-weight: 600;
   cursor: pointer;
 }
-.clear:hover {
-  text-decoration: underline;
+.restart::before {
+  content: "↺";
+  font-size: 1.15em;
 }
-.badge-count {
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--bg);
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+.restart:hover {
+  text-decoration: underline;
 }
 .hint {
   margin: 6px 0 0;
@@ -288,32 +287,6 @@ h1.page {
   color: var(--fg);
 }
 
-/* The places and the status chosen, over the results, each removable. */
-.active-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-.active-filters[hidden] {
-  display: none;
-}
-.active-filters .chip {
-  padding: 3px 6px 3px 9px;
-  border: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-size: 0.8rem;
-  font-weight: 500;
-  box-shadow: var(--shadow);
-}
-.active-filters .x {
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1;
-  padding: 0 2px;
-}
-
 /* On a phone the panel's last button closes it and goes to the results. */
 .show-results {
   display: none;
@@ -382,8 +355,11 @@ h1.page {
     flex: 1;
     padding: 8px 6px;
   }
+  /* The name over its choices, across the panel. */
   .weight {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: normal;
     gap: 4px;
   }
   .weight + .weight {
@@ -414,17 +390,248 @@ h1.page {
     font-size: 0.82rem;
   }
   .show-results {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
+    min-height: 48px;
     margin-top: 20px;
     padding: 12px;
     border: 0;
+    border-radius: 12px;
     background: var(--accent);
     color: var(--bg);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
   }
+  /* Until the trip's questions are answered. */
+  .show-results:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+/* The questions first, one at a time (finder.js, questionsFirst()), in place of the panel and the results. */
+.finder-layout[hidden],
+.wizard[hidden] {
+  display: none;
+}
+.wizard {
+  box-sizing: border-box;
+  max-width: 600px;
+  margin: 20px auto 0;
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.wizard .step {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.wizard h2 {
+  margin: 4px 0 16px;
+  font-size: 1.45rem;
+  outline: none;
+}
+.wizard > p.muted {
+  margin: -8px 0 14px;
+}
+.wizard .options {
+  display: grid;
+  gap: 10px;
+}
+.wizard .option {
+  display: grid;
+  gap: 3px;
+  padding: 14px 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--chip);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wizard .option b {
+  font-size: 1.05rem;
+}
+.wizard .option span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.wizard .option:hover,
+.wizard .option:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+.wizard .chips {
+  gap: 8px;
+}
+.wizard .chip {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+}
+.wizard .chip .flag {
+  flex: none;
+}
+.wizard .regions-of {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.wizard .regions-of[hidden] {
+  display: none;
+}
+.wizard .regions-of p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.wizard .weights {
+  display: grid;
+  gap: 12px;
+}
+.wizard .weight {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-weight: 600;
+}
+.wizard .seg {
+  display: flex;
+}
+.wizard .seg button {
+  flex: 1;
+  min-height: 40px;
+  padding: 6px 8px;
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+.wizard .seg button[aria-pressed="true"] {
+  font-weight: 600;
+}
+.wizard .hint {
+  margin: 6px 0 14px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.wizard .dates {
+  max-width: 320px;
+  gap: 10px 12px;
+}
+.wizard .dates input {
+  padding: 8px 10px;
+  font-size: 16px;
+}
+.wizard .next {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wizard .next:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.wizard .next:focus-visible,
+.wizard .back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.wizard .back {
+  margin-top: 14px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.wizard .back:hover {
+  color: var(--accent);
+}
+@media (max-width: 560px) {
+  .wizard {
+    margin-top: 14px;
+    padding: 18px 16px;
+  }
+  .wizard h2 {
+    font-size: 1.3rem;
+  }
+}
+/* The answers on the panel's button, on a phone. */
+.trip-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Before the results: the trip's questions, a tick by those answered. */
+.ask {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.ask h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+.ask p {
+  margin: 0;
+}
+.ask ul {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+.ask li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ask .tick {
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+}
+.ask .done {
+  color: var(--muted);
+  font-weight: 400;
+}
+.ask .done .tick {
+  border-color: var(--open);
+  background:
+    var(--open)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
 }
 
 /* The results: a card each, its criteria as bars with why. */

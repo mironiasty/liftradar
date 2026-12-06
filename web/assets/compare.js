@@ -671,11 +671,15 @@ function table(columns, keys) {
     el("tbody", { role: "rowgroup" }, ...body),
   );
   const scroll = el("div", { class: "table-scroll" }, tableEl);
-  // The resorts' names stay at the top while the page scrolls. That needs the table to have no scroll box of its own,
-  // so one too narrow for its columns (a phone) scrolls in a box as high as the window, its head stuck at that box's top.
-  new ResizeObserver(() => scroll.classList.toggle("scrolls", tableEl.offsetWidth > scroll.clientWidth + 1)).observe(
-    scroll,
-  );
+  // Where the columns don't fit beside the column of names (compare.css: 11rem and 9.5rem a resort), each row's name
+  // goes on a line of its own above its values (.stacked). The resorts' names stay at the top while the page scrolls.
+  // That needs the table to have no scroll box of its own, so one still too narrow for its columns (a phone, four
+  // resorts) scrolls in a box as high as the window, its head stuck at that box's top.
+  new ResizeObserver(() => {
+    const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+    scroll.classList.toggle("stacked", scroll.clientWidth < (11 + columns.length * 9.5) * rem);
+    scroll.classList.toggle("scrolls", tableEl.offsetWidth > scroll.clientWidth + 1);
+  }).observe(scroll);
   return scroll;
 }
 

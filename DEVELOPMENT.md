@@ -171,19 +171,28 @@ resort file (`json/<country>/<id>.json`, for its `season`) and, for a last-minut
 forecast's 14 days, the `.weather.json` of every resort left when the places chosen leave 150 or fewer, else of the
 best 100 (last minute) or 60 (or of all those shown, if more), which are ranked again with them, before the rest,
 those closed on all of the trip's days by their season left out (the count says how many). It shows 20 at first, and 20 more at each "Show more". Last minute (the
-default) has no date: a weekend is the nearest (Saturday and Sunday; on a Sunday, today); for a day or a week, for each
-resort it takes the days of the forecast still ahead whose weather suits the trip best (`weatherScore()`: fresh snow
+default) has no date, and a trip starts tomorrow at the earliest (`firstDay()`: nobody looks for today any more): a
+weekend is the next one not yet begun (`nextSaturday()`: Saturday and Sunday; on a Saturday or a Sunday, the following
+one); for a day or a week, for each resort it takes the days of the forecast from tomorrow whose weather suits the trip best (`weatherScore()`: fresh snow
 and sunshine as much as the visitor weighed them, the wind, and with kids mild weather), the earliest of equals, and
 shows them on its card. Otherwise the trip is a range of
 dates, from one day to another (at most 14 days, a weekend at first), each end keeping the other on its side.
 
+No resort is ranked until two questions are answered (`questions()`): when (last minute with a day, a weekend or a
+week, or dates) and who skis (a level at least). A visitor without them in the address gets the questions first, one
+at a time in place of the panel and the results (`questionsFirst()`): when (a day, the weekend, a week, or dates), who's
+going (a kind of trip from `GROUPS`, or the levels picked one by one), what matters (the priorities, the size and "only open now", set by who's going: a group's own, or `levelDefaults()` for the levels, as the group they're nearest) and where (all of Europe, or countries picked, each with its regions under it: the whole country or some of them),
+then the results, the panel changing the answers ("Start over", beside its first heading, forgets them and asks again) (on a phone closed, its button showing them). An address with both (a
+shared link) ranks at once; a visitor who unpresses every level in the panel gets the two questions, ticked as
+they're answered, in the results' place, and on a phone a disabled "Show the resorts".
+
 The filters are the map's (see `filterPanel()` in `assets/map.js`), in a panel beside the results (over them on a
-phone, closed at first): rows of buttons for when, how long (last minute), the resort's size and each priority, two
+phone, closed, its button showing the answers): rows of buttons for when, how long (last minute), the resort's size and each priority, two
 dates for a range, chips for who's going (`GROUPS`: with kids, a mixed group, advanced friends, each setting the
 levels, the size and the priorities, pressed while the levels and size are its own; with kids also `kids=1`, pressed
 while it's set, and pressed again unsets it), for who skis and for the
-status, and the countries with a count each and their regions under them, a search over both, "Clear", and the
-places and status chosen as removable chips over the results. Its styles are a copy of `map.css`'s, laid out on the
+status, and the countries with a count each and their regions under them, a search over both (the
+places and status chosen aren't repeated over the results: they're the panel's, and on a phone its button shows them). Its styles are a copy of `map.css`'s, laid out on the
 page rather than over a map. They're kept in the address by the map's names where they're the same
 (`?days=3&level=beginner,advanced&size=small&country=at&region=fr:Savoie&status=open&snow=2` for last minute;
 `from=2026-12-12&to=2026-12-15` instead of `days` for a range of dates).
