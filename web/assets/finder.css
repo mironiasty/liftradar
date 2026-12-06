@@ -502,6 +502,21 @@ h1.page {
 .wizard .chip .flag {
   flex: none;
 }
+.wizard .regions-of {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.wizard .regions-of[hidden] {
+  display: none;
+}
+.wizard .regions-of p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
 .wizard .dates {
   max-width: 320px;
   gap: 10px 12px;

@@ -1362,40 +1362,112 @@ function questionsFirst(filter, all, done) {
     draw();
   };
 
+  // Where: the countries, and under each one picked its regions, as the panel keeps them: a country whole in
+  // filter.countries, some of its regions in filter.regions ("<country>:<region>"), all of them back to whole.
   const where = () => {
-    /** @type {Map<string, number>} */
+    /** @type {Map<string, Map<string, number>>} */
     const counts = new Map();
-    for (const c of all) counts.set(c.r.country, (counts.get(c.r.country) ?? 0) + 1);
+    for (const c of all) {
+      const regions = counts.get(c.r.country) ?? new Map();
+      regions.set(c.r.region ?? "", (regions.get(c.r.region ?? "") ?? 0) + 1);
+      counts.set(c.r.country, regions);
+    }
     const countries = [...counts.keys()].sort((a, b) => countryName(a).localeCompare(countryName(b), LANG));
     const go = nextButton("", () => {
       box.hidden = true;
       layout.hidden = false;
       done();
     });
+    /** @param {string} country */
+    const regionsOf = (country) => [...filter.regions].filter((key) => key.startsWith(`${country}:`));
+    /** @param {string} country */
+    const picked = (country) => filter.countries.has(country) || regionsOf(country).length > 0;
+    /** @type {(() => void)[]} */
+    const draws = [];
+    const blocks = [];
     const chips = countries.map((country) => {
+      const regions = /** @type {Map<string, number>} */ (counts.get(country));
       const chip = button("chip", "", () => {
-        if (filter.countries.has(country)) filter.countries.delete(country);
-        else filter.countries.add(country);
+        if (picked(country)) {
+          filter.countries.delete(country);
+          for (const key of regionsOf(country)) filter.regions.delete(key);
+        } else filter.countries.add(country);
         draw();
       });
       chip.append(
         el("span", { class: "flag", "data-country": country, "aria-hidden": "true" }),
         countryName(country),
-        el("span", { class: "count" }, String(counts.get(country))),
+        el("span", { class: "count" }, String([...regions.values()].reduce((x, y) => x + y, 0))),
       );
-      return /** @type {[string, HTMLElement]} */ ([country, chip]);
+      draws.push(() => chip.setAttribute("aria-pressed", String(picked(country))));
+      // Its regions, once it's picked: the whole country, or the regions pressed.
+      if (regions.size > 1) {
+        const keys = [...regions.keys()].sort((x, y) => x.localeCompare(y, LANG));
+        const whole = button("chip", t("The whole country"), () => {
+          for (const key of regionsOf(country)) filter.regions.delete(key);
+          filter.countries.add(country);
+          draw();
+        });
+        const regionChips = keys.map((region) => {
+          const key = `${country}:${region}`;
+          const regionChip = button("chip", "", () => {
+            if (filter.regions.has(key)) {
+              filter.regions.delete(key);
+              if (!regionsOf(country).length) filter.countries.add(country);
+            } else {
+              filter.countries.delete(country);
+              filter.regions.add(key);
+              if (regionsOf(country).length === keys.length) {
+                for (const k of regionsOf(country)) filter.regions.delete(k);
+                filter.countries.add(country);
+              }
+            }
+            draw();
+          });
+          regionChip.append(region || t("Other"), el("span", { class: "count" }, String(regions.get(region))));
+          draws.push(() => regionChip.setAttribute("aria-pressed", String(filter.regions.has(key))));
+          return regionChip;
+        });
+        const block = el(
+          "div",
+          { class: "regions-of" },
+          el(
+            "p",
+            {},
+            el("span", { class: "flag", "data-country": country, "aria-hidden": "true" }),
+            t("Regions of {country}", { country: countryName(country) }),
+          ),
+          el(
+            "div",
+            {
+              class: "chips",
+              role: "group",
+              "aria-label": t("Regions of {country}", { country: countryName(country) }),
+            },
+            whole,
+            ...regionChips,
+          ),
+        );
+        draws.push(() => {
+          block.hidden = !picked(country);
+          whole.setAttribute("aria-pressed", String(filter.countries.has(country)));
+        });
+        blocks.push(block);
+      }
+      return chip;
     });
     const draw = () => {
-      for (const [country, chip] of chips) chip.setAttribute("aria-pressed", String(filter.countries.has(country)));
-      go.textContent = filter.countries.size ? t("Show the resorts") : t("Show the resorts of all of Europe");
+      for (const update of draws) update();
+      go.textContent =
+        filter.countries.size || filter.regions.size ? t("Show the resorts") : t("Show the resorts of all of Europe");
     };
-    filter.regions.clear();
     show(
       3,
       who,
       t("Where?"),
-      el("p", { class: "muted" }, t("All of Europe, or only the countries you pick.")),
-      el("div", { class: "chips countries" }, ...chips.map(([, chip]) => chip)),
+      el("p", { class: "muted" }, t("All of Europe, or only the countries you pick, and in them the regions.")),
+      el("div", { class: "chips countries" }, ...chips),
+      ...blocks,
       go,
     );
     draw();
