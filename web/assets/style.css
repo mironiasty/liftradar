@@ -1111,6 +1111,9 @@ button.fav:focus-visible {
 .flag[data-country="pl"] {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0h2v1H0z'/%3E%3Cpath fill='%23dc143c' d='M0 1h2v1H0z'/%3E%3C/svg%3E");
 }
+.flag[data-country="se"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10' preserveAspectRatio='none'%3E%3Cpath fill='%23006aa7' d='M0 0h16v10H0z'/%3E%3Cpath fill='%23fecc02' d='M5 0h2v10H5zM0 4h16v2H0z'/%3E%3C/svg%3E");
+}
 .flag[data-country="si"] {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0h9v2H0z'/%3E%3Cpath fill='%23005da4' d='M0 2h9v2H0z'/%3E%3Cpath fill='%23ed1c24' d='M0 4h9v2H0z'/%3E%3Cpath fill='%23005da4' stroke='%23ed1c24' stroke-width='.2' d='M1.8 .9h2v1.5q0 .9-1 1.4q-1-.5-1-1.4z'/%3E%3Cpath fill='%23fff' d='M2 2.4l.5-.6.3.3.3-.3.5.6q-.3.6-.8.9q-.5-.3-.8-.9z'/%3E%3C/svg%3E");
 }
