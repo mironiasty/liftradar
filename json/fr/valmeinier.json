@@ -15,7 +15,7 @@
   "website": "https://www.valmeinier.com",
   "linked_area": "galibier-thabor",
   "status": "closed",
-  "fetched_at": "2026-12-06T13:41:30.205218+01:00",
+  "fetched_at": "2026-12-06T19:50:08.491665+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -66,34 +66,21 @@
     }
   },
   "lifts_updated_at": null,
-  "avalanche": {
-    "region_id": "FR-09",
-    "region": "Maurienne",
-    "danger_level": 1,
-    "danger": "low",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-05T16:00:00+01:00",
-    "valid_from": "2026-12-05T16:00:00+01:00",
-    "valid_until": "2026-12-06T18:00:00+01:00"
+  "season": {
+    "opens": {
+      "date": "2026-12-12",
+      "source": "https://www.valmeinier.com",
+      "checked": "2026-12-01"
+    },
+    "closes": null
   },
+  "avalanche": null,
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
-      },
-      {
-        "url": "https://meteofrance.com/",
-        "attribution_required": null
       }
     ],
     "resort_info": []

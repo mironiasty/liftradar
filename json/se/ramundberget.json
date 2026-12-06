@@ -1,0 +1,61 @@
+{
+  "$schema": "https://liftradar.eu/schema/resort.schema.json",
+  "id": "ramundberget",
+  "country": "se",
+  "name": "Ramundberget",
+  "aliases": [
+    "Funäsfjällen"
+  ],
+  "region": "Jämtland",
+  "location": {
+    "lat": 62.6666,
+    "lon": 12.3759
+  },
+  "website": "https://www.ramundberget.se/",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.496703+01:00",
+  "status_from": null,
+  "snow": {
+    "mountain_cm": null,
+    "valley_cm": null,
+    "fresh_cm": null,
+    "last_snowfall": null,
+    "condition": null,
+    "stations": [
+      {
+        "name": "I pist",
+        "elevation_m": null,
+        "depth_cm": 11,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      }
+    ]
+  },
+  "lifts": {
+    "open": 0,
+    "total": 10
+  },
+  "slopes": {
+    "open": 0,
+    "total": 50,
+    "open_km": 0.0,
+    "total_km": null
+  },
+  "lifts_by_type": null,
+  "slopes_by_difficulty": null,
+  "lifts_updated_at": null,
+  "season": null,
+  "avalanche": null,
+  "sources": [],
+  "source_details": {
+    "conditions": [
+      {
+        "url": "https://www.ramundberget.se/",
+        "attribution_required": null
+      }
+    ],
+    "resort_info": []
+  },
+  "errors": []
+}

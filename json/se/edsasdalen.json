@@ -1,0 +1,81 @@
+{
+  "$schema": "https://liftradar.eu/schema/resort.schema.json",
+  "id": "edsasdalen",
+  "country": "se",
+  "name": "Edsåsdalen",
+  "aliases": [
+    "Södra Årefjällen"
+  ],
+  "region": "Jämtland",
+  "location": {
+    "lat": 63.3145,
+    "lon": 13.0681
+  },
+  "website": "https://edsasdalen.se/",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.496684+01:00",
+  "status_from": null,
+  "snow": {
+    "mountain_cm": null,
+    "valley_cm": null,
+    "fresh_cm": null,
+    "last_snowfall": null,
+    "condition": null,
+    "stations": []
+  },
+  "lifts": {
+    "open": 0,
+    "total": 6
+  },
+  "slopes": {
+    "open": 0,
+    "total": 13,
+    "open_km": 0.0,
+    "total_km": null
+  },
+  "lifts_by_type": {
+    "carpet": {
+      "open": 0,
+      "total": 1
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 5
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 9,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 2,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "other": {
+      "open": 0,
+      "total": 2,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
+  "lifts_updated_at": null,
+  "details": "json/se/edsasdalen.details.json",
+  "season": null,
+  "avalanche": null,
+  "sources": [],
+  "source_details": {
+    "conditions": [
+      {
+        "url": "https://edsasdalen.se/",
+        "attribution_required": null
+      }
+    ],
+    "resort_info": []
+  },
+  "errors": []
+}

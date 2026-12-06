@@ -1,0 +1,45 @@
+{
+  "time": "2026-12-06T19:51:49+01:00",
+  "resorts": [
+    {
+      "id": "niederthai",
+      "country": "at",
+      "status": "no_report",
+      "status_from": "2026-11-11T11:32:30.478387+01:00",
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Niederthai_89'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "schwemmalm",
+      "country": "it",
+      "status": "no_report",
+      "status_from": null,
+      "errors": [
+        "live: ValueError: no lifts on Schwemmalm's page (layout changed?)"
+      ]
+    },
+    {
+      "id": "salla",
+      "country": "fi",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ValueError: no 'Rinteitä auki' or 'Hissejä auki' counter (page layout changed?)"
+      ]
+    },
+    {
+      "id": "cerler",
+      "country": "es",
+      "status": "no_report",
+      "status_from": "2026-12-02T09:00:52.691010+01:00",
+      "errors": [
+        "status: ValueError: no 'Estación cerrada': the open report isn't read yet (see docs/todo.md)"
+      ]
+    }
+  ],
+  "warnings": [
+    "neukirchen-bramberg-wildkogel: open km 63.5 take in a slope of 63500 m: left out",
+    "tarvisio: open km 8.8 below the map's 10.3: the map's kept"
+  ]
+}

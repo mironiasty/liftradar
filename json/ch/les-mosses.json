@@ -13,12 +13,12 @@
     "lon": 7.0972
   },
   "website": "https://www.lesmosses.ch",
-  "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.186342+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.487493+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 20,
-    "valley_cm": 30,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-21",
     "condition": null,
@@ -50,47 +50,48 @@
     ]
   },
   "lifts": {
-    "open": 4,
+    "open": 0,
     "total": 14
   },
   "slopes": {
-    "open": 5,
+    "open": 0,
     "total": 24,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 40
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "drag_lift": {
-      "open": 3,
+      "open": 0,
       "total": 13
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 4,
+      "open": 0,
       "total": 14,
-      "open_km": 4.9,
+      "open_km": 0.0,
       "total_km": 22
     },
     "intermediate": {
-      "open": 1,
+      "open": 0,
       "total": 7,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 3,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-06T09:13:00+01:00",
+  "lifts_updated_at": "2026-12-06T16:27:00+01:00",
   "details": "json/ch/les-mosses.details.json",
+  "season": null,
   "avalanche": {
     "region_id": "CH-1113",
     "region": "Aigle - Leysin",
@@ -107,9 +108,9 @@
     "problems": [
       "no_distinct_avalanche_problem"
     ],
-    "published_at": "2026-12-05T17:00:00+01:00",
-    "valid_from": "2026-12-05T17:00:00+01:00",
-    "valid_until": "2026-12-06T17:00:00+01:00"
+    "published_at": "2026-12-06T17:00:00+01:00",
+    "valid_from": "2026-12-06T17:00:00+01:00",
+    "valid_until": "2026-12-07T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

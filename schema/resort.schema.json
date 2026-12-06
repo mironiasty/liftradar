@@ -212,6 +212,88 @@
       "title": "Location",
       "type": "object"
     },
+    "Season": {
+      "additionalProperties": false,
+      "description": "Experimental: the season's first and last day as the resort announced them, this season's only (1 July to 30\nJune). Announcements, not status: a resort can open earlier or later, and close earlier.",
+      "properties": {
+        "opens": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SeasonDay"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The first day; often in the past"
+        },
+        "closes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SeasonDay"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The last day; null until it's announced"
+        }
+      },
+      "required": [
+        "opens",
+        "closes"
+      ],
+      "title": "Season",
+      "type": "object"
+    },
+    "SeasonDay": {
+      "additionalProperties": false,
+      "description": "A day of the season as the resort announced it.",
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "pattern": "^https?://\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where it was announced, for one read by hand from the resort's site; null for one from the report's own source (`source_details`)",
+          "title": "Source"
+        },
+        "checked": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "When it was read there, for one read by hand; null for the source's, read on every run",
+          "title": "Checked"
+        }
+      },
+      "required": [
+        "date",
+        "source",
+        "checked"
+      ],
+      "title": "SeasonDay",
+      "type": "object"
+    },
     "SlopeCounts": {
       "additionalProperties": false,
       "description": "Slope counts plus kilometres, when the resort publishes every slope's length.\n\nCounts can be missing where only kilometres are published (SalzburgerLand).\nopen_km is rounded to 0.1 km and total_km up to a whole km, so the\nrounded open km never exceeds the rounded total.",
@@ -714,6 +796,19 @@
       "type": "string",
       "x-experimental": true
     },
+    "season": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Season"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Experimental, may change without notice: the season's first and last day as the resort announced them (its source's, or read by hand from its site); null when neither is known",
+      "x-experimental": true
+    },
     "avalanche": {
       "anyOf": [
         {
@@ -765,6 +860,7 @@
     "lifts_by_type",
     "slopes_by_difficulty",
     "lifts_updated_at",
+    "season",
     "avalanche",
     "sources",
     "source_details"

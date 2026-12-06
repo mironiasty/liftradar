@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "3-zinnen-dolomiten",
   "country": "it",
-  "fetched_at": "2026-12-06T13:41:30.187569+01:00",
-  "updated_at": "2026-12-05T17:20:21.587335+01:00",
+  "fetched_at": "2026-12-06T19:50:08.488825+01:00",
+  "updated_at": "2026-12-06T17:21:02.347885+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -592,6 +592,21 @@
       }
     },
     {
+      "id": "urn:odhactivitypoi:dss:lift:7_560",
+      "ref": null,
+      "name": "Waldheim",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": 475,
+      "map_length_m": 460,
+      "capacity_per_hour": 712,
+      "bottom_m": 1328,
+      "top_m": 1415,
+      "map_bottom_m": 1312,
+      "map_top_m": 1392,
+      "stations": null
+    },
+    {
       "id": "urn:odhactivitypoi:dss:lift:7_561",
       "ref": null,
       "name": "Waldheim",
@@ -614,21 +629,6 @@
           "lon": 12.349119
         }
       }
-    },
-    {
-      "id": "urn:odhactivitypoi:dss:lift:7_560",
-      "ref": null,
-      "name": "Waldheim",
-      "type": "drag_lift",
-      "status": "open",
-      "length_m": 475,
-      "map_length_m": 460,
-      "capacity_per_hour": 712,
-      "bottom_m": 1328,
-      "top_m": 1415,
-      "map_bottom_m": 1312,
-      "map_top_m": 1392,
-      "stations": null
     },
     {
       "id": "urn:odhactivitypoi:dss:lift:7_540",
@@ -1217,7 +1217,7 @@
       "name": "Raut Vierschach",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 3310,
       "map_length_m": 1550,
       "map_bottom_m": 1172,
@@ -1368,18 +1368,6 @@
       "map_top_m": 1957
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:7_183151",
-      "ref": null,
-      "name": "Sonnleiten",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1100,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:7_183150",
       "ref": null,
       "name": "Sonnleiten",
@@ -1387,6 +1375,18 @@
       "colour": null,
       "status": "open",
       "length_m": 1400,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:7_183151",
+      "ref": null,
+      "name": "Sonnleiten",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1100,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -1601,7 +1601,7 @@
       "name": "Variante \"S\" Vierschach",
       "difficulty": "difficult",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 304,
       "map_length_m": 250,
       "map_bottom_m": 1909,
@@ -1613,7 +1613,7 @@
       "name": "Verbindung Rotwandwiesen",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 227,
       "map_length_m": 580,
       "map_bottom_m": 1892,

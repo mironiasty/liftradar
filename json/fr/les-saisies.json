@@ -11,15 +11,15 @@
   },
   "website": "https://www.lessaisies.com",
   "linked_area": "espace-diamant",
-  "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.204790+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.491564+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 70,
-    "valley_cm": 54,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-23",
-    "condition": "Douce",
+    "condition": null,
     "stations": [
       {
         "name": "Sommet de Brichou",
@@ -40,26 +40,26 @@
     ]
   },
   "lifts": {
-    "open": 10,
+    "open": 0,
     "total": 30
   },
   "slopes": {
-    "open": 38,
+    "open": 0,
     "total": 89,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 84
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 2,
+      "open": 0,
       "total": 2
     },
     "chairlift": {
-      "open": 6,
+      "open": 0,
       "total": 15
     },
     "drag_lift": {
-      "open": 2,
+      "open": 0,
       "total": 12
     },
     "gondola": {
@@ -69,54 +69,34 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 28,
+      "open": 0,
       "total": 64,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": 9,
+      "open": 0,
       "total": 20,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
-      "open": 1,
+      "open": 0,
       "total": 5,
-      "open_km": 0.8,
+      "open_km": 0.0,
       "total_km": 6
     }
   },
   "lifts_updated_at": null,
   "details": "json/fr/les-saisies.details.json",
-  "avalanche": {
-    "region_id": "FR-05",
-    "region": "Beaufortain",
-    "danger_level": 1,
-    "danger": "low",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-05T16:00:00+01:00",
-    "valid_from": "2026-12-05T16:00:00+01:00",
-    "valid_until": "2026-12-06T18:00:00+01:00"
-  },
+  "season": null,
+  "avalanche": null,
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
-      },
-      {
-        "url": "https://meteofrance.com/",
-        "attribution_required": null
       }
     ],
     "resort_info": [

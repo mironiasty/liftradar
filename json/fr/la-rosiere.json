@@ -16,7 +16,7 @@
   "website": "https://www.larosiere.net",
   "linked_area": "espace-san-bernardo",
   "status": "closed",
-  "fetched_at": "2026-12-06T13:41:30.207686+01:00",
+  "fetched_at": "2026-12-06T19:50:08.492382+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -71,33 +71,20 @@
     }
   },
   "lifts_updated_at": null,
-  "avalanche": {
-    "region_id": "FR-06",
-    "region": "Haute-Tarentaise",
-    "danger_level": 1,
-    "danger": "low",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-05T16:00:00+01:00",
-    "valid_from": "2026-12-05T16:00:00+01:00",
-    "valid_until": "2026-12-06T18:00:00+01:00"
+  "season": {
+    "opens": {
+      "date": "2026-12-12",
+      "source": "https://www.larosiere.net",
+      "checked": "2026-12-01"
+    },
+    "closes": null
   },
+  "avalanche": null,
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.larosiere.ski/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

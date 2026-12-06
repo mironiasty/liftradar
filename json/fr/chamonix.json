@@ -17,15 +17,15 @@
     "lon": 6.87
   },
   "website": "https://www.chamonix.com",
-  "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.205667+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.491782+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 300,
-    "valley_cm": 20,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-30",
-    "condition": "Fraîche",
+    "condition": null,
     "stations": [
       {
         "name": "Aiguille du Midi",
@@ -86,13 +86,13 @@
     ]
   },
   "lifts": {
-    "open": 13,
+    "open": 0,
     "total": 47
   },
   "slopes": {
-    "open": 23,
+    "open": 0,
     "total": 63,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 169
   },
   "lifts_by_type": {
@@ -105,11 +105,11 @@
       "total": 1
     },
     "chairlift": {
-      "open": 5,
+      "open": 0,
       "total": 15
     },
     "drag_lift": {
-      "open": 4,
+      "open": 0,
       "total": 16
     },
     "funicular": {
@@ -117,70 +117,44 @@
       "total": 1
     },
     "gondola": {
-      "open": 3,
+      "open": 0,
       "total": 9
     },
     "other": {
-      "open": 1,
+      "open": 0,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 13,
+      "open": 0,
       "total": 28,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": 8,
+      "open": 0,
       "total": 28,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
-      "open": 2,
+      "open": 0,
       "total": 7,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
   "details": "json/fr/chamonix.details.json",
-  "avalanche": {
-    "region_id": "FR-03",
-    "region": "Mont-Blanc",
-    "danger_level": 2,
-    "danger": "moderate",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2700,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2700,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-05T16:00:00+01:00",
-    "valid_from": "2026-12-05T16:00:00+01:00",
-    "valid_until": "2026-12-06T18:00:00+01:00"
-  },
+  "season": null,
+  "avalanche": null,
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
-      },
-      {
-        "url": "https://meteofrance.com/",
-        "attribution_required": null
       }
     ],
     "resort_info": [

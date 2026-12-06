@@ -16,7 +16,7 @@
   },
   "website": "https://www.palarinsal.com/",
   "status": "closed",
-  "fetched_at": "2026-12-06T13:41:30.223992+01:00",
+  "fetched_at": "2026-12-06T19:50:08.497535+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -76,33 +76,20 @@
   },
   "lifts_updated_at": "2026-12-06T09:29:00+01:00",
   "details": "json/ad/pal-arinsal.details.json",
-  "avalanche": {
-    "region_id": "AD-02",
-    "region": "Center Area",
-    "danger_level": null,
-    "danger": null,
-    "ratings": [
-      {
-        "level": "no_snow",
-        "lower_bound": null,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-05T00:00:00+01:00",
-    "valid_from": "2026-12-05T16:00:00+01:00",
-    "valid_until": "2026-12-06T15:59:59+01:00"
+  "season": {
+    "opens": {
+      "date": "2026-12-04",
+      "source": "https://www.palarinsal.com/ca/estacio/horaris-calendari",
+      "checked": "2026-11-26"
+    },
+    "closes": null
   },
+  "avalanche": null,
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.palarinsal.com/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://www.meteo.ad/",
         "attribution_required": null
       }
     ],

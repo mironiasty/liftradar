@@ -15,12 +15,12 @@
   },
   "website": "https://www.nendaz.ch",
   "linked_area": "4-vallees",
-  "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.186526+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.487572+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 15,
-    "valley_cm": 60,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-22",
     "condition": null,
@@ -52,13 +52,13 @@
     ]
   },
   "lifts": {
-    "open": 5,
+    "open": 0,
     "total": 18
   },
   "slopes": {
-    "open": 5,
+    "open": 0,
     "total": 23,
-    "open_km": 11.9,
+    "open_km": 0.0,
     "total_km": 48
   },
   "lifts_by_type": {
@@ -67,11 +67,11 @@
       "total": 1
     },
     "carpet": {
-      "open": 1,
+      "open": 0,
       "total": 3
     },
     "chairlift": {
-      "open": 1,
+      "open": 0,
       "total": 3
     },
     "drag_lift": {
@@ -79,31 +79,31 @@
       "total": 7
     },
     "funicular": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "gondola": {
-      "open": 2,
+      "open": 0,
       "total": 3
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 2,
+      "open": 0,
       "total": 7,
-      "open_km": 2.2,
+      "open_km": 0.0,
       "total_km": 6
     },
     "intermediate": {
-      "open": 2,
+      "open": 0,
       "total": 12,
-      "open_km": 7.7,
+      "open_km": 0.0,
       "total_km": 33
     },
     "difficult": {
-      "open": 1,
+      "open": 0,
       "total": 3,
-      "open_km": 2.0,
+      "open_km": 0.0,
       "total_km": 4
     },
     "ski_route": {
@@ -113,8 +113,20 @@
       "total_km": 6
     }
   },
-  "lifts_updated_at": "2026-12-06T13:41:00+01:00",
+  "lifts_updated_at": "2026-12-06T19:45:00+01:00",
   "details": "json/ch/nendaz.details.json",
+  "season": {
+    "opens": {
+      "date": "2026-10-28",
+      "source": null,
+      "checked": null
+    },
+    "closes": {
+      "date": "2027-04-18",
+      "source": null,
+      "checked": null
+    }
+  },
   "avalanche": {
     "region_id": "CH-4115",
     "region": "Martigny - Verbier",
@@ -132,9 +144,9 @@
       "gliding_snow",
       "no_distinct_avalanche_problem"
     ],
-    "published_at": "2026-12-05T17:00:00+01:00",
-    "valid_from": "2026-12-05T17:00:00+01:00",
-    "valid_until": "2026-12-06T17:00:00+01:00"
+    "published_at": "2026-12-06T17:00:00+01:00",
+    "valid_from": "2026-12-06T17:00:00+01:00",
+    "valid_until": "2026-12-07T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

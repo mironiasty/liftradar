@@ -13,15 +13,15 @@
     "lon": 9.1723
   },
   "website": "https://www.elm.ch",
-  "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.185675+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.487256+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 35,
-    "valley_cm": 15,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-27",
-    "condition": "mainly: hard / partially: powder",
+    "condition": null,
     "stations": [
       {
         "name": "Elm",
@@ -50,44 +50,44 @@
     ]
   },
   "lifts": {
-    "open": 4,
+    "open": 0,
     "total": 6
   },
   "slopes": {
-    "open": 3,
+    "open": 0,
     "total": 16,
-    "open_km": 12.2,
+    "open_km": 0.0,
     "total_km": 41
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "chairlift": {
-      "open": 1,
+      "open": 0,
       "total": 2
     },
     "drag_lift": {
-      "open": 1,
+      "open": 0,
       "total": 2
     },
     "gondola": {
-      "open": 1,
+      "open": 0,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 2,
+      "open": 0,
       "total": 6,
-      "open_km": 7.2,
+      "open_km": 0.0,
       "total_km": 17
     },
     "intermediate": {
-      "open": 1,
+      "open": 0,
       "total": 9,
-      "open_km": 5.0,
+      "open_km": 0.0,
       "total_km": 22
     },
     "difficult": {
@@ -97,16 +97,28 @@
       "total_km": 2
     }
   },
-  "lifts_updated_at": "2026-12-06T04:01:00+01:00",
+  "lifts_updated_at": "2026-12-06T19:47:00+01:00",
   "details": "json/ch/elm.details.json",
+  "season": {
+    "opens": {
+      "date": "2026-12-05",
+      "source": null,
+      "checked": null
+    },
+    "closes": {
+      "date": "2027-03-29",
+      "source": null,
+      "checked": null
+    }
+  },
   "avalanche": {
     "region_id": "CH-3113",
     "region": "Southern Glarus-Sernftal",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "low",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
@@ -115,9 +127,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-05T17:00:00+01:00",
-    "valid_from": "2026-12-05T17:00:00+01:00",
-    "valid_until": "2026-12-06T17:00:00+01:00"
+    "published_at": "2026-12-06T17:00:00+01:00",
+    "valid_from": "2026-12-06T17:00:00+01:00",
+    "valid_until": "2026-12-07T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

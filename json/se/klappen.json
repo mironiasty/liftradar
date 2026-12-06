@@ -1,0 +1,81 @@
+{
+  "$schema": "https://liftradar.eu/schema/resort.schema.json",
+  "id": "klappen",
+  "country": "se",
+  "name": "Kläppen",
+  "aliases": [
+    "Kläppen Ski Resort"
+  ],
+  "region": "Dalarna",
+  "location": {
+    "lat": 61.0322,
+    "lon": 13.3399
+  },
+  "website": "https://www.klappen.se/",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.496633+01:00",
+  "status_from": null,
+  "snow": {
+    "mountain_cm": null,
+    "valley_cm": null,
+    "fresh_cm": null,
+    "last_snowfall": null,
+    "condition": null,
+    "stations": []
+  },
+  "lifts": {
+    "open": 0,
+    "total": 22
+  },
+  "slopes": {
+    "open": 0,
+    "total": 36,
+    "open_km": 0.0,
+    "total_km": 22
+  },
+  "lifts_by_type": {
+    "gondola": {
+      "open": 0,
+      "total": 1
+    },
+    "other": {
+      "open": 0,
+      "total": 21
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 28,
+      "open_km": 0.0,
+      "total_km": 17
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 4,
+      "open_km": 0.0,
+      "total_km": 4
+    },
+    "difficult": {
+      "open": 0,
+      "total": 4,
+      "open_km": 0.0,
+      "total_km": 3
+    }
+  },
+  "lifts_updated_at": null,
+  "details": "json/se/klappen.details.json",
+  "season": null,
+  "avalanche": null,
+  "sources": [],
+  "source_details": {
+    "conditions": [
+      {
+        "url": "https://www.klappen.se/",
+        "attribution_required": null
+      }
+    ],
+    "resort_info": []
+  },
+  "errors": []
+}

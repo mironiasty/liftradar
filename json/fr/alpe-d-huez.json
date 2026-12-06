@@ -15,15 +15,15 @@
     "lon": 6.0699
   },
   "website": "https://www.alpedhuez.com",
-  "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.207502+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.492331+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 175,
-    "valley_cm": 75,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-26",
-    "condition": "Douce",
+    "condition": null,
     "stations": [
       {
         "name": "Alpe d'Huez",
@@ -84,87 +84,74 @@
     ]
   },
   "lifts": {
-    "open": 39,
+    "open": 0,
     "total": 44
   },
   "slopes": {
-    "open": 51,
+    "open": 0,
     "total": 57,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 250
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 3,
+      "open": 0,
       "total": 3
     },
     "carpet": {
-      "open": 8,
+      "open": 0,
       "total": 10
     },
     "chairlift": {
-      "open": 11,
+      "open": 0,
       "total": 13
     },
     "drag_lift": {
-      "open": 6,
+      "open": 0,
       "total": 7
     },
     "gondola": {
-      "open": 11,
+      "open": 0,
       "total": 11
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 35,
+      "open": 0,
       "total": 40,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": 12,
+      "open": 0,
       "total": 13,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
-      "open": 4,
+      "open": 0,
       "total": 4,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
   "details": "json/fr/alpe-d-huez.details.json",
-  "avalanche": {
-    "region_id": "FR-12",
-    "region": "Grandes-Rousses",
-    "danger_level": 1,
-    "danger": "low",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-05T16:00:00+01:00",
-    "valid_from": "2026-12-05T16:00:00+01:00",
-    "valid_until": "2026-12-06T18:00:00+01:00"
+  "season": {
+    "opens": {
+      "date": "2026-12-05",
+      "source": "https://skipass.alpedhuez.com/fr",
+      "checked": "2026-12-01"
+    },
+    "closes": null
   },
+  "avalanche": null,
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://live.aten-altitude.com/",
         "attribution_required": true
-      },
-      {
-        "url": "https://meteofrance.com/",
-        "attribution_required": null
       }
     ],
     "resort_info": [

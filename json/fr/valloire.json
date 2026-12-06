@@ -14,15 +14,15 @@
   },
   "website": "https://www.valloire.net",
   "linked_area": "galibier-thabor",
-  "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.205179+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.491657+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 40,
-    "valley_cm": 15,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-27",
-    "condition": "Douce",
+    "condition": null,
     "stations": [
       {
         "name": "Valloire Village (météo)",
@@ -43,22 +43,22 @@
     ]
   },
   "lifts": {
-    "open": 4,
+    "open": 0,
     "total": 15
   },
   "slopes": {
-    "open": 10,
+    "open": 0,
     "total": 47,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 66
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "chairlift": {
-      "open": 2,
+      "open": 0,
       "total": 7
     },
     "drag_lift": {
@@ -66,21 +66,21 @@
       "total": 5
     },
     "gondola": {
-      "open": 1,
+      "open": 0,
       "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 7,
+      "open": 0,
       "total": 18,
-      "open_km": 10.1,
+      "open_km": 0.0,
       "total_km": 35
     },
     "intermediate": {
-      "open": 3,
+      "open": 0,
       "total": 21,
-      "open_km": 3.6,
+      "open_km": 0.0,
       "total_km": 23
     },
     "difficult": {
@@ -92,40 +92,27 @@
     "other": {
       "open": 0,
       "total": 3,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
   "details": "json/fr/valloire.details.json",
-  "avalanche": {
-    "region_id": "FR-09",
-    "region": "Maurienne",
-    "danger_level": 1,
-    "danger": "low",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-05T16:00:00+01:00",
-    "valid_from": "2026-12-05T16:00:00+01:00",
-    "valid_until": "2026-12-06T18:00:00+01:00"
+  "season": {
+    "opens": {
+      "date": "2026-12-12",
+      "source": "https://www.valloire.net",
+      "checked": "2026-12-01"
+    },
+    "closes": null
   },
+  "avalanche": null,
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
-      },
-      {
-        "url": "https://meteofrance.com/",
-        "attribution_required": null
       }
     ],
     "resort_info": []

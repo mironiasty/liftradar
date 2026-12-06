@@ -1,0 +1,77 @@
+{
+  "$schema": "https://liftradar.eu/schema/resort.schema.json",
+  "id": "hassela",
+  "country": "se",
+  "name": "Hassela",
+  "aliases": [
+    "Hassela Ski Resort"
+  ],
+  "region": "Gävleborg",
+  "location": {
+    "lat": 62.1083,
+    "lon": 16.7115
+  },
+  "website": "https://hasselaski.se/",
+  "status": "open",
+  "fetched_at": "2026-12-06T19:50:08.496659+01:00",
+  "status_from": null,
+  "snow": {
+    "mountain_cm": null,
+    "valley_cm": null,
+    "fresh_cm": null,
+    "last_snowfall": null,
+    "condition": null,
+    "stations": []
+  },
+  "lifts": {
+    "open": 2,
+    "total": 8
+  },
+  "slopes": {
+    "open": 3,
+    "total": 20,
+    "open_km": 1.7,
+    "total_km": 15
+  },
+  "lifts_by_type": {
+    "other": {
+      "open": 2,
+      "total": 8
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 3,
+      "total": 13,
+      "open_km": 1.7,
+      "total_km": 9
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 5,
+      "open_km": 0.0,
+      "total_km": 5
+    },
+    "difficult": {
+      "open": 0,
+      "total": 2,
+      "open_km": 0.0,
+      "total_km": 1
+    }
+  },
+  "lifts_updated_at": null,
+  "details": "json/se/hassela.details.json",
+  "season": null,
+  "avalanche": null,
+  "sources": [],
+  "source_details": {
+    "conditions": [
+      {
+        "url": "https://hasselaski.se/",
+        "attribution_required": null
+      }
+    ],
+    "resort_info": []
+  },
+  "errors": []
+}

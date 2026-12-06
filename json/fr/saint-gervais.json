@@ -13,15 +13,15 @@
   },
   "website": "https://www.ski-saintgervais.com",
   "linked_area": "evasion-mont-blanc",
-  "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.205547+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.491755+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 40,
-    "valley_cm": 5,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-03-31",
-    "condition": "Neige damée",
+    "condition": null,
     "stations": [
       {
         "name": "Saint Gervais - Le Bettex",
@@ -42,89 +42,70 @@
     ]
   },
   "lifts": {
-    "open": 9,
+    "open": 0,
     "total": 31
   },
   "slopes": {
-    "open": 11,
+    "open": 0,
     "total": 56,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 53
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 1,
+      "open": 0,
       "total": 2
     },
     "chairlift": {
-      "open": 2,
+      "open": 0,
       "total": 11
     },
     "drag_lift": {
-      "open": 3,
+      "open": 0,
       "total": 14
     },
     "gondola": {
-      "open": 3,
+      "open": 0,
       "total": 4
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 6,
+      "open": 0,
       "total": 29,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": 3,
+      "open": 0,
       "total": 18,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
-      "open": 2,
+      "open": 0,
       "total": 9,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
   "details": "json/fr/saint-gervais.details.json",
-  "avalanche": {
-    "region_id": "FR-03",
-    "region": "Mont-Blanc",
-    "danger_level": 2,
-    "danger": "moderate",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2700,
-        "period": "all_day"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2700,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-05T16:00:00+01:00",
-    "valid_from": "2026-12-05T16:00:00+01:00",
-    "valid_until": "2026-12-06T18:00:00+01:00"
+  "season": {
+    "opens": {
+      "date": "2026-12-12",
+      "source": "https://tourism.saintgervais.com/i-want-to/an-activity/evasion-mont-blanc-ski-resort-saint-gervais-les-bains-en-4359378/",
+      "checked": "2026-12-01"
+    },
+    "closes": null
   },
+  "avalanche": null,
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
-      },
-      {
-        "url": "https://meteofrance.com/",
-        "attribution_required": null
       }
     ],
     "resort_info": [

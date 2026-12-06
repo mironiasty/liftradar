@@ -15,7 +15,7 @@
   },
   "website": "https://www.turismofvg.it/en/mountain365/ski-area-tarvisio",
   "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.188756+01:00",
+  "fetched_at": "2026-12-06T19:50:08.489334+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -32,7 +32,7 @@
   "slopes": {
     "open": 11,
     "total": 26,
-    "open_km": null,
+    "open_km": 10.3,
     "total_km": 24
   },
   "lifts_by_type": {
@@ -75,6 +75,7 @@
   },
   "lifts_updated_at": "2026-12-05T08:41:33+01:00",
   "details": "json/it/tarvisio.details.json",
+  "season": null,
   "avalanche": {
     "region_id": "IT-36-UD-03",
     "region": "ALPI GIULIE SENZA CANIN",
@@ -99,6 +100,10 @@
   "source_details": {
     "conditions": [
       {
+        "url": "https://www.turismofvg.it/",
+        "attribution_required": null
+      },
+      {
         "url": "https://www.intermaps.com/",
         "attribution_required": true
       },
@@ -108,10 +113,6 @@
       }
     ],
     "resort_info": [
-      {
-        "url": "https://www.turismofvg.it/",
-        "attribution_required": null
-      },
       {
         "url": "https://www.skiinfo.fr/",
         "attribution_required": null

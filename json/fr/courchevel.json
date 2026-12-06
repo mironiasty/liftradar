@@ -15,12 +15,12 @@
   },
   "website": "https://www.courchevel.com",
   "linked_area": "les-3-vallees",
-  "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.204438+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.491478+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 99,
-    "valley_cm": 40,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-30",
     "condition": null,
@@ -44,87 +44,74 @@
     ]
   },
   "lifts": {
-    "open": 23,
+    "open": 0,
     "total": 57
   },
   "slopes": {
-    "open": 53,
+    "open": 0,
     "total": 114,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 150
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "carpet": {
-      "open": 5,
+      "open": 0,
       "total": 11
     },
     "chairlift": {
-      "open": 8,
+      "open": 0,
       "total": 16
     },
     "drag_lift": {
-      "open": 1,
+      "open": 0,
       "total": 20
     },
     "gondola": {
-      "open": 8,
+      "open": 0,
       "total": 9
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 35,
+      "open": 0,
       "total": 62,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": 14,
+      "open": 0,
       "total": 40,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
-      "open": 4,
+      "open": 0,
       "total": 12,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
   "details": "json/fr/courchevel.details.json",
-  "avalanche": {
-    "region_id": "FR-10",
-    "region": "Vanoise",
-    "danger_level": 1,
-    "danger": "low",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-05T16:00:00+01:00",
-    "valid_from": "2026-12-05T16:00:00+01:00",
-    "valid_until": "2026-12-06T18:00:00+01:00"
+  "season": {
+    "opens": {
+      "date": "2026-12-04",
+      "source": "https://www.courchevel.com",
+      "checked": "2026-12-01"
+    },
+    "closes": null
   },
+  "avalanche": null,
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
-      },
-      {
-        "url": "https://meteofrance.com/",
-        "attribution_required": null
       }
     ],
     "resort_info": [

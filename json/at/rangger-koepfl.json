@@ -13,9 +13,9 @@
     "lon": 11.2105
   },
   "website": "https://www.rangger-koepfl.at",
-  "status": "no_report",
-  "fetched_at": "2026-12-06T13:44:11.445227+01:00",
-  "status_from": "2026-11-23T08:41:38.649397+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.484745+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -29,14 +29,26 @@
     "total": 5
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 9,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 17
   },
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
-  "lifts_updated_at": "2026-11-23T04:09:00+01:00",
+  "lifts_updated_at": null,
+  "season": {
+    "opens": {
+      "date": "2026-12-11",
+      "source": null,
+      "checked": null
+    },
+    "closes": {
+      "date": "2027-03-29",
+      "source": null,
+      "checked": null
+    }
+  },
   "avalanche": {
     "region_id": "AT-07-09",
     "region": "Grieskogel Mountains",
@@ -59,9 +71,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-05T17:00:00+01:00",
-    "valid_from": "2026-12-05T17:00:00+01:00",
-    "valid_until": "2026-12-06T17:00:00+01:00"
+    "published_at": "2026-12-06T17:00:00+01:00",
+    "valid_from": "2026-12-06T17:00:00+01:00",
+    "valid_until": "2026-12-07T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -71,7 +83,12 @@
         "attribution_required": null
       }
     ],
-    "resort_info": []
+    "resort_info": [
+      {
+        "url": "https://www.rangger-koepfl.at/",
+        "attribution_required": null
+      }
+    ]
   },
   "errors": []
 }

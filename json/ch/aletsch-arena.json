@@ -16,7 +16,7 @@
   },
   "website": "https://www.aletscharena.ch",
   "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.187283+01:00",
+  "fetched_at": "2026-12-06T19:50:08.488712+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 58,
@@ -48,7 +48,7 @@
     "total": 35
   },
   "slopes": {
-    "open": 40,
+    "open": 1,
     "total": 118,
     "open_km": null,
     "total_km": 104
@@ -81,19 +81,19 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 29,
+      "open": 1,
       "total": 55,
       "open_km": null,
       "total_km": 42
     },
     "intermediate": {
-      "open": 10,
+      "open": 0,
       "total": 48,
       "open_km": null,
       "total_km": 50
     },
     "difficult": {
-      "open": 1,
+      "open": 0,
       "total": 4,
       "open_km": null,
       "total_km": 12
@@ -111,16 +111,17 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-06T13:40:00+01:00",
+  "lifts_updated_at": "2026-12-06T19:50:00+01:00",
   "details": "json/ch/aletsch-arena.details.json",
+  "season": null,
   "avalanche": {
     "region_id": "CH-4214",
     "region": "Riederalp",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "low",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
@@ -129,9 +130,9 @@
     "problems": [
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-05T17:00:00+01:00",
-    "valid_from": "2026-12-05T17:00:00+01:00",
-    "valid_until": "2026-12-06T17:00:00+01:00"
+    "published_at": "2026-12-06T17:00:00+01:00",
+    "valid_from": "2026-12-06T17:00:00+01:00",
+    "valid_until": "2026-12-07T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -102,6 +102,45 @@
           ],
           "default": null,
           "title": "Sunshine H"
+        },
+        "freezing_level_day_min_m": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The lowest freezing level in the day, 9:00 to 17:00 (the lifts' hours), in metres above sea level, from the hourly forecast; null where Open-Meteo has none for every one of those hours (Norway, Sweden and Finland)",
+          "title": "Freezing Level Day Min M"
+        },
+        "freezing_level_day_max_m": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The highest freezing level, 9:00 to 17:00",
+          "title": "Freezing Level Day Max M"
+        },
+        "freezing_level_night_min_m": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The lowest freezing level in the night after the day, 18:00 to 6:00; null for the last day, whose night is past the forecast",
+          "title": "Freezing Level Night Min M"
         }
       },
       "required": [
@@ -112,7 +151,10 @@
         "snowfall_cm",
         "precipitation_mm",
         "wind_gusts_max_kmh",
-        "sunshine_h"
+        "sunshine_h",
+        "freezing_level_day_min_m",
+        "freezing_level_day_max_m",
+        "freezing_level_night_min_m"
       ],
       "title": "WeatherDay",
       "type": "object"
@@ -293,7 +335,7 @@
           "description": "Deprecated: the first of `hours`, the hour of the fetch"
         },
         "hours": {
-          "description": "The next 30 hours, from the hour of the fetch (empty in a file from before 3.12.2026)",
+          "description": "The next 72 hours, from the hour of the fetch (30 until 6.12.2026; empty in a file from before 3.12.2026)",
           "items": {
             "$ref": "#/$defs/WeatherHour"
           },
@@ -301,6 +343,7 @@
           "type": "array"
         },
         "days": {
+          "description": "14 days from the day of the fetch (7 until 6.12.2026)",
           "items": {
             "$ref": "#/$defs/WeatherDay"
           },

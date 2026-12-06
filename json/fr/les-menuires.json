@@ -13,20 +13,20 @@
   },
   "website": "https://www.lesmenuires.com",
   "linked_area": "les-3-vallees",
-  "status": "open",
-  "fetched_at": "2026-12-06T13:41:30.204571+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-06T19:50:08.491512+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 50,
-    "valley_cm": 15,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-26",
-    "condition": "Fraîche",
+    "condition": null,
     "stations": [
       {
         "name": "ST MARTIN",
         "elevation_m": 1450,
-        "depth_cm": 15,
+        "depth_cm": 10,
         "fresh_cm": null,
         "temperature_c": null,
         "condition": "Fraîche"
@@ -34,7 +34,7 @@
       {
         "name": "LES MENUIRES",
         "elevation_m": 1850,
-        "depth_cm": 27,
+        "depth_cm": 18,
         "fresh_cm": null,
         "temperature_c": null,
         "condition": "Fraîche"
@@ -50,26 +50,26 @@
     ]
   },
   "lifts": {
-    "open": 15,
+    "open": 0,
     "total": 31
   },
   "slopes": {
-    "open": 32,
+    "open": 0,
     "total": 86,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 160
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "carpet": {
-      "open": 3,
+      "open": 0,
       "total": 8
     },
     "chairlift": {
-      "open": 6,
+      "open": 0,
       "total": 11
     },
     "drag_lift": {
@@ -77,60 +77,47 @@
       "total": 5
     },
     "gondola": {
-      "open": 5,
+      "open": 0,
       "total": 6
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 23,
+      "open": 0,
       "total": 53,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": 8,
+      "open": 0,
       "total": 24,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
-      "open": 1,
+      "open": 0,
       "total": 9,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
   "details": "json/fr/les-menuires.details.json",
-  "avalanche": {
-    "region_id": "FR-10",
-    "region": "Vanoise",
-    "danger_level": 1,
-    "danger": "low",
-    "ratings": [
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": null,
-        "period": "all_day"
-      }
-    ],
-    "problems": [],
-    "published_at": "2026-12-05T16:00:00+01:00",
-    "valid_from": "2026-12-05T16:00:00+01:00",
-    "valid_until": "2026-12-06T18:00:00+01:00"
+  "season": {
+    "opens": {
+      "date": "2026-12-05",
+      "source": "https://www.lesmenuires.com",
+      "checked": "2026-12-01"
+    },
+    "closes": null
   },
+  "avalanche": null,
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
-      },
-      {
-        "url": "https://meteofrance.com/",
-        "attribution_required": null
       }
     ],
     "resort_info": [
