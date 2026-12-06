@@ -324,8 +324,10 @@ function row(r) {
     value(t("Fresh"), dash(fresh, " cm"), fresh ? el("span", { class: "fresh" }, `+${fresh} cm`) : dash(fresh, " cm")),
     value(t("Lifts"), pair(r.lifts?.open, r.lifts?.total), openMeter(r.lifts?.open, r.lifts?.total, active)),
     slopesCell(r.slopes, active),
+    el("td", { class: "c-compare" }, compareButton(r)),
   );
-  // The whole row opens the resort's page; the name is the link for keyboards and new tabs. The star doesn't.
+  // The whole row opens the resort's page; the name is the link for keyboards and new tabs. The star and the
+  // compare button don't.
   tr.addEventListener("click", (event) => {
     if (!(/** @type {Element} */ (event.target).closest("a, button")) && !getSelection()?.toString())
       location.href = resortPage(r);
@@ -592,6 +594,103 @@ onFavoritesChange(() => {
   if (byKey.size) showFavorites();
 });
 
+// The resorts chosen to compare, with the list's last column: kept only in this browser like the favourites
+// (localStorage, shared by every language), as "country/id" keys in the order chosen, at most COMPARE_MAX as
+// compare.html takes. While there are any, a bar at the bottom of the window names them, each a link to its page
+// with a × to take it out, and opens compare.html with them.
+const COMPARE_KEY = "compare";
+const COMPARE_MAX = 4;
+const compareBar = /** @type {HTMLElement} */ (document.getElementById("compare-bar"));
+const compareChosen = /** @type {HTMLElement} */ (document.getElementById("compare-chosen"));
+const compareOpen = /** @type {HTMLAnchorElement} */ (document.getElementById("compare-open"));
+/** @returns {string[]} */
+function chosenToCompare() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(COMPARE_KEY) ?? "[]");
+    return Array.isArray(saved) ? saved.filter((key) => typeof key === "string").slice(0, COMPARE_MAX) : [];
+  } catch {
+    return [];
+  }
+}
+/** @param {string[]} keys */
+function chooseToCompare(keys) {
+  try {
+    keys.length ? localStorage.setItem(COMPARE_KEY, JSON.stringify(keys)) : localStorage.removeItem(COMPARE_KEY);
+  } catch {}
+  showCompared();
+}
+/** @param {string} key */
+function toggleCompared(key) {
+  const keys = chosenToCompare();
+  if (keys.includes(key)) chooseToCompare(keys.filter((k) => k !== key));
+  else if (keys.length < COMPARE_MAX) chooseToCompare([...keys, key]);
+}
+
+// The column's button: two arrows meeting, as the resort page's "Compare"; filled while the resort is chosen, and
+// unusable for the others once COMPARE_MAX are.
+/** @param {IndexResort} r */
+function compareButton(r) {
+  const key = resortKey(r);
+  const button = el("button", { type: "button", class: "compare-toggle", "data-key": key });
+  button.innerHTML =
+    '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor"' +
+    ' stroke-width="1.5" stroke-linejoin="round"><path d="M2 5h7.5V2l5 5-5 5V9H2z"/>' +
+    '<path d="M22 15h-7.5v-3l-5 5 5 5v-3H22z"/></svg>';
+  setCompareButton(button, chosenToCompare());
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-disabled") !== "true") toggleCompared(key);
+  });
+  return button;
+}
+/** @param {HTMLElement} button @param {string[]} keys */
+function setCompareButton(button, keys) {
+  const on = keys.includes(button.dataset.key ?? "");
+  const full = !on && keys.length >= COMPARE_MAX;
+  const label = on
+    ? t("Remove from the comparison")
+    : full
+      ? t("Up to {n} resorts: remove one to add another.", { n: COMPARE_MAX })
+      : t("Add to the comparison");
+  button.setAttribute("aria-pressed", String(on));
+  button.setAttribute("aria-label", label);
+  button.title = label;
+  // aria-disabled rather than disabled, so the reason stays readable on hover and focus.
+  if (full) button.setAttribute("aria-disabled", "true");
+  else button.removeAttribute("aria-disabled");
+}
+
+// The buttons and the bar, after a change here or in another tab.
+function showCompared() {
+  const keys = chosenToCompare();
+  for (const button of document.querySelectorAll("button.compare-toggle"))
+    setCompareButton(/** @type {HTMLElement} */ (button), keys);
+  // Until the index comes, and for a resort no longer in it, the key stands for the name.
+  compareChosen.replaceChildren(
+    ...keys.map((key) => {
+      const r = byKey.get(key);
+      const name = r?.name ?? key;
+      const remove = el("button", {
+        type: "button",
+        class: "remove",
+        "aria-label": t("Remove {name} from the comparison", { name }),
+        title: t("Remove {name} from the comparison", { name }),
+      });
+      remove.innerHTML =
+        '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8" ' +
+        'stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      remove.addEventListener("click", () => toggleCompared(key));
+      return el("li", {}, r ? el("a", { href: resortPage(r) }, name) : el("span", {}, name), remove);
+    }),
+  );
+  compareBar.hidden = keys.length === 0;
+  compareOpen.setAttribute("href", comparePage(keys));
+}
+document.getElementById("compare-clear")?.addEventListener("click", () => chooseToCompare([]));
+addEventListener("storage", (event) => {
+  if (event.key === COMPARE_KEY || event.key === null) showCompared();
+});
+showCompared();
+
 // The gondolas under the table's head till the rows come.
 const tableLoader = liftLoader();
 document.querySelector("table")?.after(tableLoader);
@@ -601,6 +700,7 @@ Promise.all([loadIndex(), loadGroups().catch(() => ({}))])
     document.getElementById("updated").textContent = updatedText(index);
     for (const r of index.resorts) byKey.set(resortKey(r), r);
     showFavorites();
+    showCompared();
     rows = index.resorts.map((r) => {
       const tr = row(r);
       values.set(tr, sortValues(r));

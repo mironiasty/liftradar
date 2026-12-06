@@ -123,6 +123,138 @@ tr:hover .resort button.fav,
 .resort button.fav:focus-visible {
   opacity: 1;
 }
+/* The compare column (table.js): a toggle per resort, faint until the row is pointed at, filled once chosen. */
+th.c-compare,
+td.c-compare {
+  width: 1%;
+  text-align: center;
+}
+button.compare-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: -4px 0;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0.45;
+}
+tr:hover button.compare-toggle,
+button.compare-toggle:focus-visible,
+button.compare-toggle[aria-pressed="true"] {
+  opacity: 1;
+}
+button.compare-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button.compare-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+button.compare-toggle[aria-disabled="true"] {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+tr:hover button.compare-toggle[aria-disabled="true"] {
+  opacity: 0.3;
+}
+button.compare-toggle[aria-disabled="true"]:hover {
+  border-color: var(--line);
+  color: var(--muted);
+}
+button.compare-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The resorts chosen to compare: a bar held at the bottom of the window while the list scrolls under it. */
+.compare-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow:
+    var(--shadow),
+    0 8px 28px rgba(20, 54, 94, 0.18);
+}
+.compare-bar[hidden] {
+  display: none;
+}
+.compare-bar h2 {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.compare-bar ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.compare-bar li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px 3px 12px;
+  border-radius: 999px;
+  background: var(--chip);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.compare-bar li a {
+  color: var(--fg);
+  text-decoration: none;
+}
+.compare-bar li a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.compare-bar .remove {
+  display: inline-flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.compare-bar .remove:hover {
+  color: var(--fg);
+}
+.compare-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+.compare-bar .compare-open {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+.compare-bar .compare-open:hover {
+  color: var(--bg);
+  box-shadow: var(--shadow);
+  filter: brightness(1.1);
+}
 /* Toolbar: search, country and region selects, status chips. */
 .tools {
   display: flex;
@@ -656,8 +788,26 @@ tr:hover a.name {
     display: none;
   }
   td:first-child {
-    flex: 1 1 100%;
+    flex: 1 1 0;
     min-width: 0;
+  }
+  /* The compare toggle beside the name, on the card's first line. */
+  td.c-compare {
+    flex: none;
+    width: auto;
+    margin-left: 8px;
+  }
+  button.compare-toggle {
+    margin: -2px 0;
+    opacity: 0.6;
+  }
+  .compare-bar {
+    bottom: 8px;
+    padding: 10px 12px;
+  }
+  .compare-actions {
+    flex-basis: 100%;
+    justify-content: flex-end;
   }
   td.c-region {
     flex-basis: 100%;

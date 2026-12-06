@@ -133,12 +133,21 @@
       <th class="num"><span data-i18n>Lifts</span><span class="sub"><button type="button" data-key="lifts_open" data-i18n="open|count">open</button><button type="button" data-key="lifts_total" data-i18n>total</button></span></th>
       <th class="num"><span data-i18n>Slopes</span><span class="sub"><button type="button" data-key="slopes_open" class="sorted" data-i18n="open|count">open</button><button type="button" data-key="slopes_total" data-i18n>total</button></span>
         <span class="sub">km <button type="button" data-key="km_open" data-i18n="open|count">open</button><button type="button" data-key="km_total" data-i18n>total</button></span></th>
+      <th class="c-compare" data-i18n>Compare</th>
     </tr></thead>
     <tbody></tbody>
   </table>
   <p class="credit" id="fnugg-credit" data-i18n>Norwegian snow and lift data provided by <a href="https://fnugg.no">fnugg</a>.</p>
   <p class="empty" id="empty" hidden><span data-i18n>No resorts match.</span> <button type="button" id="reset" class="chip" data-i18n>Show all</button></p>
   </div>
+  <section class="compare-bar" id="compare-bar" aria-labelledby="compare-bar-title" hidden>
+    <h2 id="compare-bar-title" data-i18n>To compare</h2>
+    <ul id="compare-chosen"></ul>
+    <span class="compare-actions">
+      <button type="button" class="chip" id="compare-clear" data-i18n>Clear</button>
+      <a class="pill compare-open" id="compare-open" href="compare.html" data-i18n>Compare side by side →</a>
+    </span>
+  </section>
   <nav class="countries" aria-label="Countries">
     <h2 data-i18n>Ski resorts by country</h2>
     <ul id="country-pages"></ul>
