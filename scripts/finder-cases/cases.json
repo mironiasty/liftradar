@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Sunday, the weekend, advanced friends, anywhere: the next weekend, a resort not open yet left out",
+    "today": "2026-12-06",
+    "shown": 20,
+    "answers": {
+      "soon": true,
+      "from": "2026-12-12",
+      "to": "2026-12-13",
+      "days": 3,
+      "levels": ["advanced", "expert"],
+      "countries": [],
+      "regions": [],
+      "weights": { "snow": 1, "powder": 2, "sun": 0 },
+      "size": "big",
+      "kids": false,
+      "open": false
+    }
+  },
+  {
+    "name": "Saturday, the weekend, a cozy resort: the weekend after this one",
+    "today": "2026-12-05",
+    "shown": 20,
+    "answers": {
+      "soon": true,
+      "from": "2026-12-12",
+      "to": "2026-12-13",
+      "days": 3,
+      "levels": ["intermediate"],
+      "countries": [],
+      "regions": [],
+      "weights": { "snow": 1, "powder": 1, "sun": 0 },
+      "size": "small",
+      "kids": false,
+      "open": false
+    }
+  },
+  {
+    "name": "A day with kids in Austria and Poland: the best day of the forecast, high resorts and wind low",
+    "today": "2026-12-06",
+    "shown": 20,
+    "answers": {
+      "soon": true,
+      "from": "2026-12-12",
+      "to": "2026-12-13",
+      "days": 1,
+      "levels": ["beginner", "intermediate"],
+      "countries": ["at", "pl"],
+      "regions": [],
+      "weights": { "snow": 1, "powder": 0, "sun": 1 },
+      "size": "small",
+      "kids": true,
+      "open": false
+    }
+  },
+  {
+    "name": "A week, a mixed group, Tyrol, open now only",
+    "today": "2026-12-06",
+    "shown": 20,
+    "answers": {
+      "soon": true,
+      "from": "2026-12-12",
+      "to": "2026-12-13",
+      "days": 7,
+      "levels": ["beginner", "intermediate", "advanced"],
+      "countries": [],
+      "regions": ["at:Tirol"],
+      "weights": { "snow": 1, "powder": 1, "sun": 1 },
+      "size": "any",
+      "kids": false,
+      "open": true
+    }
+  },
+  {
+    "name": "Dates at the forecast's end, intermediates, enough km",
+    "today": "2026-12-06",
+    "shown": 20,
+    "answers": {
+      "soon": false,
+      "from": "2026-12-18",
+      "to": "2026-12-21",
+      "days": 0,
+      "levels": ["intermediate"],
+      "countries": [],
+      "regions": [],
+      "weights": { "snow": 1, "powder": 1, "sun": 0 },
+      "size": "any",
+      "kids": false,
+      "open": false
+    }
+  },
+  {
+    "name": "February dates, beginners and experts: no forecast, the snow line of winter, the level that suits least",
+    "today": "2026-12-06",
+    "shown": 20,
+    "answers": {
+      "soon": false,
+      "from": "2027-02-13",
+      "to": "2027-02-20",
+      "days": 0,
+      "levels": ["beginner", "expert"],
+      "countries": [],
+      "regions": [],
+      "weights": { "snow": 2, "powder": 1, "sun": 1 },
+      "size": "any",
+      "kids": false,
+      "open": false
+    }
+  }
+]
