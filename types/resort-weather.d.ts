@@ -33,7 +33,7 @@ export type WindKmh1 = (number | null)
  */
 export type FreezingLevelM = (number | null)
 /**
- * The next 30 hours, from the hour of the fetch (empty in a file from before 3.12.2026)
+ * The next 72 hours, from the hour of the fetch (30 until 6.12.2026; empty in a file from before 3.12.2026)
  */
 export type Hours = WeatherHour[]
 export type Date = string
@@ -44,6 +44,21 @@ export type SnowfallCm = (number | null)
 export type PrecipitationMm = (number | null)
 export type WindGustsMaxKmh = (number | null)
 export type SunshineH = (number | null)
+/**
+ * The lowest freezing level in the day, 9:00 to 17:00 (the lifts' hours), in metres above sea level, from the hourly forecast; null where Open-Meteo has none for every one of those hours (Norway, Sweden and Finland)
+ */
+export type FreezingLevelDayMinM = (number | null)
+/**
+ * The highest freezing level, 9:00 to 17:00
+ */
+export type FreezingLevelDayMaxM = (number | null)
+/**
+ * The lowest freezing level in the night after the day, 18:00 to 6:00; null for the last day, whose night is past the forecast
+ */
+export type FreezingLevelNightMinM = (number | null)
+/**
+ * 14 days from the day of the fetch (7 until 6.12.2026)
+ */
 export type Days = WeatherDay[]
 
 /**
@@ -107,4 +122,7 @@ snowfall_cm: SnowfallCm
 precipitation_mm: PrecipitationMm
 wind_gusts_max_kmh: WindGustsMaxKmh
 sunshine_h: SunshineH
+freezing_level_day_min_m: FreezingLevelDayMinM
+freezing_level_day_max_m: FreezingLevelDayMaxM
+freezing_level_night_min_m: FreezingLevelNightMinM
 }

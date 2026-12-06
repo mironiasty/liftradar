@@ -545,6 +545,9 @@
   "Strongest gusts": "Nejsilnější nárazy",
   "wind {speed} km/h": "vítr {speed} km/h",
   "freezing level {height} m": "nulová izoterma {height} m",
+  "Freezing level 9:00–17:00: {range} m": "Nulová izoterma 9:00–17:00: {range} m",
+  "lowest in the night after: {height} m": "nejnižší v následující noci: {height} m",
+  "More than a week ahead: less certain": "Víc než týden dopředu: méně jisté",
   "at {time}": "v {time}",
   "Snow in 7 days": "Sníh za 7 dní",
   "Weather forecast": "Předpověď počasí",
@@ -552,8 +555,8 @@
   "Weather data by Open-Meteo.com": "Data o počasí: Open-Meteo.com",
   "Weather": "Počasí",
   "about-weather": {
-    "text": "Stránky středisek ukazují 7denní předpověď z <a href=\"https://open-meteo.com/\">Open-Meteo</a>, stahovanou třikrát denně po nových bězích meteorologických modelů, odděleně od hlášení: předpověď modelu pro horní a dolní část střediska, nebo, když je neznáme, pro samotnou jeho polohu. Není to hlášení střediska. Aktuální podmínky také pocházejí z modelu, pro aktuální hodinu, s nulovou izotermou tam, kde ji model uvádí (ne v Norsku, Švédsku a Finsku), a dny se počítají v časovém pásmu střediska.",
-    "en": "f6fcfe3a"
+    "text": "Stránky středisek ukazují 14denní předpověď z <a href=\"https://open-meteo.com/\">Open-Meteo</a>, stahovanou třikrát denně po nových bězích meteorologických modelů, odděleně od hlášení: předpověď modelu pro horní a dolní část střediska, nebo, když je neznáme, pro samotnou jeho polohu. Není to hlášení střediska. Aktuální podmínky také pocházejí z modelu, pro aktuální hodinu, s nulovou izotermou tam, kde ji model uvádí (ne v Norsku, Švédsku a Finsku); u každého dne je nejvyšší nulová izoterma mezi 9:00 a 17:00. Dny se počítají v časovém pásmu střediska a ty, které jsou víc než týden dopředu, jsou méně jisté.",
+    "en": "ee2ca0c5"
   },
   "Could not load the ski area ({message}).": "Lyžařskou oblast se nepodařilo načíst ({message}).",
   "No ski area given.": "Nebyla zadána lyžařská oblast.",
@@ -923,8 +926,8 @@
     "en": "abeacbdb"
   },
   "api-weather": {
-    "text": "Modelová předpověď Open-Meteo pro spodek a vrchol střediska (<code>points</code>: <code>bottom</code> a <code>top</code>, nebo jediný bod <code>resort</code>, když neznáme ani jeden), ne zpráva střediska: <code>hours</code>, příštích 30 hodin (teplota, kód počasí WMO, vítr a nulová izoterma), a <code>days</code>, příštích 7 dní (maximum a minimum, sněžení, srážky, nárazy větru a sluneční svit). Aktualizuje se kolem 06:00, 12:00 a 18:00 SEČ; předpověď starší než 24 hodin se nezveřejňuje. Pod licencí CC BY 4.0: uveďte Open-Meteo, jak říká <code>attribution</code>. <code>now</code> je zastaralé: potřebnou hodinu vezměte z <code>hours</code>.",
-    "en": "30941a11"
+    "text": "Modelová předpověď Open-Meteo pro spodek a vrchol střediska (<code>points</code>: <code>bottom</code> a <code>top</code>, nebo jediný bod <code>resort</code>, když neznáme ani jeden), ne zpráva střediska: <code>hours</code>, příštích 72 hodin (teplota, kód počasí WMO, vítr a nulová izoterma), a <code>days</code>, příštích 14 dní (maximum a minimum, sněžení, srážky, nárazy větru, sluneční svit a nulová izoterma z hodin: nejnižší a nejvyšší mezi 9:00 a 17:00 a nejnižší v následující noci). Aktualizuje se kolem 06:00, 12:00 a 18:00 SEČ; předpověď starší než 24 hodin se nezveřejňuje. Pod licencí CC BY 4.0: uveďte Open-Meteo, jak říká <code>attribution</code>. <code>now</code> je zastaralé: potřebnou hodinu vezměte z <code>hours</code>.",
+    "en": "f046e3a4"
   },
   "api-lift-history": {
     "text": "Kdy se který vlek otevřel a zavřel, ve střediscích se <a href=\"#details\">souborem podrobností</a>, za tuto a minulou sezónu, od 21. listopadu 2026: <code>lifts</code> (<code>id</code>, <code>ref</code>, <code>name</code>, <code>type</code>, <code>first_seen</code> a <code>last_seen</code> každého vleku, <code>null</code>, dokud je uváděn) a <code>changes</code>, jeden seznam na hodnotu jako v <a href=\"#history\">historii</a>: <code>time</code>, <code>lift</code> (jeho <code>id</code>) a <code>status</code> (<code>open</code>, <code>closed</code> nebo <code>preparation</code>): stav každého vleku, když se poprvé objevil, a pak každá změna.",

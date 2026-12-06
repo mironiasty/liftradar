@@ -530,6 +530,9 @@
   "Strongest gusts": "Najsilniejsze porywy",
   "wind {speed} km/h": "wiatr {speed} km/h",
   "freezing level {height} m": "izoterma zerowa {height} m",
+  "Freezing level 9:00–17:00: {range} m": "Izoterma zerowa 9:00–17:00: {range} m",
+  "lowest in the night after: {height} m": "najniższa w następującą noc: {height} m",
+  "More than a week ahead: less certain": "Ponad tydzień naprzód: mniej pewne",
   "at {time}": "o {time}",
   "Snow in 7 days": "Śnieg w 7 dni",
   "Weather forecast": "Prognoza pogody",
@@ -537,8 +540,8 @@
   "Weather data by Open-Meteo.com": "Dane pogodowe: Open-Meteo.com",
   "Weather": "Pogoda",
   "about-weather": {
-    "text": "Strony ośrodków pokazują 7-dniową prognozę z <a href=\"https://open-meteo.com/\">Open-Meteo</a>, pobieraną trzy razy dziennie po nowych przebiegach modeli pogody, osobno od raportów: prognozę modelu pogody dla górnej i dolnej części ośrodka albo, gdy ich nie znamy, dla samego jego położenia. To nie jest raport ośrodka. Bieżące warunki też pochodzą z modelu, dla bieżącej godziny, z izotermą zerową tam, gdzie model ją podaje (nie w Norwegii, Szwecji i Finlandii), a dni są liczone w strefie czasowej ośrodka.",
-    "en": "f6fcfe3a"
+    "text": "Strony ośrodków pokazują 14-dniową prognozę z <a href=\"https://open-meteo.com/\">Open-Meteo</a>, pobieraną trzy razy dziennie po nowych przebiegach modeli pogody, osobno od raportów: prognozę modelu pogody dla górnej i dolnej części ośrodka albo, gdy ich nie znamy, dla samego jego położenia. To nie jest raport ośrodka. Bieżące warunki też pochodzą z modelu, dla bieżącej godziny, z izotermą zerową tam, gdzie model ją podaje (nie w Norwegii, Szwecji i Finlandii); przy każdym dniu jest najwyższa izoterma zerowa między 9:00 a 17:00. Dni są liczone w strefie czasowej ośrodka, a te dalej niż tydzień naprzód są mniej pewne.",
+    "en": "ee2ca0c5"
   },
   "Could not load the ski area ({message}).": "Nie udało się wczytać terenu narciarskiego ({message}).",
   "No ski area given.": "Nie podano terenu narciarskiego.",
@@ -908,8 +911,8 @@
     "en": "abeacbdb"
   },
   "api-weather": {
-    "text": "Modelowa prognoza Open-Meteo dla dołu i góry ośrodka (<code>points</code>: <code>bottom</code> i <code>top</code> albo jeden punkt <code>resort</code>, gdy nie znamy żadnego z nich), a nie raport ośrodka: <code>hours</code>, najbliższe 30 godzin (temperatura, kod pogody WMO, wiatr i poziom zamarzania), oraz <code>days</code>, najbliższe 7 dni (maksimum i minimum, opady śniegu, opady, porywy wiatru i nasłonecznienie). Aktualizowana około 06:00, 12:00 i 18:00 CET; prognoza starsza niż 24 godziny nie jest publikowana. Na licencji CC BY 4.0: podaj Open-Meteo jako źródło, tak jak mówi <code>attribution</code>. <code>now</code> jest przestarzałe: weź potrzebną godzinę z <code>hours</code>.",
-    "en": "30941a11"
+    "text": "Modelowa prognoza Open-Meteo dla dołu i góry ośrodka (<code>points</code>: <code>bottom</code> i <code>top</code> albo jeden punkt <code>resort</code>, gdy nie znamy żadnego z nich), a nie raport ośrodka: <code>hours</code>, najbliższe 72 godziny (temperatura, kod pogody WMO, wiatr i poziom zamarzania), oraz <code>days</code>, najbliższe 14 dni (maksimum i minimum, opady śniegu, opady, porywy wiatru, nasłonecznienie i poziom zamarzania wyliczony z godzin: najniższy i najwyższy między 9:00 a 17:00 oraz najniższy w następującą noc). Aktualizowana około 06:00, 12:00 i 18:00 CET; prognoza starsza niż 24 godziny nie jest publikowana. Na licencji CC BY 4.0: podaj Open-Meteo jako źródło, tak jak mówi <code>attribution</code>. <code>now</code> jest przestarzałe: weź potrzebną godzinę z <code>hours</code>.",
+    "en": "f046e3a4"
   },
   "api-lift-history": {
     "text": "Kiedy każdy wyciąg był otwierany i zamykany, w ośrodkach z <a href=\"#details\">plikiem szczegółów</a>, w tym i poprzednim sezonie, od 21 listopada 2026: <code>lifts</code> (<code>id</code>, <code>ref</code>, <code>name</code>, <code>type</code>, <code>first_seen</code> i <code>last_seen</code> każdego wyciągu, <code>null</code>, dopóki jest wymieniany) oraz <code>changes</code>, jedna lista na wartość, jak w <a href=\"#history\">historii</a>: <code>time</code>, <code>lift</code> (jego <code>id</code>) i <code>status</code> (<code>open</code>, <code>closed</code> lub <code>preparation</code>): stan każdego wyciągu, gdy pojawił się po raz pierwszy, a potem każda zmiana.",

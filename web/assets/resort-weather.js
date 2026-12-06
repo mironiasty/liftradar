@@ -54,7 +54,7 @@ const forecastDate = (date, options) =>
 const POINT_NAMES = { top: () => t("Top"), bottom: () => t("Bottom"), resort: () => t("Resort") };
 const HOUR_MS = 3_600_000;
 
-// The forecast for the hour we're in, from `hours` (the next 30 from the fetch's hour); a file without them (before
+// The forecast for the hour we're in, from `hours` (the next 72 from the fetch's hour); a file without them (before
 // 3.12.2026, or kept from then) has only `now`, the time of its fetch. null when the hours are over.
 /** @param {WeatherPoint} point @returns {WeatherHour | WeatherNow | null} */
 function currentHour(point) {
@@ -66,19 +66,48 @@ function currentHour(point) {
   return found && now - Date.parse(found.time) < HOUR_MS ? found : null;
 }
 
+// The days from today: the fetch's day is over once the next morning's file isn't in yet.
+/** @param {WeatherPoint} point */
+function daysFromToday(point) {
+  const today = (currentHour(point) ?? point.now)?.time.slice(0, 10);
+  const days = point.days.filter((d) => !today || d.date >= today);
+  return { today, days: days.length ? days : point.days };
+}
+// Days after the first week: a forecast that far ahead is less certain, and shown so.
+const SURE_DAYS = 7;
+
+// The day's freezing level, 9:00 to 17:00 (null in a file from before 6.12.2026, and in Norway, Sweden and Finland).
+/** @param {WeatherDay} d */
+function dayFreezing(d) {
+  const low = d.freezing_level_day_min_m ?? null;
+  const high = d.freezing_level_day_max_m ?? null;
+  if (high === null || low === null) return el("div", { class: "freezing meta" }, "–");
+  const night = d.freezing_level_night_min_m ?? null;
+  const title = [
+    t("Freezing level 9:00–17:00: {range} m", { range: low === high ? `${high}` : `${low}–${high}` }),
+    night !== null ? t("lowest in the night after: {height} m", { height: night }) : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  return el("div", { class: "freezing meta", title }, el("span", { class: "zero" }, "0°"), ` ${high} m`);
+}
+
 /** @param {WeatherPoint} point */
 function forecastDays(point) {
-  const today = (currentHour(point) ?? point.now)?.time.slice(0, 10);
+  const { today, days } = daysFromToday(point);
   // The days' snowfall on one scale, so a bar shows how much more one day brings than another.
-  const most = Math.max(1, ...point.days.map((d) => d.snowfall_cm ?? 0));
+  const most = Math.max(1, ...days.map((d) => d.snowfall_cm ?? 0));
   return el(
     "div",
     { class: "days" },
-    ...point.days.map((d) => {
+    ...days.map((d, i) => {
       const snow = d.snowfall_cm ?? 0;
+      const far = i >= SURE_DAYS;
       return el(
         "div",
-        { class: "day" },
+        far
+          ? { class: "day far", title: t("More than a week ahead: less certain") }
+          : { class: `day${d.date === today ? " today" : ""}` },
         el(
           "div",
           { class: "weekday" },
@@ -95,15 +124,20 @@ function forecastDays(point) {
         ),
         el(
           "div",
-          { class: `snowfall${snow >= 0.5 ? " some" : ""}`, title: t("Snowfall") },
-          el("span", { class: "bar", style: `height:${snow >= 0.5 ? Math.max(8, (100 * snow) / most) : 0}%` }),
-          el("span", { class: "amount" }, snow >= 0.5 ? `${Math.round(snow)} cm` : "–"),
+          { class: `snowfall${snow >= 0.5 ? " some" : snow > 0 ? " trace" : ""}`, title: t("Snowfall") },
+          el("span", {
+            class: "bar",
+            style: snow >= 0.5 ? `height:${Math.max(8, (100 * snow) / most)}%` : snow > 0 ? "height:3px" : "height:0",
+          }),
+          // Under half a centimetre: some, though not a whole one (and not in the week's total).
+          el("span", { class: "amount" }, snow >= 0.5 ? `${Math.round(snow)} cm` : snow > 0 ? "<1 cm" : "–"),
         ),
         el(
           "div",
           { class: "gusts meta", title: t("Strongest gusts") },
           d.wind_gusts_max_kmh !== null ? `${Math.round(d.wind_gusts_max_kmh)} km/h` : "–",
         ),
+        dayFreezing(d),
       );
     }),
   );
@@ -113,10 +147,9 @@ function forecastDays(point) {
 function forecastNow(point) {
   const now = currentHour(point);
   // The days' amounts as shown, added up: a day under half a centimetre shows none.
-  const week = point.days.reduce(
-    (sum, d) => sum + ((d.snowfall_cm ?? 0) >= 0.5 ? Math.round(d.snowfall_cm ?? 0) : 0),
-    0,
-  );
+  const week = daysFromToday(point)
+    .days.slice(0, SURE_DAYS)
+    .reduce((sum, d) => sum + ((d.snowfall_cm ?? 0) >= 0.5 ? Math.round(d.snowfall_cm ?? 0) : 0), 0);
   return el(
     "div",
     { class: "now" },

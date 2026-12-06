@@ -521,6 +521,9 @@
   "Strongest gusts": "Raffiche più forti",
   "wind {speed} km/h": "vento {speed} km/h",
   "freezing level {height} m": "zero termico a {height} m",
+  "Freezing level 9:00–17:00: {range} m": "Zero termico 9:00–17:00: {range} m",
+  "lowest in the night after: {height} m": "il più basso nella notte seguente: {height} m",
+  "More than a week ahead: less certain": "A più di una settimana: meno sicuro",
   "at {time}": "alle {time}",
   "Snow in 7 days": "Neve in 7 giorni",
   "Weather forecast": "Previsioni meteo",
@@ -528,8 +531,8 @@
   "Weather data by Open-Meteo.com": "Dati meteo di Open-Meteo.com",
   "Weather": "Meteo",
   "about-weather": {
-    "text": "Le pagine delle stazioni mostrano una previsione a 7 giorni di <a href=\"https://open-meteo.com/\">Open-Meteo</a>, letta tre volte al giorno dopo le nuove corse dei modelli meteo, separatamente dai bollettini: la previsione di un modello meteo per la parte alta e bassa della stazione, o solo per la sua posizione quando non sono note. Non è il bollettino della stazione. Anche le condizioni attuali vengono dal modello, per l'ora in corso, con lo zero termico dove il modello lo fornisce (non in Norvegia, Svezia e Finlandia), e i giorni sono nel fuso orario della stazione.",
-    "en": "f6fcfe3a"
+    "text": "Le pagine delle stazioni mostrano una previsione a 14 giorni di <a href=\"https://open-meteo.com/\">Open-Meteo</a>, letta tre volte al giorno dopo le nuove corse dei modelli meteo, separatamente dai bollettini: la previsione di un modello meteo per la parte alta e bassa della stazione, o solo per la sua posizione quando non sono note. Non è il bollettino della stazione. Anche le condizioni attuali vengono dal modello, per l'ora in corso, con lo zero termico dove il modello lo fornisce (non in Norvegia, Svezia e Finlandia); ogni giorno mostra lo zero termico più alto tra le 9:00 e le 17:00. I giorni sono nel fuso orario della stazione, e quelli a più di una settimana sono meno sicuri.",
+    "en": "ee2ca0c5"
   },
   "Could not load the ski area ({message}).": "Impossibile caricare il comprensorio ({message}).",
   "No ski area given.": "Nessun comprensorio indicato.",
@@ -877,8 +880,8 @@
     "en": "abeacbdb"
   },
   "api-weather": {
-    "text": "La previsione del modello di Open-Meteo per la base e la cima della stazione (<code>points</code>: <code>bottom</code> e <code>top</code>, o un solo punto <code>resort</code> dove non conosciamo nessuno dei due), non il bollettino della stazione: <code>hours</code>, le prossime 30 ore (temperatura, codice meteo WMO, vento e zero termico), e <code>days</code>, i prossimi 7 giorni (massima e minima, neve, precipitazioni, raffiche e soleggiamento). Aggiornata verso le 06:00, 12:00 e 18:00 CET; una previsione più vecchia di 24 ore non viene pubblicata. Sotto CC BY 4.0: cita Open-Meteo, come dice <code>attribution</code>. <code>now</code> è deprecato: prendi l'ora che ti serve da <code>hours</code>.",
-    "en": "30941a11"
+    "text": "La previsione del modello di Open-Meteo per la base e la cima della stazione (<code>points</code>: <code>bottom</code> e <code>top</code>, o un solo punto <code>resort</code> dove non conosciamo nessuno dei due), non il bollettino della stazione: <code>hours</code>, le prossime 72 ore (temperatura, codice meteo WMO, vento e zero termico), e <code>days</code>, i prossimi 14 giorni (massima e minima, neve, precipitazioni, raffiche, soleggiamento e lo zero termico ricavato dalle ore: il più basso e il più alto tra le 9:00 e le 17:00, e il più basso della notte seguente). Aggiornata verso le 06:00, 12:00 e 18:00 CET; una previsione più vecchia di 24 ore non viene pubblicata. Sotto CC BY 4.0: cita Open-Meteo, come dice <code>attribution</code>. <code>now</code> è deprecato: prendi l'ora che ti serve da <code>hours</code>.",
+    "en": "f046e3a4"
   },
   "api-lift-history": {
     "text": "Quando ogni impianto ha aperto e chiuso, per le stazioni con un <a href=\"#details\">file dei dettagli</a>, in questa stagione e nella precedente, dal 21 novembre 2026: <code>lifts</code> (l'<code>id</code>, il <code>ref</code>, il <code>name</code>, il <code>type</code>, il <code>first_seen</code> e il <code>last_seen</code> di ogni impianto, <code>null</code> finché è elencato) e <code>changes</code>, una lista per valore come nello <a href=\"#history\">storico</a>: <code>time</code>, <code>lift</code> (il suo <code>id</code>) e <code>status</code> (<code>open</code>, <code>closed</code> o <code>preparation</code>): lo stato di ogni impianto quando è stato elencato la prima volta, e poi ogni cambiamento.",
