@@ -595,10 +595,11 @@ const groupNames = new Map();
 
 /** @param {Column[]} columns @param {string[]} keys */
 function table(columns, keys) {
+  // The roles a table has anyway, given outright: on a phone compare.css lays its rows out as grids, which can lose them.
   const head = el(
     "tr",
-    {},
-    el("th", { scope: "col", class: "corner" }, ""),
+    { role: "row" },
+    el("th", { scope: "col", class: "corner", role: "columnheader" }, ""),
     ...columns.map((c) => {
       const [country, id] = c.key.split("/");
       const remove = el(
@@ -614,7 +615,7 @@ function table(columns, keys) {
       remove.addEventListener("click", () => setKeys(keys.filter((key) => key !== c.key)));
       return el(
         "th",
-        { scope: "col" },
+        { scope: "col", role: "columnheader" },
         el(
           "div",
           { class: "resort" },
@@ -631,7 +632,11 @@ function table(columns, keys) {
     const shown = rows.filter((row) => columns.some((c) => present(row.value ? row.value(c) : c.r)));
     if (!shown.length) continue;
     body.push(
-      el("tr", { class: "section" }, el("th", { scope: "rowgroup", colspan: String(columns.length + 1) }, title)),
+      el(
+        "tr",
+        { class: "section", role: "row" },
+        el("th", { scope: "rowgroup", role: "rowheader", colspan: String(columns.length + 1) }, title),
+      ),
     );
     for (const [n, row] of shown.entries()) {
       const values = columns.map((c) => (row.value ? row.value(c) : null));
@@ -646,10 +651,14 @@ function table(columns, keys) {
         el(
           "tr",
           // Every other row of a section a shade darker, to follow a line across.
-          n % 2 ? { class: "alt" } : {},
-          el("th", { scope: "row", ...(row.title ? { title: row.title } : {}) }, row.label),
+          n % 2 ? { class: "alt", role: "row" } : { role: "row" },
+          el("th", { scope: "row", role: "rowheader", ...(row.title ? { title: row.title } : {}) }, row.label),
           ...columns.map((c, i) =>
-            el("td", best !== null && values[i] === best ? { class: "best" } : {}, ...[row.cell(c)].flat()),
+            el(
+              "td",
+              { role: "cell", ...(best !== null && values[i] === best ? { class: "best" } : {}) },
+              ...[row.cell(c)].flat(),
+            ),
           ),
         ),
       );
@@ -657,9 +666,9 @@ function table(columns, keys) {
   }
   const tableEl = el(
     "table",
-    { class: "compare", style: `--columns:${columns.length}` },
-    el("thead", {}, head),
-    el("tbody", {}, ...body),
+    { class: "compare", role: "table", style: `--columns:${columns.length}` },
+    el("thead", { role: "rowgroup" }, head),
+    el("tbody", { role: "rowgroup" }, ...body),
   );
   const scroll = el("div", { class: "table-scroll" }, tableEl);
   // The resorts' names stay at the top while the page scrolls. That needs the table to have no scroll box of its own,
