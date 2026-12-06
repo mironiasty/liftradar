@@ -104,16 +104,14 @@ const dayName = (day) =>
 /** A trip's days: "Sat 12 Dec", or "Sat 12 Dec – Mon 14 Dec". @param {{ start: string, end: string }} w */
 const daysName = (w) => (w.end > w.start ? `${dayName(w.start)} – ${dayName(w.end)}` : dayName(w.start));
 
-/** The next Saturday, or today on a Saturday. */
+// A trip starts tomorrow at the earliest: nobody looks for today any more.
+const firstDay = () => addDays(today(), 1);
+// The nearest weekend not yet begun: its Saturday (and Sunday). On a Saturday or a Sunday, the next one.
 function nextSaturday() {
   const d = new Date();
-  d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+  const day = d.getDay();
+  d.setDate(d.getDate() + (day === 6 ? 7 : day === 0 ? 6 : 6 - day));
   return isoDay(d);
-}
-// The nearest weekend, as its first day and how many days of it are left: Saturday and Sunday; on a Sunday, today.
-/** @returns {[string, number]} */
-function nearestWeekend() {
-  return new Date().getDay() === 0 ? [today(), 1] : [nextSaturday(), 2];
 }
 
 // --- the data -----------------------------------------------------------------------------------------------------
@@ -510,7 +508,7 @@ function forecastOfTrip(c, weather, trip) {
   const point = weather.points.find((p) => p.name === "top") ?? weather.points[0];
   const bottom = weather.points.find((p) => p.name === "bottom");
   if (!trip.soon || trip.weekend) return forecastFrom(point, bottom, trip.from, trip.days);
-  const first = today();
+  const first = firstDay();
   const starts = point.days.map((d) => d.date).filter((day) => day >= first);
   // A start that leaves the whole trip in the forecast, else today: a week is longer than what's left.
   const fitting = starts.filter((day) => starts.includes(addDays(day, trip.days - 1)));
@@ -600,20 +598,15 @@ const inPlace = (filter, r) =>
 
 /** @param {TripFilter} filter @returns {Trip} */
 function tripOf(filter) {
-  // Last minute: a day or a week on the best days of the forecast; a weekend, the nearest.
+  // Last minute: a day or a week on the best days of the forecast from tomorrow; a weekend, the next not yet begun.
   const weekend = filter.soon && filter.days === 3;
-  const [saturday, weekendDays] = nearestWeekend();
   /** @type {Record<string, number>} */
   const weights = {};
   for (const key of Object.keys(DEFAULT_WEIGHTS)) weights[key] = WEIGHTS[filter.weights[key]] ?? 0;
   return {
     soon: filter.soon,
-    from: weekend ? saturday : filter.soon ? today() : filter.from,
-    days: weekend
-      ? weekendDays
-      : filter.soon
-        ? filter.days
-        : Math.min(MAX_DAYS, daysBetween(filter.from, filter.to) + 1),
+    from: weekend ? nextSaturday() : filter.soon ? firstDay() : filter.from,
+    days: weekend ? 2 : filter.soon ? filter.days : Math.min(MAX_DAYS, daysBetween(filter.from, filter.to) + 1),
     weekend,
     levels: [...filter.levels],
     countries: [...filter.countries],
@@ -838,6 +831,7 @@ function filterPanel(filter, all, apply) {
   updates.push(() => {
     from.value = filter.from;
     to.value = filter.to;
+    from.min = firstDay();
     to.min = filter.from;
     byId("days-row").hidden = !filter.soon;
   });
@@ -1259,7 +1253,7 @@ function questionsFirst(filter, all, done) {
         { class: "options" },
         ...[
           [1, t("For a day"), t("The best day of the next two weeks, by the forecast")],
-          [3, t("For the weekend"), t("The nearest one")],
+          [3, t("For the weekend"), daysName({ start: nextSaturday(), end: addDays(nextSaturday(), 1) })],
           [7, t("For a week"), t("The best days of the next two weeks, by the forecast")],
         ].map(([days, label, about]) =>
           option(/** @type {string} */ (label), /** @type {string} */ (about), () => {
@@ -1273,7 +1267,7 @@ function questionsFirst(filter, all, done) {
     );
 
   const dates = () => {
-    const from = /** @type {HTMLInputElement} */ (el("input", { type: "date", value: filter.from, min: today() }));
+    const from = /** @type {HTMLInputElement} */ (el("input", { type: "date", value: filter.from, min: firstDay() }));
     const to = /** @type {HTMLInputElement} */ (el("input", { type: "date", value: filter.to, min: filter.from }));
     // Each end keeps the other on its side, and the trip within MAX_DAYS.
     from.addEventListener("change", () => {

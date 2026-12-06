@@ -171,8 +171,9 @@ resort file (`json/<country>/<id>.json`, for its `season`) and, for a last-minut
 forecast's 14 days, the `.weather.json` of every resort left when the places chosen leave 150 or fewer, else of the
 best 100 (last minute) or 60 (or of all those shown, if more), which are ranked again with them, before the rest,
 those closed on all of the trip's days by their season left out (the count says how many). It shows 20 at first, and 20 more at each "Show more". Last minute (the
-default) has no date: a weekend is the nearest (Saturday and Sunday; on a Sunday, today); for a day or a week, for each
-resort it takes the days of the forecast still ahead whose weather suits the trip best (`weatherScore()`: fresh snow
+default) has no date, and a trip starts tomorrow at the earliest (`firstDay()`: nobody looks for today any more): a
+weekend is the next one not yet begun (`nextSaturday()`: Saturday and Sunday; on a Saturday or a Sunday, the following
+one); for a day or a week, for each resort it takes the days of the forecast from tomorrow whose weather suits the trip best (`weatherScore()`: fresh snow
 and sunshine as much as the visitor weighed them, the wind, and with kids mild weather), the earliest of equals, and
 shows them on its card. Otherwise the trip is a range of
 dates, from one day to another (at most 14 days, a weekend at first), each end keeping the other on its side.
