@@ -1,5 +1,6 @@
-// The 3D engine (docs/3d-engine-plan.md, step 2): TrailRider's resort viewer, released on this
-// repo as viewer-<commit> (viewer.tar.gz) and pinned in engine.json by its tag and sha256. Downloads
+// The 3D engine (docs/3d-engine-plan.md, step 2): liftradar-engine's resort viewer, released with the engine
+// as viewer-<version>.tar.gz on its release v<version>, and pinned in engine.json by that tag and the
+// archive's sha256. Downloads
 // the pinned archive, checks it, and unpacks it into <site>/engine/<tag>/, so each version has its
 // own address and can be cached for good; the pin goes to <site>/engine.json too, for the page to
 // know which to load (not under /engine/, cached for good). Locally (DEVELOPMENT.md "3D engine", and npm run
@@ -24,7 +25,7 @@ if (existsSync(join(out, "viewer.js"))) {
   process.exit(0);
 }
 
-const url = `https://github.com/mironiasty/liftradar/releases/download/${tag}/viewer.tar.gz`;
+const url = `https://github.com/mironiasty/liftradar-engine/releases/download/${tag}/viewer-${tag.replace(/^v/, "")}.tar.gz`;
 const response = await fetch(url);
 if (!response.ok) throw new Error(`engine ${tag}: ${url} gave ${response.status}`);
 const archive = Buffer.from(await response.arrayBuffer());

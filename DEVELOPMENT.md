@@ -253,7 +253,7 @@ The score shows in a ring that fills as far as it goes.
 
 ## App links
 
-The phone apps (TrailRider's repo, `apps/liftradar`) open the site's pages they can show, when the site vouches for
+The phone apps (the liftradar-mobile repo) open the site's pages they can show, when the site vouches for
 them: the first page (`/`), `/resort?r=<country>/<id>[&view=3d]` and `/resort/<country>/<id>` (the apps read the
 resort from the path from their next version on; the one before opens its first screen), the 3D page (`/3d?r=…`), the map (`/map[?r=…]`,
 with the filters of [Filters](#filters): a link with them replaces the app's), the table (`/resorts`, with its filters: the
@@ -523,8 +523,8 @@ same page for each day of the season, with links to the day before and after and
   last), and for each country `experimental/changes/recent/<country>.json` (its entries of the last 7 days, newest
   first, each with its `day`), which the country and area pages read for their "Latest changes" card
   (`assets/changes.js`, which also puts each entry in words: `changeText()`). **Experimental**: `api.html` and
-  `openapi.json` list them under "Experimental", with the other experimental files. The site, the MCP server's `get_changes` and the LiftRadar app (TrailRider's
-  `apps/liftradar/`, its "Today" tab) read the day's file and `days.json`, so they keep to their JSON Schemas,
+  `openapi.json` list them under "Experimental", with the other experimental files. The site, the MCP server's `get_changes` and the LiftRadar app (the
+  liftradar-mobile repo, its "Today" tab) read the day's file and `days.json`, so they keep to their JSON Schemas,
   `scripts/changes-day.schema.json` and `scripts/changes-days.schema.json`: fields may be added, one there keeps its
   meaning, and a change of format is a new file name (an app in the store reads them for months). The build puts
   them next to the files, as `experimental/changes/day.schema.json` and `days.schema.json`, and stops when a file it
@@ -798,7 +798,7 @@ them.
 ## Ski map style
 
 `assets/ski-style.json` is how the maps draw the ski tiles, on the site (`assets/ski.js`) and in the phone apps
-(TrailRider's repo, `apps/liftradar`), which fetch it from `https://liftradar.eu/assets/ski-style.json`: change the
+(the liftradar-mobile repo), which fetch it from `https://liftradar.eu/assets/ski-style.json`: change the
 look there and the apps follow, without a release of their own. It holds MapLibre layers whose values may name
 `colors` (one set per theme) and `defs` (expressions, which may name others) as `"@name"`; a client replaces each with
 its value, the theme's colours first, then adds the layers under the base map's labels (those with
@@ -819,31 +819,31 @@ lists: the apps fill only those. A change that older apps can't draw needs a new
 
 ## 3D engine
 
-TrailRider's resort viewer (its `web/src/viewer.ts`, `docs/3d-engine-plan.md`) draws `3d.html` where the
-browser has WebGPU (`assets/scene.js` loads the version `/engine.json` pins). It isn't in git: TrailRider (`../trailrider`, a private repo)
-publishes it with `npm run viewer -- --release` on this repo's release `viewer-<commit>` as
-`viewer.tar.gz` (`viewer.js`, the engine's WebAssembly beside it, and its types, `viewer.d.ts`).
-`engine.json` pins one by its `tag` and the archive's `sha256`; `scripts/engine.mjs` downloads that,
-checks it and unpacks it into `web/engine/<tag>/`, with a copy of the pin in `web/engine.json` (both git-ignored), and every deploy does the same into the
-site, so each version has its own address, cached for good (`_headers`). A new engine reaches the site
-only when the pin moves. Without it (GitHub failing) the deploy goes on without `/engine/`.
+liftradar-engine's resort viewer (https://github.com/mironiasty/liftradar-engine, a public repo; its
+`web/src/viewer.ts`) draws `3d.html` where the browser has WebGPU (`assets/scene.js` loads the version
+`/engine.json` pins). It isn't in git: each engine release `v<version>` carries it as `viewer-<version>.tar.gz`
+(`viewer.js`, the engine's WebAssembly beside it, and its types, `viewer.d.ts`), with the archives' sums in
+`SHA256SUMS`. `engine.json` pins one by its `tag` (`v<version>`) and the archive's `sha256`; `scripts/engine.mjs`
+downloads that, checks it and unpacks it into `web/engine/<tag>/`, with a copy of the pin in `web/engine.json`
+(both git-ignored), and every deploy does the same into the site, so each version has its own address, cached for
+good (`_headers`). A new engine reaches the site only when the pin moves. Without it (GitHub failing) the deploy
+goes on without `/engine/`.
 
 To move the site to a newer engine:
 
-1. In TrailRider, on a commit that is pushed, with nothing uncommitted (the release names the commit):
-   `cd web && npm run viewer -- --release`. It builds the core's WebAssembly (Rust, as TrailRider's README
-   says) and the viewer, publishes them on this repo's pre-release `viewer-<commit>` (`gh`, logged in with
-   write access here; never the repo's "Latest", which stays the ski tiles'), and prints the pin. Without
-   `--release` it only builds and packs, to try. The releases so far: `gh release list`.
-2. Put that pin in `engine.json`, and run `node scripts/engine.mjs` to fetch it into `web/engine/<tag>/`.
+1. Pick the engine's release (`gh release list -R mironiasty/liftradar-engine`; liftradar-engine's
+   `tools/release.sh` makes them) and take its viewer's sum:
+   `gh release download v<version> -R mironiasty/liftradar-engine -p SHA256SUMS -O - | grep viewer`.
+2. Put `v<version>` and that sum in `engine.json`, and run `node scripts/engine.mjs` to fetch it into
+   `web/engine/<tag>/`.
 3. Compare the new `web/engine/<tag>/viewer.d.ts` with `types/viewer.d.ts`, the copy `assets/scene.js` is type
-   checked against: if they differ, copy it over, and `npm run check` points at what in `scene.js` no longer
-   fits the viewer's options or calls.
+   checked against: if they differ, copy it over (keeping its header), and `npm run check` points at what in
+   `scene.js` no longer fits the viewer's options or calls.
 4. Open `3d.html?r=<country>/<id>` in a browser with WebGPU, with the data from liftradar.eu (`json/`,
-   `history/` and `ski/` aren't on `main`), `npm run check`, and commit `engine.json` ("3D map:
-   TrailRider's engine at <commit>", what changed in it), with `types/viewer.d.ts` if it changed. The deploy
-   fetches the engine; the old versions stay on GitHub, so moving the pin back is a revert. Old
-   `web/engine/<tag>/` folders here can be deleted.
+   `history/` and `ski/` aren't on `main`), `npm run check`, and commit `engine.json` ("3D map: liftradar-engine
+   <version>", what changed in it), with `types/viewer.d.ts` if it changed. The deploy fetches the engine; the
+   old versions stay on GitHub, so moving the pin back is a revert. Old `web/engine/<tag>/` folders here can be
+   deleted. The engines before 0.1.0 came from TrailRider, as this repo's pre-releases `viewer-<commit>`.
 
 ## Scripts
 
@@ -898,7 +898,7 @@ one classic script (`scripts/bundle.mjs`), without MapLibre. `translate.mjs` giv
 module it imports, in `window.STRINGS`, before its module.
 
 `3d.html`'s module is `assets/scene.js`. Where the browser
-has WebGPU it draws the resort with TrailRider's engine (see "3D engine"): the realistic map from the
+has WebGPU it draws the resort with liftradar-engine (see "3D engine"): the realistic map from the
 Terrain Tiles' elevation and this site's ski tiles, every lift as what it is, the villages round it with
 their houses, roads and names (OpenFreeMap's tiles, the engine fetches them; the page writes the names it
 gives, `onLabels`, and credits OpenFreeMap when it drew them), a card for a clicked lift or

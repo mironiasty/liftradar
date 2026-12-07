@@ -35,7 +35,7 @@ the section you're changing first, and keep it up to date in the same change.
   subscribe at an address we give out (`worker/subscribe.js`, DEVELOPMENT.md "Webhooks"). `docs/webhooks.md`
   (a draft, not on the site until they're ready) describes subscribing and what they receive: keep it in step with
   the code, and never write `WEBHOOK_PATH`'s value in the repo.
-- TrailRider's 3D engine reaches the site as a release pinned in `engine.json` (DEVELOPMENT.md "3D engine"),
+- The 3D engine reaches the site as a liftradar-engine release pinned in `engine.json` (DEVELOPMENT.md "3D engine"),
   unpacked into `web/engine/` by `scripts/engine.mjs`: move the pin, never edit what's unpacked.
 - Run `npm run check` before committing (`npm run format` fixes the formatting). `package.json` is for
   these checks, for `scripts/build.mjs` (what `pages.yml` deploys: `npm run build`, then `npm run preview` to serve
