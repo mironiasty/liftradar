@@ -24,7 +24,7 @@ const tableBody = document.querySelector("#daily tbody");
 closeOnOutside(/** @type {HTMLDetailsElement} */ (document.querySelector(".updated-menu")));
 
 const saved = new URLSearchParams(location.search);
-// Without a place there, the visitor's region (common.js, "My region").
+// Without a place there, the visitor's region (home-place.js, "My region").
 addHomePlace(saved);
 /** @type {IndexResort[]} */
 let resorts = [];

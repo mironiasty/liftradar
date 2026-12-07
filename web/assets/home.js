@@ -478,7 +478,7 @@ function showAreas(groups) {
   chips("region", "areas-region");
 }
 
-// ---- The visitor's region (common.js, "My region") ----
+// ---- The visitor's region (home-place.js, "My region") ----
 
 // Rows in the region's list.
 const REGION_ROWS = 6;
@@ -724,3 +724,80 @@ if (!PRERENDERING) {
 
 // The resort pages' back link returns here.
 rememberBack(t("Home"));
+
+// The small map of every resort on the home page's map card: Europe's relief and country borders from
+// assets/mini-europe.svg and its images (see scripts/mini_map.py) in #mini-map, and every resort as a dot in its
+// status colour.
+/** @param {IndexResort[]} resorts */
+async function miniMap(resorts) {
+  const response = await fetch("/assets/mini-europe.svg");
+  if (!response.ok) return;
+  const box = /** @type {HTMLElement} */ (document.getElementById("mini-map"));
+  box.innerHTML = await response.text();
+  const svg = /** @type {SVGSVGElement} */ (box.querySelector("svg"));
+  svg.setAttribute("aria-hidden", "true");
+  // The frame and projection scripts/mini_map.py drew the map in: Lambert azimuthal equal-area around lon0, lat0.
+  const { lon0, lat0, x0, y1, scale } = Object.fromEntries(
+    Object.entries(svg.dataset).map(([key, value]) => [key, Number(value)]),
+  );
+  const [, , width, height] = svg.getAttribute("viewBox")?.split(" ").map(Number) ?? [];
+  const rad = Math.PI / 180;
+  /** @param {number} lon @param {number} lat @returns {[number, number]} */
+  const project = (lon, lat) => {
+    const l = (lon - lon0) * rad,
+      f = lat * rad,
+      f0 = lat0 * rad;
+    const k = Math.sqrt(2 / (1 + Math.sin(f0) * Math.sin(f) + Math.cos(f0) * Math.cos(f) * Math.cos(l)));
+    const x = k * Math.cos(f) * Math.sin(l);
+    const y = k * (Math.cos(f0) * Math.sin(f) - Math.sin(f0) * Math.cos(f) * Math.cos(l));
+    return [(x - x0) * scale, (y1 - y) * scale];
+  };
+  // The relief under the borders, in the SVG so that it is cut as they are (below); the theme's one shows (home.css).
+  for (const theme of ["light", "dark"]) {
+    const image = document.createElementNS("http://www.w3.org/2000/svg", "image");
+    image.setAttribute("href", `/assets/mini-europe-${theme}.webp`);
+    image.setAttribute("width", String(width));
+    image.setAttribute("height", String(height));
+    image.setAttribute("preserveAspectRatio", "none");
+    image.setAttribute("class", theme);
+    svg.prepend(image);
+  }
+  const countries = new Set(resorts.map((r) => r.country));
+  for (const path of svg.querySelectorAll("path"))
+    path.classList.toggle("covered", countries.has(path.dataset.country));
+  // A dot per resort, its area by the km of slopes, so the big areas stand out and the small ones, many and close
+  // together in the Alps, don't run into one patch: each has a halo (home.css) that keeps it apart from those around
+  // it. Open resorts last, so they are drawn on top, and in each status the big ones first, under the small ones.
+  const order = { open: 2, closed: 1 };
+  const km = (/** @type {IndexResort} */ r) => r.slopes?.total_km || 0;
+  const located = resorts
+    .filter((r) => r.location)
+    .sort((a, b) => (order[a.status] ?? 0) - (order[b.status] ?? 0) || km(b) - km(a));
+  for (const r of located) {
+    const { lon, lat } = /** @type {NonNullable<IndexResort["location"]>} */ (r.location);
+    const [x, y] = project(lon, lat);
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("cx", x.toFixed(1));
+    dot.setAttribute("cy", y.toFixed(1));
+    dot.setAttribute("r", Math.min(3 + Math.sqrt(km(r)) * 0.45, 10).toFixed(1));
+    dot.setAttribute("class", statusKey(r));
+    dot.style.fill = STATUS_COLORS[statusKey(r)];
+    svg.append(dot);
+  }
+  // The card is about as tall as the map on a computer, and shows all of it. A card of another shape, or one too
+  // small for the dots to be seen (a phone's, under MIN_PIXELS a unit of the map), shows the part of the map around
+  // the Alps, where most of the resorts are.
+  const MIN_PIXELS = 0.35;
+  const [alpsX, alpsY] = project(10, 46.5);
+  const fit = () => {
+    const ratio = box.clientWidth / box.clientHeight;
+    if (!ratio) return;
+    const w = Math.min(width, height * ratio, box.clientWidth / MIN_PIXELS),
+      h = w / ratio;
+    const x = Math.min(Math.max(alpsX - w / 2, 0), width - w);
+    const y = Math.min(Math.max(alpsY - h / 2, 0), height - h);
+    svg.setAttribute("viewBox", [x, y, w, h].map((n) => n.toFixed(1)).join(" "));
+  };
+  fit();
+  new ResizeObserver(fit).observe(box);
+}

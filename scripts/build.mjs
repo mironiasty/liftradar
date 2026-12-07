@@ -172,8 +172,8 @@ if (left.length) throw new Error(`Links to .html pages left in ${left.join(", ")
 // sources.html, the countries in resorts.html. Without them the pages lack them, so the site doesn't go out.
 node("lists.mjs", out, sourcesPage);
 
-// Scripts keep their top-level names (esbuild leaves them alone when not bundling): the pages share them from
-// common.js. A failure here only costs a few kilobytes: the unminified files stay valid.
+// Scripts keep their top-level names (esbuild leaves them alone when not bundling): the pages share them
+// (DEVELOPMENT.md "Scripts"). A failure here only costs a few kilobytes: the unminified files stay valid.
 optional("Minifying", () => {
   const styles = files(join(out, "assets"), (f) => f.endsWith(".css"));
   const esbuild = join(root, "node_modules", ".bin", "esbuild");

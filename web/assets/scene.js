@@ -1156,7 +1156,7 @@ async function mountEngine(section, key) {
     return await new Promise((resolve) => {
       const mounted = viewer.mountResort(canvas, {
         resort: key,
-        // The ski tiles' site (SKI_URL in common.js): tiles.liftradar.eu, or this one locally.
+        // The ski tiles' site (SKI_URL in data.js): tiles.liftradar.eu, or this one locally.
         base: new URL(SKI_URL, location.href).origin,
         onInfo: (info) => {
           engineTowns = info.towns;

@@ -1,5 +1,5 @@
 // Shared by the map and the resort page: each resort's outline and map point, and the pistes and
-// lifts drawn over the map, from the ski tiles (SKI_URL in common.js, built weekly from OpenSkiData by
+// lifts drawn over the map, from the ski tiles (SKI_URL in data.js, built weekly from OpenSkiData by
 // .github/workflows/ski.yml; DEVELOPMENT.md "Ski tiles"). Without them (not built yet, or locally) the
 // pages show the resorts at their location, without outlines, pistes or lifts.
 

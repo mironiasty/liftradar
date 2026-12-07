@@ -20,7 +20,7 @@ const updatedMenu = /** @type {HTMLDetailsElement} */ (document.querySelector(".
 closeOnOutside(updatedMenu);
 
 const saved = new URLSearchParams(location.search);
-// Without a place there, the visitor's region (common.js, "My region").
+// Without a place there, the visitor's region (home-place.js, "My region").
 addHomePlace(saved);
 // Set by the build (scripts/changes.mjs), which draws each day's page with prerender().
 const PRERENDERING = Boolean(window.PRERENDER);

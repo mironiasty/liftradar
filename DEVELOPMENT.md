@@ -83,7 +83,7 @@ workers.dev and the addresses with filters aren't taken for duplicates.
 The table (`resorts.html`, `assets/table.js`, `assets/resorts.css`) and the map (`map.html`, `assets/map.js`) have the same filters, as the
 apps do: status, country and region, and a slider with two handles for each of the ski area's size (km of slopes), all
 its lifts, all its slopes, its open lifts, its open km of slopes, the snow on the mountain, the fresh snow, its highest
-point and its vertical drop (`RANGE_FILTERS` in `assets/common.js`; the table's "More filters", the map's "Size of the
+point and its vertical drop (`RANGE_FILTERS` in `assets/filters.js`; the table's "More filters", the map's "Size of the
 area" and "Today"). The sliders (`.range` in `style.css`) go by uneven steps, the last one "no upper limit", and a
 resort without the value is left out while its filter is set. The highest point and the vertical drop are its highest
 and lowest lift or slope from the ski tiles' `elevations.json` (see [Ski tiles](#ski-tiles)), loaded after the page;
@@ -91,7 +91,7 @@ without the tiles, those two filters leave nothing. The table also searches by n
 (`sort`); the map keeps its markers' number in `localStorage`, not in the address.
 
 Both keep the filters in the address in the same form (`readPlaces()`, `writeFilters()` and `withFilters()` in
-`common.js`), so a link to either can be shared, and each page links to the other with its filters: the table's
+`filters.js`), so a link to either can be shared, and each page links to the other with its filters: the table's
 "Show them on the map →" beside the count, the map's header link to the table and its "Show them in the table →"
 under the filters.
 
@@ -115,7 +115,7 @@ A visitor can make one place their region: a country, or one region of it, with 
 the place filter of the table, the map (in its bar of active filters, while one place is chosen), Today and Stats.
 It's kept only in the browser, like the favourites (`localStorage` `home-place`, `{"country": "at", "region":
 "Tirol"}`, `region` empty for a whole country), and the pin, filled ("My region"), forgets it again. The code is in
-`common.js` (`homePlace()`, `addHomePlace()`, `chosePlace()`, `homePlaceButton()`, `homePlaceMenu()`).
+`home-place.js` (`homePlace()`, `addHomePlace()`, `chosePlace()`, `homePlaceButton()`, `homePlaceMenu()`).
 
 - Those four pages open with it when their address names no place (`country=`, `region=`): it's put in their
   params as `?country=at&region=Tirol` and so in the address, as if chosen there. An address with a place always
@@ -151,7 +151,7 @@ resorts, lifts and km, and its open resorts over the last 30 days from `json/sta
 today (the most open km, then the biggest of the others when fewer are open), every ski region
 (a shared pass) from `json/groups.json` (each to its page, with how many of its resorts are open) and where the data comes from. On
 a phone it shows less: fewer news rows, tiles and big resorts, and the countries as rows without graphs. It draws the small map with
-`miniMap()` in `assets/common.js`.
+`miniMap()` in `assets/home.js`.
 
 The build draws it in each language (`scripts/home.mjs`, after `changes.mjs`, with `home.js` run as for the other
 drawn pages, [Resort pages](#resort-pages)): what's the same for everyone (`drawPage()`: the update time, the day's
@@ -465,7 +465,7 @@ today's numbers, when it was checked), its canonical address, language alternate
 page's relative links as from its language's folder), the language menu's links to the resort in each language, and
 JSON-LD (`SkiResort`, with the resort's `aliases` as its `alternateName`, and breadcrumbs).
 
-The page itself is drawn by its own scripts (`assets/resort*.js`, `common.js`), run in Node on a DOM of the page
+The page itself is drawn by its own scripts (`assets/resort*.js` and the shared ones, see [Scripts](#scripts)), run in Node on a DOM of the page
 ([linkedom](https://github.com/WebReflection/linkedom), only in the build: the pages load no npm package), with
 `window.PRERENDER` set and `fetch` reading the data's files. Everything but the map and the charts is in the HTML
 (the lifts and slopes by type, their full lists from the details file, the forecast, the stations, the avalanche
@@ -473,10 +473,10 @@ bulletin, the change history, the groups, or the resorts nearby for a resort in 
 once, before its scripts run and without fetching the data, and link previews have it too. The page carries the files it was drawn from (the resort, its
 details and forecast, `<script type="application/json" id="resort-data">`): in the browser `resort.js` draws it again
 from them, the same, rather than reading them again, with what only works there (the map, the charts, the
-favourite's star, the back link (to the page the visitor came from in this tab: the table with its filters, the home page, Today, a country's, an area's or the map, each of which calls `rememberBack()` in `common.js`), the buttons, the forecast for the hour), and keeps the cards that needed
+favourite's star, the back link (to the page the visitor came from in this tab: the table with its filters, the home page, Today, a country's, an area's or the map, each of which calls `rememberBack()` in `pages.js`), the buttons, the forecast for the hour), and keeps the cards that needed
 more files (the groups, the resorts nearby, the change history until the history is in, and the hidden "Lifts this
 season" card it fills then). `resort?r=…` (the old
-address, in links and bookmarks) reads the resort and sends the visitor to its page (`moveTo()` in `common.js`), with
+address, in links and bookmarks) reads the resort and sends the visitor to its page (`moveTo()` in `pages.js`), with
 the rest of the query (`?tab=`, `?view=3d`); a village merged into an area goes to the area's, the `id` in its file. What runs at build time can't wait for a click or a map: `mapItemsReady(null)`, listeners are
 dropped, and `render()` resolves once everything else is drawn. The drawn HTML has inline styles (`--c` and the
 like), as the scripts make it: `npm run check` validates the sample pages (and the translated ones, whose English is
@@ -494,7 +494,7 @@ as it is and draws those two; `area?g=…` sends the visitor to the group's page
 (see [Country pages](#country-pages)). The shared part, running a page's scripts on a DOM, is
 `scripts/prerender.mjs`, with the made-up data `npm run check` draws the sample pages from.
 
-The site links to these pages (`resortPage()` and `areaPage()` in `common.js`, relative to the language's folder:
+The site links to these pages (`resortPage()` and `areaPage()` in `pages.js`, relative to the language's folder:
 `resort/at/soelden`), the sitemap lists them, and the build doesn't go out without them. A resort whose file can't be
 read gets no page (a warning in the build). `INDEXED` in `resorts.mjs` and `areas.mjs` can make them `noindex` again.
 To check a change before it goes out: run "Deploy site" (`pages.yml`) by hand on the branch, with "preview": the version is
@@ -559,7 +559,7 @@ tools read the same files through the assets binding (`env.ASSETS`), so they alw
 
 - `search_resorts`: `json/index.json`, filtered by country, status, name (also its `aliases`, its region's, and its
   linked ski area's and ski region's from `json/groups.json`, as the site's search: `resortSearchText` in
-  `common.js`), snow, open lifts or distance from a point, and sorted. A resort found by an alias alone says which
+  `format.js`), snow, open lifts or distance from a point, and sorted. A resort found by an alias alone says which
   (`matched_alias`).
 - `get_resort`: `json/<country>/<id>.json`.
 - `get_resort_lifts`: `json/<country>/<id>.details.json` (only resorts whose source lists every lift and slope),
@@ -646,7 +646,7 @@ far, put a new `WEBHOOK_PATH`: subscriptions stay.
 
 `https://tiles.liftradar.eu/ski/` has the lifts, pistes and ski areas of [OpenSkiData](https://openskidata.org) cut
 into static tiles, and each resort's outline and map point. The map and resort pages draw them (`assets/ski.js`, from
-`SKI_URL` in `assets/common.js`: `/ski/v1` on localhost, where `npm run dev` serves them with the data),
+`SKI_URL` in `assets/data.js`: `/ski/v1` on localhost, where `npm run dev` serves them with the data),
 and apps use the tiles to recognise lifts in a GPS track (TrailRider). They aren't in git:
 `.github/workflows/ski.yml` builds them on Mondays at 03:00 UTC (started by the Cloudflare Worker
 `liftradar-trigger`, in liftradar-fetcher's `deploy/trigger/`, as GitHub's own schedule skips runs),
@@ -836,8 +836,30 @@ To move the site to a newer engine:
 
 ## Scripts
 
-The pages load `assets/common.js` and then their own script, sharing its top-level names: a
-name that's new there also goes in `javascript.globals` in `biome.json`. The resort page's script is in four, by
+The pages load the shared scripts and then their own, all sharing their top-level names: a name that's new in a
+shared one also goes in `javascript.globals` in `biome.json`. Every page loads the shared ones in this order, each
+using only those before it as it loads (a function may call a later one's, once all have loaded):
+
+- `i18n.js`: the page's language, its translations (`t()`), dates (`viennaTime()`, `dateFormat()`), country names.
+- `dom.js`: `el()`, and `closeOnOutside()` for a popover.
+- `data.js`: the data's addresses and loading them (`loadIndex()`, `loadGroups()`, `loadElevations()`, `SKI_URL`), a
+  resort's files and its key (`resortKey()`, "country/id").
+- `pages.js`: the site's own pages' addresses (`resortPage()`, `areaPage()`, `countryPagePath()`, ...), and the back
+  link (`rememberBack()`, `backLink()`).
+- `format.js`: values as shown (`present()`, `dash()`, `pair()`, `capitalized()`) and names as searched (`fold()`,
+  `resortSearchText()`).
+- `status.js`: a resort's status, its colour and label, the avalanche danger, a stale report, its lifts and slopes in
+  words, a group's members in order, the resorts' totals.
+- `filters.js`: the filters the table and the map share, in the address (see [Filters](#filters)).
+- `favorites.js`: the favourites, and their star.
+- `widgets.js`: the small parts of several pages: the time of the data, the country menu, the loader, sources and
+  credits, the key numbers' tiles, a group member's line, the link to compare.
+- `home-place.js`: the visitor's region (see [My region](#my-region)), and its pin in the header, drawn as it loads:
+  last, as it uses the others.
+
+`format.js` and `status.js` make no elements: they're the place for what isn't about the page. The resort, area,
+country and stats pages also load `chart.js` (the step charts) after them. `translate.mjs` puts the page's
+translations (`window.STRINGS`) before `i18n.js`. The resort page's script is in four, by
 job, after `lifts.js` (the lift types' icons and names, which the Today page loads too): `resort-lists.js` (lifts by type, slopes by difficulty, every lift and slope), `resort-map.js`, `resort-weather.js`,
 then `resort.js`, which shows the resort with them (its `show()` runs as it loads, so it comes last). A name one of
 them takes from another goes in those globals too, and the file that defines it marks it

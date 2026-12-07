@@ -163,7 +163,7 @@ export function translatePage(page, language, strings, seen = newSeen(), source 
     }
     const json = JSON.stringify(used).replaceAll("<", "\\u003c");
     html = html.replace(
-      /<script src="\/assets\/common\.js/,
+      /<script src="\/assets\/i18n\.js/,
       (tag) => `<script>window.STRINGS = ${json};</script>\n${tag}`,
     );
   }

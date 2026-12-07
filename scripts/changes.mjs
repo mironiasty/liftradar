@@ -37,7 +37,7 @@ const SITE = "https://liftradar.eu";
 const VIENNA_HOUR = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Vienna", hour: "numeric", hourCycle: "h23" });
 const afternoon = (/** @type {string} */ time) => Number(VIENNA_HOUR.format(new Date(time))) >= 12;
 
-// As t() in common.js, in English: the text before "|", its {names} filled in.
+// As t() in i18n.js, in English: the text before "|", its {names} filled in.
 const english = (/** @type {string} */ text, /** @type {Record<string, any>} */ values = {}) =>
   text.split("|")[0].replace(/\{(\w+)\}/g, (_, name) => String(values[name]));
 
