@@ -9,7 +9,7 @@ export type Country = string
 export type Id1 = string
 export type Ref = (string | null)
 export type Name = string
-export type Type = ("gondola" | "cable_car" | "chairlift" | "drag_lift" | "carpet" | "funicular" | "other")
+export type Type = ("gondola" | "cable_car" | "chairlift" | "drag_lift" | "carpet" | "funicular" | "metro" | "other")
 /**
  * The first run that listed it
  */

@@ -862,7 +862,10 @@
   "The date it last snowed": "La data dell'ultima nevicata",
   "The snow conditions, in the source's words": "Le condizioni della neve, nelle parole della fonte",
   "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> and <code>condition</code>": "Le stazioni di misura: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> e <code>condition</code>",
-  "Open and total by type: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>other</code>": "Aperti e totali per tipo: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>other</code>",
+  "api-lifts-by-type": {
+    "text": "Aperti e totali per tipo: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>metro</code>, <code>other</code>",
+    "en": "a2421c7a"
+  },
   "Open and total by difficulty: <code>easy</code>, <code>intermediate</code>, <code>difficult</code>, <code>ski_route</code>, <code>other</code>": "Aperte e totali per difficoltà: <code>easy</code>, <code>intermediate</code>, <code>difficult</code>, <code>ski_route</code>, <code>other</code>",
   "api-avalanche": {
     "text": "Il bollettino della sua zona di allerta: <code>danger_level</code>, il più alto della giornata (1 debole – 5 molto forte), <code>ratings</code> per quota (<code>lower_bound</code>, <code>upper_bound</code>, in m) e momento della giornata (<code>period</code>: <code>all_day</code>, <code>earlier</code>, <code>later</code>), ciascuno con un <code>level</code>: il grado di pericolo, o <code>no_snow</code> o <code>no_rating</code>; <code>problems</code>, e <code>valid_from</code> e <code>valid_until</code>; <code>null</code> fuori stagione",
@@ -1113,5 +1116,7 @@
   "Start over": "Ricomincia",
   "Not sure where to go yet?": "Non sai ancora dove andare?",
   "Tell us when, for how long and who's skiing, and we rank the resorts for your trip.": "Dicci quando, per quanto tempo e chi scia, e ordiniamo le località per la tua vacanza.",
-  "Beta": "Beta"
+  "Beta": "Beta",
+  "Metro": "Metropolitana",
+  "Metros": "Metropolitane"
 }
