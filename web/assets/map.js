@@ -6,10 +6,11 @@
 // Resorts with a ski area in the ski tiles (assets/ski.js) also show it, and the pistes and lifts
 // appear when zoomed in (before that, the lifts joining an area's parts show as lines in its colour);
 // from there, the area takes the marker's place: hovering it names the
-// resort, and a click shows the report (the pistes and lifts have no tooltips of their own here).
+// resort, and a click shows the report. A lift or piste comes before its area: hovering names it, and a click
+// shows its own popup (its kind, heights and status), with a button to its resort's report.
 
 import * as maplibregl from "maplibre-gl";
-import { baseMap, cssColor, hoverTip } from "./basemap.js";
+import { baseMap, cssColor } from "./basemap.js";
 import { loadElevations, loadIndex, resortKey } from "./data.js";
 import { closeOnOutside, el } from "./dom.js";
 import { filterQuery, RANGE_FILTERS, rangeText, readPlaces, readRange, withFilters, writeFilters } from "./filters.js";
@@ -17,7 +18,7 @@ import { capitalized, dash, fold, pair } from "./format.js";
 import { addHomePlace, chosePlace, homePlaceButton } from "./home-place.js";
 import { countryName, LANG, t, viennaTime } from "./i18n.js";
 import { rememberBack, resortPage } from "./pages.js";
-import { addPistes, geometryBounds, loadSki, SKI_MIN_ZOOM, skiPoint } from "./ski.js";
+import { addPistes, geometryBounds, loadSki, SKI_MIN_ZOOM, SKI_STATES, skiPoint } from "./ski.js";
 import { dangerName, STATUS_LABELS, statusKey } from "./status.js";
 import { fnuggCredit, updatedText } from "./widgets.js";
 
@@ -166,6 +167,51 @@ function popup(r, status, in3d) {
   return content;
 }
 
+// A lift's or piste's popup: its name (or number), what it is, its heights and status, and its resort, whose
+// own popup the resort's button opens (openResort), with its page beside it.
+function skiPopup(p, r, openResort) {
+  const state = { open: "open", closed: "closed", preparation: "closed" }[p.state];
+  const head = el("div", { class: "head" }, el("span", { class: "name" }, p.name || p.ref || p.kind));
+  if (state) {
+    head.append(
+      el("span", { class: "status-pill status-badge", "data-status": state }, capitalized(SKI_STATES[p.state])),
+    );
+  }
+  const content = el("div", { class: "popup" }, head);
+  const what = [p.name && p.ref !== p.name ? p.ref : "", p.kind].filter(Boolean).join(" · ");
+  content.append(el("div", { class: "where" }, what));
+  // Its length as the resort gives it, or with "≈" as measured on the map; its vertical from the map's elevations.
+  const values = [];
+  const length = p.length_m ? `${p.length_m} m` : p.map_length_m ? `≈ ${p.map_length_m} m` : "";
+  if (length) values.push([t("Length"), length]);
+  if (p.bottom != null && p.top != null) {
+    values.push([t("Vertical"), `${p.top - p.bottom} m`]);
+    content.append(el("div", { class: "where" }, `${p.bottom} → ${p.top} m`));
+  }
+  if (values.length) {
+    content.append(
+      el(
+        "div",
+        { class: "values" },
+        ...values.map(([label, value]) => el("div", {}, el("div", { class: "label" }, label), el("b", {}, value))),
+      ),
+    );
+  }
+  if (r) {
+    const resort = el("button", { class: "action", type: "button" }, r.name);
+    resort.addEventListener("click", () => openResort(r));
+    content.append(
+      el(
+        "div",
+        { class: "actions resort" },
+        resort,
+        el("a", { class: "action primary", href: resortPage(r) }, t("Details")),
+      ),
+    );
+  } else if (p.resort) content.append(el("div", { class: "foot" }, p.resort));
+  return content;
+}
+
 // The ski tiles are optional (loadSki() is null without them): the map then shows the markers
 // at the resorts' locations, without areas, pistes or lifts.
 function show(map, [index, ski]) {
@@ -210,11 +256,50 @@ function show(map, [index, ski]) {
     picked = key;
     map.setGlobalStateProperty("picked", key);
   };
-  for (const layer of layers) {
-    map.on("mousemove", layer, (e) => pick(e.features[0].properties.key));
-    map.on("mouseleave", layer, () => pick(""));
-  }
-  const tip = hoverTip(map, layers, (f) => el("b", {}, byKey.get(f.properties.key).name));
+  // Where the pistes show, a lift or piste under the pointer (a few pixels around it, the lines being thin) comes
+  // before its area: hovering names it, and a click shows its own popup, which leads to the resort's.
+  const SKI_HIT_LAYERS = ski
+    ? [
+        "ski-lift-names",
+        "ski-stations",
+        "ski-lifts",
+        "ski-lifts-dashed",
+        "ski-run-names",
+        "ski-runs",
+        "ski-runs-dashed",
+      ]
+    : [];
+  /** @param {import("maplibre-gl").Point} point */
+  const skiAt = (point) => {
+    if (!ski || map.getZoom() < SKI_MIN_ZOOM) return null;
+    const box = /** @type {[[number, number], [number, number]]} */ ([
+      [point.x - 5, point.y - 5],
+      [point.x + 5, point.y + 5],
+    ]);
+    const found = map.queryRenderedFeatures(box, { layers: SKI_HIT_LAYERS.filter((l) => map.getLayer(l)) });
+    // The layers' order above: lifts before pistes.
+    found.sort((a, b) => SKI_HIT_LAYERS.indexOf(a.layer.id) - SKI_HIT_LAYERS.indexOf(b.layer.id));
+    return found[0] ?? null;
+  };
+  /** @param {import("maplibre-gl").Point} point */
+  const areaAt = (point) => (layers.length ? (map.queryRenderedFeatures(point, { layers })[0] ?? null) : null);
+  const tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "map-tip", offset: 12 });
+  map.on("mousemove", (e) => {
+    const line = skiAt(e.point);
+    const area = line ? null : areaAt(e.point);
+    pick(line ? (line.properties.lr ?? "") : (area?.properties.key ?? ""));
+    if (!line && !area) {
+      map.getCanvas().style.cursor = "";
+      tip.remove();
+      return;
+    }
+    map.getCanvas().style.cursor = "pointer";
+    const text = line
+      ? el("b", {}, line.properties.name || line.properties.ref || line.properties.kind)
+      : el("b", {}, byKey.get(area.properties.key).name);
+    tip.setLngLat(e.lngLat).setDOMContent(text).addTo(map);
+  });
+  map.getCanvas().addEventListener("mouseleave", () => tip.remove());
   // One report open at a time: a click on a pin doesn't reach the map (it would close it), so a new one
   // closes the last itself.
   /** @type {import("maplibre-gl").Popup | null} */
@@ -228,12 +313,23 @@ function show(map, [index, ski]) {
       .setDOMContent(popup(r, statusKey(r), Boolean(ski?.resorts.has(resortKey(r)))))
       .addTo(map);
   };
-  for (const layer of layers) {
-    map.on("click", layer, (e) => {
-      tip.remove();
-      openPopup(byKey.get(e.features[0].properties.key), e.lngLat);
-    });
-  }
+  /** @param {import("maplibre-gl").MapGeoJSONFeature} f @param {import("maplibre-gl").LngLat} at */
+  const openSkiPopup = (f, at) => {
+    opened?.remove();
+    if (map.getContainer().clientWidth < 500) map.jumpTo({ center: at, offset: [0, 120] });
+    opened = new maplibregl.Popup({ maxWidth: "296px", offset: 8 })
+      .setLngLat(at)
+      .setDOMContent(skiPopup(f.properties, byKey.get(f.properties.lr), (r) => openPopup(r, at)))
+      .addTo(map);
+  };
+  map.on("click", (e) => {
+    const line = skiAt(e.point);
+    const area = line ? null : areaAt(e.point);
+    if (!line && !area) return;
+    tip.remove();
+    if (line) openSkiPopup(line, e.lngLat);
+    else openPopup(byKey.get(area.properties.key), e.lngLat);
+  });
 
   /** @type {Marker[]} */
   const markers = [];

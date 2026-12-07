@@ -116,13 +116,15 @@
     "liftDashed": ["any", "@gone", "@tunnel", "@closed"],
     "liftBase": ["*", "@fade", ["case", "@tunnel", 0.55, 1]],
     "liftOpacity": ["*", "@liftBase", "@lookOpacity"],
-    "liftWidth": ["*", 2.5, "@lookWidth"]
+    "liftWidth": ["*", 2.5, "@lookWidth"],
+
+    "label": ["coalesce", ["get", "name"], ["get", "ref"], ""]
   },
   "sources": {
     "ski-areas": "resorts.geojson's outlines of the resorts shown: key (<country>/<id>), status (open, closed, no_report)",
     "ski-links": "each of those outlines' links, a MultiLineString, with the same properties",
-    "ski-runs": "the tiles' runs: use (downhill, nordic, skitour or sled, the first it has), and difficulty, conv, name, lr, item, tunnel, shared as the tile has them; state",
-    "ski-lifts": "the tiles' lifts: type, name, status, tunnel, lr, item as the tile has them; state",
+    "ski-runs": "the tiles' runs: use (downhill, nordic, skitour or sled, the first it has), and difficulty, conv, name, ref, lr, item, tunnel, shared as the tile has them; state",
+    "ski-lifts": "the tiles' lifts: type, name, ref, status, tunnel, lr, item as the tile has them; state",
     "ski-stations": "a point at each lift's start, and one at its end with top: true; the lift's properties"
   },
   "layers": [
@@ -257,23 +259,46 @@
       }
     },
     {
-      "id": "ski-lift-names",
+      "id": "ski-run-names",
       "type": "symbol",
-      "source": "ski-lifts",
+      "source": "ski-runs",
       "minzoom": 13,
+      "filter": ["all", "@isLine", "@downhill", ["!", "@unlisted"]],
       "metadata": { "above-labels": true },
       "layout": {
         "symbol-placement": "line",
-        "text-field": ["coalesce", ["get", "name"], ""],
+        "symbol-spacing": 250,
+        "text-field": "@label",
         "text-font": ["Noto Sans Regular"],
-        "text-size": 11,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 13, 11, 16, 13],
+        "text-max-angle": 30,
         "text-offset": [0, -0.8]
       },
       "paint": {
         "text-color": "@ink",
         "text-halo-color": "@halo",
-        "text-halo-width": 1.2,
-        "text-opacity": "@liftOpacity"
+        "text-halo-width": 1.6,
+        "text-opacity": "@fade"
+      }
+    },
+    {
+      "id": "ski-lift-names",
+      "type": "symbol",
+      "source": "ski-lifts",
+      "minzoom": 12.5,
+      "metadata": { "above-labels": true },
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": "@label",
+        "text-font": ["Noto Sans Bold"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 12.5, 11, 16, 13],
+        "text-offset": [0, -0.8]
+      },
+      "paint": {
+        "text-color": "@ink",
+        "text-halo-color": "@halo",
+        "text-halo-width": 1.6,
+        "text-opacity": "@liftBase"
       }
     }
   ]

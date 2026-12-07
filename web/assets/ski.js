@@ -63,7 +63,7 @@ export const SKI_LIFT_TYPES = {
   magic_carpet: t("Magic carpet"),
 };
 // Experimental: the status of a lift or piste linked to its resort's details file (`item`), in its tooltip.
-const SKI_STATES = { open: t("open"), closed: t("closed"), preparation: t("in preparation") };
+export const SKI_STATES = { open: t("open"), closed: t("closed"), preparation: t("in preparation") };
 export const SKI_DIFFICULTIES = {
   novice: t("novice"),
   easy: t("easy"),
@@ -148,6 +148,7 @@ function skiFeatures(tile, names) {
         difficulty: run.difficulty,
         conv: run.conv,
         name: run.name,
+        ref: run.ref,
         lr: run.lr,
         item: run.item,
         tunnel: run.tunnel,
@@ -162,6 +163,7 @@ function skiFeatures(tile, names) {
     const properties = skiProperties({
       type: lift.type,
       name: lift.name,
+      ref: lift.ref,
       status: lift.status,
       tunnel: lift.tunnel,
       lr: lift.lr,
@@ -174,6 +176,8 @@ function skiFeatures(tile, names) {
         .filter(Boolean)
         .join(", "),
       heights: liftHeights(lift.c),
+      bottom: liftEnds(lift.c)?.[0],
+      top: liftEnds(lift.c)?.[1],
       resort: lift.lr && names.get(lift.lr),
     });
     const line = { type: "LineString", coordinates: lift.c };
@@ -238,8 +242,12 @@ function skiLayers(
   const draw = (key) => map.getSource(sources[key]).setData({ type: "FeatureCollection", features: data[key] });
 
   // Experimental: lifts and pistes linked to a resort's details file get its status (`state`), and the
-  // others of a resort with statuses "unknown"; the style draws each by it.
+  // others of a resort with statuses "unknown"; the style draws each by it. They also get its length (`length_m`,
+  // or `map_length_m`, measured on the map, when the source has none) and, for pistes (whose lines in the tiles have
+  // no elevation), their bottom and top on the map (`bottom`, `top`, `heights`, as the lifts have from their lines).
   const states = new Map(); // "<country>/<id>/<item id>" -> status
+  /** @type {Map<string, DetailsLift | DetailsSlope>} */
+  const items = new Map();
   const withStates = new Set(); // the resorts whose details are loaded
   const asked = new Set();
   const restyle = (f) => {
@@ -247,6 +255,14 @@ function skiLayers(
     const state = states.get(p.item) ?? (withStates.has(p.lr) ? "unknown" : null);
     if (state) p.state = state;
     else delete p.state;
+    const item = items.get(p.item);
+    if (!item) return;
+    if (item.length_m) p.length_m = item.length_m;
+    else if (item.map_length_m) p.map_length_m = item.map_length_m;
+    if (p.bottom == null && item.map_bottom_m != null && item.map_top_m != null) {
+      Object.assign(p, { bottom: item.map_bottom_m, top: item.map_top_m });
+      p.heights = `${p.bottom} → ${p.top} m (${p.top - p.bottom} m)`;
+    }
   };
   /** @param {SkiTile} tile */
   const loadStates = (tile) => {
@@ -259,8 +275,10 @@ function skiLayers(
         .then((details) => {
           if (!details) return;
           // Files with only the resort's bottom and top have no lists.
-          for (const i of [...(details.lifts ?? []), ...(details.slopes ?? [])])
+          for (const i of [...(details.lifts ?? []), ...(details.slopes ?? [])]) {
             if (i.status) states.set(`${resort}/${i.id}`, i.status);
+            items.set(`${resort}/${i.id}`, i);
+          }
           withStates.add(resort);
           for (const key of Object.keys(data)) {
             data[key].forEach(restyle);
