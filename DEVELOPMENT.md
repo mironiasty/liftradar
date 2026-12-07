@@ -704,7 +704,8 @@ once a day; its own vector tiles may not be used directly.
   sled…), `difficulty`, `conv` (the colour convention when not European: `north_america`, `japan`),
   `name`, `ref`, `grooming`, `lit`, `oneway`, `gladed`, `patrolled`, `tunnel`, `shared` (on a stretch two pistes
   share, numbered for both and as hard as the easier: the harder one's difficulty, whose colour edges it on the maps),
-  `osm` (not unique: OpenSkiData splits some ways into several runs), `lr`, `areas`, and `c`
+  `osm` (its way's, also when OpenSkiData lists a ski route relation first, as on every piste of Saalbach's "The
+  Challenge"; not unique: OpenSkiData splits some ways into several runs), `lr`, `areas`, and `c`
   (`[lon, lat]`) or, for a piste drawn as an area, `poly` (polygon rings). Empty values are left out.
   OpenSkiData makes runs of a ski route relation's members, the lifts the route rides included (Saalbach's
   "The Challenge", the Sellaronda): a run made only from relations loses each segment lying along a lift
@@ -728,7 +729,12 @@ with `python3 ski-tiles/lift_links.py ../liftradar-data/json ski`.
 It then measures them, for `lengths.json`: a lift is its OSM lines (its sections) along the slope; a slope its
 linked segments, and those joined to them (ends within 25 m) that carry its number or one of their names in the
 same resort, as OpenSkiData cuts a piste into pieces named differently ("Hochalmkar", only "52", none, "42, 43, 40");
-runs made from route relations are left out, their members being runs too, and so are pistes drawn only as areas.
+runs made from route relations alone are left out, their members being runs too, and so are pistes drawn only as areas.
+A ski route's name and number, which OpenSkiData adds to its pistes' ("The Challenge, Tirol-Runde, 146"), join
+nothing: a name or number on pieces of three or more numbered slopes of the resort is taken for a route's. Many of
+Saalbach's slopes came out at a tenth of their length before (7.12.2026: 58 at 100 m of 1,480 m, now 1,400 m).
+The segments a slope is measured on get its `item` too (a shared one keeps the first), so the map draws its status
+all along it, not only on the pieces matched by name and number.
 Against the lengths the sources give, lifts agree within 20% nine times in ten (median 1.01); slopes come out a
 fifth shorter at the median, by resort much as the resorts' advertised km against OpenSkiData's (Pitztal and the
 Stubaier Gletscher about half, Saalbach's certified lengths and Tarvisio about the same). The resort page shows

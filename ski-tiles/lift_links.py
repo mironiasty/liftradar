@@ -15,7 +15,7 @@ with a known status. About 82% of the lifts and 72% of the slopes match, nearly 
 (docs/plans/2026-11-13-lift-details.md in liftradar-fetcher).
 
 `lengths` then measures the linked lifts and slopes on the map, for lengths.json, which liftradar-fetcher reads as the
-details' `map_length_m` (DEVELOPMENT.md "Ski tiles").
+details' `map_length_m` (DEVELOPMENT.md "Ski tiles"); a slope's segments it measures get its `item` too.
 
 ski_tiles.py calls `link` and `lengths` while it builds the tiles. To link tiles that are already built (e.g. to try it out):
 
@@ -386,8 +386,13 @@ def line_metres(c: list) -> float:
 
 
 def from_relation(feature: dict) -> bool:
-    """A run OpenSkiData made from a route relation: its members are runs of their own too."""
+    """A run OpenSkiData made from a route relation alone: its members are runs of their own too. (A piste way in a
+    route has the way's id: ski_tiles.py's `run_osm`.)"""
     return (feature.get("osm") or "").startswith("relation/")
+
+
+SLOPE_NUMBER = re.compile(r"[a-z]{0,2}\d{1,3}[a-z]?")
+ROUTE_NUMBERS = 3  # a name or ref on pieces of this many numbered slopes is a route's, not a slope's
 
 
 def piece_refs(feature: dict) -> set[str]:
@@ -400,23 +405,41 @@ def piece_names(feature: dict) -> set[str]:
     return {fold(p).strip() for p in parts if p.strip() and not re.fullmatch(r"\s*\d{1,3}[a-z]?\s*", p)}
 
 
-def grow(item: dict, key: str, seeds: list[int], lines: list[dict], touching) -> list[int]:
+def route_labels(lines: list[dict]) -> set[tuple[str | None, str]]:
+    """The names and refs of ski routes, by resort: (lr, name or ref). OpenSkiData gives a piste in a route relation
+    the route's name and ref next to its own ("The Challenge, Tirol-Runde, Bärnkogelabfahrt", "The Challenge,
+    Tirol-Runde, 146": Saalbach's circuits), so they are on pieces of many slopes, which they mustn't join."""
+    numbers: dict[tuple[str | None, str], set[str]] = defaultdict(set)
+    for f in lines:
+        refs = piece_refs(f)
+        mine = {r for r in refs if SLOPE_NUMBER.fullmatch(r)}
+        for label in (refs - mine) | piece_names(f):
+            numbers[(f.get("lr"), label)] |= mine
+    return {label for label, found in numbers.items() if len(found) >= ROUTE_NUMBERS}
+
+
+def grow(item: dict, key: str, seeds: list[int], lines: list[dict], touching, routes=frozenset()) -> list[int]:
     """A slope's segments: those it's linked to, and the ones joined to them that carry its number, or one of the
     seeds' names, in the same resort. OpenSkiData cuts a piste into pieces named differently (its name, only its
-    number, none, several pistes' names), and `link` takes only the pieces with one name and number."""
+    number, none, several pistes' names), and `link` takes only the pieces with one name and number. The names and
+    refs of ski routes (`routes`, from `route_labels`) join nothing."""
     resorts = {lines[i].get("lr") for i in seeds}
-    refs = refs_of(item) | {r for i in seeds for r in piece_refs(lines[i])}
-    names = {n for i in seeds for n in piece_names(lines[i])}
+
+    def own(f: dict, labels: set[str]) -> set[str]:
+        return {label for label in labels if (f.get("lr"), label) not in routes}
+
+    refs = refs_of(item) | {r for i in seeds for r in own(lines[i], piece_refs(lines[i]))}
+    names = {n for i in seeds for n in own(lines[i], piece_names(lines[i]))}
 
     def fits(f: dict) -> bool:
         if from_relation(f) or f.get("lr") not in resorts:
             return False
-        theirs = piece_refs(f)
+        theirs = own(f, piece_refs(f))
         if f.get("item") and f["item"] != key and not refs & theirs:
             return False  # another slope's, not shared with this one
         if refs and theirs:
             return bool(refs & theirs)
-        return bool(names & piece_names(f))
+        return bool(names & own(f, piece_names(f)))
 
     have, todo = set(seeds), list(seeds)
     while todo:
@@ -431,7 +454,7 @@ def grow(item: dict, key: str, seeds: list[int], lines: list[dict], touching) ->
 def item_lines(details_dir: Path, lifts: list[dict], runs: list[dict]) -> dict[str, dict[str, list[dict]]]:
     """After `link`: the lines of each linked lift and slope, {"lifts": {item: [lines]}, "slopes": {...}}. A lift is
     its OSM lines (its sections, each once); a slope its segments (`grow`), drawn as lines (a piste drawn only as an
-    area has none)."""
+    area has none), which get its `item` too where they have none."""
     items = {
         f"{d['country']}/{d['id']}/{slope['id']}": slope for d in load_details(details_dir) for slope in d["slopes"]
     }
@@ -470,10 +493,16 @@ def item_lines(details_dir: Path, lifts: list[dict], runs: list[dict]) -> dict[s
     for i, f in enumerate(lines):
         if f.get("item"):
             seeds[f["item"]].append(i)
+    routes = route_labels(lines)
     for item, mine in seeds.items():
         details = items.get(item)
-        segments = grow(details, item, mine, lines, touching) if details else mine
+        segments = grow(details, item, mine, lines, touching, routes) if details else mine
         found["slopes"][item] = [lines[i] for i in segments]
+    # The map draws a slope's status on every segment it's measured on, not only those `link` took (a segment two
+    # slopes share keeps the one it has, or the first's).
+    for item, fs in found["slopes"].items():
+        for f in fs:
+            f.setdefault("item", item)
     return found
 
 
@@ -772,6 +801,11 @@ def main() -> None:
         [f for (k, *_), f in once.items() if k == "lifts"],
         [f for (k, *_), f in once.items() if k == "runs"],
     )
+    # Its copies in the other tiles: the item `lengths` gave it.
+    for f in runs:
+        twin = once[("runs", f.get("osm"), json.dumps(f.get("c") or f.get("poly")))]
+        if twin.get("item"):
+            f.setdefault("item", twin["item"])
     meta_path = out / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     digest = hashlib.sha256()
