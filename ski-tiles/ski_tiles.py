@@ -133,6 +133,12 @@ def osm_ids(properties: dict) -> list[str]:
     return [s["id"] for s in properties.get("sources") or [] if s.get("type") == "openstreetmap"]
 
 
+def run_osm(osm: list[str]) -> str:
+    """A run's OSM id: its way's. OpenSkiData lists a ski route's relation first, also on a piste way that is one of
+    its members (all of Saalbach's in "The Challenge"), and lift_links.py leaves out the runs of a relation alone."""
+    return next((s for s in osm if not s.startswith("relation/")), osm[0])
+
+
 def from_metres(here: tuple, line: list, point: list) -> float:
     """Distance in metres from a (lon, lat) point to a line, flat-earth around here."""
     k = math.cos(math.radians(here[1]))
@@ -315,7 +321,7 @@ def build(args) -> dict:
         if (convention := p.get("difficultyConvention")) and convention != "europe":
             run["conv"] = convention
         if osm := osm_ids(p):
-            run["osm"] = osm[0]
+            run["osm"] = run_osm(osm)
         if j in run_lr:
             run["lr"] = run_lr[j]
         tile_runs.append(run)
