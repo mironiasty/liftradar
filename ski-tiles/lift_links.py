@@ -101,8 +101,17 @@ def same_numeral(a: str | None, b: str | None) -> bool:
     return not (a and b) or arabic.get(a, a) == arabic.get(b, b)
 
 
+def bare_name(name: str | None) -> str:
+    """A name made only of generic words, as it's written ("12er-Bahn", "12-er Bahn": "12erbahn"), when it has a
+    number: the number tells two such lifts apart. Empty for any other name."""
+    s = re.sub(r"[^a-z0-9]", "", fold(name))
+    return s if not core(name)[0] and re.search(r"\d", s) and re.search(r"[a-z]{4}", s) else ""
+
+
 def name_similarity(a: str | None, b: str | None) -> float:
     (ca, na), (cb, nb) = core(a), core(b)
+    if not ca and not cb and bare_name(a) and bare_name(a) == bare_name(b):
+        return 1.0  # Serfaus-Fiss-Ladis's "12er-Bahn" and OpenStreetMap's "12-er Bahn" (7.12.2026)
     if not ca or not cb or not same_numeral(na, nb):
         return 0.0
     da, db = set(re.findall(r"\d+[a-z]?", ca)), set(re.findall(r"\d+[a-z]?", cb))
