@@ -13,15 +13,15 @@
   },
   "website": "https://www.lesmenuires.com",
   "linked_area": "les-3-vallees",
-  "status": "closed",
-  "fetched_at": "2026-12-06T19:50:08.491512+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-07T08:21:19.634077+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 50,
+    "valley_cm": 10,
     "fresh_cm": null,
     "last_snowfall": "2026-11-26",
-    "condition": null,
+    "condition": "Fraîche",
     "stations": [
       {
         "name": "ST MARTIN",
@@ -50,26 +50,26 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 15,
     "total": 31
   },
   "slopes": {
-    "open": 0,
+    "open": 16,
     "total": 86,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 160
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "carpet": {
-      "open": 0,
+      "open": 3,
       "total": 8
     },
     "chairlift": {
-      "open": 0,
+      "open": 6,
       "total": 11
     },
     "drag_lift": {
@@ -77,27 +77,27 @@
       "total": 5
     },
     "gondola": {
-      "open": 0,
+      "open": 5,
       "total": 6
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 12,
       "total": 53,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 4,
       "total": 24,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 9,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -111,13 +111,34 @@
     },
     "closes": null
   },
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-10",
+    "region": "Vanoise",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-06T16:00:00+01:00",
+    "valid_from": "2026-12-06T16:00:00+01:00",
+    "valid_until": "2026-12-07T18:00:00+01:00"
+  },
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
+      },
+      {
+        "url": "https://meteofrance.com/",
+        "attribution_required": null
       }
     ],
     "resort_info": [

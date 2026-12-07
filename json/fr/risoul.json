@@ -15,15 +15,15 @@
   },
   "website": "https://www.risoul.com",
   "linked_area": "foret-blanche",
-  "status": "closed",
-  "fetched_at": "2026-12-06T19:50:08.491949+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-07T08:21:19.634790+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 45,
+    "valley_cm": 30,
     "fresh_cm": null,
     "last_snowfall": "2026-11-25",
-    "condition": null,
+    "condition": "Fraîche",
     "stations": [
       {
         "name": "Station",
@@ -44,18 +44,18 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 6,
     "total": 16
   },
   "slopes": {
-    "open": 0,
+    "open": 12,
     "total": 44,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 85
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 5,
       "total": 8
     },
     "drag_lift": {
@@ -63,15 +63,15 @@
       "total": 7
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 12,
       "total": 28,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
@@ -96,13 +96,34 @@
   "lifts_updated_at": null,
   "details": "json/fr/risoul.details.json",
   "season": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-20",
+    "region": "Embrunais-Parpaillon",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-06T15:00:00+01:00",
+    "valid_from": "2026-12-06T15:00:00+01:00",
+    "valid_until": "2026-12-07T18:00:00+01:00"
+  },
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
+      },
+      {
+        "url": "https://meteofrance.com/",
+        "attribution_required": null
       }
     ],
     "resort_info": [

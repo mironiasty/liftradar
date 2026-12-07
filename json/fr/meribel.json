@@ -15,7 +15,7 @@
   "website": "https://www.meribel.net",
   "linked_area": "les-3-vallees",
   "status": "open",
-  "fetched_at": "2026-12-06T19:50:08.491489+01:00",
+  "fetched_at": "2026-12-07T08:21:19.634044+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 0,
@@ -59,22 +59,22 @@
     ]
   },
   "lifts": {
-    "open": 2,
+    "open": 11,
     "total": 42
   },
   "slopes": {
-    "open": 1,
+    "open": 20,
     "total": 78,
     "open_km": null,
     "total_km": 150
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 2,
       "total": 4
     },
     "chairlift": {
-      "open": 0,
+      "open": 3,
       "total": 17
     },
     "drag_lift": {
@@ -82,19 +82,19 @@
       "total": 8
     },
     "gondola": {
-      "open": 2,
+      "open": 6,
       "total": 13
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 10,
       "total": 38,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 1,
+      "open": 10,
       "total": 30,
       "open_km": null,
       "total_km": null
@@ -116,13 +116,34 @@
     },
     "closes": null
   },
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-10",
+    "region": "Vanoise",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-06T16:00:00+01:00",
+    "valid_from": "2026-12-06T16:00:00+01:00",
+    "valid_until": "2026-12-07T18:00:00+01:00"
+  },
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
+      },
+      {
+        "url": "https://meteofrance.com/",
+        "attribution_required": null
       }
     ],
     "resort_info": [

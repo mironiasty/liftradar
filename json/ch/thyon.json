@@ -16,15 +16,15 @@
   },
   "website": "https://www.thyon.ch",
   "linked_area": "4-vallees",
-  "status": "closed",
-  "fetched_at": "2026-12-06T19:50:08.488514+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-07T08:21:19.621660+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 20,
+    "valley_cm": 80,
     "fresh_cm": null,
     "last_snowfall": "2026-11-26",
-    "condition": null,
+    "condition": "hard",
     "stations": [
       {
         "name": "in place",
@@ -53,50 +53,50 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 6,
     "total": 10
   },
   "slopes": {
-    "open": 0,
+    "open": 3,
     "total": 14,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 43
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 4,
       "total": 4
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 5
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": 6.0,
       "total_km": 10
     }
   },
-  "lifts_updated_at": "2026-12-06T19:45:00+01:00",
+  "lifts_updated_at": "2026-12-07T08:15:00+01:00",
   "details": "json/ch/thyon.details.json",
   "season": null,
   "avalanche": {

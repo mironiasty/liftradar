@@ -12,15 +12,15 @@
     "lon": 7.1454
   },
   "website": "https://isola2000.com",
-  "status": "closed",
-  "fetched_at": "2026-12-06T19:50:08.492008+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-07T08:21:19.634887+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 60,
+    "valley_cm": 40,
     "fresh_cm": null,
     "last_snowfall": "2026-12-04",
-    "condition": null,
+    "condition": "Fraîche",
     "stations": [
       {
         "name": "STATION",
@@ -41,50 +41,50 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 8,
     "total": 18
   },
   "slopes": {
-    "open": 0,
+    "open": 15,
     "total": 45,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 120
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 3,
       "total": 7
     },
     "drag_lift": {
-      "open": 0,
+      "open": 3,
       "total": 8
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 14,
       "total": 29,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 13,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -98,13 +98,34 @@
     },
     "closes": null
   },
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-23",
+    "region": "Mercantour",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-06T16:00:00+01:00",
+    "valid_from": "2026-12-06T16:00:00+01:00",
+    "valid_until": "2026-12-07T18:00:00+01:00"
+  },
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
+      },
+      {
+        "url": "https://meteofrance.com/",
+        "attribution_required": null
       }
     ],
     "resort_info": [

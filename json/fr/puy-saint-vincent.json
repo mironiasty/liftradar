@@ -15,7 +15,7 @@
   },
   "website": "https://www.puysaintvincent.com",
   "status": "open",
-  "fetched_at": "2026-12-06T19:50:08.491957+01:00",
+  "fetched_at": "2026-12-07T08:21:19.634804+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 150,
@@ -51,26 +51,26 @@
     ]
   },
   "lifts": {
-    "open": 3,
+    "open": 10,
     "total": 11
   },
   "slopes": {
-    "open": 9,
+    "open": 10,
     "total": 36,
     "open_km": null,
     "total_km": 75
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "chairlift": {
-      "open": 3,
+      "open": 7,
       "total": 8
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 2
     }
   },
@@ -88,7 +88,7 @@
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 3,
       "open_km": null,
       "total_km": null
@@ -97,13 +97,34 @@
   "lifts_updated_at": null,
   "details": "json/fr/puy-saint-vincent.details.json",
   "season": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-16",
+    "region": "Pelvoux",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-06T15:00:00+01:00",
+    "valid_from": "2026-12-06T15:00:00+01:00",
+    "valid_until": "2026-12-07T18:00:00+01:00"
+  },
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lumiplan.com/",
         "attribution_required": true
+      },
+      {
+        "url": "https://meteofrance.com/",
+        "attribution_required": null
       }
     ],
     "resort_info": [
