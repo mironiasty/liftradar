@@ -2,15 +2,22 @@
 
 // The resort map's lifts and pistes linked to the lists (their `item`), once drawn, and how to show one of them
 // there: null without a map or ski tiles.
+
+import * as maplibregl from "maplibre-gl";
+import { baseMap, cssColor, firstLabel } from "./basemap.js";
+import { resortKey } from "./data.js";
+import { el } from "./dom.js";
+import { t } from "./i18n.js";
+import { addPistes, geometryBounds, liftEnds, loadSki, SKI_MIN_ZOOM } from "./ski.js";
+import { liftLoader } from "./widgets.js";
 /**
  * @typedef {{ items: Set<string>, show: (key: string, button: HTMLElement) => void, clear: () => void,
  *   rise: (key: string) => number | null } | null} MapItems
  */
 /** @type {(value: MapItems) => void} */
-let mapItemsReady = () => {};
+export let mapItemsReady = () => {};
 /** @type {Promise<MapItems>} */
-// biome-ignore lint/correctness/noUnusedVariables: resort-lists.js uses it
-const mapItems = new Promise((resolve) => {
+export const mapItems = new Promise((resolve) => {
   mapItemsReady = resolve;
 });
 
@@ -85,8 +92,7 @@ function pickOnMap(map, container, features) {
 // once it has been clicked, so the page scrolls past it. Shown once it has drawn the base map, the
 // relief and the pistes (or after a few seconds), rather than each as it comes.
 /** @param {Resort} r */
-// biome-ignore lint/correctness/noUnusedVariables: resort.js uses it
-async function resortMap(r, container) {
+export async function resortMap(r, container) {
   container.classList.add("loading");
   const loader = liftLoader();
   container.append(loader);

@@ -21,7 +21,7 @@ import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { FETCHER_SOURCES_PAGE } from "./sources-page.mjs";
-import { PAGES } from "./translate.mjs";
+import { moduleFiles, PAGES } from "./translate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const web = join(root, "web");
@@ -172,12 +172,48 @@ if (left.length) throw new Error(`Links to .html pages left in ${left.join(", ")
 // sources.html, the countries in resorts.html. Without them the pages lack them, so the site doesn't go out.
 node("lists.mjs", out, sourcesPage);
 
-// Scripts keep their top-level names (esbuild leaves them alone when not bundling): the pages share them from
-// common.js. A failure here only costs a few kilobytes: the unminified files stay valid.
+// Each page's module (its <script type="module">) with what it imports, as one file in its place, minified; what
+// several pages import goes in chunks of its own (assets/chunk-<hash>.js), cached once for all of them (DEVELOPMENT.md
+// "Scripts"). MapLibre and three.js stay where the import map and the address put them, on their CDN. Not optional:
+// the modules as they are import each other without ?v=, which _headers would keep for a year. The modules no page
+// loads itself any more go: everything in them is in the bundles.
+const esbuild = join(root, "node_modules", ".bin", "esbuild");
+const entries = [
+  ...new Set(
+    html().flatMap((path) =>
+      [...readFileSync(path, "utf8").matchAll(/<script type="module" src="\/assets\/([a-z0-9-]+\.js)"/g)].map(
+        (m) => m[1],
+      ),
+    ),
+  ),
+];
+const imported = new Set(entries.flatMap((entry) => moduleFiles(entry)));
+execFileSync(
+  esbuild,
+  [
+    ...entries.map((entry) => join(out, "assets", entry)),
+    "--bundle",
+    "--splitting",
+    "--format=esm",
+    "--minify",
+    "--external:maplibre-gl",
+    "--external:https://*",
+    "--entry-names=[name]",
+    "--chunk-names=chunk-[hash]",
+    `--outdir=${join(out, "assets")}`,
+    "--allow-overwrite",
+    "--log-level=warning",
+  ],
+  { stdio: "inherit" },
+);
+for (const file of imported) if (!entries.includes(file)) rmSync(join(out, "assets", file));
+
+// The other scripts (lang.js, finder-core.js: classic, on their own) and the styles. A failure here only costs a few
+// kilobytes: the unminified files stay valid.
 optional("Minifying", () => {
   const styles = files(join(out, "assets"), (f) => f.endsWith(".css"));
-  const esbuild = join(root, "node_modules", ".bin", "esbuild");
-  execFileSync(esbuild, [...scripts, ...styles, "--minify", `--outdir=${join(out, "assets")}`, "--allow-overwrite"], {
+  const classic = scripts.filter((path) => !imported.has(path.slice(path.lastIndexOf(sep) + 1)));
+  execFileSync(esbuild, [...classic, ...styles, "--minify", `--outdir=${join(out, "assets")}`, "--allow-overwrite"], {
     stdio: "inherit",
   });
 });

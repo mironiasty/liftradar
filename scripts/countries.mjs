@@ -25,7 +25,7 @@ export const escaped = (text) =>
 export const glued = (text) => String(text).replace(/(\d) /g, "$1\u00a0");
 export const prefix = (language) => (language === "en" ? "" : `/${language}`);
 
-// As t() in web/assets/common.js: the translation, its plural form chosen by {n}, with its {names} filled in.
+// As t() in web/assets/i18n.js: the translation, its plural form chosen by {n}, with its {names} filled in.
 export function translator(language, strings, seen) {
   return (text, values = {}) => {
     seen?.used.add(text);

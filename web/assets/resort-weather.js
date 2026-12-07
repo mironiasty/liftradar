@@ -2,6 +2,12 @@
 
 // Weather: Open-Meteo's forecast (json/<country>/<id>.weather.json, experimental), at the resort's top or bottom.
 // WMO weather codes, as Open-Meteo gives them, grouped into what an icon can tell apart.
+
+import { weatherPath } from "./data.js";
+import { el } from "./dom.js";
+import { capitalized, present } from "./format.js";
+import { DATE_LOCALE, dateFormat, LANG, t, viennaTime } from "./i18n.js";
+
 const WEATHER_KINDS = [
   [[0], "clear", t("Clear|weather")],
   [[1, 2], "partly", t("Partly cloudy")],
@@ -191,8 +197,7 @@ function forecastNow(point) {
 // The card, filled once the file is in (or from the file given: the page built for the resort has it); removed when
 // the resort has none (no location, or no forecast for a day).
 /** @param {Resort} r @param {HTMLElement} card @param {ResortWeather | null} [given] */
-// biome-ignore lint/correctness/noUnusedVariables: resort.js uses it
-async function weatherCard(r, card, given = null) {
+export async function weatherCard(r, card, given = null) {
   /** @type {ResortWeather} */
   let w;
   if (given) w = given;

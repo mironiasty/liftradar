@@ -24,6 +24,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { Validator } from "@cfworker/json-schema";
+import { bundled } from "./bundle.mjs";
 import { checkFailed, drawer, reader } from "./prerender.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -37,10 +38,6 @@ const SITE = "https://liftradar.eu";
 const VIENNA_HOUR = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Vienna", hour: "numeric", hourCycle: "h23" });
 const afternoon = (/** @type {string} */ time) => Number(VIENNA_HOUR.format(new Date(time))) >= 12;
 
-// As t() in common.js, in English: the text before "|", its {names} filled in.
-const english = (/** @type {string} */ text, /** @type {Record<string, any>} */ values = {}) =>
-  text.split("|")[0].replace(/\{(\w+)\}/g, (_, name) => String(values[name]));
-
 /**
  * The rules of the change history, from resort-timeline.js, and the news in words (changes.js), in English.
  * @returns {{ timelineDays: (runs: any) => any[], timelineEvents: (days: any[]) => any[], VIENNA_DAY: Intl.DateTimeFormat,
@@ -48,14 +45,16 @@ const english = (/** @type {string} */ text, /** @type {Record<string, any>} */ 
  *   changeText: (e: any, shownLifts?: number) => string }}
  */
 function timelineRules() {
-  const source = ["resort-timeline.js", "changes.js"]
-    .map((file) => readFileSync(join(root, "web", "assets", file), "utf8"))
-    .join(";\n");
-  const context = { t: english, LANG: "en", LIFT_ICONS: { gondola: "" } };
-  return runInNewContext(
-    `${source}; ({ timelineDays, timelineEvents, VIENNA_DAY, liftDays, liftEvents, changeText })`,
-    context,
-  );
+  const source =
+    'export { timelineDays, timelineEvents, VIENNA_DAY, liftDays, liftEvents } from "./resort-timeline.js";\n' +
+    'export { changeText } from "./changes.js";';
+  // An English page, as i18n.js reads it: t() gives the text before "|", its {names} filled in.
+  const context = {
+    document: { documentElement: { lang: "en" }, addEventListener() {} },
+    window: {},
+    location: { hostname: "" },
+  };
+  return runInNewContext(`${bundled({ source, name: "rules" })}; rules`, context);
 }
 
 /** @param {string} dir */

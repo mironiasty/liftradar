@@ -1,20 +1,6 @@
 {
-  // Type check of web/assets/*.js (npm run check), one project per page, as the pages load the scripts: they
-  // share their top-level names. The pages load the files as they are, so this only checks; see DEVELOPMENT.md "Type check".
+  // Type check of web/assets/*.js (npm run check) and of the Worker's modules. The pages load the files as they are,
+  // so this only checks; see DEVELOPMENT.md "Type check".
   "files": [],
-  "references": [
-    { "path": "types/pages/table.json" },
-    { "path": "types/pages/stats.json" },
-    { "path": "types/pages/today.json" },
-    { "path": "types/pages/sources.json" },
-    { "path": "types/pages/map.json" },
-    { "path": "types/pages/resort.json" },
-    { "path": "types/pages/area.json" },
-    { "path": "types/pages/compare.json" },
-    { "path": "types/pages/finder.json" },
-    { "path": "types/pages/country.json" },
-    { "path": "types/pages/3d.json" },
-    { "path": "types/pages/mcp.json" },
-    { "path": "types/pages/404.json" }
-  ]
+  "references": [{ "path": "types/pages/site.json" }, { "path": "types/pages/mcp.json" }]
 }

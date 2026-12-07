@@ -1,7 +1,14 @@
 // Shared by the map and the resort page: each resort's outline and map point, and the pistes and
-// lifts drawn over the map, from the ski tiles (SKI_URL in common.js, built weekly from OpenSkiData by
+// lifts drawn over the map, from the ski tiles (SKI_URL in data.js, built weekly from OpenSkiData by
 // .github/workflows/ski.yml; DEVELOPMENT.md "Ski tiles"). Without them (not built yet, or locally) the
 // pages show the resorts at their location, without outlines, pistes or lifts.
+
+import * as maplibregl from "maplibre-gl";
+import { darkMode, firstLabel, hoverTip } from "./basemap.js";
+import { resortKey, SKI_URL } from "./data.js";
+import { el } from "./dom.js";
+import { capitalized } from "./format.js";
+import { t } from "./i18n.js";
 
 const SKI_ATTRIBUTION =
   '<a href="https://openskimap.org">OpenSkiData</a> (ODbL, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors)';
@@ -9,11 +16,11 @@ const SKI_ATTRIBUTION =
 // style"). This file only turns the tiles into features for them, and adds the lifts' and pistes' statuses.
 const SKI_STYLE_URL = "/assets/ski-style.json";
 // Pistes and lifts appear from this zoom (the style's minZoom): below it they're only clutter, and many tiles.
-const SKI_MIN_ZOOM = 11;
+export const SKI_MIN_ZOOM = 11;
 
 // { build, resorts: Map of "<country>/<id>" to its feature, style: assets/ski-style.json }, or null
 // without the tiles (or that file).
-async function loadSki() {
+export async function loadSki() {
   try {
     const [meta, style] = await Promise.all(
       [`${SKI_URL}/meta.json`, SKI_STYLE_URL].map(async (url) => (await fetch(url, { cache: "no-cache" })).json()),
@@ -27,21 +34,21 @@ async function loadSki() {
 }
 
 // The resort's point on the map, [lon, lat]: in its ski area when the tiles have one.
-function skiPoint(r, ski) {
+export function skiPoint(r, ski) {
   const point = ski?.resorts.get(resortKey(r))?.properties.point;
   if (point) return point;
   return r.location ? [r.location.lon, r.location.lat] : null;
 }
 
 // The bounds of a GeoJSON geometry, for fitBounds.
-function geometryBounds(geometry) {
+export function geometryBounds(geometry) {
   const bounds = new maplibregl.LngLatBounds();
   const walk = (c) => (typeof c[0] === "number" ? bounds.extend(c) : c.forEach(walk));
   walk(geometry.coordinates);
   return bounds;
 }
 
-const SKI_LIFT_TYPES = {
+export const SKI_LIFT_TYPES = {
   chair_lift: t("Chairlift"),
   gondola: t("Gondola"),
   cable_car: t("Cable car"),
@@ -57,7 +64,7 @@ const SKI_LIFT_TYPES = {
 };
 // Experimental: the status of a lift or piste linked to its resort's details file (`item`), in its tooltip.
 const SKI_STATES = { open: t("open"), closed: t("closed"), preparation: t("in preparation") };
-const SKI_DIFFICULTIES = {
+export const SKI_DIFFICULTIES = {
   novice: t("novice"),
   easy: t("easy"),
   intermediate: t("intermediate"),
@@ -92,7 +99,7 @@ function skiStyleLayers(style, minZoom) {
 const skiProperties = (properties) =>
   Object.fromEntries(Object.entries(properties).filter(([, v]) => v != null && v !== false));
 
-function tileOf([lon, lat]) {
+export function tileOf([lon, lat]) {
   const n = 1024; // zoom 10
   const rad = (lat * Math.PI) / 180;
   return [Math.floor(((lon + 180) / 360) * n), Math.floor(((1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2) * n)];
@@ -108,7 +115,7 @@ function liftHeights(c) {
 
 // The heights of a lift's line's two ends, lowest first, or null without them.
 /** @param {number[][]} c @returns {[number, number] | null} */
-function liftEnds(c) {
+export function liftEnds(c) {
   const [a, b] = [c[0][2], c[c.length - 1][2]];
   return a === undefined || b === undefined ? null : [Math.round(Math.min(a, b)), Math.round(Math.max(a, b))];
 }
@@ -309,6 +316,6 @@ function skiLayers(
 }
 
 // The pistes and lifts over the map, when there are ski tiles. Resolves once those in view are drawn (see skiLayers).
-function addPistes(map, ski, options = {}) {
+export function addPistes(map, ski, options = {}) {
   return ski ? skiLayers(map, ski, options) : Promise.resolve(null);
 }

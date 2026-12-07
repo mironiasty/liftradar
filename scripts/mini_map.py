@@ -10,7 +10,7 @@ Writes three files to the output folder, all covering the same frame (below):
 
 The map is in the Lambert azimuthal equal-area projection centred on LON0, LAT0 (Europe's own maps' projection,
 ETRS89-LAEA, which keeps Scandinavia from being stretched as a grid of degrees would). The page draws the resorts
-on top with the same projection, from the frame stored on the SVG's root element (miniMap() in common.js):
+on top with the same projection, from the frame stored on the SVG's root element (miniMap() in home.js):
 
     x = (X - x0) * scale,  y = (y1 - Y) * scale,  with X, Y the projected point on the unit sphere
 

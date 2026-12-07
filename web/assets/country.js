@@ -4,6 +4,20 @@
 // lift and the vertical drop come from the ski tiles' elevations (ski/v1/elevations.json), and are left out
 // without them.
 
+import * as maplibregl from "maplibre-gl";
+import { baseMap, cssColor, hoverTip } from "./basemap.js";
+import { loadRecent, notable, recentCard } from "./changes.js";
+import { chart } from "./chart.js";
+import { loadGroups, loadIndex, resortKey, SKI_URL } from "./data.js";
+import { closeOnOutside, el } from "./dom.js";
+import { pair, present } from "./format.js";
+import { countryName, LANG, t } from "./i18n.js";
+import { areaPage, backLink, rememberBack, resortPage } from "./pages.js";
+import { highest, openTotals, orderedMembers, STATUS_COLORS, STATUS_LABELS, statusKey, statusLine } from "./status.js";
+import { liftLoader, memberSummary, meter, tile, updatedPill } from "./widgets.js";
+// The header's pin ("My region"), on every page.
+import "./home-place.js";
+
 const page = /** @type {HTMLElement} */ (document.getElementById("page"));
 const number = new Intl.NumberFormat(LANG, { maximumFractionDigits: 0 });
 
@@ -550,8 +564,7 @@ function drawLive(code, resorts, mapBox, chartsBox) {
 
 // The page drawn in Node (scripts/countries.mjs), as HTML, or null.
 /** @param {string} code */
-// biome-ignore lint/correctness/noUnusedVariables: scripts/countries.mjs calls it
-async function prerender(code) {
+export async function prerender(code) {
   return (await draw(code)) ? page.innerHTML : null;
 }
 

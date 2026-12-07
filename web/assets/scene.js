@@ -6,6 +6,18 @@
 // cable on two tracks, and cabins, chairs or bars moving along it.
 
 import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.module.min.js";
+import * as maplibregl from "maplibre-gl";
+import { baseMap, cssColor, DEMS, darkMode, firstLabel, MAP_FONT } from "./basemap.js";
+import { loadIndex, resortKey, SKI_URL } from "./data.js";
+import { el } from "./dom.js";
+import { pair } from "./format.js";
+import { countryName, LANG, t } from "./i18n.js";
+import { canonicalTo, resortPage } from "./pages.js";
+import { addPistes, geometryBounds, loadSki, SKI_DIFFICULTIES, SKI_LIFT_TYPES, skiPoint, tileOf } from "./ski.js";
+import { STATUS_COLORS, STATUS_LABELS, statusKey } from "./status.js";
+import { liftLoader, updatedText } from "./widgets.js";
+// The header's pin ("My region"), on every page.
+import "./home-place.js";
 
 const params = new URLSearchParams(location.search);
 const KEY = params.get("r");
@@ -1156,7 +1168,7 @@ async function mountEngine(section, key) {
     return await new Promise((resolve) => {
       const mounted = viewer.mountResort(canvas, {
         resort: key,
-        // The ski tiles' site (SKI_URL in common.js): tiles.liftradar.eu, or this one locally.
+        // The ski tiles' site (SKI_URL in data.js): tiles.liftradar.eu, or this one locally.
         base: new URL(SKI_URL, location.href).origin,
         onInfo: (info) => {
           engineTowns = info.towns;
@@ -1548,7 +1560,7 @@ async function show() {
   ];
   map.addSource("outside", {
     type: "geojson",
-    data: { type: "Feature", geometry: { type: "Polygon", coordinates: [world, [...ring].reverse()] } },
+    data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [world, [...ring].reverse()] } },
   });
   map.addLayer(
     { id: "outside", type: "fill", source: "outside", paint: { "fill-color": background } },

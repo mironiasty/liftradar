@@ -1,7 +1,12 @@
 // What changed lately, for the country and area pages (country.js, area.js): the day's news in words, and a "Latest
 // changes" card, from the recent changes the build writes for each country (experimental/changes/recent/<country>.json,
 // scripts/changes.mjs). The country's Atom feed (changes/<country>.xml, changes.mjs) says the same with changeText.
-// Loaded after resort-timeline.js, whose words it uses.
+// In the words of resort-timeline.js.
+
+import { el } from "./dom.js";
+import { t } from "./i18n.js";
+import { resortPage } from "./pages.js";
+import { changeTitle, timelineDate } from "./resort-timeline.js";
 
 const RECENT_URL = "/experimental/changes/recent";
 // Rows shown before "Show all".
@@ -36,7 +41,7 @@ function liftNames(lifts, shown = 3) {
 
 // The entry in words: "Opened for the season", "Opened 2 lifts", "25 cm of fresh snow", "Started: Giggijoch".
 /** @param {RecentChange} e @param {number} [shownLifts] */
-function changeText(e, shownLifts = 3) {
+export function changeText(e, shownLifts = 3) {
   switch (e.what) {
     case "season":
       return t("Opened for the season");
@@ -78,8 +83,7 @@ function changeText(e, shownLifts = 3) {
 // What a country's card shows: openings, closings, snow, new resorts, and the bigger changes of open lifts (lift by
 // lift and the smaller ones are on the Today page).
 /** @param {RecentChange} e */
-// biome-ignore lint/correctness/noUnusedVariables: country.js and area.js use it
-const notable = (e) =>
+export const notable = (e) =>
   ["season", "reopen", "closed", "snow", "new"].includes(e.what) ||
   (e.what === "change" &&
     Boolean(
@@ -88,8 +92,7 @@ const notable = (e) =>
 
 // The recent changes of these countries' resorts, newest first; null when there are none to read.
 /** @param {string[]} countries @returns {Promise<RecentChanges | null>} */
-// biome-ignore lint/correctness/noUnusedVariables: country.js and area.js use it
-async function loadRecent(countries) {
+export async function loadRecent(countries) {
   const files = await Promise.all(
     countries.map(async (c) => {
       const response = await fetch(`${RECENT_URL}/${c}.json`, { cache: "no-cache" });
@@ -109,8 +112,7 @@ async function loadRecent(countries) {
  * @param {{ link: string, linkText: string, feed?: string, names?: boolean }} options names: whether rows start with
  *   the resort's name (they do unless told not to)
  */
-// biome-ignore lint/correctness/noUnusedVariables: country.js and area.js use it
-function recentCard(events, resorts, { link, linkText, feed, names = true }) {
+export function recentCard(events, resorts, { link, linkText, feed, names = true }) {
   const rows = events
     .filter((e) => resorts.has(`${e.c}/${e.id}`))
     .map((e) => {

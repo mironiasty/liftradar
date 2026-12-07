@@ -11,7 +11,7 @@
 //
 // The dev server (serve.mjs) builds a page as it's asked for, with resortPageFor.
 //
-// The site links to these pages (resortPage() in common.js), and the sitemap lists them.
+// The site links to these pages (resortPage() in pages.js), and the sitemap lists them.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -57,7 +57,7 @@ export async function resortPage(
   const url = (l) => `${SITE}${resortPagePath(l, r)}`;
   const country = new Intl.DisplayNames([language], { type: "region" }).of(r.country.toUpperCase());
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 0 });
-  // As viennaTime() in common.js: English keeps the Austrian format the site shows.
+  // As viennaTime() in i18n.js: English keeps the Austrian format the site shows.
   const time = new Intl.DateTimeFormat(language === "en" ? "de-AT" : language, {
     dateStyle: "medium",
     timeStyle: "short",
@@ -176,7 +176,7 @@ export async function resortPage(
   );
 }
 
-// As present() in common.js: a value that was reported.
+// As present() in format.js: a value that was reported.
 const present = (v) => v !== null && v !== undefined;
 
 // The page, translated, as the drawer and the pages start from it.

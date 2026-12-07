@@ -1,6 +1,18 @@
 // The resort page's lists (resort.html, with resort.js): lifts by type and slopes by difficulty, the stations,
 // and every lift and slope from the experimental details file.
 
+import { el } from "./dom.js";
+import { dash, pair, present } from "./format.js";
+import { t } from "./i18n.js";
+import { LIFT_TYPE, liftIcon } from "./lifts.js";
+import { mapItems } from "./resort-map.js";
+import { SLOPE_BLACK } from "./status.js";
+import { liftLoader, meter } from "./widgets.js";
+/** @import { MapItems } from "./resort-map.js" */
+
+// A value of the data as words: "chair_lift" as "chair lift".
+export const label = (text) => text.replaceAll("_", " ");
+
 const LIFT_TYPES = {
   gondola: t("Gondolas"),
   cable_car: t("Cable cars"),
@@ -51,8 +63,7 @@ const ITEM_STATUS = {
 };
 
 /** @param {Station[]} list */
-// biome-ignore lint/correctness/noUnusedVariables: resort.js uses it
-function stations(list) {
+export function stations(list) {
   if (!list.length) return null;
   const rows = list.map((s) =>
     el(
@@ -300,15 +311,14 @@ function colourCount(slopes) {
 // What breakdown() draws once its details are in, given to it: resort.js's render() waits for it (the page built for the
 // resort, scripts/resorts.mjs, has the lists).
 /** @type {Promise<unknown>[]} */
-const listsDrawn = [];
+export const listsDrawn = [];
 
 // The lifts by type and slopes by difficulty, then, for a resort with a `details` file, a card for each list that
 // its "Details" button opens. The file is read once for both, on the first click (or for the very easy slopes, below);
 // without it, the counts stand, and a failed read is tried again on the next click. Given the file (the page built
 // for the resort has it), the lists are drawn at once, still closed.
 /** @param {Resort} r @param {ResortDetails | null} [given] @returns {HTMLElement[]} */
-// biome-ignore lint/correctness/noUnusedVariables: resort.js uses it
-function breakdown(r, given = null) {
+export function breakdown(r, given = null) {
   const parts = [];
   /** @type {HTMLElement[]} */
   const panels = [];

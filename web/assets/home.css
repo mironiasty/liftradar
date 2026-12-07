@@ -544,7 +544,7 @@ section {
   background: var(--chip);
   pointer-events: none;
 }
-/* The relief in the theme's colours (miniMap() in common.js). */
+/* The relief in the theme's colours (miniMap() in home.js). */
 #mini-map .dark {
   display: none;
 }
@@ -568,7 +568,7 @@ section {
   stroke-width: 1px;
   vector-effect: non-scaling-stroke;
 }
-/* The resorts' dots (miniMap() in common.js): a halo in the page's colour keeps each apart from its neighbours. */
+/* The resorts' dots (miniMap() in home.js): a halo in the page's colour keeps each apart from its neighbours. */
 #mini-map circle {
   stroke: var(--bg);
   stroke-opacity: 0.85;

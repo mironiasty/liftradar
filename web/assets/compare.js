@@ -2,6 +2,17 @@
 // the best of a row marked where more is plainly better. Drawn in the browser only (the resorts are any of them):
 // first from json/index.json, then again once each resort's file and history and the ski tiles' elevations are in.
 
+import { historyPath, loadGroups, loadIndex, resortKey, resortPath, SKI_URL } from "./data.js";
+import { el } from "./dom.js";
+import { favoriteButton, favorites } from "./favorites.js";
+import { capitalized, dash, fold, matchedAlias, pair, present, resortSearchText } from "./format.js";
+import { countryName, DATE_LOCALE, dateFormat, t, viennaTime } from "./i18n.js";
+import { areaPage, backLink, countryPagePath, resortPage } from "./pages.js";
+import { dangerName, SLOPE_BLACK, STATUS_LABELS, statusKey } from "./status.js";
+import { fnuggCredit, liftLoader, meter } from "./widgets.js";
+// The header's pin ("My region"), on every page.
+import "./home-place.js";
+
 const MAX_RESORTS = 4;
 const page = /** @type {HTMLElement} */ (document.getElementById("page"));
 

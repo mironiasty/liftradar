@@ -1,12 +1,28 @@
 // map.html: every resort with a location as a marker, coloured by status;
 // the number on a marker is the value chosen in the options panel (open lifts
 // by default). A click shows the report. The panel's filters (status, country and region, and the sliders: the table's,
-// RANGE_FILTERS in common.js) choose which resorts show, apart from what the markers show; they're kept in the address
+// RANGE_FILTERS in filters.js) choose which resorts show, apart from what the markers show; they're kept in the address
 // as the table keeps them (FILTER_PARAMS), and the table's link and this one's carry them across.
 // Resorts with a ski area in the ski tiles (assets/ski.js) also show it, and the pistes and lifts
 // appear when zoomed in (before that, the lifts joining an area's parts show as lines in its colour);
 // from there, the area takes the marker's place: hovering it names the
 // resort, and a click shows the report (the pistes and lifts have no tooltips of their own here).
+
+import * as maplibregl from "maplibre-gl";
+import { baseMap, cssColor, hoverTip } from "./basemap.js";
+import { loadElevations, loadIndex, resortKey } from "./data.js";
+import { closeOnOutside, el } from "./dom.js";
+import { filterQuery, RANGE_FILTERS, rangeText, readPlaces, readRange, withFilters, writeFilters } from "./filters.js";
+import { capitalized, dash, fold, pair } from "./format.js";
+import { addHomePlace, chosePlace, homePlaceButton } from "./home-place.js";
+import { countryName, LANG, t, viennaTime } from "./i18n.js";
+import { rememberBack, resortPage } from "./pages.js";
+import { addPistes, geometryBounds, loadSki, SKI_MIN_ZOOM, skiPoint } from "./ski.js";
+import { dangerName, STATUS_LABELS, statusKey } from "./status.js";
+import { fnuggCredit, updatedText } from "./widgets.js";
+
+/** @import { EndElevations, RangeFilter } from "./filters.js" */
+/** @import { Place } from "./home-place.js" */
 
 const STATUS = {
   open: { label: STATUS_LABELS.open, color: "--open" },
@@ -337,7 +353,7 @@ function show(map, [index, ski]) {
  *   sizes: Record<string, [number, number]> }} MapFilter
  */
 
-// The sliders, the table's (RANGE_FILTERS in common.js): the area's size, then today's values. The highest point and
+// The sliders, the table's (RANGE_FILTERS in filters.js): the area's size, then today's values. The highest point and
 // the vertical drop need the ski tiles' elevations, loaded after the map (none without the tiles).
 /** @type {EndElevations} */
 let elevations = {};
@@ -400,12 +416,12 @@ function passes(filter, { r, status }, except = "") {
 
 const sizeText = (key, range) => rangeText(SIZES[key].f, range);
 
-// The filters in the address, so a filtered map can be linked to, as the table's (FILTER_PARAMS in common.js):
+// The filters in the address, so a filtered map can be linked to, as the table's (FILTER_PARAMS in filters.js):
 // map.html?status=open&country=at,ch&region=it:Lombardia&lifts=10-40.
 /** @returns {MapFilter} */
 function readFilter() {
   const params = new URLSearchParams(location.search);
-  // Without a place there, the visitor's region (common.js, "My region"); not when it opens on a resort (?r=).
+  // Without a place there, the visitor's region (home-place.js, "My region"); not when it opens on a resort (?r=).
   if (!WANTED) addHomePlace(params);
   const { countries, regions } = readPlaces(params);
   /** @type {MapFilter} */

@@ -778,7 +778,7 @@ h1 .beta {
   margin-top: 4px;
 }
 
-/* The favourite star (favoriteButton() in common.js): an outline, filled once the resort is a favourite. */
+/* The favourite star (favoriteButton() in favorites.js): an outline, filled once the resort is a favourite. */
 button.fav {
   display: inline-flex;
   flex: none;
@@ -809,7 +809,7 @@ button.fav:focus-visible {
   outline-offset: 1px;
 }
 
-/* The gondolas going up while data loads (liftLoader() in common.js), as in the apps. The cable runs from
+/* The gondolas going up while data loads (liftLoader() in widgets.js), as in the apps. The cable runs from
    (6, 66) to (162, 8); a cabin rides 6–94 % of it, fading in over its first 14 % and out over its last. The
    delays space the three a third apart, and with reduced motion they stand where they'd be halfway. */
 .lift-loader {
@@ -869,7 +869,7 @@ button.fav:focus-visible {
   height: 48px;
 }
 
-/* "My region" (common.js): the pin beside the place filter of the table, the map, Today and Stats, filled once the
+/* "My region" (home-place.js): the pin beside the place filter of the table, the map, Today and Stats, filled once the
    place chosen is the visitor's region; and the pin in the header while they have one, with its menu. */
 .pill.pin-place,
 .pill.home-place {
