@@ -573,7 +573,7 @@ h1 {
   font-weight: 600;
   text-decoration: none;
 }
-.popup .name:hover {
+.popup a.name:hover {
   color: var(--accent);
   text-decoration: underline;
 }
@@ -674,6 +674,17 @@ h1 {
 .popup .action:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+/* A lift's or piste's popup: its resort (opening the resort's popup) and the resort's page, under a line. */
+.popup .actions.resort {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.popup button.action {
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
 }
 .popup .action .cube {
   display: inline-flex;

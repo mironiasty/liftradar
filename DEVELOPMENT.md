@@ -808,7 +808,9 @@ the tiles have them, plus `state`, the status from the details file (`unknown` f
 statuses). Two values come from the client as MapLibre's global state: `picked`, the resort hovered or tapped,
 and `highlight`, the resort of a resort page or 3D view (its lines strong, the others faded), or the resorts of a ski
 area's page as `|at/a|at/b|` (each found in it, so a single key works as before). `minZoom` is
-where the pistes and lifts start; the site's resort page draws them from further out.
+where the pistes and lifts start; the site's resort page draws them from further out. Names go along the lines once zoomed
+in: the lifts' from zoom 12.5 (bold), the downhill pistes' from 13 (not those of areas liftradar has no resort for),
+each its `ref` when it has no name.
 
 The apps put their own roads under the first layer whose id starts with `ski-` (and their town names between the
 ski style and the basemap's labels): keep that prefix on every layer. `node scripts/ski-style-check.mjs` (in `npm run check`) checks every name and that the result is a valid
