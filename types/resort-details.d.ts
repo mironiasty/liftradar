@@ -28,7 +28,7 @@ export type Ref = (string | null)
  * As the source writes it, often with a type prefix (10EUB, SL)
  */
 export type Name = string
-export type Type = ("gondola" | "cable_car" | "chairlift" | "drag_lift" | "carpet" | "funicular" | "other")
+export type Type = ("gondola" | "cable_car" | "chairlift" | "drag_lift" | "carpet" | "funicular" | "metro" | "other")
 export type Status = ("open" | "closed" | "preparation" | "unknown")
 export type LengthM = (number | null)
 /**

@@ -144,6 +144,7 @@ LIFT_TYPES = {
     "funicular": {"funicular", "railway"},
     "drag_lift": {"t-bar", "j-bar", "platter", "drag_lift", "rope_tow"},
     "carpet": {"magic_carpet", "rope_tow"},
+    "metro": {"railway", "funicular"},  # the U-Bahn Serfaus, an underground railway
 }
 DIFFICULTIES = {
     "easy": {"novice", "easy"},
