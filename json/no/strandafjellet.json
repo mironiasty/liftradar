@@ -13,25 +13,25 @@
     "lon": 6.8441
   },
   "website": "https://www.strandafjellet.no",
-  "status": "open",
-  "fetched_at": "2026-12-06T19:50:08.495608+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-07T09:40:50.148855+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 70,
-    "valley_cm": 70,
-    "fresh_cm": 0,
+    "mountain_cm": null,
+    "valley_cm": null,
+    "fresh_cm": null,
     "last_snowfall": null,
-    "condition": "Faste og fine forhold",
+    "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 1,
+    "open": 0,
     "total": 7
   },
   "slopes": {
-    "open": 1,
+    "open": 0,
     "total": 19,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 23
   },
   "lifts_by_type": {
@@ -40,27 +40,27 @@
       "total": 3
     },
     "other": {
-      "open": 1,
+      "open": 0,
       "total": 4
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 1,
+      "open": 0,
       "total": 11,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
       "open": 0,
       "total": 7,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
@@ -81,11 +81,11 @@
   "avalanche": {
     "region_id": "NO-3024",
     "region": "Sunnmøre",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
@@ -94,9 +94,9 @@
     "problems": [
       "wind_slab"
     ],
-    "published_at": "2026-12-05T15:26:22+01:00",
-    "valid_from": "2026-12-06T00:00:00+01:00",
-    "valid_until": "2026-12-06T23:59:59+01:00"
+    "published_at": "2026-12-06T15:24:19+01:00",
+    "valid_from": "2026-12-07T00:00:00+01:00",
+    "valid_until": "2026-12-07T23:59:59+01:00"
   },
   "sources": [],
   "source_details": {

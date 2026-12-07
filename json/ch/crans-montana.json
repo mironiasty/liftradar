@@ -14,15 +14,15 @@
     "lon": 7.4808
   },
   "website": "https://www.crans-montana.ch",
-  "status": "closed",
-  "fetched_at": "2026-12-06T19:50:08.487216+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-07T09:40:50.125392+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 120,
+    "valley_cm": 20,
     "fresh_cm": null,
     "last_snowfall": "2026-11-25",
-    "condition": null,
+    "condition": "mainly: powder / partially: hard",
     "stations": [
       {
         "name": "In the ski area below",
@@ -43,22 +43,22 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 8,
     "total": 24
   },
   "slopes": {
-    "open": 0,
+    "open": 10,
     "total": 73,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 140
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 4
     },
     "chairlift": {
-      "open": 0,
+      "open": 3,
       "total": 7
     },
     "drag_lift": {
@@ -66,47 +66,47 @@
       "total": 9
     },
     "gondola": {
-      "open": 0,
+      "open": 3,
       "total": 3
     },
     "other": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 4,
       "total": 16,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 5,
       "total": 36,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 10,
-      "open_km": 0.0,
+      "open_km": 4.9,
       "total_km": 29
     },
     "ski_route": {
       "open": 0,
       "total": 7,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "other": {
       "open": 0,
       "total": 4,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-06T19:45:00+01:00",
+  "lifts_updated_at": "2026-12-07T09:30:00+01:00",
   "details": "json/ch/crans-montana.details.json",
   "season": {
     "opens": {

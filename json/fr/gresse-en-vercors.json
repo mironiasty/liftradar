@@ -14,7 +14,7 @@
   },
   "website": "https://www.gresse-en-vercors.fr",
   "status": "closed",
-  "fetched_at": "2026-12-06T19:50:08.493029+01:00",
+  "fetched_at": "2026-12-07T09:40:50.144687+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -59,12 +59,33 @@
   "lifts_updated_at": null,
   "details": "json/fr/gresse-en-vercors.details.json",
   "season": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "FR-14",
+    "region": "Vercors",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [],
+    "published_at": "2026-12-06T16:00:00+01:00",
+    "valid_from": "2026-12-06T16:00:00+01:00",
+    "valid_until": "2026-12-07T18:00:00+01:00"
+  },
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://gresse-en-vercors.fr/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteofrance.com/",
         "attribution_required": null
       }
     ],

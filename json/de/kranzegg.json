@@ -16,7 +16,7 @@
   },
   "website": "https://www.adelharzlifte.de",
   "status": "no_report",
-  "fetched_at": "2026-12-06T19:50:08.495041+01:00",
+  "fetched_at": "2026-12-07T09:40:50.147871+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -40,10 +40,34 @@
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
   "season": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "DE-BY-11",
+    "region": "Allgäu Prealps",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [
+      "persistent_weak_layers"
+    ],
+    "published_at": "2026-12-06T17:00:00+01:00",
+    "valid_from": "2026-12-06T17:00:00+01:00",
+    "valid_until": "2026-12-07T17:00:00+01:00"
+  },
   "sources": [],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://www.lawinenwarndienst.bayern.de/",
+        "attribution_required": null
+      }
+    ],
     "resort_info": [
       {
         "url": "https://www.adelharzlifte.de/",

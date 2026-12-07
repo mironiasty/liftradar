@@ -13,20 +13,20 @@
     "lon": 7.2896
   },
   "website": "https://jaun-gastlosen.ch",
-  "status": "open",
-  "fetched_at": "2026-12-06T19:50:08.487386+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-07T09:40:50.125685+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 76,
-    "valley_cm": 27,
-    "fresh_cm": 0,
+    "mountain_cm": null,
+    "valley_cm": null,
+    "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
     "stations": [
       {
         "name": "Fochsen (SLF)",
         "elevation_m": 1707,
-        "depth_cm": 76,
+        "depth_cm": 74,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -34,7 +34,7 @@
       {
         "name": "Jaunpass (SLF)",
         "elevation_m": 1520,
-        "depth_cm": 27,
+        "depth_cm": 26,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -42,13 +42,13 @@
     ]
   },
   "lifts": {
-    "open": 1,
+    "open": 0,
     "total": 5
   },
   "slopes": {
-    "open": 1,
+    "open": 0,
     "total": 18,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 25
   },
   "lifts_by_type": {
@@ -57,15 +57,15 @@
       "total": 2
     },
     "drag_lift": {
-      "open": 1,
+      "open": 0,
       "total": 3
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 1,
+      "open": 0,
       "total": 8,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
@@ -87,7 +87,7 @@
       "total_km": 2
     }
   },
-  "lifts_updated_at": "2026-12-04T18:39:00+01:00",
+  "lifts_updated_at": "2026-12-06T22:00:00+01:00",
   "details": "json/ch/jaun.details.json",
   "season": null,
   "avalanche": {

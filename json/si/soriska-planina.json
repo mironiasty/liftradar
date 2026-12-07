@@ -14,25 +14,25 @@
     "lon": 14.0079
   },
   "website": "https://www.soriska-planina.si",
-  "status": "open",
-  "fetched_at": "2026-12-06T19:50:08.497340+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-07T09:40:50.151776+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 0,
+    "mountain_cm": null,
     "valley_cm": null,
-    "fresh_cm": 0,
+    "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 2,
+    "open": 0,
     "total": 5
   },
   "slopes": {
-    "open": 1,
+    "open": 0,
     "total": 8,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 7
   },
   "lifts_by_type": {
@@ -41,33 +41,56 @@
       "total": 1
     },
     "drag_lift": {
-      "open": 2,
+      "open": 0,
       "total": 4
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 1,
+      "open": 0,
       "total": 3,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
       "open": 0,
       "total": 5,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-06T18:31:34+01:00",
+  "lifts_updated_at": "2026-12-07T09:00:16+01:00",
   "details": "json/si/soriska-planina.details.json",
   "season": null,
-  "avalanche": null,
+  "avalanche": {
+    "region_id": "SI-8",
+    "region": "Eastern Julian Alps",
+    "danger_level": 1,
+    "danger": "low",
+    "ratings": [
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": null,
+        "period": "all_day"
+      }
+    ],
+    "problems": [
+      "wind_slab"
+    ],
+    "published_at": "2026-12-06T17:00:00+01:00",
+    "valid_from": "2026-12-06T17:00:00+01:00",
+    "valid_until": "2026-12-07T17:00:00+01:00"
+  },
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.soriska-planina.si/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://meteo.arso.gov.si/",
         "attribution_required": null
       }
     ],
