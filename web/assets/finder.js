@@ -3,6 +3,14 @@
 // (FinderCore), which the apps run too; this is the page: the data fetched, the questions, the panel and the cards,
 // the whys in the visitor's language.
 
+import { loadElevations, loadGroups, loadIndex, resortKey, resortPath, weatherPath } from "./data.js";
+import { el } from "./dom.js";
+import { fold } from "./format.js";
+import { countryName, DATE_LOCALE, dateFormat, LANG, t } from "./i18n.js";
+import { comparePage, resortPage } from "./pages.js";
+// The header's pin ("My region"), on every page.
+import "./home-place.js";
+
 const page = /** @type {HTMLElement} */ (document.getElementById("page"));
 
 const { WEIGHTS, DEFAULT_WEIGHTS, MAX_DAYS, addDays } = FinderCore;

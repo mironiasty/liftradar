@@ -1,6 +1,14 @@
 // The 404 page (404.html): the resorts the missing address may have meant, and a search of all of them, from
 // json/index.json. The page is served at whatever address was asked for, so its links are absolute.
 
+import { loadIndex } from "./data.js";
+import { el } from "./dom.js";
+import { capitalized, fold, resortSearchText } from "./format.js";
+import { countryName, LANG, t } from "./i18n.js";
+import { STATUS_LABELS, statusKey } from "./status.js";
+// The header's pin ("My region"), on every page.
+import "./home-place.js";
+
 const prefix = LANG === "en" ? "" : `/${LANG}`;
 /** @param {IndexResort} r */
 const resortUrl = (r) => `${prefix}/resort/${r.country}/${r.id}`;

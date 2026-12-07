@@ -5,6 +5,20 @@
 // what's the visitor's own or needs the whole index: the favourites, the search's results and the small map.
 
 // Set by the build (scripts/home.mjs), which draws the page with prerender().
+
+import { changeText, notable } from "./changes.js";
+import { COUNTRY_SLUGS } from "./countries.js";
+import { loadGroups, loadIndex, resortKey } from "./data.js";
+import { closeOnOutside, el } from "./dom.js";
+import { favorites, onFavoritesChange } from "./favorites.js";
+import { fold, matchedAlias, pair, present, resortSearchText } from "./format.js";
+import { homePlace, homePlaceOff, onHomePlaceChange, PIN_ICON, placeName } from "./home-place.js";
+import { countryName, DATE_LOCALE, dateFormat, LANG, t } from "./i18n.js";
+import { areaPage, comparePage, countryPagePath, rememberBack, resortPage } from "./pages.js";
+import { highest, openTotals, STATUS_COLORS, STATUS_LABELS, statusKey } from "./status.js";
+import { meter, tile, updatedPill } from "./widgets.js";
+
+/** @import { RecentChange } from "./changes.js" */
 const PRERENDERING = Boolean(window.PRERENDER);
 
 const CHANGES_URL = "/experimental/changes";
@@ -691,8 +705,7 @@ function loadData() {
 
 // The page at build time (scripts/home.mjs): the inside of <main> as HTML, its title and description (today's
 // numbers in a sentence, for search results).
-// biome-ignore lint/correctness/noUnusedVariables: scripts/home.mjs calls it
-async function prerender() {
+export async function prerender() {
   const day = await drawPage();
   const open = resorts.filter((r) => statusKey(r) === "open");
   const km = open.reduce((sum, r) => sum + (r.slopes?.open_km ?? 0), 0);

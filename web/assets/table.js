@@ -2,6 +2,30 @@
 // country, region and status filters and the sliders of "More filters" (the map's, in the same address params: see
 // FILTER_PARAMS in filters.js), and sortable columns. Rows start with the most open slopes first.
 
+import { COUNTRY_SLUGS } from "./countries.js";
+import { loadElevations, loadGroups, loadIndex, resortKey } from "./data.js";
+import { closeOnOutside, el } from "./dom.js";
+import { favoriteButton, favorites, onFavoritesChange } from "./favorites.js";
+import {
+  FILTER_PARAMS,
+  filterQuery,
+  inRange,
+  RANGE_FILTERS,
+  rangeText,
+  readPlaces,
+  readRange,
+  withFilters,
+  writeFilters,
+} from "./filters.js";
+import { capitalized, dash, fold, matchedAlias, pair, resortSearchText } from "./format.js";
+import { addHomePlace, chosePlace, homePlaceButton, placeName } from "./home-place.js";
+import { countryName, DATE_LOCALE, LANG, t } from "./i18n.js";
+import { comparePage, countryPagePath, LIST_KEY, rememberBack, resortPage } from "./pages.js";
+import { STATUS_LABELS, statusKey } from "./status.js";
+import { countryMenu, liftLoader, updatedText } from "./widgets.js";
+
+/** @import { EndElevations, RangeFilter } from "./filters.js" */
+
 const tbody = document.querySelector("tbody");
 const search = document.getElementById("search");
 const searchClear = document.getElementById("search-clear");

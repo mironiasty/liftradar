@@ -3,11 +3,16 @@
 // the map, Today and Stats open with it when their address names no place (addHomePlace()), and a pin in the header
 // says so on every page (homePlaceMenu()). For one visit (sessionStorage) the visitor can see all of Europe instead:
 // from the header's menu, or by choosing "All countries" on one of those pages.
+
+import { closeOnOutside, el } from "./dom.js";
+import { readPlaces } from "./filters.js";
+import { countryName, t } from "./i18n.js";
+
 const HOME_PLACE_KEY = "home-place";
 const HOME_PLACE_OFF_KEY = "home-place-off";
 /** @typedef {{ country: string, region: string }} Place */
 /** @returns {Place | null} */
-function homePlace() {
+export function homePlace() {
   try {
     const saved = JSON.parse(localStorage.getItem(HOME_PLACE_KEY) ?? "null");
     if (saved && /^[a-z]{2}$/.test(saved.country) && typeof saved.region === "string")
@@ -15,7 +20,7 @@ function homePlace() {
   } catch {}
   return null;
 }
-function homePlaceOff() {
+export function homePlaceOff() {
   try {
     return sessionStorage.getItem(HOME_PLACE_OFF_KEY) === "1";
   } catch {
@@ -40,12 +45,12 @@ function setHomePlace(place) {
 const samePlace = (a, b) => Boolean(a && b && a.country === b.country && a.region === b.region);
 // "Tirol, Austria", or "Austria".
 /** @param {Place} place */
-const placeName = (place) => [place.region, countryName(place.country)].filter(Boolean).join(", ");
+export const placeName = (place) => [place.region, countryName(place.country)].filter(Boolean).join(", ");
 /** @type {(() => void)[]} */
 const homePlaceListeners = [];
 // Called when the visitor's region changes, or is turned off or on, here or in another tab.
 /** @param {() => void} listener */
-const onHomePlaceChange = (listener) => homePlaceListeners.push(listener);
+export const onHomePlaceChange = (listener) => homePlaceListeners.push(listener);
 function homePlaceChanged() {
   for (const listener of homePlaceListeners) listener();
 }
@@ -57,7 +62,7 @@ let usesHomePlace = false;
 // The visitor's region put in a page's params (?country=at&region=Tirol, which readPlaces() also reads) when they name
 // no place, and the region isn't off for this visit. Not in a page the build draws.
 /** @param {URLSearchParams} params */
-function addHomePlace(params) {
+export function addHomePlace(params) {
   usesHomePlace = true;
   const place = homePlace();
   if (!place || homePlaceOff() || window.PRERENDER || params.has("country") || params.has("region")) return;
@@ -67,7 +72,7 @@ function addHomePlace(params) {
 // What the visitor chose on one of those pages: all countries turns their region off for this visit, their region
 // itself back on. `place` null is all countries; another place, or several, changes nothing.
 /** @param {Place | null} place */
-function chosePlace(place) {
+export function chosePlace(place) {
   const home = homePlace();
   if (!home) return;
   if (!place) setHomePlaceOff(true);
@@ -75,14 +80,14 @@ function chosePlace(place) {
   else return;
   homePlaceChanged();
 }
-const PIN_ICON =
+export const PIN_ICON =
   '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"' +
   ' stroke-width="2" stroke-linejoin="round"><path d="M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5z"/>' +
   '<circle cx="12" cy="10" r="2.4"/></svg>';
 // The pin beside a page's place filter: "Set as my region" for the place chosen (`current()`, null for none or
 // several), "My region" (pressed) once it is, which forgets it again.
 /** @param {() => Place | null} current */
-function homePlaceButton(current) {
+export function homePlaceButton(current) {
   const button = el("button", { type: "button", class: "pill pin-place" });
   button.innerHTML = PIN_ICON;
   const label = el("span");

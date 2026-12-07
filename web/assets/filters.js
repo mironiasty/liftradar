@@ -6,7 +6,10 @@
 //                           only in region=)
 //   km=100-&lifts=-30       a slider's range, from-to on its steps, either end left out when open (RANGE_FILTERS)
 // The table's older region=Tirol beside a single country=at reads as region=at:Tirol.
-const FILTER_PARAMS = ["status", "country", "region"];
+
+import { present } from "./format.js";
+import { DATE_LOCALE, t } from "./i18n.js";
+export const FILTER_PARAMS = ["status", "country", "region"];
 // A slider with two handles for each value. They go by these steps rather than evenly (most resorts are small, and
 // most snow depths low), and their last place is "no upper limit". A resort that doesn't give a value is left out while
 // its filter is set. km, lifts and slopes are the whole area's; the highest point and the vertical drop are the ski
@@ -19,7 +22,7 @@ const FILTER_PARAMS = ["status", "country", "region"];
 const elevationOf = (/** @type {IndexResort} */ r, /** @type {EndElevations} */ elevations, end = "top") =>
   elevations[`${r.country}/${r.id}`]?.[/** @type {"top" | "bottom"} */ (end)]?.[2] ?? null;
 /** @type {RangeFilter[]} */
-const RANGE_FILTERS = [
+export const RANGE_FILTERS = [
   {
     param: "km",
     label: t("Ski area size"),
@@ -100,7 +103,7 @@ const RANGE_FILTERS = [
 
 // "any", "50+ cm", "≤ 100 cm" or "50–100 cm".
 /** @param {RangeFilter} f @param {[number, number]} [range] */
-function rangeText(f, [low, high] = [0, f.steps.length]) {
+export function rangeText(f, [low, high] = [0, f.steps.length]) {
   const n = (/** @type {number} */ i) => f.steps[i].toLocaleString(DATE_LOCALE);
   const unit = f.unit ? ` ${f.unit}` : "";
   if (high === f.steps.length) return low ? `${n(low)}+${unit}` : t("any");
@@ -110,7 +113,7 @@ function rangeText(f, [low, high] = [0, f.steps.length]) {
 // A range from the address: "50-", "-100", "50-100", or a bare "50" (from 50); null when it isn't on the steps or
 // leaves everything.
 /** @param {RangeFilter} f @param {string | null} text @returns {[number, number] | null} */
-function readRange(f, text) {
+export function readRange(f, text) {
   if (!text) return null;
   const [from, to] = text.includes("-") ? text.split("-") : [text, ""];
   const low = from ? f.steps.indexOf(Number(from)) : 0;
@@ -123,14 +126,14 @@ const writeRange = (f, [low, high]) => `${low ? f.steps[low] : ""}-${high < f.st
 
 // Whether a resort's value is in a slider's range; a resort without the value isn't.
 /** @param {RangeFilter} f @param {[number, number]} range @param {IndexResort} r @param {EndElevations} elevations */
-function inRange(f, [low, high], r, elevations) {
+export function inRange(f, [low, high], r, elevations) {
   const v = f.get(r, elevations);
   return present(v) && v >= f.steps[low] && (high === f.steps.length || v <= f.steps[high]);
 }
 
 // The places from the address: country codes, and regions as "it:Lombardia" ("at:" for a resort without one).
 /** @param {URLSearchParams} params */
-function readPlaces(params) {
+export function readPlaces(params) {
   // Country codes only: anything else (?country=aut) would stop the page in countryName().
   const countries = (params.get("country") ?? "").split(",").filter((c) => /^[a-z]{2}$/.test(c));
   const regions = [];
@@ -148,7 +151,7 @@ function readPlaces(params) {
  * @param {{ status: Iterable<string>, countries: Iterable<string>, regions: Iterable<string>,
  *   ranges: Map<string, [number, number]> }} filters
  */
-function writeFilters(params, { status, countries, regions, ranges }) {
+export function writeFilters(params, { status, countries, regions, ranges }) {
   const set = (/** @type {string} */ name, /** @type {string[]} */ values) =>
     values.length ? params.set(name, values.join(",")) : params.delete(name);
   set("status", [...status]);
@@ -163,11 +166,11 @@ function writeFilters(params, { status, countries, regions, ranges }) {
 
 // A query string with the filters' ":" and "," as they are, easier to read than %3A and %2C (both are allowed there).
 /** @param {URLSearchParams} params */
-const filterQuery = (params) => params.toString().replace(/%3A/gi, ":").replace(/%2C/gi, ",");
+export const filterQuery = (params) => params.toString().replace(/%3A/gi, ":").replace(/%2C/gi, ",");
 
 // The other page (map.html, or the table, resorts.html) with the filters this one has in its address.
 /** @param {string} page */
-function withFilters(page) {
+export function withFilters(page) {
   const here = new URLSearchParams(location.search);
   const params = new URLSearchParams();
   for (const name of [...FILTER_PARAMS, ...RANGE_FILTERS.map((f) => f.param)])

@@ -3,6 +3,9 @@
 // and relief: hillshading and contour lines from Terrain Tiles (Mapzen, on AWS Open Data), the
 // contours drawn in the browser by maplibre-contour.
 
+import * as maplibregl from "maplibre-gl";
+import { LANG, t } from "./i18n.js";
+
 const BASE_STYLES = {
   light: "https://tiles.openfreemap.org/styles/positron",
   dark: "https://tiles.openfreemap.org/styles/fiord",
@@ -11,7 +14,7 @@ const DEM_TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{
 const DEM_ATTRIBUTION = '<a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> (Mapzen)';
 // Elevation without the contours (the 3D page): Terrain Tiles, or Mapterhorn's much finer
 // terrain (0.5 to 10 m in the Alps, from the national surveys), both Terrarium-encoded.
-const DEMS = {
+export const DEMS = {
   aws: { tiles: [DEM_TILES], tileSize: 256, maxzoom: 15, attribution: DEM_ATTRIBUTION },
   mapterhorn: {
     tiles: ["https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"],
@@ -20,8 +23,8 @@ const DEMS = {
     attribution: '<a href="https://mapterhorn.com/attribution/">© Mapterhorn</a>',
   },
 };
-const MAP_FONT = ["Noto Sans Regular"];
-const darkMode = () => matchMedia("(prefers-color-scheme: dark)").matches;
+export const MAP_FONT = ["Noto Sans Regular"];
+export const darkMode = () => matchMedia("(prefers-color-scheme: dark)").matches;
 
 // One elevation source for the hillshading and the contours, and one registration with MapLibre.
 /** @type {any} */
@@ -154,7 +157,7 @@ function withRelief(style, relief = {}) {
 
 // What the pistes, lifts and areas go under: the labels at the top of the style, above every
 // road and border (Fiord has some labels lower down, under its roads).
-function firstLabel(map) {
+export function firstLabel(map) {
   const layers = map.getStyle().layers;
   let i = layers.length;
   while (i > 0 && layers[i - 1].type === "symbol") i--;
@@ -165,7 +168,7 @@ function firstLabel(map) {
 // be a promise (the view, from the page's data), fetched alongside the style, so the map draws
 // nothing before it knows where to look. relief: see withRelief; relief.controls, where the zoom
 // buttons go (top-left by default).
-async function baseMap(container, options = {}, relief = {}) {
+export async function baseMap(container, options = {}, relief = {}) {
   const [response, view] = await Promise.all([fetch(BASE_STYLES[darkMode() ? "dark" : "light"]), options]);
   const style = withRelief(withLanguage(await response.json()), relief);
   const map = new maplibregl.Map({
@@ -195,10 +198,10 @@ async function baseMap(container, options = {}, relief = {}) {
 }
 
 // A colour of the page (a CSS custom property, e.g. "--accent"), as the map needs it.
-const cssColor = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+export const cssColor = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 // A small popup that follows the mouse over the given layers, with text(feature) as its content.
-function hoverTip(map, layers, text) {
+export function hoverTip(map, layers, text) {
   const tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "map-tip", offset: 12 });
   for (const layer of layers) {
     map.on("mousemove", layer, (e) => {

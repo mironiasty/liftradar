@@ -5,6 +5,12 @@
 // A day is each resort's last run of that day. Lifts, slopes and km count open resorts only,
 // as the table's meters do; a few closed resorts still report an old lift count.
 
+import { loadIndex } from "./data.js";
+import { closeOnOutside, el } from "./dom.js";
+import { addHomePlace, chosePlace, homePlaceButton } from "./home-place.js";
+import { countryName, LANG, t } from "./i18n.js";
+import { countryMenu, liftLoader, updatedText } from "./widgets.js";
+
 const METRICS = [
   { key: "open", title: t("Open resorts") },
   { key: "lifts", title: t("Open lifts") },

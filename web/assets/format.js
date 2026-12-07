@@ -4,7 +4,7 @@
 // Letters of their own that NFD doesn't take apart into a letter and its mark: "Białka" is found as "bialka".
 /** @type {Record<string, string>} */
 const LETTERS = { ł: "l", ø: "o", đ: "d", ß: "ss", æ: "ae", œ: "oe", ı: "i", ħ: "h", þ: "th" };
-const fold = (text) =>
+export const fold = (text) =>
   text
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
@@ -15,7 +15,7 @@ const fold = (text) =>
 // sectors, former names) and the names of its groups (linked ski area, ski region; without `groups`, not those). The
 // MCP server's search_resorts looks in the same (worker/mcp.js).
 /** @param {IndexResort} r @param {Record<string, { name: string }>} [groups] */
-const resortSearchText = (r, groups = {}) =>
+export const resortSearchText = (r, groups = {}) =>
   fold(
     [r.name, ...(r.aliases ?? []), ...[r.linked_area, r.ski_region].map((id) => (id && groups[id]?.name) || "")].join(
       "\n",
@@ -25,16 +25,16 @@ const resortSearchText = (r, groups = {}) =>
 // The alias a search found the resort by, when its name doesn't match: shown with the result, so "planai" finding
 // Schladming makes sense. `query` is folded.
 /** @param {IndexResort} r @param {string} query */
-const matchedAlias = (r, query) =>
+export const matchedAlias = (r, query) =>
   query && !fold(r.name).includes(query) ? ((r.aliases ?? []).find((a) => fold(a).includes(query)) ?? null) : null;
 
 /** @template T @param {T} v @returns {v is NonNullable<T>} */
-const present = (v) => v !== null && v !== undefined;
-const dash = (value, unit = "") => (value === null || value === undefined ? "–" : `${value}${unit}`);
+export const present = (v) => v !== null && v !== undefined;
+export const dash = (value, unit = "") => (value === null || value === undefined ? "–" : `${value}${unit}`);
 
-function pair(a, b, unit = "") {
+export function pair(a, b, unit = "") {
   const missing = (v) => v === null || v === undefined;
   return missing(a) && missing(b) ? "–" : `${dash(a)}/${dash(b)}${unit}`;
 }
 
-const capitalized = (text) => text[0].toUpperCase() + text.slice(1);
+export const capitalized = (text) => text[0].toUpperCase() + text.slice(1);

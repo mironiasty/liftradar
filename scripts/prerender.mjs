@@ -4,21 +4,23 @@
 // which returns the page's content as HTML. The map and the charts aren't drawn here: the browser draws them.
 
 import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { createContext, runInContext } from "node:vm";
 import { parseHTML } from "linkedom";
+import { bundled } from "./bundle.mjs";
 import { CHANGES_DIR, changesFile } from "./changes.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const SITE = "https://liftradar.eu";
 
 /** @typedef {(path: string, ...args: any[]) => Promise<any>} Draw */
 
-// The page's own scripts, in the page's order, but for lang.js (which sends visitors to their language) and those
-// from a CDN (MapLibre: there's no map at build time).
-const scripts = (html) =>
-  [...html.matchAll(/<script src="\/assets\/([a-z0-9-]+\.js)"/g)].map((m) => m[1]).filter((name) => name !== "lang.js");
+// The page's module (its <script type="module">), with everything it imports, as one script (bundle.mjs); not lang.js
+// (which sends visitors to their language) nor what comes from a CDN (MapLibre: there's no map at build time).
+const pageScript = (/** @type {string} */ html) => {
+  const entry = html.match(/<script type="module" src="\/assets\/([a-z0-9-]+\.js)"/)?.[1];
+  if (!entry) throw new Error('The page has no <script type="module"> of its own');
+  return { entry, code: bundled({ entry, name: "page" }) };
+};
 
 /**
  * Draws pages from html (the page, translated): its scripts, run once on a DOM of it, each page then drawn by the
@@ -57,12 +59,11 @@ export function drawer(html, read) {
     },
   });
   context.window = context;
-  for (const script of scripts(html)) {
-    runInContext(readFileSync(join(root, "web", "assets", script), "utf8"), context, { filename: script });
-  }
+  const { entry, code } = pageScript(html);
+  runInContext(code, context, { filename: entry });
   return async (path, ...args) => {
     context.location = new URL(`${SITE}${path}`);
-    return context.prerender(...args);
+    return context.page.prerender(...args);
   };
 }
 

@@ -84,7 +84,7 @@
   </details>
 </div>
 <!-- The CDN files must be the ones pinned: the browser refuses them otherwise. MapLibre GL JS is an ES module, which
-     assets/maplibre.js imports (and three.js, which assets/scene.js imports, and three.core.js, which it imports in turn). -->
+     the page's scripts import (and three.js, which assets/scene.js imports, and three.core.js, which it imports in turn). -->
 <script type="importmap">
 {
   "imports": {
@@ -98,19 +98,6 @@
   }
 }
 </script>
-<script type="module" src="/assets/maplibre.js"></script>
-<script src="/assets/i18n.js" defer></script>
-<script src="/assets/dom.js" defer></script>
-<script src="/assets/data.js" defer></script>
-<script src="/assets/pages.js" defer></script>
-<script src="/assets/format.js" defer></script>
-<script src="/assets/status.js" defer></script>
-<script src="/assets/filters.js" defer></script>
-<script src="/assets/favorites.js" defer></script>
-<script src="/assets/widgets.js" defer></script>
-<script src="/assets/home-place.js" defer></script>
-<script src="/assets/basemap.js" defer></script>
-<script src="/assets/ski.js" defer></script>
 <script type="module" src="/assets/scene.js"></script>
 </body>
 </html>

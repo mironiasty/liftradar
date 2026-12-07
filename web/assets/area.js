@@ -4,6 +4,33 @@
 // key numbers across the group, its resorts on the map, its lifts and slopes, and its season so far.
 
 // Lift types and slope difficulties, as on the resort page.
+
+import * as maplibregl from "maplibre-gl";
+import { baseMap, cssColor, firstLabel } from "./basemap.js";
+import { loadRecent, recentCard } from "./changes.js";
+import { chart } from "./chart.js";
+import { historyPath, loadGroups, loadIndex, resortKey, resortPath } from "./data.js";
+import { closeOnOutside, el } from "./dom.js";
+import { capitalized, pair, present } from "./format.js";
+import { countryName, t } from "./i18n.js";
+import { areaPage, backLink, comparePage, countryPagePath, moveTo, rememberBack, resortPage } from "./pages.js";
+import { addPistes, geometryBounds, loadSki, SKI_MIN_ZOOM, skiPoint } from "./ski.js";
+import {
+  dangerName,
+  highest,
+  mainCountry,
+  openTotals,
+  orderedMembers,
+  SLOPE_BLACK,
+  STATUS_COLORS,
+  STATUS_LABELS,
+  statusKey,
+  statusLine,
+} from "./status.js";
+import { liftLoader, meter, sourceItem, tile, updatedPill } from "./widgets.js";
+// The header's pin ("My region"), on every page.
+import "./home-place.js";
+
 const LIFT_TYPES = {
   gondola: t("Gondolas"),
   cable_car: t("Cable cars"),
@@ -587,8 +614,7 @@ function drawLive({ group, members, generated_at }, mapBox, chartsBox) {
 
 // The page drawn in Node (scripts/areas.mjs), as HTML, and what the browser needs of the data, or null.
 /** @param {string} id */
-// biome-ignore lint/correctness/noUnusedVariables: scripts/areas.mjs calls it
-async function prerender(id) {
+export async function prerender(id) {
   const drawn = await draw(id);
   if (!drawn) return null;
   const { group, members, generated_at } = drawn;

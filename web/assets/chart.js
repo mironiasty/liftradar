@@ -1,6 +1,11 @@
 // The step charts of the resort, ski area, country and stats pages.
 
 // Nice upper bound for the y axis: 1, 2 or 5 times a power of ten.
+
+import { el } from "./dom.js";
+import { present } from "./format.js";
+import { DATE_LOCALE, t, viennaTime } from "./i18n.js";
+
 function niceMax(v) {
   if (v <= 0) return 1;
   const power = 10 ** Math.floor(Math.log10(v));
@@ -8,7 +13,7 @@ function niceMax(v) {
 }
 
 // A step line (values hold until the next run), redrawn when its box resizes.
-function chart(title, unit, colour, points) {
+export function chart(title, unit, colour, points) {
   const box = el("div", { class: "chart" }, el("h3", {}, title));
   const known = points.filter((p) => present(p.v));
   if (known.length < 2) {

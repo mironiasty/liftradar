@@ -1,8 +1,15 @@
 // The small parts of several pages: the time of the data, the country menu, the loader, a report's sources and credits,
 // the key numbers' tiles, a group member's line, and the link to compare a resort.
 
+import { resortKey } from "./data.js";
+import { closeOnOutside, el } from "./dom.js";
+import { capitalized, present } from "./format.js";
+import { countryName, DATE_LOCALE, t } from "./i18n.js";
+import { comparePage } from "./pages.js";
+import { liftsAndSlopes, STATUS_LABELS, statusKey } from "./status.js";
+
 /** @param {Index} index */
-function updatedText(index) {
+export function updatedText(index) {
   const time = new Date(index.generated_at);
   const formatted = time.toLocaleString(DATE_LOCALE, {
     timeZone: "Europe/Vienna",
@@ -15,7 +22,7 @@ function updatedText(index) {
 // When the data was read, as a pill (the same on every page but the map: beside the title where there is one, see
 // .title-row in style.css): clicked, it says when we read the reports.
 /** @param {Index} index */
-function updatedPill(index) {
+export function updatedPill(index) {
   const clock = el("span", { class: "clock", "aria-hidden": "true" });
   clock.innerHTML =
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"' +
@@ -39,7 +46,7 @@ function updatedPill(index) {
  * @param {(code: string) => void} onChoose
  * @returns {(code: string) => void}
  */
-function countryMenu(menu, countries, onChoose) {
+export function countryMenu(menu, countries, onChoose) {
   const summary = /** @type {HTMLElement} */ (menu.querySelector("summary"));
   /** @param {string} code */
   const flag = (code) => {
@@ -106,7 +113,7 @@ const LIFT_LOADER_CABINS = (() => {
   );
 })();
 
-function liftLoader({ caption = true, small = false } = {}) {
+export function liftLoader({ caption = true, small = false } = {}) {
   const node = el("div", { class: small ? "lift-loader small" : "lift-loader", role: "status" });
   node.innerHTML = LIFT_LOADER_CABINS;
   if (caption) node.append(el("span", {}, t("Loading…")));
@@ -119,7 +126,7 @@ function liftLoader({ caption = true, small = false } = {}) {
  * @param {SourceRef} ref
  * @param {string} [note] after the link, e.g. how many resorts use it
  */
-function sourceItem(ref, note = "") {
+export function sourceItem(ref, note = "") {
   const parts = [note, ref.attribution_required ? t("credit required") : ""].filter(Boolean);
   return el(
     "li",
@@ -131,7 +138,7 @@ function sourceItem(ref, note = "") {
 
 // Fnugg's terms: a visible credit next to its data, linking to the resort's page there.
 /** @param {IndexResort | Resort} r */
-function fnuggCredit(r) {
+export function fnuggCredit(r) {
   const page = r.country === "no" && r.source_details.conditions.find(({ url }) => url.startsWith("https://fnugg.no/"));
   return page
     ? el("div", { class: "credit" }, t("Snow and lift data provided by "), el("a", { href: page.url }, "fnugg"))
@@ -141,7 +148,7 @@ function fnuggCredit(r) {
 // The line under a group member's name, as the apps' lists have it: open, how many lifts and km of slopes are open,
 // the snow on the mountain and the fresh snow; closed or without a report, that and how many it has.
 /** @param {IndexResort} r */
-function memberSummary(r) {
+export function memberSummary(r) {
   const status = statusKey(r);
   const open = status === "open";
   const { snow } = r;
@@ -156,7 +163,7 @@ function memberSummary(r) {
 // The key numbers' tiles on the resort, ski area and country pages: a label, the value, and notes under it.
 
 /** @param {number | null | undefined} open @param {number | null | undefined} total */
-function meter(open, total) {
+export function meter(open, total) {
   // A span, so that it can go where only text may, as in a <summary>: a block by its style.
   if (!present(open) || !total) return el("span", { class: "meter", "aria-hidden": "true" });
   return el(
@@ -167,7 +174,7 @@ function meter(open, total) {
 }
 
 /** @param {string} title @param {any} value @param {...(string | HTMLElement | null | undefined)} notes */
-function tile(title, value, ...notes) {
+export function tile(title, value, ...notes) {
   return el(
     "div",
     { class: "tile" },
@@ -179,7 +186,7 @@ function tile(title, value, ...notes) {
 
 // A link to compare the resort with others: the comparison starts with it, and suggests the rest.
 /** @param {{ country: string, id: string }} r */
-function compareLink(r) {
+export function compareLink(r) {
   const link = el("a", { class: "pill compare-link", href: comparePage([resortKey(r)]) });
   // Two arrows meeting: one to the right above, one to the left below.
   link.innerHTML =

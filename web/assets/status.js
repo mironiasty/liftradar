@@ -3,9 +3,12 @@
 // here, only the translations' t().
 
 // Black slopes' colour: black in both themes, as on the slope maps (resort.css edges the squares in dark mode).
-const SLOPE_BLACK = "#111";
 
-const STATUS_LABELS = { open: t("open"), closed: t("closed"), no_report: t("no report") };
+import { capitalized, pair, present } from "./format.js";
+import { t } from "./i18n.js";
+export const SLOPE_BLACK = "#111";
+
+export const STATUS_LABELS = { open: t("open"), closed: t("closed"), no_report: t("no report") };
 
 // Danger levels and what a bulletin rates; unknown ones are shown as they are published.
 const DANGER_NAMES = {
@@ -17,21 +20,21 @@ const DANGER_NAMES = {
   no_snow: t("no snow"),
   no_rating: t("no rating"),
 };
-const dangerName = (level) => DANGER_NAMES[level] ?? level.replaceAll("_", " ");
+export const dangerName = (level) => DANGER_NAMES[level] ?? level.replaceAll("_", " ");
 
 // Same as the table and the map.
-const STATUS_COLORS = { open: "var(--open)", closed: "var(--closed)", no_report: "var(--none)" };
+export const STATUS_COLORS = { open: "var(--open)", closed: "var(--closed)", no_report: "var(--none)" };
 // A status the site doesn't know (one the fetcher adds before the pages do) is shown as no report, rather than
 // breaking the pages that look up its label and colour.
 /** @param {IndexResort | Resort} r */
-const statusKey = (r) => (STATUS_LABELS[r.status] ? r.status : "no_report");
+export const statusKey = (r) => (STATUS_LABELS[r.status] ? r.status : "no_report");
 
 // When we last read the resort's report (status_from when the latest run couldn't) and when the
 // resort last changed it. Stale: an open resort whose report the latest run couldn't read, or that
 // hasn't changed for STALE_DAYS (slope maps keep their time while nothing opens or closes).
 const STALE_DAYS = 7;
 /** @param {Resort} r */
-function reportTimes(r) {
+export function reportTimes(r) {
   const checked = r.status_from ?? r.fetched_at;
   const changed = r.lifts_updated_at;
   const days = changed ? Math.floor((Date.parse(r.fetched_at) - Date.parse(changed)) / 864e5) : 0;
@@ -41,7 +44,7 @@ function reportTimes(r) {
 
 // A resort's lifts and slopes in words: how many are open of all while it's open, else how many it has.
 /** @param {IndexResort} r @returns {string[]} */
-function liftsAndSlopes(r) {
+export function liftsAndSlopes(r) {
   const open = statusKey(r) === "open";
   const { lifts, slopes } = r;
   const parts = [];
@@ -56,13 +59,13 @@ function liftsAndSlopes(r) {
 
 // A resort's status, then its lifts and slopes: the ski area and country pages' lines and tooltips.
 /** @param {IndexResort} r */
-const statusLine = (r) => [capitalized(STATUS_LABELS[statusKey(r)]), ...liftsAndSlopes(r)].join(" · ");
+export const statusLine = (r) => [capitalized(STATUS_LABELS[statusKey(r)]), ...liftsAndSlopes(r)].join(" · ");
 
 // The country most of a group's members are in, the one a member from elsewhere is flagged against (Champéry and
 // Morgins in Les Portes du Soleil). Where countries are level, `own`'s (the resort whose page it is) if it is one
 // of them, else the first member's. The apps do the same (ResortGroup's mainCountry).
 /** @param {string[]} members @param {string} own */
-function mainCountry(members, own) {
+export function mainCountry(members, own) {
   const countries = members.map((key) => key.split("/")[0]);
   /** @type {Map<string, number>} */
   const counts = new Map();
@@ -77,7 +80,7 @@ function mainCountry(members, own) {
 // slopes, then lifts); last the ones the index doesn't have. Level, as the group lists them. The apps do the same
 // (ResortGroup's ordered).
 /** @param {string[]} keys @param {Map<string, IndexResort>} resorts */
-function orderedMembers(keys, resorts) {
+export function orderedMembers(keys, resorts) {
   /** @param {number | null | undefined} v */
   const n = (v) => -(v ?? -1);
   /** @param {string} key @returns {number[]} */
@@ -102,7 +105,7 @@ function orderedMembers(keys, resorts) {
  * (of those that give them: null when none does).
  * @param {IndexResort[]} resorts
  */
-function openTotals(resorts) {
+export function openTotals(resorts) {
   const sum = (/** @type {(r: IndexResort) => number | null | undefined} */ value, onlyOpen = false) => {
     const values = resorts
       .filter((r) => !onlyOpen || statusKey(r) === "open")
@@ -128,7 +131,7 @@ function openTotals(resorts) {
  * @param {(r: IndexResort) => number | null | undefined} value
  * @returns {{ v: number, r: IndexResort } | null}
  */
-function highest(resorts, value, onlyOpen = false) {
+export function highest(resorts, value, onlyOpen = false) {
   let best = /** @type {{ v: number, r: IndexResort } | null} */ (null);
   for (const r of resorts) {
     const v = value(r);

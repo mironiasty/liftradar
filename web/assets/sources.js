@@ -3,6 +3,13 @@
 // serves it at SOURCES_URL: scripts/sources-page.mjs); and every source the current data was built from (each report's `source_details`, which names each source by
 // its website), grouped by what it gives, with how many resorts use it.
 
+import { loadIndex } from "./data.js";
+import { el } from "./dom.js";
+import { t } from "./i18n.js";
+import { sourceItem, updatedText } from "./widgets.js";
+// The header's pin ("My region"), on every page.
+import "./home-place.js";
+
 const SOURCES_URL = "/sources_page.json";
 const PRERENDERING = Boolean(window.PRERENDER);
 
@@ -84,7 +91,7 @@ async function drawDescribed() {
 }
 
 // At build time (scripts/build.mjs): #described drawn, as HTML.
-async function prerender() {
+export async function prerender() {
   await drawDescribed();
   return document.getElementById("described").innerHTML;
 }

@@ -8,6 +8,22 @@
 // from there, the area takes the marker's place: hovering it names the
 // resort, and a click shows the report (the pistes and lifts have no tooltips of their own here).
 
+import * as maplibregl from "maplibre-gl";
+import { baseMap, cssColor, hoverTip } from "./basemap.js";
+import { loadElevations, loadIndex, resortKey } from "./data.js";
+import { closeOnOutside, el } from "./dom.js";
+import { filterQuery, RANGE_FILTERS, rangeText, readPlaces, readRange, withFilters, writeFilters } from "./filters.js";
+import { capitalized, dash, fold, pair } from "./format.js";
+import { addHomePlace, chosePlace, homePlaceButton } from "./home-place.js";
+import { countryName, LANG, t, viennaTime } from "./i18n.js";
+import { rememberBack, resortPage } from "./pages.js";
+import { addPistes, geometryBounds, loadSki, SKI_MIN_ZOOM, skiPoint } from "./ski.js";
+import { dangerName, STATUS_LABELS, statusKey } from "./status.js";
+import { fnuggCredit, updatedText } from "./widgets.js";
+
+/** @import { EndElevations, RangeFilter } from "./filters.js" */
+/** @import { Place } from "./home-place.js" */
+
 const STATUS = {
   open: { label: STATUS_LABELS.open, color: "--open" },
   closed: { label: STATUS_LABELS.closed, color: "--closed" },

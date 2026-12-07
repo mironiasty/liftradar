@@ -2,7 +2,7 @@
 // The pages link to them (countryPagePath in pages.js); scripts/countries.mjs reads this file to build them, so it
 // holds only this one value. A country without its line here has no page: add one with the country.
 /** @type {Record<string, Record<string, string>>} */
-const COUNTRY_SLUGS = {
+export const COUNTRY_SLUGS = {
   ad: { en: "andorra", cs: "andorra", de: "andorra", fr: "andorre", it: "andorra", pl: "andora" },
   at: { en: "austria", cs: "rakousko", de: "oesterreich", fr: "autriche", it: "austria", pl: "austria" },
   bg: { en: "bulgaria", cs: "bulharsko", de: "bulgarien", fr: "bulgarie", it: "bulgaria", pl: "bulgaria" },

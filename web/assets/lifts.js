@@ -1,9 +1,12 @@
 // The lift types' icons and names, for the resort page (resort-lists.js, resort-timeline.js) and the Today page
-// (today.js): loaded before them.
+// (today.js).
 
 // An icon for each lift type in "Lifts by type" (drawn in design/lift-icons.html): lines in the text's colour on
 // 24×24; only the funicular's car is solid, with its windows in the card's colour.
-const LIFT_ICONS = {
+
+import { el } from "./dom.js";
+import { t } from "./i18n.js";
+export const LIFT_ICONS = {
   gondola:
     '<path d="M2 8.5 22 4.5M12 6.5V10"/><circle cx="12" cy="6.5" r="1.4" fill="currentColor" stroke="none"/>' +
     '<rect x="6.5" y="10" width="11" height="10.5" rx="3"/><rect x="8.8" y="12.3" width="6.4" height="3.4" rx="1"/>',
@@ -29,8 +32,7 @@ const LIFT_ICONS = {
     '<circle cx="8" cy="6.9" r="1.1"/><circle cx="16" cy="6.1" r="1.1"/>',
 };
 /** @param {string} type */
-// biome-ignore lint/correctness/noUnusedVariables: resort-lists.js and today.js use it
-function liftIcon(type) {
+export function liftIcon(type) {
   const icon = el("span", { class: "lift-icon", "aria-hidden": "true" });
   icon.innerHTML =
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"' +
@@ -38,8 +40,7 @@ function liftIcon(type) {
   return icon;
 }
 // One lift's type, in the list of every lift and slope.
-// biome-ignore lint/correctness/noUnusedVariables: resort-lists.js and today.js use it
-const LIFT_TYPE = {
+export const LIFT_TYPE = {
   gondola: t("Gondola"),
   cable_car: t("Cable car"),
   chairlift: t("Chairlift"),
