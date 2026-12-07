@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "zieleniec",
   "country": "pl",
-  "fetched_at": "2026-12-07T09:40:50.141080+01:00",
+  "fetched_at": "2026-12-07T13:41:35.413641+01:00",
   "updated_at": null,
   "source": "https://zieleniec.pl/",
   "lifts": [
@@ -82,21 +82,6 @@
       "stations": null
     },
     {
-      "id": "lift-n10b-antek-ii",
-      "ref": null,
-      "name": "N10B Antek II",
-      "type": "drag_lift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 110,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 879,
-      "map_top_m": 896,
-      "stations": null
-    },
-    {
       "id": "lift-m1-mieszko-czerwona",
       "ref": null,
       "name": "M1 Mieszko Czerwona",
@@ -142,51 +127,6 @@
       "stations": null
     },
     {
-      "id": "lift-n1-transit-masarykowa",
-      "ref": null,
-      "name": "N1 Transit Masarykowa",
-      "type": "drag_lift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 140,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1014,
-      "map_top_m": 1014,
-      "stations": null
-    },
-    {
-      "id": "lift-n2-skyway-express",
-      "ref": null,
-      "name": "N2 Skyway Express",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 770,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 827,
-      "map_top_m": 1010,
-      "stations": null
-    },
-    {
-      "id": "lift-n4-patyczak-2",
-      "ref": null,
-      "name": "N4 Patyczak 2",
-      "type": "drag_lift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 160,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 828,
-      "map_top_m": 843,
-      "stations": null
-    },
-    {
       "id": "lift-w3-winterpol-pomaranczowa-trojka",
       "ref": null,
       "name": "W3 Winterpol Pomarańczowa Trójka",
@@ -199,21 +139,6 @@
       "top_m": null,
       "map_bottom_m": 873,
       "map_top_m": 1014,
-      "stations": null
-    },
-    {
-      "id": "lift-w5-piatka",
-      "ref": null,
-      "name": "W5 Piątka",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 730,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 811,
-      "map_top_m": 983,
       "stations": null
     },
     {
@@ -352,6 +277,21 @@
       "stations": null
     },
     {
+      "id": "lift-n10b-antek-ii",
+      "ref": null,
+      "name": "N10B Antek II",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 110,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 879,
+      "map_top_m": 896,
+      "stations": null
+    },
+    {
       "id": "lift-m4-mieszko-s1",
       "ref": null,
       "name": "M4 Mieszko S1",
@@ -382,6 +322,36 @@
       "stations": null
     },
     {
+      "id": "lift-n1-transit-masarykowa",
+      "ref": null,
+      "name": "N1 Transit Masarykowa",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 140,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1014,
+      "map_top_m": 1014,
+      "stations": null
+    },
+    {
+      "id": "lift-n2-skyway-express",
+      "ref": null,
+      "name": "N2 Skyway Express",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 770,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 827,
+      "map_top_m": 1010,
+      "stations": null
+    },
+    {
       "id": "lift-n3-patyczak-1",
       "ref": null,
       "name": "N3 Patyczak 1",
@@ -394,6 +364,21 @@
       "top_m": null,
       "map_bottom_m": 824,
       "map_top_m": 859,
+      "stations": null
+    },
+    {
+      "id": "lift-n4-patyczak-2",
+      "ref": null,
+      "name": "N4 Patyczak 2",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 160,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 828,
+      "map_top_m": 843,
       "stations": null
     },
     {
@@ -439,6 +424,21 @@
       "top_m": null,
       "map_bottom_m": 875,
       "map_top_m": 984,
+      "stations": null
+    },
+    {
+      "id": "lift-w5-piatka",
+      "ref": null,
+      "name": "W5 Piątka",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 730,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 811,
+      "map_top_m": 983,
       "stations": null
     },
     {
@@ -582,18 +582,6 @@
       "map_top_m": null
     },
     {
-      "id": "slope-n10b",
-      "ref": null,
-      "name": "N10B",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 100,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "slope-m1-lewa",
       "ref": null,
       "name": "M1 Lewa",
@@ -654,90 +642,6 @@
       "map_top_m": null
     },
     {
-      "id": "slope-transit-masarykowa",
-      "ref": null,
-      "name": "Transit Masarykowa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 147,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-alpina",
-      "ref": null,
-      "name": "Alpina",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 950,
-      "map_length_m": 330,
-      "map_bottom_m": 926,
-      "map_top_m": 1013
-    },
-    {
-      "id": "slope-na-kreche",
-      "ref": null,
-      "name": "Na krechę",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": 810,
-      "map_length_m": 510,
-      "map_bottom_m": 868,
-      "map_top_m": 1004
-    },
-    {
-      "id": "slope-serpentina",
-      "ref": null,
-      "name": "Serpentina",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1000,
-      "map_length_m": 570,
-      "map_bottom_m": 868,
-      "map_top_m": 1004
-    },
-    {
-      "id": "slope-spacerowa",
-      "ref": null,
-      "name": "Spacerowa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 2800,
-      "map_length_m": 2130,
-      "map_bottom_m": 847,
-      "map_top_m": 995
-    },
-    {
-      "id": "slope-z-masarykowej",
-      "ref": null,
-      "name": "Z Masarykowej",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 2050,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-n4-prawa",
-      "ref": null,
-      "name": "N4 Prawa",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 170,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "slope-w3-lewa",
       "ref": null,
       "name": "W3 Lewa",
@@ -769,30 +673,6 @@
       "colour": null,
       "status": "open",
       "length_m": 850,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-w5-lewa",
-      "ref": null,
-      "name": "W5 Lewa",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "open",
-      "length_m": 1200,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-w5-prawa",
-      "ref": null,
-      "name": "W5 Prawa",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 900,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -918,6 +798,18 @@
       "map_top_m": null
     },
     {
+      "id": "slope-n10b",
+      "ref": null,
+      "name": "N10B",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 100,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-m4-lewa",
       "ref": null,
       "name": "M4 Lewa",
@@ -942,6 +834,78 @@
       "map_top_m": null
     },
     {
+      "id": "slope-transit-masarykowa",
+      "ref": null,
+      "name": "Transit Masarykowa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 147,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-alpina",
+      "ref": null,
+      "name": "Alpina",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 950,
+      "map_length_m": 330,
+      "map_bottom_m": 926,
+      "map_top_m": 1013
+    },
+    {
+      "id": "slope-na-kreche",
+      "ref": null,
+      "name": "Na krechę",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "closed",
+      "length_m": 810,
+      "map_length_m": 510,
+      "map_bottom_m": 868,
+      "map_top_m": 1004
+    },
+    {
+      "id": "slope-serpentina",
+      "ref": null,
+      "name": "Serpentina",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1000,
+      "map_length_m": 570,
+      "map_bottom_m": 868,
+      "map_top_m": 1004
+    },
+    {
+      "id": "slope-spacerowa",
+      "ref": null,
+      "name": "Spacerowa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 2800,
+      "map_length_m": 2130,
+      "map_bottom_m": 847,
+      "map_top_m": 995
+    },
+    {
+      "id": "slope-z-masarykowej",
+      "ref": null,
+      "name": "Z Masarykowej",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 2050,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-n3-lewa",
       "ref": null,
       "name": "N3 Lewa",
@@ -949,6 +913,18 @@
       "colour": null,
       "status": "closed",
       "length_m": 240,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-n4-prawa",
+      "ref": null,
+      "name": "N4 Prawa",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 170,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -997,6 +973,30 @@
       "colour": null,
       "status": "closed",
       "length_m": 410,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-w5-lewa",
+      "ref": null,
+      "name": "W5 Lewa",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1200,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-w5-prawa",
+      "ref": null,
+      "name": "W5 Prawa",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 900,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null

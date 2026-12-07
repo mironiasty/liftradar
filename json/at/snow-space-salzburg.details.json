@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "snow-space-salzburg",
   "country": "at",
-  "fetched_at": "2026-12-07T09:40:54.491897+01:00",
+  "fetched_at": "2026-12-07T13:41:40.054409+01:00",
   "updated_at": null,
   "source": "https://www.skiamade.com/",
   "lifts": [
@@ -367,6 +367,21 @@
       "stations": null
     },
     {
+      "id": "lift-23b-ubungslift-grafenberg",
+      "ref": null,
+      "name": "23b Übungslift Grafenberg",
+      "type": "carpet",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 80,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1704,
+      "map_top_m": 1710,
+      "stations": null
+    },
+    {
       "id": "lift-6er-sesselbahn-hachau",
       "ref": null,
       "name": "6er Sesselbahn Hachau",
@@ -498,21 +513,6 @@
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1499,
-      "map_top_m": 1710,
-      "stations": null
-    },
-    {
-      "id": "lift-23b-ubungslift-grafenberg",
-      "ref": null,
-      "name": "23b Übungslift Grafenberg",
-      "type": "carpet",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 80,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1704,
       "map_top_m": 1710,
       "stations": null
     },
@@ -760,6 +760,18 @@
       "map_length_m": 1640,
       "map_bottom_m": 885,
       "map_top_m": 1193
+    },
+    {
+      "id": "slope-l-abfahrt-starjet-2",
+      "ref": null,
+      "name": "L Abfahrt Starjet 2",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-1-hermann-maier-weltcupstrecke-abfahrt-starjet-1",
@@ -1290,6 +1302,18 @@
       "map_top_m": 791
     },
     {
+      "id": "slope-37a-ubungshang-kreisten",
+      "ref": null,
+      "name": "37a Übungshang Kreisten",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 170,
+      "map_bottom_m": 1273,
+      "map_top_m": 1294
+    },
+    {
       "id": "slope-30-sonntagskogel",
       "ref": null,
       "name": "30 Sonntagskogel",
@@ -1408,18 +1432,6 @@
       "map_length_m": 50,
       "map_bottom_m": 758,
       "map_top_m": 764
-    },
-    {
-      "id": "slope-37a-ubungshang-kreisten",
-      "ref": null,
-      "name": "37a Übungshang Kreisten",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 170,
-      "map_bottom_m": 1273,
-      "map_top_m": 1294
     },
     {
       "id": "slope-32-skiroute-alpendorf-stegbach",

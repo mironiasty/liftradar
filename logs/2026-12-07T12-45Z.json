@@ -1,0 +1,146 @@
+{
+  "time": "2026-12-07T13:45:08+01:00",
+  "resorts": [
+    {
+      "id": "niederthai",
+      "country": "at",
+      "status": "no_report",
+      "status_from": "2026-11-11T11:32:30.478387+01:00",
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Niederthai_89'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "pontedilegno-tonale",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "live: HTTPStatusError: Server error '503 Service Unavailable' for url 'https://www.pontedilegnotonale.com/it/ponte-di-legno-tonale-sci/impianti/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+      ]
+    },
+    {
+      "id": "schwemmalm",
+      "country": "it",
+      "status": "no_report",
+      "status_from": null,
+      "errors": [
+        "live: HTTPStatusError: Server error '503 Service Unavailable' for url 'https://www.merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+      ]
+    },
+    {
+      "id": "tarvisio",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "sella-nevea",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "zoncolan",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "forni-di-sopra",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "sappada",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "piancavallo",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "ski-telgart",
+      "country": "sk",
+      "status": "closed",
+      "status_from": "2026-12-06T19:50:08.493976+01:00",
+      "errors": [
+        "status: ValueError: no lift and slope counters (layout changed?)"
+      ]
+    },
+    {
+      "id": "salla",
+      "country": "fi",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://ski.salla.fi/aukioloajat-talvi/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      ]
+    },
+    {
+      "id": "klappen",
+      "country": "se",
+      "status": "closed",
+      "status_from": "2026-12-06T19:50:08.496633+01:00",
+      "errors": [
+        "status: ValueError: no lifts or slopes on the page (page layout changed?)"
+      ]
+    },
+    {
+      "id": "cerler",
+      "country": "es",
+      "status": "no_report",
+      "status_from": "2026-12-02T09:00:52.691010+01:00",
+      "errors": [
+        "status: ValueError: no 'Estación cerrada': the open report isn't read yet (see docs/todo.md)"
+      ]
+    },
+    {
+      "id": "golte",
+      "country": "si",
+      "status": "open",
+      "status_from": "2026-12-06T19:50:08.497315+01:00",
+      "errors": [
+        "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.golte.si/zima/smucanje/proge/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      ]
+    },
+    {
+      "id": "borovets",
+      "country": "bg",
+      "status": "closed",
+      "status_from": "2026-12-06T19:50:08.497553+01:00",
+      "errors": [
+        "status: ReadTimeout: "
+      ]
+    }
+  ],
+  "warnings": [
+    "baqueira-beret: status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.baqueira.es/bb-content/headless/spotlio/baqueira'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403; listed with its size only",
+    "neukirchen-bramberg-wildkogel: open km 63.5 take in a slope of 63500 m: left out",
+    "turracher-hoehe: open km 22.0 below the map's 22.4: the map's kept",
+    "zillertal-arena: open km 76.0 below the map's 81.9: the map's kept"
+  ]
+}

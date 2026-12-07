@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "alpe-d-huez",
   "country": "fr",
-  "fetched_at": "2026-12-07T09:40:50.143411+01:00",
+  "fetched_at": "2026-12-07T13:41:35.416052+01:00",
   "updated_at": null,
   "source": "https://live.aten-altitude.com/",
   "lifts": [
@@ -142,6 +142,21 @@
       "stations": null
     },
     {
+      "id": "lift-chalvet",
+      "ref": null,
+      "name": "Chalvet",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1580,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1641,
+      "map_top_m": 2211,
+      "stations": null
+    },
+    {
       "id": "lift-champ-clotury",
       "ref": null,
       "name": "Champ Clotury",
@@ -169,21 +184,6 @@
       "top_m": null,
       "map_bottom_m": 1684,
       "map_top_m": 2046,
-      "stations": null
-    },
-    {
-      "id": "lift-cloudit",
-      "ref": null,
-      "name": "Cloudit",
-      "type": "drag_lift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 330,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1490,
-      "map_top_m": 1562,
       "stations": null
     },
     {
@@ -229,21 +229,6 @@
       "top_m": null,
       "map_bottom_m": 1870,
       "map_top_m": 1889,
-      "stations": null
-    },
-    {
-      "id": "lift-escargots",
-      "ref": null,
-      "name": "Escargots",
-      "type": "carpet",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 50,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1479,
-      "map_top_m": 1485,
       "stations": null
     },
     {
@@ -592,6 +577,36 @@
       "stations": null
     },
     {
+      "id": "lift-cloudit",
+      "ref": null,
+      "name": "Cloudit",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 330,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1490,
+      "map_top_m": 1562,
+      "stations": null
+    },
+    {
+      "id": "lift-escargots",
+      "ref": null,
+      "name": "Escargots",
+      "type": "carpet",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 50,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1479,
+      "map_top_m": 1485,
+      "stations": null
+    },
+    {
       "id": "lift-jeux",
       "ref": null,
       "name": "Jeux",
@@ -634,21 +649,6 @@
       "top_m": null,
       "map_bottom_m": 1811,
       "map_top_m": 2144,
-      "stations": null
-    },
-    {
-      "id": "lift-chalvet",
-      "ref": null,
-      "name": "Chalvet",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1580,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1641,
-      "map_top_m": 2211,
       "stations": null
     },
     {
@@ -1185,6 +1185,18 @@
       "map_top_m": 2808
     },
     {
+      "id": "slope-campanules",
+      "ref": null,
+      "name": "Campanules",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1590,
+      "map_bottom_m": 1895,
+      "map_top_m": 2218
+    },
+    {
       "id": "slope-chamois",
       "ref": null,
       "name": "Chamois",
@@ -1293,18 +1305,6 @@
       "map_top_m": 2108
     },
     {
-      "id": "slope-campanules",
-      "ref": null,
-      "name": "Campanules",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1590,
-      "map_bottom_m": 1895,
-      "map_top_m": 2218
-    },
-    {
       "id": "slope-vaujaniate",
       "ref": null,
       "name": "Vaujaniate",
@@ -1315,6 +1315,30 @@
       "map_length_m": 2200,
       "map_bottom_m": 1291,
       "map_top_m": 1657
+    },
+    {
+      "id": "slope-bergeries",
+      "ref": null,
+      "name": "Bergeries",
+      "difficulty": "difficult",
+      "colour": "black",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 500,
+      "map_bottom_m": 2043,
+      "map_top_m": 2150
+    },
+    {
+      "id": "slope-cassini",
+      "ref": null,
+      "name": "Cassini",
+      "difficulty": "difficult",
+      "colour": "black",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-clocher-de-macle",
@@ -1351,18 +1375,6 @@
       "map_length_m": 8410,
       "map_bottom_m": 1650,
       "map_top_m": 3313
-    },
-    {
-      "id": "slope-bergeries",
-      "ref": null,
-      "name": "Bergeries",
-      "difficulty": "difficult",
-      "colour": "black",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 500,
-      "map_bottom_m": 2043,
-      "map_top_m": 2150
     }
   ],
   "bottom": {

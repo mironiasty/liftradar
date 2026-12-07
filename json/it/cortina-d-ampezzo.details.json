@@ -2,34 +2,10 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "cortina-d-ampezzo",
   "country": "it",
-  "fetched_at": "2026-12-07T09:40:50.126972+01:00",
-  "updated_at": "2026-12-07T09:20:20.027835+01:00",
+  "fetched_at": "2026-12-07T13:41:35.398526+01:00",
+  "updated_at": "2026-12-07T13:00:09.067580+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
-    {
-      "id": "urn:odhactivitypoi:dss:lift:1_218",
-      "ref": null,
-      "name": "5 Torri",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": 946,
-      "map_length_m": null,
-      "capacity_per_hour": 1200,
-      "bottom_m": 2183,
-      "top_m": 2424,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": {
-        "bottom": {
-          "lat": 46.510898,
-          "lon": 12.041848
-        },
-        "top": {
-          "lat": 46.501079,
-          "lon": 12.041314
-        }
-      }
-    },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_217",
       "ref": null,
@@ -51,6 +27,30 @@
         "top": {
           "lat": 46.507845,
           "lon": 12.046797
+        }
+      }
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:lift:1_218",
+      "ref": null,
+      "name": "5 Torri",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": 946,
+      "map_length_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 2183,
+      "top_m": 2424,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.510898,
+          "lon": 12.041848
+        },
+        "top": {
+          "lat": 46.501079,
+          "lon": 12.041314
         }
       }
     },
@@ -466,11 +466,35 @@
       }
     },
     {
+      "id": "urn:odhactivitypoi:dss:lift:1_1796635792",
+      "ref": null,
+      "name": "Pian Ra Valles",
+      "type": "cable_car",
+      "status": "open",
+      "length_m": 1156,
+      "map_length_m": null,
+      "capacity_per_hour": 1530,
+      "bottom_m": 2211,
+      "top_m": 2750,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.547913,
+          "lon": 12.083902
+        },
+        "top": {
+          "lat": 46.547807,
+          "lon": 12.068184
+        }
+      }
+    },
+    {
       "id": "urn:odhactivitypoi:dss:lift:1_230",
       "ref": null,
       "name": "Pian Ra Valles",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": 1156,
       "map_length_m": null,
       "capacity_per_hour": 1530,
@@ -1101,18 +1125,6 @@
       "map_top_m": 2167
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_1703176754",
-      "ref": null,
-      "name": "Donarié",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 601,
-      "map_length_m": 660,
-      "map_bottom_m": 1046,
-      "map_top_m": 1146
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_215872",
       "ref": null,
       "name": "Donarié",
@@ -1123,6 +1135,18 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_1703176754",
+      "ref": null,
+      "name": "Donarié",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 601,
+      "map_length_m": 660,
+      "map_bottom_m": 1046,
+      "map_top_m": 1146
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215873",
@@ -1485,18 +1509,6 @@
       "map_top_m": 1491
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_215911",
-      "ref": null,
-      "name": "Rosà",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 656,
-      "map_length_m": 1470,
-      "map_bottom_m": 1452,
-      "map_top_m": 1661
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_1767515762",
       "ref": null,
       "name": "Rosà",
@@ -1507,6 +1519,18 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_215911",
+      "ref": null,
+      "name": "Rosà",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 656,
+      "map_length_m": 1470,
+      "map_bottom_m": 1452,
+      "map_top_m": 1661
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215912",
@@ -1653,18 +1677,6 @@
       "map_top_m": 2352
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_1681714202",
-      "ref": null,
-      "name": "Stries",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_215922",
       "ref": null,
       "name": "Stries",
@@ -1672,6 +1684,18 @@
       "colour": null,
       "status": "closed",
       "length_m": 1737,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_1681714202",
+      "ref": null,
+      "name": "Stries",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
@@ -1773,18 +1797,6 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_1771490254",
-      "ref": null,
-      "name": "Vertigine Bianca",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": 871,
-      "map_length_m": 680,
-      "map_bottom_m": 1772,
-      "map_top_m": 2073
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_215930",
       "ref": null,
       "name": "Vertigine Bianca",
@@ -1795,6 +1807,18 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_1771490254",
+      "ref": null,
+      "name": "Vertigine Bianca",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "closed",
+      "length_m": 871,
+      "map_length_m": 680,
+      "map_bottom_m": 1772,
+      "map_top_m": 2073
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215932",

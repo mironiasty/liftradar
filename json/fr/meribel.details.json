@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "meribel",
   "country": "fr",
-  "fetched_at": "2026-12-07T09:40:50.142049+01:00",
+  "fetched_at": "2026-12-07T13:41:35.414643+01:00",
   "updated_at": null,
   "source": "https://www.lumiplan.com/",
   "lifts": [
@@ -26,7 +26,7 @@
       "ref": null,
       "name": "Chalets",
       "type": "gondola",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 560,
       "capacity_per_hour": null,
@@ -279,7 +279,7 @@
     {
       "id": "7107",
       "ref": null,
-      "name": "Rhodos 1",
+      "name": "Rhodos",
       "type": "gondola",
       "status": "open",
       "length_m": null,
@@ -289,21 +289,6 @@
       "top_m": null,
       "map_bottom_m": 1441,
       "map_top_m": 1700,
-      "stations": null
-    },
-    {
-      "id": "7108",
-      "ref": null,
-      "name": "Rhodos 2",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 860,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1698,
-      "map_top_m": 1906,
       "stations": null
     },
     {
@@ -812,7 +797,7 @@
       "name": "Ours",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 3093,
       "map_length_m": 2780,
       "map_bottom_m": 1684,

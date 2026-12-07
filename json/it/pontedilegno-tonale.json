@@ -18,7 +18,7 @@
   "website": "https://www.pontedilegnotonale.com",
   "ski_region": "skirama",
   "status": "open",
-  "fetched_at": "2026-12-07T08:21:19.622271+01:00",
+  "fetched_at": "2026-12-07T13:41:35.399056+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 30,
@@ -33,16 +33,12 @@
     "total": 29
   },
   "slopes": {
-    "open": 24,
+    "open": null,
     "total": 46,
-    "open_km": 32.7,
-    "total_km": 68
+    "open_km": 36.0,
+    "total_km": 100
   },
   "lifts_by_type": {
-    "carpet": {
-      "open": 3,
-      "total": 4
-    },
     "chairlift": {
       "open": 14,
       "total": 17
@@ -54,30 +50,33 @@
     "gondola": {
       "open": 5,
       "total": 6
+    },
+    "carpet": {
+      "open": 3,
+      "total": 4
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 10,
-      "total": 14,
-      "open_km": 12.2,
-      "total_km": 18
+      "open": null,
+      "total": null,
+      "open_km": 13.0,
+      "total_km": 24
     },
     "intermediate": {
-      "open": 12,
-      "total": 25,
-      "open_km": 16.4,
-      "total_km": 41
+      "open": null,
+      "total": null,
+      "open_km": 18.0,
+      "total_km": 60
     },
     "difficult": {
-      "open": 2,
-      "total": 7,
-      "open_km": 4.2,
-      "total_km": 10
+      "open": null,
+      "total": null,
+      "open_km": 5.0,
+      "total_km": 16
     }
   },
   "lifts_updated_at": null,
-  "details": "json/it/pontedilegno-tonale.details.json",
   "season": null,
   "avalanche": {
     "region_id": "IT-25-BS-01",
@@ -114,15 +113,16 @@
         "attribution_required": null
       },
       {
-        "url": "https://www.pontedilegnotonale.com/",
-        "attribution_required": null
-      },
-      {
         "url": "https://bollettini.aineva.it/",
         "attribution_required": null
       }
     ],
-    "resort_info": []
+    "resort_info": [
+      {
+        "url": "https://www.pontedilegnotonale.com/",
+        "attribution_required": null
+      }
+    ]
   },
   "errors": []
 }

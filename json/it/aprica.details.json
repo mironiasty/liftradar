@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "aprica",
   "country": "it",
-  "fetched_at": "2026-12-07T08:21:19.622851+01:00",
+  "fetched_at": "2026-12-07T13:41:35.400028+01:00",
   "updated_at": null,
   "source": "https://www.apricaonline.com/",
   "lifts": [
@@ -127,6 +127,21 @@
       "stations": null
     },
     {
+      "id": "lift-quadri",
+      "ref": null,
+      "name": "QUADRI",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 270,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1189,
+      "map_top_m": 1229,
+      "stations": null
+    },
+    {
       "id": "lift-san-pietro",
       "ref": null,
       "name": "SAN PIETRO",
@@ -199,21 +214,6 @@
       "top_m": null,
       "map_bottom_m": 1192,
       "map_top_m": 1253,
-      "stations": null
-    },
-    {
-      "id": "lift-quadri",
-      "ref": null,
-      "name": "QUADRI",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 270,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1189,
-      "map_top_m": 1229,
       "stations": null
     },
     {
@@ -390,6 +390,18 @@
       "map_top_m": 1969
     },
     {
+      "id": "slope-direttissima-superiore",
+      "ref": null,
+      "name": "Direttissima superiore",
+      "difficulty": "difficult",
+      "colour": "black",
+      "status": "open",
+      "length_m": 1000,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-campetti",
       "ref": null,
       "name": "Campetti",
@@ -517,18 +529,6 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1400,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-direttissima-superiore",
-      "ref": null,
-      "name": "Direttissima superiore",
-      "difficulty": "difficult",
-      "colour": "black",
-      "status": "closed",
-      "length_m": 1000,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null

@@ -2,25 +2,10 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "port-aine",
   "country": "es",
-  "fetched_at": "2026-12-07T09:40:50.151295+01:00",
+  "fetched_at": "2026-12-07T13:41:35.424488+01:00",
   "updated_at": null,
   "source": "https://pirineu365.cat/",
   "lifts": [
-    {
-      "id": "lift-cinta-de-la-font-i",
-      "ref": null,
-      "name": "Cinta de la Font I",
-      "type": "carpet",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
     {
       "id": "lift-cinta-de-la-font-ii",
       "ref": null,
@@ -37,11 +22,11 @@
       "stations": null
     },
     {
-      "id": "lift-tc-roni",
+      "id": "lift-cinta-de-la-font-i",
       "ref": null,
-      "name": "TC Roní",
-      "type": "chairlift",
-      "status": "closed",
+      "name": "Cinta de la Font I",
+      "type": "carpet",
+      "status": "open",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
@@ -67,18 +52,18 @@
       "stations": null
     },
     {
-      "id": "lift-tk-pla-de-l-olla",
+      "id": "lift-tc-roni",
       "ref": null,
-      "name": "TK Pla de l'Olla",
-      "type": "drag_lift",
+      "name": "TC Roní",
+      "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 310,
+      "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 2175,
-      "map_top_m": 2232,
+      "map_bottom_m": null,
+      "map_top_m": null,
       "stations": null
     },
     {
@@ -94,6 +79,21 @@
       "top_m": null,
       "map_bottom_m": null,
       "map_top_m": null,
+      "stations": null
+    },
+    {
+      "id": "lift-tk-pla-de-l-olla",
+      "ref": null,
+      "name": "TK Pla de l'Olla",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 310,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2175,
+      "map_top_m": 2232,
       "stations": null
     },
     {
