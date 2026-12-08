@@ -1,9 +1,12 @@
 // The lift types' icons and names, for the resort page (resort-lists.js, resort-timeline.js) and the Today page
-// (today.js): loaded before them.
+// (today.js).
 
 // An icon for each lift type in "Lifts by type" (drawn in design/lift-icons.html): lines in the text's colour on
 // 24×24; only the funicular's car is solid, with its windows in the card's colour.
-const LIFT_ICONS = {
+
+import { el } from "./dom.js";
+import { t } from "./i18n.js";
+export const LIFT_ICONS = {
   gondola:
     '<path d="M2 8.5 22 4.5M12 6.5V10"/><circle cx="12" cy="6.5" r="1.4" fill="currentColor" stroke="none"/>' +
     '<rect x="6.5" y="10" width="11" height="10.5" rx="3"/><rect x="8.8" y="12.3" width="6.4" height="3.4" rx="1"/>',
@@ -24,13 +27,16 @@ const LIFT_ICONS = {
     '<path d="M6.2 11.6l4.6-2.3v2.4l-4.6 2.3zM12.2 8.6l4.6-2.3v2.4l-4.6 2.3z" fill="var(--bg)" stroke="none"/>' +
     '<circle cx="6.5" cy="16.5" r="1.2" fill="currentColor" stroke="none"/>' +
     '<circle cx="15.5" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+  metro:
+    '<rect x="4" y="5" width="16" height="12.5" rx="3"/><path d="M4 11.5h16M12 5v6.5"/>' +
+    '<circle cx="8" cy="14.6" r="1.1" fill="currentColor" stroke="none"/>' +
+    '<circle cx="16" cy="14.6" r="1.1" fill="currentColor" stroke="none"/><path d="M7 17.5 5 21M17 17.5l2 3.5M2 21h20"/>',
   other:
     '<path d="M2 6.6 22 4.6M6.5 8.6h11M10.2 21 11.4 8.6M13.8 21 12.6 8.6M9 21h6"/>' +
     '<circle cx="8" cy="6.9" r="1.1"/><circle cx="16" cy="6.1" r="1.1"/>',
 };
 /** @param {string} type */
-// biome-ignore lint/correctness/noUnusedVariables: resort-lists.js and today.js use it
-function liftIcon(type) {
+export function liftIcon(type) {
   const icon = el("span", { class: "lift-icon", "aria-hidden": "true" });
   icon.innerHTML =
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"' +
@@ -38,13 +44,13 @@ function liftIcon(type) {
   return icon;
 }
 // One lift's type, in the list of every lift and slope.
-// biome-ignore lint/correctness/noUnusedVariables: resort-lists.js and today.js use it
-const LIFT_TYPE = {
+export const LIFT_TYPE = {
   gondola: t("Gondola"),
   cable_car: t("Cable car"),
   chairlift: t("Chairlift"),
   drag_lift: t("Drag lift"),
   carpet: t("Magic carpet"),
   funicular: t("Funicular"),
+  metro: t("Metro"),
   other: t("Other"),
 };

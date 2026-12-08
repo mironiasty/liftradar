@@ -43,6 +43,16 @@ const fingerprint = (english) => createHash("sha256").update(english).digest("he
 const read = (...path) => readFileSync(join(root, ...path), "utf8");
 const squeeze = (text) => text.trim().replace(/\s+/g, " ");
 
+// A web/assets/*.js file and those it imports, and theirs (the page's ES modules), each once.
+/** @param {string} name @param {Set<string>} [seen] @returns {string[]} */
+export function moduleFiles(name, seen = new Set()) {
+  if (seen.has(name)) return [];
+  seen.add(name);
+  const imports = [...read("web", "assets", name).matchAll(/^import (?:[^"]*? from )?"\.\/([a-z0-9-]+\.js)";/gm)];
+  for (const [, file] of imports) moduleFiles(file, seen);
+  return [...seen];
+}
+
 // The t("...") strings of an web/assets/*.js file.
 const scriptStrings = (name) =>
   [...read("web", "assets", name).matchAll(/\bt\(\s*("(?:[^"\\]|\\.)*")/g)].map((match) => JSON.parse(match[1]));
@@ -74,7 +84,8 @@ function replaceMarked(html, replace) {
 
 // Each country's page address by language, {at: {en: "austria", de: "oesterreich", ...}}, from web/assets/countries.js,
 // which the pages load too (DEVELOPMENT.md "Country pages").
-export const countrySlugs = () => runInNewContext(`${read("web", "assets", "countries.js")}; COUNTRY_SLUGS`);
+export const countrySlugs = () =>
+  runInNewContext(`${read("web", "assets", "countries.js").replace(/^export /m, "")}; COUNTRY_SLUGS`);
 
 // The languages, from i18n/<language>.json, each with its strings.
 export const languages = () =>
@@ -154,7 +165,7 @@ export function translatePage(page, language, strings, seen = newSeen(), source 
     html = html.replace("<title", '<meta name="robots" content="noindex">\n<title');
   }
 
-  const scripts = [...html.matchAll(/src="\/assets\/([a-z0-9-]+\.js)"/g)].map((match) => match[1]);
+  const scripts = [...html.matchAll(/src="\/assets\/([a-z0-9-]+\.js)"/g)].flatMap((match) => moduleFiles(match[1]));
   if (scripts.length) {
     const used = {};
     for (const key of scripts.flatMap(scriptStrings)) {
@@ -163,7 +174,7 @@ export function translatePage(page, language, strings, seen = newSeen(), source 
     }
     const json = JSON.stringify(used).replaceAll("<", "\\u003c");
     html = html.replace(
-      /<script src="\/assets\/common\.js/,
+      /<script type="module" src="\/assets\//,
       (tag) => `<script>window.STRINGS = ${json};</script>\n${tag}`,
     );
   }

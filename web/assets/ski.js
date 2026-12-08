@@ -1,7 +1,14 @@
 // Shared by the map and the resort page: each resort's outline and map point, and the pistes and
-// lifts drawn over the map, from the ski tiles (SKI_URL in common.js, built weekly from OpenSkiData by
+// lifts drawn over the map, from the ski tiles (SKI_URL in data.js, built weekly from OpenSkiData by
 // .github/workflows/ski.yml; DEVELOPMENT.md "Ski tiles"). Without them (not built yet, or locally) the
 // pages show the resorts at their location, without outlines, pistes or lifts.
+
+import * as maplibregl from "maplibre-gl";
+import { darkMode, firstLabel, hoverTip } from "./basemap.js";
+import { resortKey, SKI_URL } from "./data.js";
+import { el } from "./dom.js";
+import { capitalized } from "./format.js";
+import { t } from "./i18n.js";
 
 const SKI_ATTRIBUTION =
   '<a href="https://openskimap.org">OpenSkiData</a> (ODbL, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors)';
@@ -9,11 +16,11 @@ const SKI_ATTRIBUTION =
 // style"). This file only turns the tiles into features for them, and adds the lifts' and pistes' statuses.
 const SKI_STYLE_URL = "/assets/ski-style.json";
 // Pistes and lifts appear from this zoom (the style's minZoom): below it they're only clutter, and many tiles.
-const SKI_MIN_ZOOM = 11;
+export const SKI_MIN_ZOOM = 11;
 
 // { build, resorts: Map of "<country>/<id>" to its feature, style: assets/ski-style.json }, or null
 // without the tiles (or that file).
-async function loadSki() {
+export async function loadSki() {
   try {
     const [meta, style] = await Promise.all(
       [`${SKI_URL}/meta.json`, SKI_STYLE_URL].map(async (url) => (await fetch(url, { cache: "no-cache" })).json()),
@@ -27,21 +34,21 @@ async function loadSki() {
 }
 
 // The resort's point on the map, [lon, lat]: in its ski area when the tiles have one.
-function skiPoint(r, ski) {
+export function skiPoint(r, ski) {
   const point = ski?.resorts.get(resortKey(r))?.properties.point;
   if (point) return point;
   return r.location ? [r.location.lon, r.location.lat] : null;
 }
 
 // The bounds of a GeoJSON geometry, for fitBounds.
-function geometryBounds(geometry) {
+export function geometryBounds(geometry) {
   const bounds = new maplibregl.LngLatBounds();
   const walk = (c) => (typeof c[0] === "number" ? bounds.extend(c) : c.forEach(walk));
   walk(geometry.coordinates);
   return bounds;
 }
 
-const SKI_LIFT_TYPES = {
+export const SKI_LIFT_TYPES = {
   chair_lift: t("Chairlift"),
   gondola: t("Gondola"),
   cable_car: t("Cable car"),
@@ -56,8 +63,8 @@ const SKI_LIFT_TYPES = {
   magic_carpet: t("Magic carpet"),
 };
 // Experimental: the status of a lift or piste linked to its resort's details file (`item`), in its tooltip.
-const SKI_STATES = { open: t("open"), closed: t("closed"), preparation: t("in preparation") };
-const SKI_DIFFICULTIES = {
+export const SKI_STATES = { open: t("open"), closed: t("closed"), preparation: t("in preparation") };
+export const SKI_DIFFICULTIES = {
   novice: t("novice"),
   easy: t("easy"),
   intermediate: t("intermediate"),
@@ -92,7 +99,7 @@ function skiStyleLayers(style, minZoom) {
 const skiProperties = (properties) =>
   Object.fromEntries(Object.entries(properties).filter(([, v]) => v != null && v !== false));
 
-function tileOf([lon, lat]) {
+export function tileOf([lon, lat]) {
   const n = 1024; // zoom 10
   const rad = (lat * Math.PI) / 180;
   return [Math.floor(((lon + 180) / 360) * n), Math.floor(((1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2) * n)];
@@ -108,7 +115,7 @@ function liftHeights(c) {
 
 // The heights of a lift's line's two ends, lowest first, or null without them.
 /** @param {number[][]} c @returns {[number, number] | null} */
-function liftEnds(c) {
+export function liftEnds(c) {
   const [a, b] = [c[0][2], c[c.length - 1][2]];
   return a === undefined || b === undefined ? null : [Math.round(Math.min(a, b)), Math.round(Math.max(a, b))];
 }
@@ -141,6 +148,7 @@ function skiFeatures(tile, names) {
         difficulty: run.difficulty,
         conv: run.conv,
         name: run.name,
+        ref: run.ref,
         lr: run.lr,
         item: run.item,
         tunnel: run.tunnel,
@@ -155,6 +163,7 @@ function skiFeatures(tile, names) {
     const properties = skiProperties({
       type: lift.type,
       name: lift.name,
+      ref: lift.ref,
       status: lift.status,
       tunnel: lift.tunnel,
       lr: lift.lr,
@@ -167,6 +176,8 @@ function skiFeatures(tile, names) {
         .filter(Boolean)
         .join(", "),
       heights: liftHeights(lift.c),
+      bottom: liftEnds(lift.c)?.[0],
+      top: liftEnds(lift.c)?.[1],
       resort: lift.lr && names.get(lift.lr),
     });
     const line = { type: "LineString", coordinates: lift.c };
@@ -231,8 +242,12 @@ function skiLayers(
   const draw = (key) => map.getSource(sources[key]).setData({ type: "FeatureCollection", features: data[key] });
 
   // Experimental: lifts and pistes linked to a resort's details file get its status (`state`), and the
-  // others of a resort with statuses "unknown"; the style draws each by it.
+  // others of a resort with statuses "unknown"; the style draws each by it. They also get its length (`length_m`,
+  // or `map_length_m`, measured on the map, when the source has none) and, for pistes (whose lines in the tiles have
+  // no elevation), their bottom and top on the map (`bottom`, `top`, `heights`, as the lifts have from their lines).
   const states = new Map(); // "<country>/<id>/<item id>" -> status
+  /** @type {Map<string, DetailsLift | DetailsSlope>} */
+  const items = new Map();
   const withStates = new Set(); // the resorts whose details are loaded
   const asked = new Set();
   const restyle = (f) => {
@@ -240,6 +255,14 @@ function skiLayers(
     const state = states.get(p.item) ?? (withStates.has(p.lr) ? "unknown" : null);
     if (state) p.state = state;
     else delete p.state;
+    const item = items.get(p.item);
+    if (!item) return;
+    if (item.length_m) p.length_m = item.length_m;
+    else if (item.map_length_m) p.map_length_m = item.map_length_m;
+    if (p.bottom == null && item.map_bottom_m != null && item.map_top_m != null) {
+      Object.assign(p, { bottom: item.map_bottom_m, top: item.map_top_m });
+      p.heights = `${p.bottom} → ${p.top} m (${p.top - p.bottom} m)`;
+    }
   };
   /** @param {SkiTile} tile */
   const loadStates = (tile) => {
@@ -252,8 +275,10 @@ function skiLayers(
         .then((details) => {
           if (!details) return;
           // Files with only the resort's bottom and top have no lists.
-          for (const i of [...(details.lifts ?? []), ...(details.slopes ?? [])])
+          for (const i of [...(details.lifts ?? []), ...(details.slopes ?? [])]) {
             if (i.status) states.set(`${resort}/${i.id}`, i.status);
+            items.set(`${resort}/${i.id}`, i);
+          }
           withStates.add(resort);
           for (const key of Object.keys(data)) {
             data[key].forEach(restyle);
@@ -309,6 +334,6 @@ function skiLayers(
 }
 
 // The pistes and lifts over the map, when there are ski tiles. Resolves once those in view are drawn (see skiLayers).
-function addPistes(map, ski, options = {}) {
+export function addPistes(map, ski, options = {}) {
   return ski ? skiLayers(map, ski, options) : Promise.resolve(null);
 }

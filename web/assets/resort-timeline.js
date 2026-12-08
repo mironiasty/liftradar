@@ -1,5 +1,5 @@
 // The resort page's "Change history": the season so far as events, worked out from the resort's history file
-// (history/<country>/<id>.json, the key numbers of every run). Shown by resort.js, which loads after this file.
+// (history/<country>/<id>.json, the key numbers of every run). Shown by resort.js.
 //
 // It compares each day with the day before, a row per day that changed. A day is its run with the most open (lifts,
 // then slopes): the other run of the day is ignored, so a morning not yet updated doesn't count as a closing.
@@ -10,6 +10,10 @@
 // - fresh snow of TIMELINE_SNOW_CM or more, once (sources repeat the same value for days).
 // The other changes of open lifts and slopes are minor, shown quieter.
 // Days without a report (no_report, or no status) are skipped: they say nothing about the resort.
+
+import { el } from "./dom.js";
+import { DATE_LOCALE, dateFormat, LANG, t } from "./i18n.js";
+import { LIFT_ICONS, liftIcon } from "./lifts.js";
 
 const TIMELINE_SNOW_CM = 10;
 // Rows shown before "Show all".
@@ -44,10 +48,10 @@ const timelineOpenness = (d) =>
   (d.status === "open" ? 1e8 : 0) + ((d.lifts_open ?? -1) + 1) * 1e4 + ((d.slopes_open ?? -1) + 1);
 
 // A time's day in Vienna, as YYYY-MM-DD (one formatter for every run: making one each time is slow).
-const VIENNA_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Vienna" });
+export const VIENNA_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Vienna" });
 
 /** @param {ResortHistory["runs"]} runs @returns {TimelineDay[]} */
-function timelineDays(runs) {
+export function timelineDays(runs) {
   /** @type {Map<string, TimelineDay>} */
   const days = new Map();
   /** @type {Map<string, number>} */
@@ -140,7 +144,7 @@ function timelineChange(d, prev, only) {
 
 // "Opened 2 lifts and 1 slope", "Closed 1 lift", "Opened 3 slopes, closed 1 lift", or null without a change.
 /** @param {TimelineChange} change */
-function changeTitle({ lifts, slopes }) {
+export function changeTitle({ lifts, slopes }) {
   const phrase = (/** @type {(n: number) => boolean} */ keep) =>
     [keep(lifts) && liftCount(Math.abs(lifts)), keep(slopes) && slopesActed(Math.abs(slopes))].filter(
       (p) => typeof p === "string",
@@ -155,7 +159,7 @@ function changeTitle({ lifts, slopes }) {
 }
 
 /** @param {TimelineDay[]} days @returns {TimelineEvent[]} oldest first */
-function timelineEvents(days) {
+export function timelineEvents(days) {
   /** @type {TimelineEvent[]} */
   const events = [];
   // Kept apart and merged by date at the end, so snow comes after the day's other events.
@@ -251,7 +255,7 @@ function timelineEvents(days) {
 // at the morning's run was closed all day. A change's time is its run's, or (filled in from the data branch's
 // history) a few minutes after it: it counts at the last run before.
 /** @param {LiftHistory} history @param {string[]} runTimes @returns {LiftDays[]} */
-function liftDays(history, runTimes) {
+export function liftDays(history, runTimes) {
   /** @type {Map<string, string>} the day's first run */
   const firstRun = new Map();
   for (const time of runTimes) {
@@ -307,7 +311,7 @@ function liftDays(history, runTimes) {
 // lift's first day is how it was found, not a change.
 /** @param {LiftDays[]} lifts
  * @returns {{ day: string, lift: LiftHistoryLift, what: "started"|"stopped", opened: string|null }[]} oldest first */
-function liftEvents(lifts) {
+export function liftEvents(lifts) {
   /** @type {{ day: string, lift: LiftHistoryLift, what: "started"|"stopped", opened: string|null }[]} */
   const events = [];
   for (const { lift, days } of lifts) {
@@ -324,7 +328,7 @@ function liftEvents(lifts) {
 }
 
 /** @param {string} day YYYY-MM-DD */
-const timelineDate = (day) =>
+export const timelineDate = (day) =>
   dateFormat(LANG === "en" ? "en-GB" : DATE_LOCALE, { day: "numeric", month: "short", timeZone: "UTC" }).format(
     new Date(`${day}T12:00:00Z`),
   );
@@ -446,8 +450,7 @@ function liftRow(day, events) {
 // Fills the card with the season's events, newest first, folded under its heading; hides it when there are none.
 // With the resort's lift history, each day's lifts that started and stopped go under the day's other rows.
 /** @param {ResortHistory["runs"]} runs @param {HTMLElement} card @param {LiftHistory | null} [lifts] */
-// biome-ignore lint/correctness/noUnusedVariables: resort.js uses it
-function timelineCard(runs, card, lifts = null) {
+export function timelineCard(runs, card, lifts = null) {
   const events = timelineEvents(timelineDays(runs)).reverse();
   /** @type {Map<string, LiftEvent[]>} */
   const liftsByDay = new Map();
@@ -510,8 +513,7 @@ function timelineCard(runs, card, lifts = null) {
 // it's been open or closed, and its days open; folded under its heading like the change history. Removed without a
 // lift history.
 /** @param {LiftHistory | null} history @param {ResortHistory["runs"]} runs @param {HTMLElement} card */
-// biome-ignore lint/correctness/noUnusedVariables: resort.js uses it
-function liftsCard(history, runs, card) {
+export function liftsCard(history, runs, card) {
   const lifts = history ? liftDays(history, runs.time).filter((l) => l.days.size) : [];
   if (!lifts.length) return card.remove();
   const days = [...new Set(lifts.flatMap((l) => [...l.days.keys()]))].sort();

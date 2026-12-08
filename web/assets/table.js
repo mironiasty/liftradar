@@ -1,6 +1,30 @@
 // index.html: one row per resort from json/index.json, with a search by name (or that of its ski area or region),
 // country, region and status filters and the sliders of "More filters" (the map's, in the same address params: see
-// FILTER_PARAMS in common.js), and sortable columns. Rows start with the most open slopes first.
+// FILTER_PARAMS in filters.js), and sortable columns. Rows start with the most open slopes first.
+
+import { COUNTRY_SLUGS } from "./countries.js";
+import { loadElevations, loadGroups, loadIndex, resortKey } from "./data.js";
+import { closeOnOutside, el } from "./dom.js";
+import { favoriteButton, favorites, onFavoritesChange } from "./favorites.js";
+import {
+  FILTER_PARAMS,
+  filterQuery,
+  inRange,
+  RANGE_FILTERS,
+  rangeText,
+  readPlaces,
+  readRange,
+  withFilters,
+  writeFilters,
+} from "./filters.js";
+import { capitalized, dash, fold, matchedAlias, pair, resortSearchText } from "./format.js";
+import { addHomePlace, chosePlace, homePlaceButton, placeName } from "./home-place.js";
+import { countryName, DATE_LOCALE, LANG, t } from "./i18n.js";
+import { comparePage, countryPagePath, LIST_KEY, rememberBack, resortPage } from "./pages.js";
+import { STATUS_LABELS, statusKey } from "./status.js";
+import { countryMenu, liftLoader, updatedText } from "./widgets.js";
+
+/** @import { EndElevations, RangeFilter } from "./filters.js" */
 
 const tbody = document.querySelector("tbody");
 const search = document.getElementById("search");
@@ -54,7 +78,7 @@ outside.addEventListener("click", () => showAllPlaces());
 const shownStatuses = new Set();
 // Each status chip's count element, by status.
 const statusCounts = new Map();
-// "More filters": a slider with two handles for each value, the map's and the apps' (RANGE_FILTERS in common.js), kept in
+// "More filters": a slider with two handles for each value, the map's and the apps' (RANGE_FILTERS in filters.js), kept in
 // the address by the same names as the map's: km=60-, lifts=-20, snow=50-100 (either end left out when open).
 /** @typedef {RangeFilter} Advanced */
 /** @type {EndElevations} */
@@ -212,7 +236,7 @@ const byKey = new Map();
 // &sort=-lifts_open; the filters as the map's, writeFilters()),
 // so going back to the list keeps them; resort.js's "All resorts" link reuses the last one (LIST_KEY).
 const saved = new URLSearchParams(location.search);
-// Without a place there, the visitor's region (common.js, "My region").
+// Without a place there, the visitor's region (home-place.js, "My region").
 addHomePlace(saved);
 
 // Same colours as the map.

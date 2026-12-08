@@ -1,7 +1,6 @@
 // What web/assets/*.js use without defining it: the libraries the pages load from a CDN, and short names for
 // the data's types (generated from its schemas next to this file) to use in JSDoc, e.g. /** @param {Resort} r */.
 
-declare const maplibregl: typeof import("maplibre-gl");
 // maplibre-contour, on the pages with contour lines (resort.html, map.html).
 declare const mlcontour: any;
 

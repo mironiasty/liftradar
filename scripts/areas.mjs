@@ -10,7 +10,7 @@
 //
 // The dev server (serve.mjs) builds a page as it's asked for, with areaPageFor.
 //
-// The site links to these pages (areaPage() in common.js), and the sitemap lists them.
+// The site links to these pages (areaPage() in pages.js), and the sitemap lists them.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -48,7 +48,7 @@ export async function areaPage(id, language, strings, { draw, seen = null }) {
   const t = translator(language, strings, seen);
   const url = (l) => `${SITE}${areaPagePath(l, id)}`;
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 0 });
-  // As viennaTime() in common.js: English keeps the Austrian format the site shows.
+  // As viennaTime() in i18n.js: English keeps the Austrian format the site shows.
   const time = new Intl.DateTimeFormat(language === "en" ? "de-AT" : language, {
     dateStyle: "medium",
     timeStyle: "short",

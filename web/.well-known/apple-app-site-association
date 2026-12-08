@@ -69,6 +69,16 @@
             "/": "/finder.html"
           },
           {
+            "/": "/area",
+            "comment": "A ski area's page, /area/<id> or ?g=<id>: the app's area page; not /areas"
+          },
+          {
+            "/": "/area/*"
+          },
+          {
+            "/": "/area.html"
+          },
+          {
             "/": "/cs",
             "comment": "The same pages in the site's other languages (DEVELOPMENT.md \"Translations\"); listed, not /<lang>/*, so that about, the API and the like stay the site's"
           },
@@ -125,6 +135,15 @@
           },
           {
             "/": "/cs/finder.html"
+          },
+          {
+            "/": "/cs/area"
+          },
+          {
+            "/": "/cs/area/*"
+          },
+          {
+            "/": "/cs/area.html"
           },
           {
             "/": "/de"
@@ -184,6 +203,15 @@
             "/": "/de/finder.html"
           },
           {
+            "/": "/de/area"
+          },
+          {
+            "/": "/de/area/*"
+          },
+          {
+            "/": "/de/area.html"
+          },
+          {
             "/": "/fr"
           },
           {
@@ -239,6 +267,15 @@
           },
           {
             "/": "/fr/finder.html"
+          },
+          {
+            "/": "/fr/area"
+          },
+          {
+            "/": "/fr/area/*"
+          },
+          {
+            "/": "/fr/area.html"
           },
           {
             "/": "/it"
@@ -298,6 +335,15 @@
             "/": "/it/finder.html"
           },
           {
+            "/": "/it/area"
+          },
+          {
+            "/": "/it/area/*"
+          },
+          {
+            "/": "/it/area.html"
+          },
+          {
             "/": "/pl"
           },
           {
@@ -353,6 +399,15 @@
           },
           {
             "/": "/pl/finder.html"
+          },
+          {
+            "/": "/pl/area"
+          },
+          {
+            "/": "/pl/area/*"
+          },
+          {
+            "/": "/pl/area.html"
           }
         ]
       }

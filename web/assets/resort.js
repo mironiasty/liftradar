@@ -1,7 +1,30 @@
 // resort.html?r=<country>/<id>: everything in one resort's JSON, its area on the
-// map (with the resorts around it) and its history (key numbers of past runs). The page loads
-// resort-lists.js, resort-map.js and resort-weather.js first, sharing their top-level names, then this
-// file, which shows the resort (show(), at the end).
+// map (with the resorts around it) and its history (key numbers of past runs), with resort-lists.js, resort-map.js,
+// resort-weather.js and resort-timeline.js; this file shows the resort (show(), at the end).
+
+import { chart } from "./chart.js";
+import { historyPath, loadGroups, loadIndex, resortKey, resortPath } from "./data.js";
+import { closeOnOutside, el } from "./dom.js";
+import { favoriteButton } from "./favorites.js";
+import { pair, present } from "./format.js";
+import { countryName, DATE_LOCALE, LANG, t, viennaTime } from "./i18n.js";
+import { areaPage, backLink, countryPagePath, moveTo, resortOnMap, resortPage } from "./pages.js";
+import { breakdown, label, listsDrawn, stations } from "./resort-lists.js";
+import { mapItemsReady, resortMap } from "./resort-map.js";
+import { liftsCard, timelineCard } from "./resort-timeline.js";
+import { weatherCard } from "./resort-weather.js";
+import {
+  dangerName,
+  mainCountry,
+  orderedMembers,
+  reportTimes,
+  STATUS_COLORS,
+  STATUS_LABELS,
+  statusKey,
+} from "./status.js";
+import { compareLink, fnuggCredit, liftLoader, memberSummary, meter, sourceItem, tile } from "./widgets.js";
+// The header's pin ("My region"), on every page.
+import "./home-place.js";
 
 const DANGER_LEVELS = { low: 1, moderate: 2, considerable: 3, high: 4, very_high: 5 };
 const PERIODS = { all_day: "", earlier: t("morning"), later: t("afternoon") };
@@ -18,7 +41,6 @@ const PROBLEMS = {
 const HISTORY_DAYS = 30;
 
 const page = document.getElementById("page");
-const label = (text) => text.replaceAll("_", " ");
 
 function fail(message) {
   page.replaceChildren(el("p", {}, message, " ", el("a", { href: "./" }, t("See all resorts"))));
@@ -613,8 +635,7 @@ async function render(r, { details = null, weather = null, built = false } = {})
 
 // The resort's page at build time (scripts/resorts.mjs): the page's HTML, drawn from the resort's files.
 /** @param {Resort} r @param {ResortDetails | null} details @param {ResortWeather | null} weather */
-// biome-ignore lint/correctness/noUnusedVariables: scripts/resorts.mjs calls it
-async function prerender(r, details, weather) {
+export async function prerender(r, details, weather) {
   await render(r, { details, weather });
   return page.innerHTML;
 }

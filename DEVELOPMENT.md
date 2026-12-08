@@ -83,7 +83,7 @@ workers.dev and the addresses with filters aren't taken for duplicates.
 The table (`resorts.html`, `assets/table.js`, `assets/resorts.css`) and the map (`map.html`, `assets/map.js`) have the same filters, as the
 apps do: status, country and region, and a slider with two handles for each of the ski area's size (km of slopes), all
 its lifts, all its slopes, its open lifts, its open km of slopes, the snow on the mountain, the fresh snow, its highest
-point and its vertical drop (`RANGE_FILTERS` in `assets/common.js`; the table's "More filters", the map's "Size of the
+point and its vertical drop (`RANGE_FILTERS` in `assets/filters.js`; the table's "More filters", the map's "Size of the
 area" and "Today"). The sliders (`.range` in `style.css`) go by uneven steps, the last one "no upper limit", and a
 resort without the value is left out while its filter is set. The highest point and the vertical drop are its highest
 and lowest lift or slope from the ski tiles' `elevations.json` (see [Ski tiles](#ski-tiles)), loaded after the page;
@@ -91,7 +91,7 @@ without the tiles, those two filters leave nothing. The table also searches by n
 (`sort`); the map keeps its markers' number in `localStorage`, not in the address.
 
 Both keep the filters in the address in the same form (`readPlaces()`, `writeFilters()` and `withFilters()` in
-`common.js`), so a link to either can be shared, and each page links to the other with its filters: the table's
+`filters.js`), so a link to either can be shared, and each page links to the other with its filters: the table's
 "Show them on the map →" beside the count, the map's header link to the table and its "Show them in the table →"
 under the filters.
 
@@ -115,7 +115,7 @@ A visitor can make one place their region: a country, or one region of it, with 
 the place filter of the table, the map (in its bar of active filters, while one place is chosen), Today and Stats.
 It's kept only in the browser, like the favourites (`localStorage` `home-place`, `{"country": "at", "region":
 "Tirol"}`, `region` empty for a whole country), and the pin, filled ("My region"), forgets it again. The code is in
-`common.js` (`homePlace()`, `addHomePlace()`, `chosePlace()`, `homePlaceButton()`, `homePlaceMenu()`).
+`home-place.js` (`homePlace()`, `addHomePlace()`, `chosePlace()`, `homePlaceButton()`, `homePlaceMenu()`).
 
 - Those four pages open with it when their address names no place (`country=`, `region=`): it's put in their
   params as `?country=at&region=Tirol` and so in the address, as if chosen there. An address with a place always
@@ -151,7 +151,7 @@ resorts, lifts and km, and its open resorts over the last 30 days from `json/sta
 today (the most open km, then the biggest of the others when fewer are open), every ski region
 (a shared pass) from `json/groups.json` (each to its page, with how many of its resorts are open) and where the data comes from. On
 a phone it shows less: fewer news rows, tiles and big resorts, and the countries as rows without graphs. It draws the small map with
-`miniMap()` in `assets/common.js`.
+`miniMap()` in `assets/home.js`.
 
 The build draws it in each language (`scripts/home.mjs`, after `changes.mjs`, with `home.js` run as for the other
 drawn pages, [Resort pages](#resort-pages)): what's the same for everyone (`drawPage()`: the update time, the day's
@@ -253,17 +253,18 @@ The score shows in a ring that fills as far as it goes.
 
 ## App links
 
-The phone apps (TrailRider's repo, `apps/liftradar`) open the site's pages they can show, when the site vouches for
+The phone apps (the liftradar-mobile repo) open the site's pages they can show, when the site vouches for
 them: the first page (`/`), `/resort?r=<country>/<id>[&view=3d]` and `/resort/<country>/<id>` (the apps read the
 resort from the path from their next version on; the one before opens its first screen), the 3D page (`/3d?r=…`), the map (`/map[?r=…]`,
 with the filters of [Filters](#filters): a link with them replaces the app's), the table (`/resorts`, with its filters: the
 apps' Resorts tab, on the same filters as their map; an app from before it: on Android the browser, on iOS the app as it was)
 and the Today page (`/today`, each day's `/changes/<day>`, but not the feeds beside them, `/changes/<country>.xml`; the
 apps' Today tab; an app from before it: on Android the browser, on iOS the app as it was), the stats page (`/stats`: the
-apps' Today tab, on its Stats) and the resort finder (`/finder`, with its answers, `?days=3&level=beginner&country=at…`:
-the apps' "Where to go" tab with them; an app from before them: on Android the browser, on iOS the app as it was), in
-each language (`/pl/`, `/pl/resort`, `/pl/resort/<country>/<id>`…) and as `.html`. Not the site's other pages (about,
-the API, the JSON files), which a link still opens in the browser. `.well-known/apple-app-site-association` does it for iOS (the company team's app
+apps' Today tab, on its Stats), the resort finder (`/finder`, with its answers, `?days=3&level=beginner&country=at…`:
+the apps' "Where to go" tab with them; an app from before them: on Android the browser, on iOS the app as it was) and a
+ski area's page (`/area/<id>`, `/area?g=<id>`: the apps' area page from their next version on; one before opens its
+first screen), in each language (`/pl/`, `/pl/resort`, `/pl/resort/<country>/<id>`…) and as `.html`. Not the site's
+other pages (about, the API, the JSON files), which a link still opens in the browser. `.well-known/apple-app-site-association` does it for iOS (the company team's app
 ID, `85CCW66723.eu.liftradar.app`; `_headers` serves it as JSON), once the app has the Associated Domains
 capability. Android's `.well-known/assetlinks.json` names the app (`eu.liftradar.app`) by the SHA-256 fingerprint of
 the key Google Play signs it with (Play Console, the app signing key's certificate); Android checks it when the app
@@ -366,7 +367,9 @@ npm run format     # format the JS, the CSS and the Python (scripts/, ski-tiles/
 
 `npm run check` also runs TypeScript over `assets/*.js`, so a field the data doesn't have, or a value that
 can be `null` used as if it couldn't, fails the check. Only checked: the pages still load the plain `.js`
-files, with no build step. Types go in JSDoc comments, e.g. `/** @param {IndexResort} r */`.
+files, with no build step (the deploy bundles them, see [Scripts](#scripts)). Types go in JSDoc comments, e.g.
+`/** @param {IndexResort} r */`, and a type another module defines comes with `/** @import { Place } from
+"./home-place.js" */`.
 
 - `types/*.d.ts` other than `globals.d.ts` are the data's types, generated by `npm run types` from the
   fetcher's JSON Schemas in `schema/`, the ski tiles' `ski-tiles/ski-tile.schema.json` and the Today page's
@@ -374,10 +377,11 @@ files, with no build step. Types go in JSDoc comments, e.g. `/** @param {IndexRe
   every field it writes as required (a missing value is `null`), all but the deprecated `errors`. Run it
   after a schema change; `npm run check` fails while they differ (with `schema/` linked, as above).
 - `types/globals.d.ts` gives them short names (`Index`, `IndexResort`, `Resort`, `ResortHistory`, `Stats`,
-  `SkiTile`, `SkiLift`, ...), and declares `maplibregl` and `mlcontour`, which the pages load from a CDN.
+  `SkiTile`, `SkiLift`, ...), and declares `mlcontour`, which the map pages load from a CDN (MapLibre's types come
+  with its import).
   The pages' own elements (`getElementById`, `querySelector`) are typed `any`: the check is for the data.
-- `jsconfig.json` checks each page with the scripts it loads (`types/pages/*.json`): the pages' own
-  scripts share top-level names. A new page or script goes in there too.
+- `jsconfig.json` checks every script in `assets/` (`types/pages/site.json`: modules, each with its imports) and
+  the Worker's (`types/pages/mcp.json`). A new script is checked as it is.
 
 ## Sources page
 
@@ -468,7 +472,7 @@ today's numbers, when it was checked), its canonical address, language alternate
 page's relative links as from its language's folder), the language menu's links to the resort in each language, and
 JSON-LD (`SkiResort`, with the resort's `aliases` as its `alternateName`, and breadcrumbs).
 
-The page itself is drawn by its own scripts (`assets/resort*.js`, `common.js`), run in Node on a DOM of the page
+The page itself is drawn by its own module (`assets/resort.js` and what it imports, bundled, see [Scripts](#scripts)), run in Node on a DOM of the page
 ([linkedom](https://github.com/WebReflection/linkedom), only in the build: the pages load no npm package), with
 `window.PRERENDER` set and `fetch` reading the data's files. Everything but the map and the charts is in the HTML
 (the lifts and slopes by type, their full lists from the details file, the forecast, the stations, the avalanche
@@ -476,10 +480,10 @@ bulletin, the change history, the groups, or the resorts nearby for a resort in 
 once, before its scripts run and without fetching the data, and link previews have it too. The page carries the files it was drawn from (the resort, its
 details and forecast, `<script type="application/json" id="resort-data">`): in the browser `resort.js` draws it again
 from them, the same, rather than reading them again, with what only works there (the map, the charts, the
-favourite's star, the back link (to the page the visitor came from in this tab: the table with its filters, the home page, Today, a country's, an area's or the map, each of which calls `rememberBack()` in `common.js`), the buttons, the forecast for the hour), and keeps the cards that needed
+favourite's star, the back link (to the page the visitor came from in this tab: the table with its filters, the home page, Today, a country's, an area's or the map, each of which calls `rememberBack()` in `pages.js`), the buttons, the forecast for the hour), and keeps the cards that needed
 more files (the groups, the resorts nearby, the change history until the history is in, and the hidden "Lifts this
 season" card it fills then). `resort?r=…` (the old
-address, in links and bookmarks) reads the resort and sends the visitor to its page (`moveTo()` in `common.js`), with
+address, in links and bookmarks) reads the resort and sends the visitor to its page (`moveTo()` in `pages.js`), with
 the rest of the query (`?tab=`, `?view=3d`); a village merged into an area goes to the area's, the `id` in its file. What runs at build time can't wait for a click or a map: `mapItemsReady(null)`, listeners are
 dropped, and `render()` resolves once everything else is drawn. The drawn HTML has inline styles (`--c` and the
 like), as the scripts make it: `npm run check` validates the sample pages (and the translated ones, whose English is
@@ -497,7 +501,7 @@ as it is and draws those two; `area?g=…` sends the visitor to the group's page
 (see [Country pages](#country-pages)). The shared part, running a page's scripts on a DOM, is
 `scripts/prerender.mjs`, with the made-up data `npm run check` draws the sample pages from.
 
-The site links to these pages (`resortPage()` and `areaPage()` in `common.js`, relative to the language's folder:
+The site links to these pages (`resortPage()` and `areaPage()` in `pages.js`, relative to the language's folder:
 `resort/at/soelden`), the sitemap lists them, and the build doesn't go out without them. A resort whose file can't be
 read gets no page (a warning in the build). `INDEXED` in `resorts.mjs` and `areas.mjs` can make them `noindex` again.
 To check a change before it goes out: run "Deploy site" (`pages.yml`) by hand on the branch, with "preview": the version is
@@ -523,8 +527,8 @@ same page for each day of the season, with links to the day before and after and
   last), and for each country `experimental/changes/recent/<country>.json` (its entries of the last 7 days, newest
   first, each with its `day`), which the country and area pages read for their "Latest changes" card
   (`assets/changes.js`, which also puts each entry in words: `changeText()`). **Experimental**: `api.html` and
-  `openapi.json` list them under "Experimental", with the other experimental files. The site, the MCP server's `get_changes` and the LiftRadar app (TrailRider's
-  `apps/liftradar/`, its "Today" tab) read the day's file and `days.json`, so they keep to their JSON Schemas,
+  `openapi.json` list them under "Experimental", with the other experimental files. The site, the MCP server's `get_changes` and the LiftRadar app (the
+  liftradar-mobile repo, its "Today" tab) read the day's file and `days.json`, so they keep to their JSON Schemas,
   `scripts/changes-day.schema.json` and `scripts/changes-days.schema.json`: fields may be added, one there keeps its
   meaning, and a change of format is a new file name (an app in the store reads them for months). The build puts
   them next to the files, as `experimental/changes/day.schema.json` and `days.schema.json`, and stops when a file it
@@ -562,7 +566,7 @@ tools read the same files through the assets binding (`env.ASSETS`), so they alw
 
 - `search_resorts`: `json/index.json`, filtered by country, status, name (also its `aliases`, its region's, and its
   linked ski area's and ski region's from `json/groups.json`, as the site's search: `resortSearchText` in
-  `common.js`), snow, open lifts or distance from a point, and sorted. A resort found by an alias alone says which
+  `format.js`), snow, open lifts or distance from a point, and sorted. A resort found by an alias alone says which
   (`matched_alias`).
 - `get_resort`: `json/<country>/<id>.json`.
 - `get_resort_lifts`: `json/<country>/<id>.details.json` (only resorts whose source lists every lift and slope),
@@ -649,7 +653,7 @@ far, put a new `WEBHOOK_PATH`: subscriptions stay.
 
 `https://tiles.liftradar.eu/ski/` has the lifts, pistes and ski areas of [OpenSkiData](https://openskidata.org) cut
 into static tiles, and each resort's outline and map point. The map and resort pages draw them (`assets/ski.js`, from
-`SKI_URL` in `assets/common.js`: `/ski/v1` on localhost, where `npm run dev` serves them with the data),
+`SKI_URL` in `assets/data.js`: `/ski/v1` on localhost, where `npm run dev` serves them with the data),
 and apps use the tiles to recognise lifts in a GPS track (TrailRider). They aren't in git:
 `.github/workflows/ski.yml` builds them on Mondays at 03:00 UTC (started by the Cloudflare Worker
 `liftradar-trigger`, in liftradar-fetcher's `deploy/trigger/`, as GitHub's own schedule skips runs),
@@ -704,7 +708,8 @@ once a day; its own vector tiles may not be used directly.
   sled…), `difficulty`, `conv` (the colour convention when not European: `north_america`, `japan`),
   `name`, `ref`, `grooming`, `lit`, `oneway`, `gladed`, `patrolled`, `tunnel`, `shared` (on a stretch two pistes
   share, numbered for both and as hard as the easier: the harder one's difficulty, whose colour edges it on the maps),
-  `osm` (not unique: OpenSkiData splits some ways into several runs), `lr`, `areas`, and `c`
+  `osm` (its way's, also when OpenSkiData lists a ski route relation first, as on every piste of Saalbach's "The
+  Challenge"; not unique: OpenSkiData splits some ways into several runs), `lr`, `areas`, and `c`
   (`[lon, lat]`) or, for a piste drawn as an area, `poly` (polygon rings). Empty values are left out.
   OpenSkiData makes runs of a ski route relation's members, the lifts the route rides included (Saalbach's
   "The Challenge", the Sellaronda): a run made only from relations loses each segment lying along a lift
@@ -728,7 +733,12 @@ with `python3 ski-tiles/lift_links.py ../liftradar-data/json ski`.
 It then measures them, for `lengths.json`: a lift is its OSM lines (its sections) along the slope; a slope its
 linked segments, and those joined to them (ends within 25 m) that carry its number or one of their names in the
 same resort, as OpenSkiData cuts a piste into pieces named differently ("Hochalmkar", only "52", none, "42, 43, 40");
-runs made from route relations are left out, their members being runs too, and so are pistes drawn only as areas.
+runs made from route relations alone are left out, their members being runs too, and so are pistes drawn only as areas.
+A ski route's name and number, which OpenSkiData adds to its pistes' ("The Challenge, Tirol-Runde, 146"), join
+nothing: a name or number on pieces of three or more numbered slopes of the resort is taken for a route's. Many of
+Saalbach's slopes came out at a tenth of their length before (7.12.2026: 58 at 100 m of 1,480 m, now 1,400 m).
+The segments a slope is measured on get its `item` too (a shared one keeps the first), so the map draws its status
+all along it, not only on the pieces matched by name and number.
 Against the lengths the sources give, lifts agree within 20% nine times in ten (median 1.01); slopes come out a
 fifth shorter at the median, by resort much as the resorts' advertised km against OpenSkiData's (Pitztal and the
 Stubaier Gletscher about half, Saalbach's certified lengths and Tarvisio about the same). The resort page shows
@@ -792,7 +802,7 @@ them.
 ## Ski map style
 
 `assets/ski-style.json` is how the maps draw the ski tiles, on the site (`assets/ski.js`) and in the phone apps
-(TrailRider's repo, `apps/liftradar`), which fetch it from `https://liftradar.eu/assets/ski-style.json`: change the
+(the liftradar-mobile repo), which fetch it from `https://liftradar.eu/assets/ski-style.json`: change the
 look there and the apps follow, without a release of their own. It holds MapLibre layers whose values may name
 `colors` (one set per theme) and `defs` (expressions, which may name others) as `"@name"`; a client replaces each with
 its value, the theme's colours first, then adds the layers under the base map's labels (those with
@@ -802,7 +812,9 @@ the tiles have them, plus `state`, the status from the details file (`unknown` f
 statuses). Two values come from the client as MapLibre's global state: `picked`, the resort hovered or tapped,
 and `highlight`, the resort of a resort page or 3D view (its lines strong, the others faded), or the resorts of a ski
 area's page as `|at/a|at/b|` (each found in it, so a single key works as before). `minZoom` is
-where the pistes and lifts start; the site's resort page draws them from further out.
+where the pistes and lifts start; the site's resort page draws them from further out. Names go along the lines once zoomed
+in: the lifts' from zoom 12.5 (bold), the downhill pistes' from 13 (not those of areas liftradar has no resort for),
+each its `ref` when it has no name.
 
 The apps put their own roads under the first layer whose id starts with `ski-` (and their town names between the
 ski style and the basemap's labels): keep that prefix on every layer. `node scripts/ski-style-check.mjs` (in `npm run check`) checks every name and that the result is a valid
@@ -811,50 +823,86 @@ lists: the apps fill only those. A change that older apps can't draw needs a new
 
 ## 3D engine
 
-TrailRider's resort viewer (its `web/src/viewer.ts`, `docs/3d-engine-plan.md`) draws `3d.html` where the
-browser has WebGPU (`assets/scene.js` loads the version `/engine.json` pins). It isn't in git: TrailRider (`../trailrider`, a private repo)
-publishes it with `npm run viewer -- --release` on this repo's release `viewer-<commit>` as
-`viewer.tar.gz` (`viewer.js`, the engine's WebAssembly beside it, and its types, `viewer.d.ts`).
-`engine.json` pins one by its `tag` and the archive's `sha256`; `scripts/engine.mjs` downloads that,
-checks it and unpacks it into `web/engine/<tag>/`, with a copy of the pin in `web/engine.json` (both git-ignored), and every deploy does the same into the
-site, so each version has its own address, cached for good (`_headers`). A new engine reaches the site
-only when the pin moves. Without it (GitHub failing) the deploy goes on without `/engine/`.
+liftradar-engine's resort viewer (https://github.com/mironiasty/liftradar-engine, a public repo; its
+`web/src/viewer.ts`) draws `3d.html` where the browser has WebGPU (`assets/scene.js` loads the version
+`/engine.json` pins). It isn't in git: each engine release `v<version>` carries it as `viewer-<version>.tar.gz`
+(`viewer.js`, the engine's WebAssembly beside it, and its types, `viewer.d.ts`), with the archives' sums in
+`SHA256SUMS`. `engine.json` pins one by its `tag` (`v<version>`) and the archive's `sha256`; `scripts/engine.mjs`
+downloads that, checks it and unpacks it into `web/engine/<tag>/`, with a copy of the pin in `web/engine.json`
+(both git-ignored), and every deploy does the same into the site, so each version has its own address, cached for
+good (`_headers`). A new engine reaches the site only when the pin moves. Without it (GitHub failing) the deploy
+goes on without `/engine/`.
 
 To move the site to a newer engine:
 
-1. In TrailRider, on a commit that is pushed, with nothing uncommitted (the release names the commit):
-   `cd web && npm run viewer -- --release`. It builds the core's WebAssembly (Rust, as TrailRider's README
-   says) and the viewer, publishes them on this repo's pre-release `viewer-<commit>` (`gh`, logged in with
-   write access here; never the repo's "Latest", which stays the ski tiles'), and prints the pin. Without
-   `--release` it only builds and packs, to try. The releases so far: `gh release list`.
-2. Put that pin in `engine.json`, and run `node scripts/engine.mjs` to fetch it into `web/engine/<tag>/`.
+1. Pick the engine's release (`gh release list -R mironiasty/liftradar-engine`; liftradar-engine's
+   `tools/release.sh` makes them) and take its viewer's sum:
+   `gh release download v<version> -R mironiasty/liftradar-engine -p SHA256SUMS -O - | grep viewer`.
+2. Put `v<version>` and that sum in `engine.json`, and run `node scripts/engine.mjs` to fetch it into
+   `web/engine/<tag>/`.
 3. Compare the new `web/engine/<tag>/viewer.d.ts` with `types/viewer.d.ts`, the copy `assets/scene.js` is type
-   checked against: if they differ, copy it over, and `npm run check` points at what in `scene.js` no longer
-   fits the viewer's options or calls.
+   checked against: if they differ, copy it over (keeping its header), and `npm run check` points at what in
+   `scene.js` no longer fits the viewer's options or calls.
 4. Open `3d.html?r=<country>/<id>` in a browser with WebGPU, with the data from liftradar.eu (`json/`,
-   `history/` and `ski/` aren't on `main`), `npm run check`, and commit `engine.json` ("3D map:
-   TrailRider's engine at <commit>", what changed in it), with `types/viewer.d.ts` if it changed. The deploy
-   fetches the engine; the old versions stay on GitHub, so moving the pin back is a revert. Old
-   `web/engine/<tag>/` folders here can be deleted.
+   `history/` and `ski/` aren't on `main`), `npm run check`, and commit `engine.json` ("3D map: liftradar-engine
+   <version>", what changed in it), with `types/viewer.d.ts` if it changed. The deploy fetches the engine; the
+   old versions stay on GitHub, so moving the pin back is a revert. Old `web/engine/<tag>/` folders here can be
+   deleted. The engines before 0.1.0 came from TrailRider, as this repo's pre-releases `viewer-<commit>`.
 
 ## Scripts
 
-The pages load `assets/common.js` and then their own script, sharing its top-level names: a
-name that's new there also goes in `javascript.globals` in `biome.json`. The resort page's script is in four, by
-job, after `lifts.js` (the lift types' icons and names, which the Today page loads too): `resort-lists.js` (lifts by type, slopes by difficulty, every lift and slope), `resort-map.js`, `resort-weather.js`,
-then `resort.js`, which shows the resort with them (its `show()` runs as it loads, so it comes last). A name one of
-them takes from another goes in those globals too, and the file that defines it marks it
-`// biome-ignore lint/correctness/noUnusedVariables` with the file that uses it. The map and resort pages
-also load MapLibre GL JS 5 (from cdnjs; version 6 is only an ES module there), maplibre-contour
-(jsDelivr), `assets/basemap.js` (the base map: OpenFreeMap's Positron, or Fiord in dark mode, with
-labels in the page's language, peaks, and hillshading and contours from Terrain Tiles) and
-`assets/ski.js` (outlines, points, pistes and lifts from the ski tiles). Each file from a CDN carries its
-`integrity` hash (three.js's, and the `three.core.js` it imports, in `3d.html`'s import map), so the browser refuses
-anything else: a new version needs its new hash, from cdnjs's page of the file or
+The site's scripts in `assets/` are ES modules, each importing what it uses: a page loads one, its own (`<script
+type="module" src="/assets/<page>.js">`), and the browser loads what it imports. Two are classic scripts, sharing
+nothing but a global: `lang.js`, in the head, which sends a visitor to their language before anything else runs, and
+`finder-core.js` (`FinderCore`, see [Resort finder](#resort-finder)), which the apps run as it is and the finder page
+loads before its module. `npm run dev` serves the modules as they are; the build bundles them (below).
+
+The modules several pages share:
+
+- `i18n.js`: the page's language, its translations (`t()`), dates (`viennaTime()`, `dateFormat()`), country names.
+- `dom.js`: `el()`, and `closeOnOutside()` for a popover.
+- `data.js`: the data's addresses and loading them (`loadIndex()`, `loadGroups()`, `loadElevations()`, `SKI_URL`), a
+  resort's files and its key (`resortKey()`, "country/id").
+- `pages.js`: the site's own pages' addresses (`resortPage()`, `areaPage()`, `countryPagePath()`, ...), and the back
+  link (`rememberBack()`, `backLink()`).
+- `format.js`: values as shown (`present()`, `dash()`, `pair()`, `capitalized()`) and names as searched (`fold()`,
+  `resortSearchText()`).
+- `status.js`: a resort's status, its colour and label, the avalanche danger, a stale report, its lifts and slopes in
+  words, a group's members in order, the resorts' totals.
+- `filters.js`: the filters the table and the map share, in the address (see [Filters](#filters)).
+- `favorites.js`: the favourites, and their star.
+- `widgets.js`: the small parts of several pages: the time of the data, the country menu, the loader, sources and
+  credits, the key numbers' tiles, a group member's line, the link to compare.
+- `chart.js`: the step charts.
+- `home-place.js`: the visitor's region (see [My region](#my-region)), and its pin in the header, drawn as it loads:
+  every page with the header imports it, those that use nothing of it with `import "./home-place.js"`.
+
+`format.js` and `status.js` make no elements: they're the place for what isn't about the page. The resort page's
+module, `resort.js`, shows the resort (its `show()` runs as it loads) with `resort-lists.js` (lifts by type, slopes by
+difficulty, every lift and slope), `resort-map.js`, `resort-weather.js` and `resort-timeline.js`, and `lifts.js` (the
+lift types' icons and names, which the Today page imports too). A page the build draws (resort, area, country, home,
+sources, Today's days) exports its `prerender()`.
+
+The map pages (map, resort, area, country, 3D) import MapLibre GL JS 6 (jsDelivr) as `maplibre-gl`, which their import
+map resolves; maplibre-contour (jsDelivr, the global `mlcontour`) is a classic script with `defer` before the page's
+module, so it has run when the module does. `assets/basemap.js` draws the base map (OpenFreeMap's Positron, or Fiord
+in dark mode, with labels in the page's language, peaks, and hillshading and contours from Terrain Tiles) and
+`assets/ski.js` the outlines, points, pistes and lifts from the ski tiles. Each file from a CDN carries its
+`integrity` hash (MapLibre's module and the `maplibre-gl-shared.mjs` it imports, and on `3d.html` three.js's and the
+`three.core.js` it imports, in the page's import map), so the browser refuses anything else; MapLibre's worker,
+`maplibre-gl-worker.mjs`, loads from beside its module, outside the import map's reach. A new version needs its new
+hashes, from cdnjs's page of the file or
 `curl -s <url> | openssl dgst -sha384 -binary | openssl base64 -A`.
 
-`3d.html` also loads `assets/scene.js`, an ES module (it still sees the shared names). Where the browser
-has WebGPU it draws the resort with TrailRider's engine (see "3D engine"): the realistic map from the
+The build (`scripts/build.mjs`) bundles each page's module with esbuild into one file in its place, minified, and
+what several pages import into chunks of their own (`assets/chunk-<hash>.js`, cached once for all of them); MapLibre
+and three.js stay on their CDN. The modules no page loads itself are then left out of the site. The build's own runs
+of the pages in Node (`prerender.mjs`, and `changes.mjs` for the change history's rules) bundle them the same way, as
+one classic script (`scripts/bundle.mjs`), without MapLibre. `translate.mjs` gives a page the translations of every
+module it imports, in `window.STRINGS`, before its module.
+
+`3d.html`'s module is `assets/scene.js`. Where the browser
+has WebGPU it draws the resort with liftradar-engine (see "3D engine"): the realistic map from the
 Terrain Tiles' elevation and this site's ski tiles, every lift as what it is, the villages round it with
 their houses, roads and names (OpenFreeMap's tiles, the engine fetches them; the page writes the names it
 gives, `onLabels`, and credits OpenFreeMap when it drew them), a card for a clicked lift or

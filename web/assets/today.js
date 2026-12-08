@@ -3,6 +3,16 @@
 // and json/index.json for the resorts' names. At /today the latest day; at /changes/<day> (a copy of the page the
 // build writes for each day, DEVELOPMENT.md "Today page") that day. Filtered by country, region and favourites.
 
+import { loadIndex, resortKey } from "./data.js";
+import { closeOnOutside, el } from "./dom.js";
+import { favorites } from "./favorites.js";
+import { capitalized } from "./format.js";
+import { addHomePlace, chosePlace, homePlaceButton } from "./home-place.js";
+import { countryName, DATE_LOCALE, dateFormat, LANG, t, viennaTime } from "./i18n.js";
+import { LIFT_TYPE, liftIcon } from "./lifts.js";
+import { rememberBack, resortPage } from "./pages.js";
+import { countryMenu, liftLoader, tile } from "./widgets.js";
+
 const CHANGES_URL = "/experimental/changes";
 // Rows shown in a list before "Show all".
 const NEWS_ROWS = 8;
@@ -20,7 +30,7 @@ const updatedMenu = /** @type {HTMLDetailsElement} */ (document.querySelector(".
 closeOnOutside(updatedMenu);
 
 const saved = new URLSearchParams(location.search);
-// Without a place there, the visitor's region (common.js, "My region").
+// Without a place there, the visitor's region (home-place.js, "My region").
 addHomePlace(saved);
 // Set by the build (scripts/changes.mjs), which draws each day's page with prerender().
 const PRERENDERING = Boolean(window.PRERENDER);
@@ -555,8 +565,7 @@ function summary() {
 // The page of a day at build time (scripts/changes.mjs): the inside of <main> as HTML, its title and description;
 // null without the day.
 /** @param {string} day */
-// biome-ignore lint/correctness/noUnusedVariables: scripts/changes.mjs calls it
-async function prerender(day) {
+export async function prerender(day) {
   askedDay = day;
   file = /** @type {any} */ (null);
   await start();

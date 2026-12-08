@@ -1,0 +1,6 @@
+{
+  // The site's scripts (web/assets/*.js): ES modules, each importing what it uses, but for lang.js and finder-core.js
+  // (classic scripts: lang.js runs first, in the head; the apps run finder-core.js too).
+  "extends": "../base.json",
+  "include": ["../../web/assets/*.js", "../globals.d.ts"]
+}

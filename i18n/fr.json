@@ -862,7 +862,10 @@
   "The date it last snowed": "La date de la dernière chute de neige",
   "The snow conditions, in the source's words": "Les conditions de neige, dans les mots de la source",
   "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> and <code>condition</code>": "Les stations de mesure : <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> et <code>condition</code>",
-  "Open and total by type: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>other</code>": "Ouvertes et au total par type : <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>other</code>",
+  "api-lifts-by-type": {
+    "text": "Ouvertes et au total par type : <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>metro</code>, <code>other</code>",
+    "en": "a2421c7a"
+  },
   "Open and total by difficulty: <code>easy</code>, <code>intermediate</code>, <code>difficult</code>, <code>ski_route</code>, <code>other</code>": "Ouvertes et au total par difficulté : <code>easy</code>, <code>intermediate</code>, <code>difficult</code>, <code>ski_route</code>, <code>other</code>",
   "api-avalanche": {
     "text": "Le bulletin de son massif : <code>danger_level</code>, le plus élevé de la journée (1 faible – 5 très fort), <code>ratings</code> par altitude (<code>lower_bound</code>, <code>upper_bound</code>, en m) et moment de la journée (<code>period</code> : <code>all_day</code>, <code>earlier</code>, <code>later</code>), chacun avec un <code>level</code> : le niveau de danger, ou <code>no_snow</code> ou <code>no_rating</code> ; <code>problems</code>, et <code>valid_from</code> et <code>valid_until</code> ; <code>null</code> hors saison",
@@ -1113,5 +1116,7 @@
   "Start over": "Recommencer",
   "Not sure where to go yet?": "Vous ne savez pas encore où aller ?",
   "Tell us when, for how long and who's skiing, and we rank the resorts for your trip.": "Dites-nous quand, pour combien de temps et qui skie, et nous classons les stations pour votre séjour.",
-  "Beta": "Bêta"
+  "Beta": "Bêta",
+  "Metro": "Métro",
+  "Metros": "Métros"
 }

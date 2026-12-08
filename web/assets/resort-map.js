@@ -2,19 +2,27 @@
 
 // The resort map's lifts and pistes linked to the lists (their `item`), once drawn, and how to show one of them
 // there: null without a map or ski tiles.
+
+import * as maplibregl from "maplibre-gl";
+import { baseMap, cssColor, firstLabel } from "./basemap.js";
+import { resortKey } from "./data.js";
+import { el } from "./dom.js";
+import { t } from "./i18n.js";
+import { addPistes, geometryBounds, liftEnds, loadSki, SKI_MIN_ZOOM } from "./ski.js";
+import { liftLoader } from "./widgets.js";
 /**
  * @typedef {{ items: Set<string>, show: (key: string, button: HTMLElement) => void, clear: () => void,
  *   rise: (key: string) => number | null } | null} MapItems
  */
 /** @type {(value: MapItems) => void} */
-let mapItemsReady = () => {};
+export let mapItemsReady = () => {};
 /** @type {Promise<MapItems>} */
-// biome-ignore lint/correctness/noUnusedVariables: resort-lists.js uses it
-const mapItems = new Promise((resolve) => {
+export const mapItems = new Promise((resolve) => {
   mapItemsReady = resolve;
 });
 
-// A lift or piste picked in a list: a wide band under its line, and the map moved onto it.
+// A lift or piste picked in a list: a wide glowing band under its line, which pulses as it's picked, the line itself
+// drawn again over all the others in the accent colour (on a casing), its name by it, and the map moved onto it.
 // From the features of every tile loaded (skiLayers), not those the map has in view: one picked out of view
 // wouldn't be found, and one partly in view only partly.
 /**
@@ -22,26 +30,74 @@ const mapItems = new Promise((resolve) => {
  * @param {{ runs: import("geojson").Feature[], lifts: import("geojson").Feature[] } | null} features
  * @returns {MapItems}
  */
+const BAND_WIDTH = 18;
+const PULSE_MS = 1400;
 function pickOnMap(map, container, features) {
   if (!features) return null;
   const sources = ["ski-runs", "ski-lifts"].filter((id) => map.getSource(id));
   const linked = () => [...features.lifts, ...features.runs].filter((f) => f.properties?.item);
   const items = new Set(linked().map((f) => f.properties?.item));
   if (!items.size) return null;
+  const accent = cssColor("--accent");
+  const layers = [];
   for (const id of sources) {
+    const filter = ["==", ["get", "item"], ""];
+    const layout = { "line-cap": "round", "line-join": "round" };
     map.addLayer(
       {
         id: `picked-${id}`,
         type: "line",
         source: id,
-        filter: ["==", ["get", "item"], ""],
-        layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": cssColor("--accent"), "line-width": 16, "line-opacity": 0.55, "line-blur": 2 },
+        filter,
+        layout,
+        paint: { "line-color": accent, "line-width": BAND_WIDTH, "line-opacity": 0.45, "line-blur": 4 },
       },
       // Under the lifts and pistes themselves.
       map.getLayer("ski-run-areas") ? "ski-run-areas" : undefined,
     );
+    // Over them, under the names (so its own stays readable).
+    const over = map.getLayer("ski-run-names") ? "ski-run-names" : undefined;
+    map.addLayer(
+      {
+        id: `picked-${id}-casing`,
+        type: "line",
+        source: id,
+        filter,
+        layout,
+        paint: { "line-color": cssColor("--bg"), "line-width": 9 },
+      },
+      over,
+    );
+    map.addLayer(
+      {
+        id: `picked-${id}-line`,
+        type: "line",
+        source: id,
+        filter,
+        layout,
+        paint: { "line-color": accent, "line-width": 5 },
+      },
+      over,
+    );
+    layers.push(`picked-${id}`, `picked-${id}-casing`, `picked-${id}-line`);
   }
+  const setFilter = (filter) => {
+    for (const id of layers) map.setFilter(id, filter);
+  };
+  const tag = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "map-tip", offset: 10 });
+  // The band swells and settles twice as it's picked, so the eye finds it.
+  let pulse = 0;
+  const swell = () => {
+    const start = performance.now();
+    const frame = (now) => {
+      const t = (now - start) / PULSE_MS;
+      const width = t >= 1 ? BAND_WIDTH : BAND_WIDTH + 14 * Math.sin(t * Math.PI * 2) ** 2;
+      for (const id of layers) if (!/-(casing|line)$/.test(id)) map.setPaintProperty(id, "line-width", width);
+      if (t < 1) pulse = requestAnimationFrame(frame);
+    };
+    cancelAnimationFrame(pulse);
+    pulse = requestAnimationFrame(frame);
+  };
   /** @type {HTMLElement | null} */
   let picked = null;
   /** @type {import("maplibre-gl").FilterSpecification} */
@@ -61,7 +117,8 @@ function pickOnMap(map, container, features) {
     clear() {
       picked?.setAttribute("aria-pressed", "false");
       picked = null;
-      for (const id of sources) map.setFilter(`picked-${id}`, none);
+      setFilter(none);
+      tag.remove();
     },
     show(key, button) {
       const off = picked === button;
@@ -70,11 +127,28 @@ function pickOnMap(map, container, features) {
       button.setAttribute("aria-pressed", String(!off));
       /** @type {import("maplibre-gl").FilterSpecification} */
       const filter = ["==", ["get", "item"], off ? "" : key];
-      for (const id of sources) map.setFilter(`picked-${id}`, filter);
+      setFilter(filter);
+      tag.remove();
       if (off) return;
       const bounds = new maplibregl.LngLatBounds();
-      for (const f of linked()) if (f.properties?.item === key) bounds.extend(geometryBounds(f.geometry));
-      if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 40, maxZoom: 14 });
+      const lines = linked().filter((f) => f.properties?.item === key);
+      for (const f of lines) bounds.extend(geometryBounds(f.geometry));
+      if (bounds.isEmpty()) return;
+      map.fitBounds(bounds, { padding: 60, maxZoom: 14 });
+      // Its name at the middle of its longest line (a piste can be many pieces), once the map is there.
+      const line = lines
+        .filter((f) => f.geometry.type === "LineString")
+        .sort((a, b) => b.geometry.coordinates.length - a.geometry.coordinates.length)[0];
+      map.once("moveend", () => {
+        swell();
+        if (!line) return;
+        const c = /** @type {import("geojson").LineString} */ (line.geometry).coordinates;
+        const p = line.properties ?? {};
+        tag
+          .setLngLat(/** @type {[number, number]} */ (c[Math.floor(c.length / 2)].slice(0, 2)))
+          .setDOMContent(el("b", {}, p.name || p.ref || p.kind))
+          .addTo(map);
+      });
       container.scrollIntoView({ behavior: "smooth", block: "nearest" });
     },
   };
@@ -85,8 +159,7 @@ function pickOnMap(map, container, features) {
 // once it has been clicked, so the page scrolls past it. Shown once it has drawn the base map, the
 // relief and the pistes (or after a few seconds), rather than each as it comes.
 /** @param {Resort} r */
-// biome-ignore lint/correctness/noUnusedVariables: resort.js uses it
-async function resortMap(r, container) {
+export async function resortMap(r, container) {
   container.classList.add("loading");
   const loader = liftLoader();
   container.append(loader);
