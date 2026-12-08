@@ -16,6 +16,7 @@ export const COUNTRY_SLUGS = {
   it: { en: "italy", cs: "italie", de: "italien", fr: "italie", it: "italia", pl: "wlochy" },
   no: { en: "norway", cs: "norsko", de: "norwegen", fr: "norvege", it: "norvegia", pl: "norwegia" },
   pl: { en: "poland", cs: "polsko", de: "polen", fr: "pologne", it: "polonia", pl: "polska" },
+  ro: { en: "romania", cs: "rumunsko", de: "rumaenien", fr: "roumanie", it: "romania", pl: "rumunia" },
   se: { en: "sweden", cs: "svedsko", de: "schweden", fr: "suede", it: "svezia", pl: "szwecja" },
   si: { en: "slovenia", cs: "slovinsko", de: "slowenien", fr: "slovenie", it: "slovenia", pl: "slowenia" },
   sk: { en: "slovakia", cs: "slovensko", de: "slowakei", fr: "slovaquie", it: "slovacchia", pl: "slowacja" },
