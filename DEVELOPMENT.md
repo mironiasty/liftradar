@@ -259,9 +259,12 @@ resort from the path from their next version on; the one before opens its first 
 with the filters of [Filters](#filters): a link with them replaces the app's), the table (`/resorts`, with its filters: the
 apps' Resorts tab, on the same filters as their map; an app from before it: on Android the browser, on iOS the app as it was)
 and the Today page (`/today`, each day's `/changes/<day>`, but not the feeds beside them, `/changes/<country>.xml`; the
-apps' Today tab; an app from before it: on Android the browser, on iOS the app as it was), a ski area's page
-(`/area/<id>`, `/area?g=<id>`: the apps' area page from their next version on; one before opens its first screen), in each language (`/pl/`, `/pl/resort`, `/pl/resort/<country>/<id>`…) and as `.html`. Not the site's other pages (about, stats, the API, the JSON
-files), which a link still opens in the browser. `.well-known/apple-app-site-association` does it for iOS (the company team's app
+apps' Today tab; an app from before it: on Android the browser, on iOS the app as it was), the stats page (`/stats`: the
+apps' Today tab, on its Stats), the resort finder (`/finder`, with its answers, `?days=3&level=beginner&country=at…`:
+the apps' "Where to go" tab with them; an app from before them: on Android the browser, on iOS the app as it was) and a
+ski area's page (`/area/<id>`, `/area?g=<id>`: the apps' area page from their next version on; one before opens its
+first screen), in each language (`/pl/`, `/pl/resort`, `/pl/resort/<country>/<id>`…) and as `.html`. Not the site's
+other pages (about, the API, the JSON files), which a link still opens in the browser. `.well-known/apple-app-site-association` does it for iOS (the company team's app
 ID, `85CCW66723.eu.liftradar.app`; `_headers` serves it as JSON), once the app has the Associated Domains
 capability. Android's `.well-known/assetlinks.json` names the app (`eu.liftradar.app`) by the SHA-256 fingerprint of
 the key Google Play signs it with (Play Console, the app signing key's certificate); Android checks it when the app
