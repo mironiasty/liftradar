@@ -18,7 +18,7 @@
   "website": "https://www.pontedilegnotonale.com",
   "ski_region": "skirama",
   "status": "open",
-  "fetched_at": "2026-12-07T13:41:35.399056+01:00",
+  "fetched_at": "2026-12-08T08:21:28.510607+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 30,
@@ -33,12 +33,16 @@
     "total": 29
   },
   "slopes": {
-    "open": null,
+    "open": 24,
     "total": 46,
-    "open_km": 36.0,
-    "total_km": 100
+    "open_km": 32.7,
+    "total_km": 68
   },
   "lifts_by_type": {
+    "carpet": {
+      "open": 3,
+      "total": 4
+    },
     "chairlift": {
       "open": 14,
       "total": 17
@@ -50,33 +54,30 @@
     "gondola": {
       "open": 5,
       "total": 6
-    },
-    "carpet": {
-      "open": 3,
-      "total": 4
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": null,
-      "total": null,
-      "open_km": 13.0,
-      "total_km": 24
+      "open": 10,
+      "total": 14,
+      "open_km": 12.2,
+      "total_km": 18
     },
     "intermediate": {
-      "open": null,
-      "total": null,
-      "open_km": 18.0,
-      "total_km": 60
+      "open": 12,
+      "total": 25,
+      "open_km": 16.4,
+      "total_km": 41
     },
     "difficult": {
-      "open": null,
-      "total": null,
-      "open_km": 5.0,
-      "total_km": 16
+      "open": 2,
+      "total": 7,
+      "open_km": 4.2,
+      "total_km": 10
     }
   },
   "lifts_updated_at": null,
+  "details": "json/it/pontedilegno-tonale.details.json",
   "season": null,
   "avalanche": {
     "region_id": "IT-25-BS-01",
@@ -98,12 +99,12 @@
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "wind_slab"
     ],
-    "published_at": "2026-12-06T17:00:00+01:00",
-    "valid_from": "2026-12-07T00:00:00+01:00",
-    "valid_until": "2026-12-08T00:00:00+01:00"
+    "published_at": "2026-12-07T17:00:00+01:00",
+    "valid_from": "2026-12-08T00:00:00+01:00",
+    "valid_until": "2026-12-09T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -113,16 +114,15 @@
         "attribution_required": null
       },
       {
+        "url": "https://www.pontedilegnotonale.com/",
+        "attribution_required": null
+      },
+      {
         "url": "https://bollettini.aineva.it/",
         "attribution_required": null
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.pontedilegnotonale.com/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

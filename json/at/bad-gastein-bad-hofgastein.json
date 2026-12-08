@@ -15,7 +15,7 @@
   "website": "https://www.skigastein.com",
   "ski_region": "ski-amade",
   "status": "open",
-  "fetched_at": "2026-12-07T13:41:40.054051+01:00",
+  "fetched_at": "2026-12-08T08:21:32.243879+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 30,
@@ -26,18 +26,51 @@
     "stations": []
   },
   "lifts": {
-    "open": 13,
-    "total": 18
+    "open": 12,
+    "total": 21
   },
   "slopes": {
-    "open": null,
-    "total": 27,
+    "open": 13,
+    "total": 37,
     "open_km": null,
     "total_km": 88
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": "2026-12-07T09:05:00+01:00",
+  "lifts_by_type": {
+    "chairlift": {
+      "open": 3,
+      "total": 9
+    },
+    "drag_lift": {
+      "open": 2,
+      "total": 5
+    },
+    "gondola": {
+      "open": 7,
+      "total": 7
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 6,
+      "total": 11,
+      "open_km": 19.9,
+      "total_km": 35
+    },
+    "intermediate": {
+      "open": 7,
+      "total": 21,
+      "open_km": null,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 5,
+      "open_km": 0.0,
+      "total_km": 8
+    }
+  },
+  "lifts_updated_at": "2026-12-08T08:17:19+01:00",
+  "details": "json/at/bad-gastein-bad-hofgastein.details.json",
   "season": null,
   "avalanche": null,
   "sources": [],
@@ -46,14 +79,13 @@
       {
         "url": "https://www.salzburgerland.com/",
         "attribution_required": null
+      },
+      {
+        "url": "https://www.intermaps.com/",
+        "attribution_required": true
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.skiinfo.fr/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

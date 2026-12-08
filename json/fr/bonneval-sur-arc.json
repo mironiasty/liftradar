@@ -11,15 +11,15 @@
   },
   "website": "https://www.bonneval-sur-arc.com",
   "ski_region": "haute-maurienne-vanoise",
-  "status": "closed",
-  "fetched_at": "2026-12-07T13:41:35.415043+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-08T08:21:28.527146+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 120,
+    "valley_cm": 50,
     "fresh_cm": null,
     "last_snowfall": "2026-11-25",
-    "condition": null,
+    "condition": "Fraîche",
     "stations": [
       {
         "name": "Station Village",
@@ -40,18 +40,18 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 1,
     "total": 10
   },
   "slopes": {
-    "open": 0,
+    "open": 1,
     "total": 26,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 32
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 3
     },
     "drag_lift": {
@@ -61,21 +61,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 16,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
       "open": 0,
       "total": 7,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -85,20 +85,38 @@
   "avalanche": {
     "region_id": "FR-11",
     "region": "Haute-Maurienne",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": 2500,
+        "period": "later"
+      },
+      {
+        "level": "low",
+        "lower_bound": 2500,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "earlier"
+      },
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 2500,
+        "period": "later"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2500,
+        "upper_bound": null,
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-06T16:00:00+01:00",
-    "valid_from": "2026-12-06T16:00:00+01:00",
-    "valid_until": "2026-12-07T18:00:00+01:00"
+    "published_at": "2026-12-07T16:00:00+01:00",
+    "valid_from": "2026-12-07T16:00:00+01:00",
+    "valid_until": "2026-12-08T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

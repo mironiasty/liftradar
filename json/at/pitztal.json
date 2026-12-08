@@ -16,7 +16,7 @@
   },
   "website": "https://www.pitztaler-gletscher.at",
   "status": "open",
-  "fetched_at": "2026-12-07T13:41:35.391320+01:00",
+  "fetched_at": "2026-12-08T08:21:28.501549+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 125,
@@ -119,7 +119,7 @@
       "total_km": 9
     }
   },
-  "lifts_updated_at": "2026-12-06T17:04:06+01:00",
+  "lifts_updated_at": "2026-12-07T17:05:56+01:00",
   "details": "json/at/pitztal.details.json",
   "season": null,
   "avalanche": {
@@ -129,24 +129,19 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2600,
-        "period": "all_day"
-      },
-      {
         "level": "moderate",
-        "lower_bound": 2600,
+        "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "wind_slab"
     ],
-    "published_at": "2026-12-06T17:00:00+01:00",
-    "valid_from": "2026-12-06T17:00:00+01:00",
-    "valid_until": "2026-12-07T17:00:00+01:00"
+    "published_at": "2026-12-07T17:00:00+01:00",
+    "valid_from": "2026-12-07T17:00:00+01:00",
+    "valid_until": "2026-12-08T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

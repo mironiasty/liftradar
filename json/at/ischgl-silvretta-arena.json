@@ -16,7 +16,7 @@
   "website": "https://www.ischgl.com",
   "ski_region": "silvretta-skipass",
   "status": "open",
-  "fetched_at": "2026-12-07T13:43:29.735688+01:00",
+  "fetched_at": "2026-12-08T08:23:13.400680+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 55,
@@ -80,7 +80,7 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-07T13:41:22+01:00",
+  "lifts_updated_at": "2026-12-08T08:20:30+01:00",
   "details": "json/at/ischgl-silvretta-arena.details.json",
   "season": null,
   "avalanche": {
@@ -90,24 +90,19 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2600,
-        "period": "all_day"
-      },
-      {
         "level": "moderate",
-        "lower_bound": 2600,
+        "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "wind_slab"
     ],
-    "published_at": "2026-12-06T17:00:00+01:00",
-    "valid_from": "2026-12-06T17:00:00+01:00",
-    "valid_until": "2026-12-07T17:00:00+01:00"
+    "published_at": "2026-12-07T17:00:00+01:00",
+    "valid_from": "2026-12-07T17:00:00+01:00",
+    "valid_until": "2026-12-08T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
