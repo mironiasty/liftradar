@@ -14,8 +14,8 @@
     "lon": 9.7993
   },
   "website": "https://www.sondrioevalmalenco.it/",
-  "status": "open",
-  "fetched_at": "2026-12-08T08:21:28.512055+01:00",
+  "status": "no_report",
+  "fetched_at": "2026-12-08T13:41:35.291336+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,51 +26,18 @@
     "stations": []
   },
   "lifts": {
-    "open": 8,
-    "total": 8
+    "open": 0,
+    "total": 10
   },
   "slopes": {
-    "open": 12,
+    "open": null,
     "total": 18,
     "open_km": null,
     "total_km": 60
   },
-  "lifts_by_type": {
-    "cable_car": {
-      "open": 1,
-      "total": 1
-    },
-    "chairlift": {
-      "open": 6,
-      "total": 6
-    },
-    "funicular": {
-      "open": 1,
-      "total": 1
-    }
-  },
-  "slopes_by_difficulty": {
-    "easy": {
-      "open": 7,
-      "total": 8,
-      "open_km": null,
-      "total_km": null
-    },
-    "intermediate": {
-      "open": 5,
-      "total": 7,
-      "open_km": null,
-      "total_km": null
-    },
-    "difficult": {
-      "open": 0,
-      "total": 3,
-      "open_km": null,
-      "total_km": null
-    }
-  },
-  "lifts_updated_at": "2026-12-06T10:07:00+01:00",
-  "details": "json/it/valmalenco.details.json",
+  "lifts_by_type": null,
+  "slopes_by_difficulty": null,
+  "lifts_updated_at": null,
   "season": null,
   "avalanche": {
     "region_id": "IT-25-SO-02",
@@ -102,10 +69,6 @@
   "sources": [],
   "source_details": {
     "conditions": [
-      {
-        "url": "https://valmalencoskiresort.com/",
-        "attribution_required": null
-      },
       {
         "url": "https://bollettini.aineva.it/",
         "attribution_required": null

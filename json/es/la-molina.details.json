@@ -2,10 +2,25 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "la-molina",
   "country": "es",
-  "fetched_at": "2026-12-08T09:40:55.972455+01:00",
+  "fetched_at": "2026-12-08T13:41:35.303209+01:00",
   "updated_at": null,
   "source": "https://pirineu365.cat/",
   "lifts": [
+    {
+      "id": "lift-tsc-pista-llarga",
+      "ref": null,
+      "name": "TSC Pista Llarga",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 560,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1679,
+      "map_top_m": 1757,
+      "stations": null
+    },
     {
       "id": "lift-tsc-trampoli",
       "ref": null,
@@ -82,18 +97,18 @@
       "stations": null
     },
     {
-      "id": "lift-tsc-pista-llarga",
+      "id": "lift-ct-pista-llarga-jardi-de-neu",
       "ref": null,
-      "name": "TSC Pista Llarga",
-      "type": "chairlift",
+      "name": "CT Pista Llarga - Jardí de Neu",
+      "type": "carpet",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 560,
+      "map_length_m": 60,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1679,
-      "map_top_m": 1757,
+      "map_bottom_m": 1680,
+      "map_top_m": 1684,
       "stations": null
     },
     {
@@ -142,21 +157,6 @@
       "stations": null
     },
     {
-      "id": "lift-ct-pista-llarga-jardi-de-neu",
-      "ref": null,
-      "name": "CT Pista Llarga - Jardí de Neu",
-      "type": "carpet",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 60,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1680,
-      "map_top_m": 1684,
-      "stations": null
-    },
-    {
       "id": "lift-tsd-alabau",
       "ref": null,
       "name": "TSD Alabau",
@@ -187,6 +187,21 @@
       "stations": null
     },
     {
+      "id": "lift-tq-pedro",
+      "ref": null,
+      "name": "TQ Pedró",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 500,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1828,
+      "map_top_m": 1949,
+      "stations": null
+    },
+    {
       "id": "lift-tq-sant-jordi",
       "ref": null,
       "name": "TQ Sant Jordi",
@@ -214,21 +229,6 @@
       "top_m": null,
       "map_bottom_m": 2267,
       "map_top_m": 2446,
-      "stations": null
-    },
-    {
-      "id": "lift-tq-pedro",
-      "ref": null,
-      "name": "TQ Pedró",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 500,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1828,
-      "map_top_m": 1949,
       "stations": null
     },
     {

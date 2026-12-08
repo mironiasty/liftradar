@@ -1,0 +1,77 @@
+{
+  "$schema": "https://liftradar.eu/schema/resort.schema.json",
+  "id": "parnassos",
+  "country": "gr",
+  "name": "Parnassos",
+  "aliases": [
+    "Mount Parnassos",
+    "Fterolakka",
+    "Kellaria",
+    "Arachova",
+    "Παρνασσός"
+  ],
+  "region": "Central Greece",
+  "location": {
+    "lat": 38.5565,
+    "lon": 22.5933
+  },
+  "website": "https://parnassos-ski.gr",
+  "status": "closed",
+  "fetched_at": "2026-12-08T13:41:35.304174+01:00",
+  "status_from": null,
+  "snow": {
+    "mountain_cm": null,
+    "valley_cm": null,
+    "fresh_cm": null,
+    "last_snowfall": null,
+    "condition": null,
+    "stations": []
+  },
+  "lifts": {
+    "open": 0,
+    "total": 16
+  },
+  "slopes": {
+    "open": 0,
+    "total": 27,
+    "open_km": 0.0,
+    "total_km": 34
+  },
+  "lifts_by_type": {
+    "drag_lift": {
+      "open": 0,
+      "total": 4
+    },
+    "gondola": {
+      "open": 0,
+      "total": 2
+    },
+    "other": {
+      "open": 0,
+      "total": 10
+    }
+  },
+  "slopes_by_difficulty": {
+    "other": {
+      "open": 0,
+      "total": 27,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
+  "lifts_updated_at": null,
+  "details": "json/gr/parnassos.details.json",
+  "season": null,
+  "avalanche": null,
+  "sources": [],
+  "source_details": {
+    "conditions": [
+      {
+        "url": "https://parnassos-ski.gr/",
+        "attribution_required": null
+      }
+    ],
+    "resort_info": []
+  },
+  "errors": []
+}
