@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "hochkoenig",
   "country": "at",
-  "fetched_at": "2026-12-08T08:21:32.243940+01:00",
+  "fetched_at": "2026-12-08T09:40:59.901296+01:00",
   "updated_at": null,
   "source": "https://www.skiamade.com/",
   "lifts": [
@@ -382,6 +382,21 @@
       "stations": null
     },
     {
+      "id": "lift-o-babylift-zachhof-wastlhohe-dienten",
+      "ref": null,
+      "name": "O Babylift Zachhof (Wastlhöhe,Dienten)",
+      "type": "carpet",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": null
+    },
+    {
       "id": "lift-n-gabuhelbahn",
       "ref": null,
       "name": "N Gabühelbahn",
@@ -394,21 +409,6 @@
       "top_m": null,
       "map_bottom_m": 1071,
       "map_top_m": 1618,
-      "stations": null
-    },
-    {
-      "id": "lift-o-babylift-zachhof-wastlhohe-dienten",
-      "ref": null,
-      "name": "O Babylift Zachhof (Wastlhöhe,Dienten)",
-      "type": "carpet",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
       "stations": null
     },
     {
@@ -1005,6 +1005,18 @@
       "map_top_m": 1630
     },
     {
+      "id": "slope-abfahrt-zachhof-babylift-dienten",
+      "ref": null,
+      "name": "Abfahrt Zachhof-Babylift (Dienten)",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 280,
+      "map_bottom_m": 1132,
+      "map_top_m": 1180
+    },
+    {
       "id": "slope-liebenauabfahrten-kollmannsegg-dienten",
       "ref": null,
       "name": "Liebenauabfahrten (Kollmannsegg,Dienten)",
@@ -1015,6 +1027,18 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
+    },
+    {
+      "id": "slope-skiweg-zachhof-babylift-zufahrt-2-dienten",
+      "ref": null,
+      "name": "Skiweg Zachhof-Babylift-Zufahrt 2 (Dienten)",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 500,
+      "map_bottom_m": 1136,
+      "map_top_m": 1181
     },
     {
       "id": "slope-14-abfahrt-wastlhohe-dienten",
@@ -1075,30 +1099,6 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
-    },
-    {
-      "id": "slope-abfahrt-zachhof-babylift-dienten",
-      "ref": null,
-      "name": "Abfahrt Zachhof-Babylift (Dienten)",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 280,
-      "map_bottom_m": 1132,
-      "map_top_m": 1180
-    },
-    {
-      "id": "slope-skiweg-zachhof-babylift-zufahrt-2-dienten",
-      "ref": null,
-      "name": "Skiweg Zachhof-Babylift-Zufahrt 2 (Dienten)",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 500,
-      "map_bottom_m": 1136,
-      "map_top_m": 1181
     },
     {
       "id": "slope-1-karbachalmabfahrt-muhlbach-schneeberg",

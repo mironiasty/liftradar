@@ -12,7 +12,7 @@
   "website": "https://www.aussois.com",
   "ski_region": "haute-maurienne-vanoise",
   "status": "closed",
-  "fetched_at": "2026-12-07T09:40:50.142415+01:00",
+  "fetched_at": "2026-12-08T09:40:55.957764+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -100,20 +100,38 @@
   "avalanche": {
     "region_id": "FR-11",
     "region": "Haute-Maurienne",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": 2500,
+        "period": "later"
+      },
+      {
+        "level": "low",
+        "lower_bound": 2500,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "earlier"
+      },
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 2500,
+        "period": "later"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2500,
+        "upper_bound": null,
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-06T16:00:00+01:00",
-    "valid_from": "2026-12-06T16:00:00+01:00",
-    "valid_until": "2026-12-07T18:00:00+01:00"
+    "published_at": "2026-12-07T16:00:00+01:00",
+    "valid_from": "2026-12-07T16:00:00+01:00",
+    "valid_until": "2026-12-08T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "alpe-d-huez",
   "country": "fr",
-  "fetched_at": "2026-12-07T13:41:35.416052+01:00",
+  "fetched_at": "2026-12-08T09:40:55.959396+01:00",
   "updated_at": null,
   "source": "https://live.aten-altitude.com/",
   "lifts": [
@@ -142,21 +142,6 @@
       "stations": null
     },
     {
-      "id": "lift-chalvet",
-      "ref": null,
-      "name": "Chalvet",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1580,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1641,
-      "map_top_m": 2211,
-      "stations": null
-    },
-    {
       "id": "lift-champ-clotury",
       "ref": null,
       "name": "Champ Clotury",
@@ -184,6 +169,21 @@
       "top_m": null,
       "map_bottom_m": 1684,
       "map_top_m": 2046,
+      "stations": null
+    },
+    {
+      "id": "lift-cloudit",
+      "ref": null,
+      "name": "Cloudit",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 330,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1490,
+      "map_top_m": 1562,
       "stations": null
     },
     {
@@ -229,6 +229,21 @@
       "top_m": null,
       "map_bottom_m": 1870,
       "map_top_m": 1889,
+      "stations": null
+    },
+    {
+      "id": "lift-escargots",
+      "ref": null,
+      "name": "Escargots",
+      "type": "carpet",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 50,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1479,
+      "map_top_m": 1485,
       "stations": null
     },
     {
@@ -412,21 +427,6 @@
       "stations": null
     },
     {
-      "id": "lift-pic-blanc",
-      "ref": null,
-      "name": "Pic Blanc",
-      "type": "cable_car",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 2150,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2612,
-      "map_top_m": 3306,
-      "stations": null
-    },
-    {
       "id": "lift-pic-blanc-1-et-2",
       "ref": null,
       "name": "Pic Blanc 1 et 2",
@@ -577,36 +577,6 @@
       "stations": null
     },
     {
-      "id": "lift-cloudit",
-      "ref": null,
-      "name": "Cloudit",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 330,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1490,
-      "map_top_m": 1562,
-      "stations": null
-    },
-    {
-      "id": "lift-escargots",
-      "ref": null,
-      "name": "Escargots",
-      "type": "carpet",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 50,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1479,
-      "map_top_m": 1485,
-      "stations": null
-    },
-    {
       "id": "lift-jeux",
       "ref": null,
       "name": "Jeux",
@@ -652,6 +622,21 @@
       "stations": null
     },
     {
+      "id": "lift-chalvet",
+      "ref": null,
+      "name": "Chalvet",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1580,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1641,
+      "map_top_m": 2211,
+      "stations": null
+    },
+    {
       "id": "lift-lievre-blanc",
       "ref": null,
       "name": "Lièvre Blanc",
@@ -664,6 +649,21 @@
       "top_m": null,
       "map_bottom_m": 2091,
       "map_top_m": 2528,
+      "stations": null
+    },
+    {
+      "id": "lift-pic-blanc",
+      "ref": null,
+      "name": "Pic Blanc",
+      "type": "cable_car",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 2150,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2612,
+      "map_top_m": 3306,
       "stations": null
     }
   ],
@@ -679,18 +679,6 @@
       "map_length_m": 1340,
       "map_bottom_m": 1873,
       "map_top_m": 2074
-    },
-    {
-      "id": "slope-canetons",
-      "ref": null,
-      "name": "Canetons",
-      "difficulty": "easy",
-      "colour": "green",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 680,
-      "map_bottom_m": 1326,
-      "map_top_m": 1404
     },
     {
       "id": "slope-carrelet",
@@ -751,18 +739,6 @@
       "map_length_m": 1410,
       "map_bottom_m": 1808,
       "map_top_m": 1919
-    },
-    {
-      "id": "slope-crocus",
-      "ref": null,
-      "name": "Crocus",
-      "difficulty": "easy",
-      "colour": "green",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 750,
-      "map_bottom_m": 1592,
-      "map_top_m": 1757
     },
     {
       "id": "slope-dolines",
@@ -885,6 +861,30 @@
       "map_top_m": null
     },
     {
+      "id": "slope-canetons",
+      "ref": null,
+      "name": "Canetons",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 680,
+      "map_bottom_m": 1326,
+      "map_top_m": 1404
+    },
+    {
+      "id": "slope-crocus",
+      "ref": null,
+      "name": "Crocus",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 750,
+      "map_bottom_m": 1592,
+      "map_top_m": 1757
+    },
+    {
       "id": "slope-allouettes",
       "ref": null,
       "name": "Allouettes",
@@ -991,18 +991,6 @@
       "map_length_m": 1650,
       "map_bottom_m": 1829,
       "map_top_m": 2043
-    },
-    {
-      "id": "slope-col",
-      "ref": null,
-      "name": "Col",
-      "difficulty": "easy",
-      "colour": "blue",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 2280,
-      "map_bottom_m": 1593,
-      "map_top_m": 1862
     },
     {
       "id": "slope-couloir",
@@ -1113,18 +1101,6 @@
       "map_top_m": 1831
     },
     {
-      "id": "slope-villard",
-      "ref": null,
-      "name": "Villard",
-      "difficulty": "easy",
-      "colour": "blue",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 3310,
-      "map_bottom_m": 1559,
-      "map_top_m": 2103
-    },
-    {
       "id": "slope-champclotury",
       "ref": null,
       "name": "Champclotury",
@@ -1135,6 +1111,30 @@
       "map_length_m": 1360,
       "map_bottom_m": 1614,
       "map_top_m": 1876
+    },
+    {
+      "id": "slope-col",
+      "ref": null,
+      "name": "Col",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 2280,
+      "map_bottom_m": 1593,
+      "map_top_m": 1862
+    },
+    {
+      "id": "slope-villard",
+      "ref": null,
+      "name": "Villard",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 3310,
+      "map_bottom_m": 1559,
+      "map_top_m": 2103
     },
     {
       "id": "slope-chevreuils",
@@ -1168,9 +1168,9 @@
       "colour": "red",
       "status": "open",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 3110,
+      "map_bottom_m": 1930,
+      "map_top_m": 2659
     },
     {
       "id": "slope-belvedere",
@@ -1183,18 +1183,6 @@
       "map_length_m": 1560,
       "map_bottom_m": 2512,
       "map_top_m": 2808
-    },
-    {
-      "id": "slope-campanules",
-      "ref": null,
-      "name": "Campanules",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1590,
-      "map_bottom_m": 1895,
-      "map_top_m": 2218
     },
     {
       "id": "slope-chamois",
@@ -1305,6 +1293,18 @@
       "map_top_m": 2108
     },
     {
+      "id": "slope-campanules",
+      "ref": null,
+      "name": "Campanules",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1590,
+      "map_bottom_m": 1895,
+      "map_top_m": 2218
+    },
+    {
       "id": "slope-vaujaniate",
       "ref": null,
       "name": "Vaujaniate",
@@ -1336,9 +1336,9 @@
       "colour": "black",
       "status": "open",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1190,
+      "map_bottom_m": 2891,
+      "map_top_m": 3160
     },
     {
       "id": "slope-clocher-de-macle",
