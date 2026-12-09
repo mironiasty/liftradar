@@ -2,7 +2,8 @@
 // json/stats.json (daily totals per region, published by liftradar-fetcher), and the latest open
 // lifts per resort from json/index.json.
 //
-// A day is each resort's last run of that day. Lifts, slopes and km count open resorts only,
+// A day is each resort's last run up to the end of that day (the fetcher carries a resort without a run that day
+// over from its run before). Lifts, slopes and km count open resorts only,
 // as the table's meters do; a few closed resorts still report an old lift count.
 
 import { loadIndex } from "./data.js";

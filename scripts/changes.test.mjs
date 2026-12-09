@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { CHANGES_DIR, checked, writeChanges } from "./changes.mjs";
+import { CHANGES_DIR, changes, checked, writeChanges } from "./changes.mjs";
 
 // One run a day at 08:40 in Vienna, from 18 November 2026.
 const TIMES = ["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21"].map((day) => `${day}T07:40:00Z`);
@@ -105,6 +105,40 @@ test("the day files and days.json match their schemas, which go out next to them
     assert.equal(read("days.json").latest, "2026-11-21");
     assert.equal(read("day.schema.json").$id, "https://liftradar.eu/experimental/changes/day.schema.json");
     assert.equal(read("days.schema.json").$id, "https://liftradar.eu/experimental/changes/days.schema.json");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a resort without a run that day counts in the day's totals as its run before", () => {
+  // The 08:20 run leaves a closed resort's report as it was: no run in its history. It still counts that day, so the
+  // morning's totals aren't short of the closed resorts until the afternoon.
+  const dir = mkdtempSync(join(tmpdir(), "changes-"));
+  const files = {
+    "json/index.json": {
+      resorts: [
+        { country: "at", id: "soelden", region: "Tirol" },
+        { country: "at", id: "pitztal", region: "Tirol" },
+      ],
+    },
+    "history/at/soelden.json": {
+      runs: runs([
+        ["open", 5, 10, 0],
+        ["open", 6, 10, 0],
+      ]),
+    },
+    "history/at/pitztal.json": { runs: runs([["closed", 0, 10, 0]]) },
+  };
+  try {
+    for (const [path, value] of Object.entries(files)) {
+      mkdirSync(join(dir, path, ".."), { recursive: true });
+      writeFileSync(join(dir, path), JSON.stringify(value));
+    }
+    const day = changes(dir).files.get("2026-11-19");
+    assert.deepEqual(
+      day.regions.map((/** @type {any} */ r) => [r.tracked, r.open, r.prev.open]),
+      [[2, 1, 1]],
+    );
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
