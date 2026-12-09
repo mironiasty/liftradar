@@ -8,7 +8,7 @@
 import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.module.min.js";
 import * as maplibregl from "maplibre-gl";
 import { baseMap, cssColor, DEMS, darkMode, firstLabel, MAP_FONT } from "./basemap.js";
-import { loadIndex, resortKey, SKI_URL } from "./data.js";
+import { loadGroups, loadIndex, resortKey, SKI_URL } from "./data.js";
 import { el } from "./dom.js";
 import { pair } from "./format.js";
 import { countryName, LANG, t } from "./i18n.js";
@@ -1101,6 +1101,29 @@ function nameOverLand({ kind, name, x, y, major, colour }) {
 }
 
 /**
+ * The details files of the resort and of its linked area's members, as text, for the engine to read each lift's
+ * status from (a ball over each station, green or red), as the apps pass them. A resort without one is left out;
+ * none at all (or the files failing) leaves the engine without statuses.
+ * @param {string} key
+ * @returns {Promise<string[]>}
+ */
+async function liftDetails(key) {
+  try {
+    const resort = await (await fetch(`/json/${key}.json`)).json();
+    const members = resort.linked_area ? ((await loadGroups())[resort.linked_area]?.members ?? []) : [];
+    const texts = await Promise.all(
+      [...new Set([key, ...members])].map(async (k) => {
+        const response = await fetch(`/json/${k}.details.json`);
+        return response.ok ? await response.text() : null;
+      }),
+    );
+    return texts.filter((text) => text !== null);
+  } catch {
+    return [];
+  }
+}
+
+/**
  * The resort drawn by the engine in `section`, once it's ready: the version /engine.json pins, from
  * /engine/<tag>/ (scripts/engine.mjs), its ski tiles from this site. Null without WebGPU, or when the
  * engine isn't there or can't draw the resort: the diorama instead.
@@ -1110,6 +1133,7 @@ function nameOverLand({ kind, name, x, y, major, colour }) {
  */
 async function mountEngine(section, key) {
   try {
+    const details = liftDetails(key);
     const pin = await (await fetch("/engine.json")).json();
     /** @type {typeof import("../../types/viewer")} */
     const viewer = await import(`/engine/${pin.tag}/viewer.js`);
@@ -1165,9 +1189,11 @@ async function mountEngine(section, key) {
         ),
       ),
     );
+    const statuses = await details;
     return await new Promise((resolve) => {
       const mounted = viewer.mountResort(canvas, {
         resort: key,
+        details: statuses,
         // The ski tiles' site (SKI_URL in data.js): tiles.liftradar.eu, or this one locally.
         base: new URL(SKI_URL, location.href).origin,
         onInfo: (info) => {
