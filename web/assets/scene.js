@@ -8,7 +8,7 @@
 import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.module.min.js";
 import * as maplibregl from "maplibre-gl";
 import { baseMap, cssColor, DEMS, darkMode, firstLabel, MAP_FONT } from "./basemap.js";
-import { loadIndex, resortKey, SKI_URL } from "./data.js";
+import { loadGroups, loadIndex, resortKey, SKI_URL } from "./data.js";
 import { el } from "./dom.js";
 import { pair } from "./format.js";
 import { countryName, LANG, t } from "./i18n.js";
@@ -1101,15 +1101,43 @@ function nameOverLand({ kind, name, x, y, major, colour }) {
 }
 
 /**
+ * What the engine reads each lift's status from (a ball over each station, green or red), as the apps pass it:
+ * the details files of the resort and of its linked area's members, as text (a resort without one left out), and
+ * which of them are closed, whose lifts are all closed and stand still. The files failing leave it without either.
+ * @param {string} key
+ * @param {Index} index
+ * @returns {Promise<{ details: string[], closed: string[] }>}
+ */
+async function liftStatus(key, index) {
+  try {
+    const resort = await (await fetch(`/json/${key}.json`)).json();
+    const members = resort.linked_area ? ((await loadGroups())[resort.linked_area]?.members ?? []) : [];
+    const keys = [...new Set([key, ...members])];
+    const texts = await Promise.all(
+      keys.map(async (k) => {
+        const response = await fetch(`/json/${k}.details.json`);
+        return response.ok ? await response.text() : null;
+      }),
+    );
+    const closed = new Set(index.resorts.filter((r) => r.status === "closed").map(resortKey));
+    return { details: texts.filter((text) => text !== null), closed: keys.filter((k) => closed.has(k)) };
+  } catch {
+    return { details: [], closed: [] };
+  }
+}
+
+/**
  * The resort drawn by the engine in `section`, once it's ready: the version /engine.json pins, from
  * /engine/<tag>/ (scripts/engine.mjs), its ski tiles from this site. Null without WebGPU, or when the
  * engine isn't there or can't draw the resort: the diorama instead.
  * @param {HTMLElement} section
  * @param {string} key
+ * @param {Index} index
  * @returns {Promise<import("../../types/viewer").MountedResort | null>}
  */
-async function mountEngine(section, key) {
+async function mountEngine(section, key, index) {
   try {
+    const status = liftStatus(key, index);
     const pin = await (await fetch("/engine.json")).json();
     /** @type {typeof import("../../types/viewer")} */
     const viewer = await import(`/engine/${pin.tag}/viewer.js`);
@@ -1165,9 +1193,12 @@ async function mountEngine(section, key) {
         ),
       ),
     );
+    const { details, closed: closedResorts } = await status;
     return await new Promise((resolve) => {
       const mounted = viewer.mountResort(canvas, {
         resort: key,
+        details,
+        closed: closedResorts,
         // The ski tiles' site (SKI_URL in data.js): tiles.liftradar.eu, or this one locally.
         base: new URL(SKI_URL, location.href).origin,
         onInfo: (info) => {
@@ -1399,7 +1430,7 @@ async function show() {
     );
   const liftCount = () => el("p", {}, t("Lifts"), ": ", pair(r.lifts?.open, r.lifts?.total));
   const links = () => el("div", { class: "links" }, el("a", { href: resortPage(r) }, t("Resort page")));
-  const engine = await mountEngine(section, KEY);
+  const engine = await mountEngine(section, KEY, index);
   if (engine) {
     sceneLoader.remove();
     // The map's settings, behind one button by the resort's panel (under the map's buttons on a small
