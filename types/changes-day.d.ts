@@ -35,7 +35,7 @@ next: (Day | null)
  */
 updated: string
 /**
- * How many runs the day has had: 1 after the morning's (about 08:40), 2 after the afternoon's (about 13:40).
+ * How many runs the day has had: one to three, from the morning's (about 08:20 and 09:40) and the afternoon's (about 13:40).
  */
 runs: number
 /**
