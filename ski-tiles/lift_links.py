@@ -11,8 +11,9 @@ give them (`stations`: Dolomiti Superski and South Tyrol's LTS): a line ending w
 unless its section numeral differs, one further than FAR_M from both is never it. The best pairs go first, each
 lift and slope once; a slope takes every OSM segment with its name and number. A resort's own lines go to its own
 list first; a neighbour's list (whose map may show them too) only gets those still unlinked afterwards, and only
-with a known status. About 82% of the lifts and 72% of the slopes match, nearly all correctly
-(docs/plans/2026-11-13-lift-details.md in liftradar-fetcher).
+with a known status. Greek and Bulgarian names are compared in Latin letters (`romanize`), each of a line's names by
+itself, and the very same name is enough there whatever the type or difficulty. About 82% of the lifts and 72% of the
+slopes match, nearly all correctly (docs/plans/2026-11-13-lift-details.md in liftradar-fetcher).
 
 `lengths` then measures the linked lifts and slopes on the map, for lengths.json, which liftradar-fetcher reads as the
 details' `map_length_m` (DEVELOPMENT.md "Ski tiles"); a slope's segments it measures get its `item` too.
@@ -48,7 +49,7 @@ GENERIC = re.compile(
     r"cb|ss|sesselbahn|sessellift|sessel|gondelbahn|gondel|kabinenbahn|seilbahn|luftseilbahn|pendelbahn|"
     r"standseilbahn|schlepplift|schlepper|tellerlift|zauberteppich|forderband|forderbander|teppich|kombibahn|"
     r"seggiovia|cabinovia|funivia|sciovia|skilift|tapis|telesiege|telecabine|teleski|chairlift|chair|gondola|"
-    r"lift|t-bar|express|bahn|sektion|section|tronco|nur fur skischulbetrieb|piste|abfahrt|pista|talabfahrt|"
+    r"lift|t-bar|express|bahn|tilekampina|anavatiras|sektion|section|tronco|nur fur skischulbetrieb|piste|abfahrt|pista|talabfahrt|"
     r"skiroute|ski route|route|nr|no|verbindung|verbindungspiste|skiweg|schiweg|umfahrung|ubungshang|"
     r"ubungsgelande|ubungslift|uebungslift|variante|pisten|skipiste|mountain|valley|station|berg|tal|mitte)\b"
 )
@@ -70,13 +71,35 @@ CATEGORIES = [
 ]
 
 
+# Greek and Cyrillic (Bulgarian) letters in Latin ones: not a proper romanization, only the same on both sides, and
+# close to the Latin names OpenStreetMap often adds ("Στύγα, Styga").
+NON_LATIN = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff\u0400-\u04ff]")
+ROMANIZED = str.maketrans(
+    {"α": "a", "β": "v", "γ": "g", "δ": "d", "ε": "e", "ζ": "z", "η": "i", "θ": "th", "ι": "i", "κ": "k", "λ": "l",
+     "μ": "m", "ν": "n", "ξ": "x", "ο": "o", "π": "p", "ρ": "r", "σ": "s", "ς": "s", "τ": "t", "υ": "y", "φ": "f",
+     "χ": "ch", "ψ": "ps", "ω": "o", "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ж": "zh", "з": "z",
+     "и": "i", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u",
+     "ф": "f", "х": "h", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "sht", "ъ": "a", "ь": "y", "ю": "yu", "я": "ya"}
+)  # fmt: skip
+
+
+def romanize(s: str) -> str:
+    """The name with its Greek and Cyrillic letters in Latin ones, lowercase and without accents; as it is when it has
+    none."""
+    if not NON_LATIN.search(s):
+        return s
+    plain = "".join(c for c in unicodedata.normalize("NFKD", s.lower()) if not unicodedata.combining(c))
+    return plain.replace("път", "road").replace("ου", "ou").translate(ROMANIZED)  # "Ски път 1": OSM's "Ski Road 1"
+
+
 def fold(s: str | None) -> str:
-    s = (s or "").lower().translate(FOLD)
+    s = romanize(s or "").lower().translate(FOLD)
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
 
 
 def code_of(name: str | None) -> str | None:
-    """The number a name starts with ("A1 Silvrettabahn", "32. Millennium-Express", "Piste Nr. 19")."""
+    """The number a name starts with ("A1 Silvrettabahn", "32. Millennium-Express", "Piste Nr. 19", "Πίστα 7")."""
+    name = romanize(name or "")
     if TYPE_CODE.match(name or ""):
         return None
     m = CODE.match(name or "") or NUMBER.search(name or "")
@@ -108,7 +131,37 @@ def bare_name(name: str | None) -> str:
     return s if not core(name)[0] and re.search(r"\d", s) and re.search(r"[a-z]{4}", s) else ""
 
 
+def names_of(name: str | None) -> list[str | None]:
+    """A line's names: OpenSkiData joins them with commas, and a Greek or Bulgarian one often has its Latin spelling
+    too ("Αίολος, Aeolus"), so each is compared by itself."""
+    if name and NON_LATIN.search(name):
+        return [part for part in name.split(",") if part.strip()]
+    return [name]
+
+
 def name_similarity(a: str | None, b: str | None) -> float:
+    """How alike an item's name (`a`) and a line's (`b`, its best one) are, 0 to 1."""
+    parts = names_of(b)
+    if a and NON_LATIN.search(a):  # "Маркуджик 2-А" isn't "2Б", nor "Паница B" "Panica D"
+        mine = variant(a)
+        parts = [p for p in parts if not other_variant(mine, p)]
+    return max((one_name_similarity(a, part) for part in parts), default=0.0)
+
+
+def other_variant(mine: str | None, name: str | None) -> bool:
+    """Whether a line's name is another variant than the item's (`mine`): another letter, or a lettered number ("Ski
+    Road 1a") where the item has none."""
+    theirs = variant(name)
+    return bool(theirs and theirs != mine and (mine or re.search(r"\d[a-d]$", fold(name).strip())))
+
+
+def variant(name: str | None) -> str | None:
+    """The letter that tells apart lifts or slopes of one name, at its end ("2-A", "2Б", "Panica B")."""
+    m = re.search(r"(?:\d[\s-]*|\s)([a-d])$", fold(name).strip())
+    return m.group(1) if m else None
+
+
+def one_name_similarity(a: str | None, b: str | None) -> float:
     (ca, na), (cb, nb) = core(a), core(b)
     if not ca and not cb and bare_name(a) and bare_name(a) == bare_name(b):
         return 1.0  # Serfaus-Fiss-Ladis's "12er-Bahn" and OpenStreetMap's "12-er Bahn" (7.12.2026)
@@ -199,11 +252,14 @@ def lift_geometry(c: list) -> tuple[float, float | None, float | None]:
 
 
 def refs_of(item: dict) -> set[str]:
-    return {r for r in ((item.get("ref") or "").lower(), code_of(item["name"])) if r}
+    return {r for r in (romanize(item.get("ref") or "").lower(), code_of(item["name"])) if r}
 
 
 def osm_refs(feature: dict) -> set[str]:
-    refs = {r.strip().lower() for r in re.split(r"[,;]", feature.get("ref") or "") if r.strip()}
+    refs = {romanize(r.strip()).lower() for r in re.split(r"[,;]", feature.get("ref") or "") if r.strip()}
+    name = feature.get("name") or ""
+    if NON_LATIN.search(name):  # a lift named only by its code ("Π1, P1")
+        refs |= {p for part in name.split(",") if re.fullmatch(r"[a-z]\d{1,2}", p := fold(part).strip())}
     if feature.get("name") and re.fullmatch(r"\s*\d{1,3}[a-z]?\s*", feature["name"]):
         refs.add(feature["name"].strip().lower())  # a slope named only by its number
     return refs
@@ -213,6 +269,12 @@ def score(item: dict, feature: dict, kind: str) -> float | None:
     """How well a details item fits an OSM lift or run (higher is better), or None when it doesn't."""
     refs, theirs = refs_of(item), osm_refs(feature)
     ref = bool(refs & theirs)
+    # A ski road has its own numbers (Bansko's "Ski Road 1" isn't its slope 1).
+    greek_or_cyrillic = bool(NON_LATIN.search(item["name"]))
+    if kind == "slopes" and greek_or_cyrillic:
+        road = "ski road" in fold(item["name"])
+        if road != ("ski road" in fold(feature.get("name"))):
+            return None
     if kind == "slopes" and refs and theirs and not ref and any(r[0].isdigit() for r in refs | theirs):
         return None  # both numbered, differently
     names = name_similarity(item["name"], feature.get("name"))
@@ -260,6 +322,8 @@ def score(item: dict, feature: dict, kind: str) -> float | None:
         if allowed and feature.get("difficulty"):
             s += 0.1 if feature["difficulty"] in allowed else -0.3
         ok = (names >= 0.65 and s >= 0.8) or (ref and s >= 0.65)
+    # The very same Greek or Bulgarian name is enough: the type or difficulty often differs from OSM's there.
+    ok = ok or (greek_or_cyrillic and names >= 0.95)
     return s if ok else None
 
 
