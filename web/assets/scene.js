@@ -1101,25 +1101,28 @@ function nameOverLand({ kind, name, x, y, major, colour }) {
 }
 
 /**
- * The details files of the resort and of its linked area's members, as text, for the engine to read each lift's
- * status from (a ball over each station, green or red), as the apps pass them. A resort without one is left out;
- * none at all (or the files failing) leaves the engine without statuses.
+ * What the engine reads each lift's status from (a ball over each station, green or red), as the apps pass it:
+ * the details files of the resort and of its linked area's members, as text (a resort without one left out), and
+ * which of them are closed, whose lifts are all closed and stand still. The files failing leave it without either.
  * @param {string} key
- * @returns {Promise<string[]>}
+ * @param {Index} index
+ * @returns {Promise<{ details: string[], closed: string[] }>}
  */
-async function liftDetails(key) {
+async function liftStatus(key, index) {
   try {
     const resort = await (await fetch(`/json/${key}.json`)).json();
     const members = resort.linked_area ? ((await loadGroups())[resort.linked_area]?.members ?? []) : [];
+    const keys = [...new Set([key, ...members])];
     const texts = await Promise.all(
-      [...new Set([key, ...members])].map(async (k) => {
+      keys.map(async (k) => {
         const response = await fetch(`/json/${k}.details.json`);
         return response.ok ? await response.text() : null;
       }),
     );
-    return texts.filter((text) => text !== null);
+    const closed = new Set(index.resorts.filter((r) => r.status === "closed").map(resortKey));
+    return { details: texts.filter((text) => text !== null), closed: keys.filter((k) => closed.has(k)) };
   } catch {
-    return [];
+    return { details: [], closed: [] };
   }
 }
 
@@ -1129,11 +1132,12 @@ async function liftDetails(key) {
  * engine isn't there or can't draw the resort: the diorama instead.
  * @param {HTMLElement} section
  * @param {string} key
+ * @param {Index} index
  * @returns {Promise<import("../../types/viewer").MountedResort | null>}
  */
-async function mountEngine(section, key) {
+async function mountEngine(section, key, index) {
   try {
-    const details = liftDetails(key);
+    const status = liftStatus(key, index);
     const pin = await (await fetch("/engine.json")).json();
     /** @type {typeof import("../../types/viewer")} */
     const viewer = await import(`/engine/${pin.tag}/viewer.js`);
@@ -1189,11 +1193,12 @@ async function mountEngine(section, key) {
         ),
       ),
     );
-    const statuses = await details;
+    const { details, closed: closedResorts } = await status;
     return await new Promise((resolve) => {
       const mounted = viewer.mountResort(canvas, {
         resort: key,
-        details: statuses,
+        details,
+        closed: closedResorts,
         // The ski tiles' site (SKI_URL in data.js): tiles.liftradar.eu, or this one locally.
         base: new URL(SKI_URL, location.href).origin,
         onInfo: (info) => {
@@ -1425,7 +1430,7 @@ async function show() {
     );
   const liftCount = () => el("p", {}, t("Lifts"), ": ", pair(r.lifts?.open, r.lifts?.total));
   const links = () => el("div", { class: "links" }, el("a", { href: resortPage(r) }, t("Resort page")));
-  const engine = await mountEngine(section, KEY);
+  const engine = await mountEngine(section, KEY, index);
   if (engine) {
     sceneLoader.remove();
     // The map's settings, behind one button by the resort's panel (under the map's buttons on a small
