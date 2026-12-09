@@ -132,9 +132,16 @@ export function changes(dir) {
       const count = r.runDays.filter((d) => d === day).length;
       const file = files.get(day);
       file.runs = Math.max(file.runs, count);
-      const totals = region(file, r);
+    }
+    // The day's totals: a day without a run of the resort (its report left as it was, as the morning runs leave a
+    // closed one) counts it as its last day with one, from its first day on, as json/stats.json does.
+    let lastRunDay = null;
+    for (const day of allDays) {
+      if (r.runDays.includes(day)) lastRunDay = day;
+      if (lastRunDay === null) continue;
+      const totals = region(files.get(day), r);
       totals.tracked++;
-      const d = r.days[byDay.get(day) ?? -1];
+      const d = r.days[byDay.get(lastRunDay) ?? -1];
       if (d?.status === "open") {
         totals.open++;
         totals.lifts += d.lifts_open ?? 0;

@@ -13,7 +13,7 @@ export type SlopesOpenKm = number[]
 export type Regions = StatsRegion[]
 
 /**
- * Totals per day and region over the last year, each resort counted once, by its day's last run; built from the histories.
+ * Totals per day and region over the last year, each resort counted once, by its last run up to the end of the day; built from the histories.
  */
 export interface DailyTotalsPerCountryAndRegion {
 $schema: $Schema
@@ -23,7 +23,8 @@ regions: Regions
 }
 /**
  * Daily totals of one region's resorts, one list per value with an entry per day of `Stats.days`.
- * Lifts, slopes and km count open resorts only; `tracked` is how many resorts have a run that day.
+ * Lifts, slopes and km count open resorts only; `tracked` is how many resorts there were that day, a resort without a
+ * run that day (its report left as it was) counted as its run before.
  */
 export interface StatsRegion {
 country: Country
