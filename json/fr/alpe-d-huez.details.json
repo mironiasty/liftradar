@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "alpe-d-huez",
   "country": "fr",
-  "fetched_at": "2026-12-09T09:40:59.369002+01:00",
+  "fetched_at": "2026-12-09T13:41:32.770453+01:00",
   "updated_at": null,
   "source": "https://live.aten-altitude.com/",
   "lifts": [
@@ -97,6 +97,21 @@
       "stations": null
     },
     {
+      "id": "lift-bambins",
+      "ref": null,
+      "name": "Bambins",
+      "type": "carpet",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 50,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1590,
+      "map_top_m": 1593,
+      "stations": null
+    },
+    {
       "id": "lift-bauchets",
       "ref": null,
       "name": "Bauchets",
@@ -124,6 +139,21 @@
       "top_m": null,
       "map_bottom_m": 1809,
       "map_top_m": 1833,
+      "stations": null
+    },
+    {
+      "id": "lift-chalvet",
+      "ref": null,
+      "name": "Chalvet",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1580,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1641,
+      "map_top_m": 2211,
       "stations": null
     },
     {
@@ -589,36 +619,6 @@
       "top_m": null,
       "map_bottom_m": 1811,
       "map_top_m": 2144,
-      "stations": null
-    },
-    {
-      "id": "lift-bambins",
-      "ref": null,
-      "name": "Bambins",
-      "type": "carpet",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 50,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1590,
-      "map_top_m": 1593,
-      "stations": null
-    },
-    {
-      "id": "lift-chalvet",
-      "ref": null,
-      "name": "Chalvet",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1580,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1641,
-      "map_top_m": 2211,
       "stations": null
     },
     {
@@ -1173,6 +1173,18 @@
       "map_top_m": 2808
     },
     {
+      "id": "slope-campanules",
+      "ref": null,
+      "name": "Campanules",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1590,
+      "map_bottom_m": 1895,
+      "map_top_m": 2218
+    },
+    {
       "id": "slope-chamois",
       "ref": null,
       "name": "Chamois",
@@ -1303,18 +1315,6 @@
       "map_length_m": 2120,
       "map_bottom_m": 1469,
       "map_top_m": 1932
-    },
-    {
-      "id": "slope-campanules",
-      "ref": null,
-      "name": "Campanules",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1590,
-      "map_bottom_m": 1895,
-      "map_top_m": 2218
     },
     {
       "id": "slope-vaujaniate",

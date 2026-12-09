@@ -2,34 +2,10 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "cortina-d-ampezzo",
   "country": "it",
-  "fetched_at": "2026-12-09T09:40:59.359722+01:00",
-  "updated_at": "2026-12-09T09:23:14.560762+01:00",
+  "fetched_at": "2026-12-09T13:41:32.763848+01:00",
+  "updated_at": "2026-12-09T11:20:15.474747+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
-    {
-      "id": "urn:odhactivitypoi:dss:lift:1_217",
-      "ref": null,
-      "name": "5 Torri",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": 1272,
-      "map_length_m": 1360,
-      "capacity_per_hour": 2200,
-      "bottom_m": 1876,
-      "top_m": 2254,
-      "map_bottom_m": 1879,
-      "map_top_m": 2255,
-      "stations": {
-        "bottom": {
-          "lat": 46.518684,
-          "lon": 12.037828
-        },
-        "top": {
-          "lat": 46.507845,
-          "lon": 12.046797
-        }
-      }
-    },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_218",
       "ref": null,
@@ -51,6 +27,30 @@
         "top": {
           "lat": 46.501079,
           "lon": 12.041314
+        }
+      }
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:lift:1_217",
+      "ref": null,
+      "name": "5 Torri",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": 1272,
+      "map_length_m": 1360,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1876,
+      "top_m": 2254,
+      "map_bottom_m": 1879,
+      "map_top_m": 2255,
+      "stations": {
+        "bottom": {
+          "lat": 46.518684,
+          "lon": 12.037828
+        },
+        "top": {
+          "lat": 46.507845,
+          "lon": 12.046797
         }
       }
     },
@@ -191,7 +191,7 @@
       "ref": null,
       "name": "Donariè",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": 625,
       "map_length_m": 640,
       "capacity_per_hour": 720,
@@ -466,10 +466,10 @@
       }
     },
     {
-      "id": "urn:odhactivitypoi:dss:lift:1_1796635792",
+      "id": "urn:odhactivitypoi:dss:lift:1_230",
       "ref": null,
       "name": "Pian Ra Valles",
-      "type": "cable_car",
+      "type": "chairlift",
       "status": "open",
       "length_m": 1156,
       "map_length_m": null,
@@ -490,10 +490,10 @@
       }
     },
     {
-      "id": "urn:odhactivitypoi:dss:lift:1_230",
+      "id": "urn:odhactivitypoi:dss:lift:1_1796635792",
       "ref": null,
       "name": "Pian Ra Valles",
-      "type": "chairlift",
+      "type": "cable_car",
       "status": "open",
       "length_m": 1156,
       "map_length_m": null,
@@ -620,7 +620,7 @@
       "ref": null,
       "name": "Sciovia Tondi di Faloria",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": 634,
       "map_length_m": 620,
       "capacity_per_hour": 900,
@@ -707,7 +707,7 @@
       "ref": null,
       "name": "Tambres",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 790,
       "map_length_m": 830,
       "capacity_per_hour": 1800,
@@ -897,18 +897,6 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_30683525",
-      "ref": null,
-      "name": "Cacciatori",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 680,
-      "map_length_m": 1430,
-      "map_bottom_m": 1747,
-      "map_top_m": 2604
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_215848",
       "ref": null,
       "name": "Cacciatori",
@@ -919,6 +907,18 @@
       "map_length_m": 10,
       "map_bottom_m": 2438,
       "map_top_m": 2441
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_30683525",
+      "ref": null,
+      "name": "Cacciatori",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 680,
+      "map_length_m": 1430,
+      "map_bottom_m": 1747,
+      "map_top_m": 2604
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_13503193",
@@ -1358,7 +1358,7 @@
       "name": "Ovest",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 510,
       "map_length_m": 540,
       "map_bottom_m": 2053,
@@ -1509,18 +1509,6 @@
       "map_top_m": 1491
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_215911",
-      "ref": null,
-      "name": "Rosà",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 656,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_1767515762",
       "ref": null,
       "name": "Rosà",
@@ -1531,6 +1519,18 @@
       "map_length_m": 1470,
       "map_bottom_m": 1452,
       "map_top_m": 1661
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_215911",
+      "ref": null,
+      "name": "Rosà",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 656,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215912",
@@ -1797,18 +1797,6 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_1771490254",
-      "ref": null,
-      "name": "Vertigine Bianca",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": 871,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_215930",
       "ref": null,
       "name": "Vertigine Bianca",
@@ -1819,6 +1807,18 @@
       "map_length_m": 680,
       "map_bottom_m": 1772,
       "map_top_m": 2073
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_1771490254",
+      "ref": null,
+      "name": "Vertigine Bianca",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "closed",
+      "length_m": 871,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215932",

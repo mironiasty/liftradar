@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "buscat",
   "country": "ro",
-  "fetched_at": "2026-12-09T08:21:17.840095+01:00",
+  "fetched_at": "2026-12-09T13:41:32.781932+01:00",
   "updated_at": null,
   "source": "https://buscat.ro/",
   "lifts": [],
@@ -68,6 +68,14 @@
       "map_top_m": null
     }
   ],
-  "bottom": null,
-  "top": null
+  "bottom": {
+    "lat": 46.53889,
+    "lon": 23.31081,
+    "elevation_m": 1245
+  },
+  "top": {
+    "lat": 46.53348,
+    "lon": 23.27467,
+    "elevation_m": 1671
+  }
 }

@@ -4,7 +4,7 @@
   "$defs": {
     "StatsRegion": {
       "additionalProperties": false,
-      "description": "Daily totals of one region's resorts, one list per value with an entry per day of `Stats.days`.\nLifts, slopes and km count open resorts only; `tracked` is how many resorts have a run that day.",
+      "description": "Daily totals of one region's resorts, one list per value with an entry per day of `Stats.days`.\nLifts, slopes and km count open resorts only; `tracked` is how many resorts there were that day, a resort without a\nrun that day (its report left as it was) counted as its run before.",
       "properties": {
         "country": {
           "pattern": "^[a-z]{2}$",
@@ -77,7 +77,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Totals per day and region over the last year, each resort counted once, by its day's last run; built from the histories.",
+  "description": "Totals per day and region over the last year, each resort counted once, by its last run up to the end of the day; built from the histories.",
   "properties": {
     "$schema": {
       "const": "https://liftradar.eu/schema/stats.schema.json",

@@ -1,0 +1,152 @@
+{
+  "time": "2026-12-09T13:44:47+01:00",
+  "resorts": [
+    {
+      "id": "niederthai",
+      "country": "at",
+      "status": "no_report",
+      "status_from": "2026-11-11T11:32:30.478387+01:00",
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Niederthai_89'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "tarvisio",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "sella-nevea",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "zoncolan",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "forni-di-sopra",
+      "country": "it",
+      "status": "open",
+      "status_from": "2026-12-08T08:21:28.511554+01:00",
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "sappada",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "piancavallo",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "szwajcaria-baltowska",
+      "country": "pl",
+      "status": "open",
+      "status_from": "2026-12-09T08:21:17.830570+01:00",
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "orava-snow",
+      "country": "sk",
+      "status": "no_report",
+      "status_from": "2026-12-06T19:50:08.493958+01:00",
+      "errors": [
+        "status: ValueError: unknown slope state 'Dobré podmienky' (layout changed?)"
+      ]
+    },
+    {
+      "id": "ski-telgart",
+      "country": "sk",
+      "status": "no_report",
+      "status_from": "2026-12-06T19:50:08.493976+01:00",
+      "errors": [
+        "status: ValueError: no lift and slope counters (layout changed?)"
+      ]
+    },
+    {
+      "id": "salla",
+      "country": "fi",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://ski.salla.fi/aukioloajat-talvi/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      ]
+    },
+    {
+      "id": "klappen",
+      "country": "se",
+      "status": "no_report",
+      "status_from": "2026-12-06T19:50:08.496633+01:00",
+      "errors": [
+        "status: ValueError: no lifts or slopes on the page (page layout changed?)"
+      ]
+    },
+    {
+      "id": "cerler",
+      "country": "es",
+      "status": "no_report",
+      "status_from": "2026-12-02T09:00:52.691010+01:00",
+      "errors": [
+        "status: ValueError: no 'Estación cerrada': the open report isn't read yet (see docs/todo.md)"
+      ]
+    },
+    {
+      "id": "golte",
+      "country": "si",
+      "status": "no_report",
+      "status_from": "2026-12-06T19:50:08.497315+01:00",
+      "errors": [
+        "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.golte.si/zima/smucanje/proge/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      ]
+    },
+    {
+      "id": "predeal",
+      "country": "ro",
+      "status": "no_report",
+      "status_from": "2026-12-09T08:21:17.840068+01:00",
+      "errors": [
+        "status: ConnectError: [Errno -3] Temporary failure in name resolution"
+      ]
+    }
+  ],
+  "warnings": [
+    "bad-kleinkirchheim: not on the Kärnten list (no recent report, or renamed: Bad Kleinkirchheim)",
+    "gerlitzen: not on the Kärnten list (no recent report, or renamed: Gerlitzen Alpe)",
+    "nassfeld: not on the Kärnten list (no recent report, or renamed: Nassfeld)",
+    "turracher-hoehe: not on the Kärnten list (no recent report, or renamed: Turracher Höhe)",
+    "goldeck: not on the Kärnten list (no recent report, or renamed: Goldeck am Millstätter See)",
+    "moelltaler-gletscher: not on the Kärnten list (no recent report, or renamed: Mölltaler Gletscher)",
+    "koralpe: not on the Kärnten list (no recent report, or renamed: Koralpe)",
+    "dreilaendereck: not on the Kärnten list (no recent report, or renamed: Dreiländereck / Arnoldstein)",
+    "vaset: open before its opening day (2026-12-19): closed",
+    "baqueira-beret: status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.baqueira.es/bb-content/headless/spotlio/baqueira'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403; listed with its size only"
+  ]
+}
