@@ -14,10 +14,10 @@
   "website": "https://www.flaine.com",
   "linked_area": "grand-massif",
   "status": "open",
-  "fetched_at": "2026-12-08T13:41:35.294895+01:00",
+  "fetched_at": "2026-12-09T08:21:17.831409+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 250,
+    "mountain_cm": 190,
     "valley_cm": 23,
     "fresh_cm": null,
     "last_snowfall": "2026-12-05",
@@ -34,7 +34,7 @@
       {
         "name": "GRANDES PLATIERES",
         "elevation_m": 2500,
-        "depth_cm": 250,
+        "depth_cm": 190,
         "fresh_cm": null,
         "temperature_c": null,
         "condition": "Fraîche"
@@ -102,20 +102,38 @@
   "avalanche": {
     "region_id": "FR-01",
     "region": "Chablais",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": 1800,
+        "period": "later"
+      },
+      {
+        "level": "low",
+        "lower_bound": 1800,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "earlier"
+      },
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 1800,
+        "period": "later"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 1800,
+        "upper_bound": null,
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-07T16:00:00+01:00",
-    "valid_from": "2026-12-07T16:00:00+01:00",
-    "valid_until": "2026-12-08T18:00:00+01:00"
+    "published_at": "2026-12-08T16:00:00+01:00",
+    "valid_from": "2026-12-08T16:00:00+01:00",
+    "valid_until": "2026-12-09T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "jakobshorn",
   "country": "ch",
-  "fetched_at": "2026-12-08T13:41:35.290049+01:00",
+  "fetched_at": "2026-12-09T08:21:17.826704+01:00",
   "updated_at": null,
   "source": "https://www.davos.ch/",
   "lifts": [
@@ -67,21 +67,6 @@
       "stations": null
     },
     {
-      "id": "63",
-      "ref": null,
-      "name": "Jatz Quattro | 4er Sesselbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1300,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2089,
-      "map_top_m": 2497,
-      "stations": null
-    },
-    {
       "id": "67",
       "ref": null,
       "name": "Usser Isch-Express | 4er-Sesselbahn",
@@ -139,6 +124,21 @@
       "top_m": null,
       "map_bottom_m": 2414,
       "map_top_m": 2494,
+      "stations": null
+    },
+    {
+      "id": "63",
+      "ref": null,
+      "name": "Jatz Quattro | 4er Sesselbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1300,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2089,
+      "map_top_m": 2497,
       "stations": null
     },
     {
@@ -219,18 +219,6 @@
       "map_top_m": 2006
     },
     {
-      "id": "93",
-      "ref": null,
-      "name": "Jatzpiste",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "open",
-      "length_m": 2000,
-      "map_length_m": 1210,
-      "map_bottom_m": 2089,
-      "map_top_m": 2434
-    },
-    {
       "id": "115",
       "ref": null,
       "name": "Davos Vertical | Talabfahrt",
@@ -301,6 +289,18 @@
       "map_length_m": 670,
       "map_bottom_m": 2377,
       "map_top_m": 2563
+    },
+    {
+      "id": "93",
+      "ref": null,
+      "name": "Jatzpiste",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": 2000,
+      "map_length_m": 1210,
+      "map_bottom_m": 2089,
+      "map_top_m": 2434
     },
     {
       "id": "95",

@@ -15,11 +15,11 @@
   },
   "website": "https://www.titlis.ch",
   "status": "open",
-  "fetched_at": "2026-12-08T13:41:35.289952+01:00",
+  "fetched_at": "2026-12-09T08:21:17.826597+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 31,
-    "valley_cm": 12,
+    "valley_cm": 10,
     "fresh_cm": 0,
     "last_snowfall": null,
     "condition": null,
@@ -35,7 +35,7 @@
       {
         "name": "Engelberg (SLF)",
         "elevation_m": 1023,
-        "depth_cm": 12,
+        "depth_cm": 10,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -43,11 +43,11 @@
     ]
   },
   "lifts": {
-    "open": 10,
+    "open": 7,
     "total": 20
   },
   "slopes": {
-    "open": 13,
+    "open": 8,
     "total": 26,
     "open_km": null,
     "total_km": 82
@@ -62,11 +62,11 @@
       "total": 1
     },
     "chairlift": {
-      "open": 4,
+      "open": 2,
       "total": 6
     },
     "drag_lift": {
-      "open": 1,
+      "open": 0,
       "total": 5
     },
     "funicular": {
@@ -86,15 +86,15 @@
       "total_km": 14
     },
     "intermediate": {
-      "open": 11,
+      "open": 8,
       "total": 14,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 2,
+      "open": 0,
       "total": 5,
-      "open_km": 3.5,
+      "open_km": 0.0,
       "total_km": 10
     },
     "other": {
@@ -110,23 +110,23 @@
   "avalanche": {
     "region_id": "CH-2122",
     "region": "Engelberg",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "wind_slab"
     ],
-    "published_at": "2026-12-07T17:00:00+01:00",
-    "valid_from": "2026-12-07T17:00:00+01:00",
-    "valid_until": "2026-12-08T17:00:00+01:00"
+    "published_at": "2026-12-08T17:00:00+01:00",
+    "valid_from": "2026-12-08T17:00:00+01:00",
+    "valid_until": "2026-12-09T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

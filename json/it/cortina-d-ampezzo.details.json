@@ -2,34 +2,10 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "cortina-d-ampezzo",
   "country": "it",
-  "fetched_at": "2026-12-08T13:41:35.290100+01:00",
-  "updated_at": "2026-12-08T07:00:04.879961+01:00",
+  "fetched_at": "2026-12-09T08:21:17.826776+01:00",
+  "updated_at": "2026-12-09T04:00:05.778882+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
-    {
-      "id": "urn:odhactivitypoi:dss:lift:1_218",
-      "ref": null,
-      "name": "5 Torri",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": 946,
-      "map_length_m": null,
-      "capacity_per_hour": 1200,
-      "bottom_m": 2183,
-      "top_m": 2424,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": {
-        "bottom": {
-          "lat": 46.510898,
-          "lon": 12.041848
-        },
-        "top": {
-          "lat": 46.501079,
-          "lon": 12.041314
-        }
-      }
-    },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_217",
       "ref": null,
@@ -51,6 +27,30 @@
         "top": {
           "lat": 46.507845,
           "lon": 12.046797
+        }
+      }
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:lift:1_218",
+      "ref": null,
+      "name": "5 Torri",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": 946,
+      "map_length_m": null,
+      "capacity_per_hour": 1200,
+      "bottom_m": 2183,
+      "top_m": 2424,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": {
+        "bottom": {
+          "lat": 46.510898,
+          "lon": 12.041848
+        },
+        "top": {
+          "lat": 46.501079,
+          "lon": 12.041314
         }
       }
     },
@@ -466,10 +466,10 @@
       }
     },
     {
-      "id": "urn:odhactivitypoi:dss:lift:1_230",
+      "id": "urn:odhactivitypoi:dss:lift:1_1796635792",
       "ref": null,
       "name": "Pian Ra Valles",
-      "type": "chairlift",
+      "type": "cable_car",
       "status": "open",
       "length_m": 1156,
       "map_length_m": null,
@@ -490,10 +490,10 @@
       }
     },
     {
-      "id": "urn:odhactivitypoi:dss:lift:1_1796635792",
+      "id": "urn:odhactivitypoi:dss:lift:1_230",
       "ref": null,
       "name": "Pian Ra Valles",
-      "type": "cable_car",
+      "type": "chairlift",
       "status": "open",
       "length_m": 1156,
       "map_length_m": null,

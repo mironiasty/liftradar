@@ -18,7 +18,7 @@
   },
   "website": "https://www.chamonix.com",
   "status": "open",
-  "fetched_at": "2026-12-08T13:41:35.294882+01:00",
+  "fetched_at": "2026-12-09T08:21:17.831399+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 300,
@@ -86,7 +86,7 @@
     ]
   },
   "lifts": {
-    "open": 12,
+    "open": 13,
     "total": 47
   },
   "slopes": {
@@ -121,7 +121,7 @@
       "total": 9
     },
     "other": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
@@ -157,20 +157,32 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 3000,
-        "period": "all_day"
+        "upper_bound": 2800,
+        "period": "earlier"
       },
       {
         "level": "moderate",
-        "lower_bound": 3000,
+        "lower_bound": 2800,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "later"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": null,
+        "upper_bound": 2800,
+        "period": "later"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2800,
+        "upper_bound": null,
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-07T16:00:00+01:00",
-    "valid_from": "2026-12-07T16:00:00+01:00",
-    "valid_until": "2026-12-08T18:00:00+01:00"
+    "published_at": "2026-12-08T16:00:00+01:00",
+    "valid_from": "2026-12-08T16:00:00+01:00",
+    "valid_until": "2026-12-09T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

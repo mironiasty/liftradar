@@ -15,7 +15,7 @@
   },
   "website": "https://www.visittrentino.info/it/meteo/bollettino-neve-sci-alpino/trentino",
   "status": "open",
-  "fetched_at": "2026-12-08T13:41:35.290566+01:00",
+  "fetched_at": "2026-12-09T08:21:17.827442+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 30,
@@ -58,20 +58,29 @@
   "avalanche": {
     "region_id": "IT-32-TN-17",
     "region": "Western Nonsberg Alps",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": 2400,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2400,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-12-07T17:00:00+01:00",
-    "valid_from": "2026-12-07T17:00:00+01:00",
-    "valid_until": "2026-12-08T17:00:00+01:00"
+    "problems": [
+      "wind_slab",
+      "persistent_weak_layers"
+    ],
+    "published_at": "2026-12-08T17:00:00+01:00",
+    "valid_from": "2026-12-08T17:00:00+01:00",
+    "valid_until": "2026-12-09T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

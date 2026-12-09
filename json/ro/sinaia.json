@@ -1,22 +1,23 @@
 {
   "$schema": "https://liftradar.eu/schema/resort.schema.json",
-  "id": "vitsi",
-  "country": "gr",
-  "name": "Vitsi",
+  "id": "sinaia",
+  "country": "ro",
+  "name": "Sinaia",
   "aliases": [
-    "Vitsi Kastoria",
-    "Kastoria",
-    "Vich",
-    "Βίτσι"
+    "Cota 1400",
+    "Cota 2000",
+    "Valea Dorului",
+    "Valea Soarelui",
+    "Bucegi"
   ],
-  "region": "Western Macedonia",
+  "region": "Prahova",
   "location": {
-    "lat": 40.6237,
-    "lon": 21.3772
+    "lat": 45.3587,
+    "lon": 25.535
   },
-  "website": "https://xionodromika.gr/en/ski-centers/vitsi-ski-center/",
-  "status": "no_report",
-  "fetched_at": "2026-12-08T13:41:35.304260+01:00",
+  "website": "https://sinaiago.ro",
+  "status": "closed",
+  "fetched_at": "2026-12-09T08:21:17.840056+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,8 +27,16 @@
     "condition": null,
     "stations": []
   },
-  "lifts": null,
-  "slopes": null,
+  "lifts": {
+    "open": 0,
+    "total": 11
+  },
+  "slopes": {
+    "open": 0,
+    "total": 25,
+    "open_km": 0.0,
+    "total_km": 27
+  },
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
@@ -37,7 +46,7 @@
   "source_details": {
     "conditions": [
       {
-        "url": "https://xionodromika.gr/",
+        "url": "https://sinaiago.ro/",
         "attribution_required": null
       }
     ],

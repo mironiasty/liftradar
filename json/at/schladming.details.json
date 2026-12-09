@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "schladming",
   "country": "at",
-  "fetched_at": "2026-12-08T13:41:35.281158+01:00",
+  "fetched_at": "2026-12-09T08:21:17.817050+01:00",
   "updated_at": null,
   "source": "https://www.schladming-dachstein.at/",
   "lifts": [
@@ -352,21 +352,6 @@
       "stations": null
     },
     {
-      "id": "lift-tauern-seilbahn",
-      "ref": null,
-      "name": "Tauern-Seilbahn",
-      "type": "gondola",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 3180,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 813,
-      "map_top_m": 1833,
-      "stations": null
-    },
-    {
       "id": "lift-kaiblinggrat",
       "ref": null,
       "name": "Kaiblinggrat",
@@ -514,6 +499,21 @@
       "top_m": null,
       "map_bottom_m": null,
       "map_top_m": null,
+      "stations": null
+    },
+    {
+      "id": "lift-tauern-seilbahn",
+      "ref": null,
+      "name": "Tauern-Seilbahn",
+      "type": "gondola",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 3180,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 813,
+      "map_top_m": 1833,
       "stations": null
     },
     {
@@ -1392,9 +1392,9 @@
       "map_top_m": 2000
     },
     {
-      "id": "slope-piste-3d",
+      "id": "slope-skiweg-prenner-fis",
       "ref": null,
-      "name": "Piste 3D",
+      "name": "Skiweg Prenner-FIS",
       "difficulty": "intermediate",
       "colour": null,
       "status": "closed",

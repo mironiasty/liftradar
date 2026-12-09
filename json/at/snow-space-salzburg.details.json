@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "snow-space-salzburg",
   "country": "at",
-  "fetched_at": "2026-12-08T13:41:39.982520+01:00",
+  "fetched_at": "2026-12-09T08:21:21.722118+01:00",
   "updated_at": null,
   "source": "https://www.skiamade.com/",
   "lifts": [
@@ -322,6 +322,21 @@
       "stations": null
     },
     {
+      "id": "lift-egglift",
+      "ref": null,
+      "name": "Egglift",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 250,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 922,
+      "map_top_m": 960,
+      "stations": null
+    },
+    {
       "id": "lift-20-g-link-wagrain-130-personen",
       "ref": null,
       "name": "20 G-LINK Wagrain (130 Personen)",
@@ -484,21 +499,6 @@
       "top_m": null,
       "map_bottom_m": 933,
       "map_top_m": 1028,
-      "stations": null
-    },
-    {
-      "id": "lift-egglift",
-      "ref": null,
-      "name": "Egglift",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 250,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 922,
-      "map_top_m": 960,
       "stations": null
     },
     {
@@ -714,6 +714,18 @@
   ],
   "slopes": [
     {
+      "id": "slope-1-hermann-maier-weltcupstrecke-abfahrt-starjet-1",
+      "ref": null,
+      "name": "1 Hermann Maier Weltcupstrecke (Abfahrt Starjet 1)",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1800,
+      "map_bottom_m": 920,
+      "map_top_m": 1370
+    },
+    {
       "id": "slope-2-abfahrt-skiweg-starjet-2-bergstation-bis-spacejet-2-talstation",
       "ref": null,
       "name": "2 Abfahrt Skiweg (Starjet 2 Bergstation bis Spacejet 2 Talstation)",
@@ -772,18 +784,6 @@
       "map_length_m": 110,
       "map_bottom_m": 1351,
       "map_top_m": 1372
-    },
-    {
-      "id": "slope-1-hermann-maier-weltcupstrecke-abfahrt-starjet-1",
-      "ref": null,
-      "name": "1 Hermann Maier Weltcupstrecke (Abfahrt Starjet 1)",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1800,
-      "map_bottom_m": 920,
-      "map_top_m": 1370
     },
     {
       "id": "slope-5a-zeitmessstrecke",
@@ -952,6 +952,18 @@
       "map_length_m": 1290,
       "map_bottom_m": 908,
       "map_top_m": 1241
+    },
+    {
+      "id": "slope-18c-eggliftabfahrt",
+      "ref": null,
+      "name": "18c Eggliftabfahrt",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-21-kuhberg-talabfahrt",
@@ -1168,18 +1180,6 @@
       "map_length_m": 420,
       "map_bottom_m": 933,
       "map_top_m": 1028
-    },
-    {
-      "id": "slope-18c-eggliftabfahrt",
-      "ref": null,
-      "name": "18c Eggliftabfahrt",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
     },
     {
       "id": "slope-22-vierer-abfahrt",

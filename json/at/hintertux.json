@@ -17,7 +17,7 @@
   "website": "https://www.hintertuxergletscher.at",
   "ski_region": "zillertal",
   "status": "open",
-  "fetched_at": "2026-12-08T13:41:35.276062+01:00",
+  "fetched_at": "2026-12-09T08:21:17.812578+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 75,
@@ -31,7 +31,7 @@
         "elevation_m": 3250,
         "depth_cm": 75,
         "fresh_cm": null,
-        "temperature_c": -8.8,
+        "temperature_c": -7.3,
         "condition": "grippy/hard powder"
       },
       {
@@ -39,7 +39,7 @@
         "elevation_m": 2660,
         "depth_cm": 60,
         "fresh_cm": null,
-        "temperature_c": -2.9,
+        "temperature_c": -4.6,
         "condition": "grippy/hard powder"
       },
       {
@@ -47,13 +47,13 @@
         "elevation_m": 2100,
         "depth_cm": 40,
         "fresh_cm": null,
-        "temperature_c": 1.2,
+        "temperature_c": 0.2,
         "condition": "grippy"
       }
     ]
   },
   "lifts": {
-    "open": 17,
+    "open": 18,
     "total": 22
   },
   "slopes": {
@@ -72,7 +72,7 @@
       "total": 9
     },
     "gondola": {
-      "open": 5,
+      "open": 6,
       "total": 6
     },
     "other": {
@@ -112,7 +112,7 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-08T07:55:01+01:00",
+  "lifts_updated_at": "2026-12-08T17:04:13+01:00",
   "details": "json/at/hintertux.details.json",
   "season": null,
   "avalanche": {
@@ -122,19 +122,25 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "low",
         "lower_bound": null,
+        "upper_bound": 2400,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2400,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-07T17:00:00+01:00",
-    "valid_from": "2026-12-07T17:00:00+01:00",
-    "valid_until": "2026-12-08T17:00:00+01:00"
+    "published_at": "2026-12-08T17:00:00+01:00",
+    "valid_from": "2026-12-08T17:00:00+01:00",
+    "valid_until": "2026-12-09T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

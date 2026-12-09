@@ -18,7 +18,7 @@
   "website": "https://www.mayrhofen.at",
   "ski_region": "zillertal",
   "status": "open",
-  "fetched_at": "2026-12-08T13:43:41.091302+01:00",
+  "fetched_at": "2026-12-09T08:22:54.307453+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 140,
@@ -33,7 +33,7 @@
     "total": 47
   },
   "slopes": {
-    "open": 32,
+    "open": 33,
     "total": 62,
     "open_km": null,
     "total_km": 142
@@ -70,7 +70,7 @@
       "total_km": null
     },
     "intermediate": {
-      "open": 14,
+      "open": 15,
       "total": 27,
       "open_km": null,
       "total_km": null
@@ -82,7 +82,7 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-08T12:30:23+01:00",
+  "lifts_updated_at": "2026-12-09T08:22:51+01:00",
   "details": "json/at/mayrhofen.details.json",
   "season": null,
   "avalanche": {
@@ -92,19 +92,25 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "low",
         "lower_bound": null,
+        "upper_bound": 2400,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2400,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-07T17:00:00+01:00",
-    "valid_from": "2026-12-07T17:00:00+01:00",
-    "valid_until": "2026-12-08T17:00:00+01:00"
+    "published_at": "2026-12-08T17:00:00+01:00",
+    "valid_from": "2026-12-08T17:00:00+01:00",
+    "valid_until": "2026-12-09T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
