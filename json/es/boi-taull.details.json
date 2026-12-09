@@ -2,10 +2,25 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "boi-taull",
   "country": "es",
-  "fetched_at": "2026-12-09T08:21:17.838982+01:00",
+  "fetched_at": "2026-12-09T09:40:59.383060+01:00",
   "updated_at": null,
   "source": "https://pirineu365.cat/",
   "lifts": [
+    {
+      "id": "lift-cinta-neret",
+      "ref": null,
+      "name": "Cinta Neret",
+      "type": "carpet",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": null
+    },
     {
       "id": "lift-cinta-viuet",
       "ref": null,
@@ -34,21 +49,6 @@
       "top_m": null,
       "map_bottom_m": 2045,
       "map_top_m": 2064,
-      "stations": null
-    },
-    {
-      "id": "lift-cinta-neret",
-      "ref": null,
-      "name": "Cinta Neret",
-      "type": "carpet",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
       "stations": null
     },
     {
@@ -238,9 +238,9 @@
       "colour": "blue",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 3150,
-      "map_bottom_m": 2187,
-      "map_top_m": 2537
+      "map_length_m": 1390,
+      "map_bottom_m": 2274,
+      "map_top_m": 2535
     },
     {
       "id": "slope-ginebrell",
@@ -286,7 +286,7 @@
       "colour": "blue",
       "status": "open",
       "length_m": null,
-      "map_length_m": 3150,
+      "map_length_m": 1760,
       "map_bottom_m": 2187,
       "map_top_m": 2537
     },
@@ -382,9 +382,9 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 130,
-      "map_bottom_m": 2057,
-      "map_top_m": 2071
+      "map_length_m": 1270,
+      "map_bottom_m": 2088,
+      "map_top_m": 2341
     },
     {
       "id": "slope-mulleres",
@@ -442,8 +442,8 @@
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 960,
-      "map_bottom_m": 2050,
+      "map_length_m": 930,
+      "map_bottom_m": 2051,
       "map_top_m": 2310
     },
     {
@@ -490,9 +490,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": 2550,
-      "map_top_m": 2552
+      "map_length_m": 620,
+      "map_bottom_m": 2319,
+      "map_top_m": 2541
     },
     {
       "id": "slope-directa",

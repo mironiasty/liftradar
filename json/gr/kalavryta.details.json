@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "kalavryta",
   "country": "gr",
-  "fetched_at": "2026-12-08T13:41:35.304217+01:00",
+  "fetched_at": "2026-12-09T09:40:59.384653+01:00",
   "updated_at": null,
   "source": "https://kalavritaski.gr/",
   "lifts": [
@@ -282,6 +282,14 @@
       "map_top_m": null
     }
   ],
-  "bottom": null,
-  "top": null
+  "bottom": {
+    "lat": 38.00576,
+    "lon": 22.19764,
+    "elevation_m": 1699
+  },
+  "top": {
+    "lat": 37.98796,
+    "lon": 22.19779,
+    "elevation_m": 2328
+  }
 }

@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "paltinis-arena",
   "country": "ro",
-  "fetched_at": "2026-12-09T08:21:17.840120+01:00",
+  "fetched_at": "2026-12-09T09:40:59.385169+01:00",
   "updated_at": null,
   "source": "https://paltinisarena.ro/",
   "lifts": [
@@ -28,12 +28,12 @@
       "type": "chairlift",
       "status": "open",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 1030,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 1424,
+      "map_top_m": 1668,
       "stations": null
     },
     {
@@ -172,9 +172,9 @@
       "colour": null,
       "status": "open",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 450,
+      "map_bottom_m": 1322,
+      "map_top_m": 1368
     },
     {
       "id": "slope-e-jos",
@@ -213,6 +213,14 @@
       "map_top_m": null
     }
   ],
-  "bottom": null,
-  "top": null
+  "bottom": {
+    "lat": 45.6553,
+    "lon": 23.92658,
+    "elevation_m": 1290
+  },
+  "top": {
+    "lat": 45.64452,
+    "lon": 23.93598,
+    "elevation_m": 1668
+  }
 }

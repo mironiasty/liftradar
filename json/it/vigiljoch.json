@@ -16,7 +16,7 @@
   "website": "https://www.vigiljoch.com/",
   "ski_region": "suedtirol-skiarena",
   "status": "no_report",
-  "fetched_at": "2026-12-08T09:40:55.942807+01:00",
+  "fetched_at": "2026-12-09T09:40:59.360755+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -47,19 +47,25 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "low",
         "lower_bound": null,
+        "upper_bound": 2400,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2400,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-07T17:00:00+01:00",
-    "valid_from": "2026-12-07T17:00:00+01:00",
-    "valid_until": "2026-12-08T17:00:00+01:00"
+    "published_at": "2026-12-08T17:00:00+01:00",
+    "valid_from": "2026-12-08T17:00:00+01:00",
+    "valid_until": "2026-12-09T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

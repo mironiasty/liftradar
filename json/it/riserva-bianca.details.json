@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "riserva-bianca",
   "country": "it",
-  "fetched_at": "2026-12-08T13:41:35.291004+01:00",
+  "fetched_at": "2026-12-09T09:40:59.361246+01:00",
   "updated_at": null,
   "source": "https://riservabianca.it/",
   "lifts": [
@@ -11,7 +11,7 @@
       "ref": null,
       "name": "Campo Principe",
       "type": "carpet",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 90,
       "capacity_per_hour": null,
@@ -26,7 +26,7 @@
       "ref": null,
       "name": "Severino Bottero",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 2700,
       "capacity_per_hour": null,
@@ -41,7 +41,7 @@
       "ref": null,
       "name": "Pian del Sole",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1150,
       "capacity_per_hour": null,
@@ -116,7 +116,7 @@
       "ref": null,
       "name": "Cabanaira",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1770,
       "capacity_per_hour": null,
@@ -131,7 +131,7 @@
       "ref": null,
       "name": "Carosello",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 290,
       "capacity_per_hour": null,
@@ -161,7 +161,7 @@
       "ref": null,
       "name": "Tapis Roulant 1400 (riservato scuole sci)",
       "type": "carpet",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 50,
       "capacity_per_hour": null,
@@ -176,7 +176,7 @@
       "ref": null,
       "name": "Morel 1400",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 590,
       "capacity_per_hour": null,
@@ -256,9 +256,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 3470,
-      "map_length_m": 570,
-      "map_bottom_m": 1522,
-      "map_top_m": 1601
+      "map_length_m": 3260,
+      "map_bottom_m": 1064,
+      "map_top_m": 1532
     },
     {
       "id": "slope-baracca-verde",
@@ -278,7 +278,7 @@
       "name": "Pian del Sole",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 1300,
       "map_length_m": 1250,
       "map_bottom_m": 1523,
@@ -304,9 +304,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1900,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1420,
+      "map_bottom_m": 1591,
+      "map_top_m": 1978
     },
     {
       "id": "slope-alpetta-olimpica-2",
@@ -316,9 +316,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 900,
-      "map_length_m": 1420,
-      "map_bottom_m": 1591,
-      "map_top_m": 1978
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-olimpica-giacomo-marro",
@@ -338,7 +338,7 @@
       "name": "Laghetti",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 1800,
       "map_length_m": 1030,
       "map_bottom_m": 1591,
@@ -460,9 +460,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 610,
-      "map_bottom_m": 1571,
-      "map_top_m": 1769
+      "map_length_m": 510,
+      "map_bottom_m": 1800,
+      "map_top_m": 1861
     },
     {
       "id": "slope-cabanaira",
@@ -472,9 +472,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 2700,
-      "map_length_m": 510,
-      "map_bottom_m": 1800,
-      "map_top_m": 1861
+      "map_length_m": 610,
+      "map_bottom_m": 1571,
+      "map_top_m": 1769
     },
     {
       "id": "slope-cresta",
@@ -506,7 +506,7 @@
       "name": "Carosello",
       "difficulty": "easy",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 480,
       "map_length_m": 690,
       "map_bottom_m": 1379,
@@ -544,9 +544,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1594,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 1310,
+      "map_bottom_m": 1499,
+      "map_top_m": 1803
     },
     {
       "id": "slope-vallone-dei-pastori-2",
@@ -556,9 +556,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1310,
-      "map_bottom_m": 1499,
-      "map_top_m": 1803
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-colle-di-tenda-plateau",
@@ -590,7 +590,7 @@
       "name": "Gorba",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "open",
+      "status": "closed",
       "length_m": 870,
       "map_length_m": 550,
       "map_bottom_m": 1401,
@@ -700,9 +700,9 @@
       "colour": null,
       "status": "closed",
       "length_m": 1200,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 860,
+      "map_bottom_m": 1402,
+      "map_top_m": 1569
     },
     {
       "id": "slope-morel-2",
@@ -712,9 +712,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": 860,
-      "map_bottom_m": 1402,
-      "map_top_m": 1569
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-morel-diretta",

@@ -13,11 +13,11 @@
     "lon": 7.5342
   },
   "website": "https://www.vercorin.ch",
-  "status": "open",
-  "fetched_at": "2026-12-08T08:21:28.509590+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-09T09:40:59.359187+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 60,
+    "mountain_cm": null,
     "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-22",
@@ -34,22 +34,22 @@
     ]
   },
   "lifts": {
-    "open": 4,
+    "open": 0,
     "total": 9
   },
   "slopes": {
-    "open": 3,
+    "open": 0,
     "total": 14,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 35
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "carpet": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "chairlift": {
@@ -57,25 +57,25 @@
       "total": 1
     },
     "drag_lift": {
-      "open": 1,
+      "open": 0,
       "total": 5
     },
     "gondola": {
-      "open": 1,
+      "open": 0,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 2,
+      "open": 0,
       "total": 4,
-      "open_km": 9.2,
+      "open_km": 0.0,
       "total_km": 14
     },
     "intermediate": {
-      "open": 1,
+      "open": 0,
       "total": 5,
-      "open_km": 1.8,
+      "open_km": 0.0,
       "total_km": 12
     },
     "difficult": {
@@ -87,11 +87,11 @@
     "ski_route": {
       "open": 0,
       "total": 3,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-08T08:18:00+01:00",
+  "lifts_updated_at": "2026-12-09T09:02:00+01:00",
   "details": "json/ch/vercorin.details.json",
   "season": {
     "opens": {
@@ -108,23 +108,23 @@
   "avalanche": {
     "region_id": "CH-4122",
     "region": "Val d'Hérens",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "wind_slab"
     ],
-    "published_at": "2026-12-07T17:00:00+01:00",
-    "valid_from": "2026-12-07T17:00:00+01:00",
-    "valid_until": "2026-12-08T17:00:00+01:00"
+    "published_at": "2026-12-08T17:00:00+01:00",
+    "valid_from": "2026-12-08T17:00:00+01:00",
+    "valid_until": "2026-12-09T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

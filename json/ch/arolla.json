@@ -13,15 +13,15 @@
     "lon": 7.4818
   },
   "website": "https://www.valdherens.ch/en/espace-dent-blanche-ski-sector-arolla-fp42182",
-  "status": "open",
-  "fetched_at": "2026-12-08T08:21:28.507683+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-09T09:40:59.349571+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 66,
-    "valley_cm": 36,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-21",
-    "condition": "mainly: powder / partially: hard",
+    "condition": null,
     "stations": [
       {
         "name": "Arolla",
@@ -42,26 +42,26 @@
     ]
   },
   "lifts": {
-    "open": 4,
+    "open": 0,
     "total": 6
   },
   "slopes": {
-    "open": 5,
+    "open": 0,
     "total": 17,
-    "open_km": 10.1,
+    "open_km": 0.0,
     "total_km": 36
   },
   "lifts_by_type": {
     "drag_lift": {
-      "open": 4,
+      "open": 0,
       "total": 6
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 5,
+      "open": 0,
       "total": 8,
-      "open_km": 10.1,
+      "open_km": 0.0,
       "total_km": 19
     },
     "intermediate": {
@@ -83,29 +83,29 @@
       "total_km": 9
     }
   },
-  "lifts_updated_at": "2026-12-06T10:15:00+01:00",
+  "lifts_updated_at": "2026-12-09T08:25:00+01:00",
   "details": "json/ch/arolla.details.json",
   "season": null,
   "avalanche": {
     "region_id": "CH-4123",
     "region": "Arolla",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "wind_slab"
     ],
-    "published_at": "2026-12-07T17:00:00+01:00",
-    "valid_from": "2026-12-07T17:00:00+01:00",
-    "valid_until": "2026-12-08T17:00:00+01:00"
+    "published_at": "2026-12-08T17:00:00+01:00",
+    "valid_from": "2026-12-08T17:00:00+01:00",
+    "valid_until": "2026-12-09T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

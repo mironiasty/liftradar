@@ -13,15 +13,15 @@
     "lon": 7.1606
   },
   "website": "https://www.ovronnaz.ch",
-  "status": "open",
-  "fetched_at": "2026-12-08T13:41:35.289565+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-09T09:40:59.358719+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 10,
-    "valley_cm": 80,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-24",
-    "condition": "mainly: powder / partially: hard",
+    "condition": null,
     "stations": [
       {
         "name": "Ovronnaz (fond pistes)",
@@ -42,36 +42,36 @@
     ]
   },
   "lifts": {
-    "open": 5,
+    "open": 0,
     "total": 7
   },
   "slopes": {
-    "open": 5,
+    "open": 0,
     "total": 11,
-    "open_km": 18.3,
+    "open_km": 0.0,
     "total_km": 35
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 4,
+      "open": 0,
       "total": 4
     },
     "drag_lift": {
-      "open": 1,
+      "open": 0,
       "total": 3
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 1,
+      "open": 0,
       "total": 2,
-      "open_km": 0.3,
+      "open_km": 0.0,
       "total_km": 1
     },
     "intermediate": {
-      "open": 2,
+      "open": 0,
       "total": 4,
-      "open_km": 11.0,
+      "open_km": 0.0,
       "total_km": 18
     },
     "difficult": {
@@ -87,13 +87,13 @@
       "total_km": 1
     },
     "other": {
-      "open": 2,
+      "open": 0,
       "total": 2,
-      "open_km": 7.0,
+      "open_km": 0.0,
       "total_km": 7
     }
   },
-  "lifts_updated_at": "2026-12-08T13:31:00+01:00",
+  "lifts_updated_at": "2026-12-09T09:30:00+01:00",
   "details": "json/ch/ovronnaz.details.json",
   "season": {
     "opens": {
@@ -123,9 +123,9 @@
     "problems": [
       "no_distinct_avalanche_problem"
     ],
-    "published_at": "2026-12-07T17:00:00+01:00",
-    "valid_from": "2026-12-07T17:00:00+01:00",
-    "valid_until": "2026-12-08T17:00:00+01:00"
+    "published_at": "2026-12-08T17:00:00+01:00",
+    "valid_from": "2026-12-08T17:00:00+01:00",
+    "valid_until": "2026-12-09T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

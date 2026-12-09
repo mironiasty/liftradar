@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "kabdalis",
   "country": "se",
-  "fetched_at": "2026-12-08T13:41:35.302407+01:00",
+  "fetched_at": "2026-12-09T09:40:59.381518+01:00",
   "updated_at": null,
   "source": "https://www.kabdalis.com/",
   "lifts": [
@@ -13,12 +13,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 170,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 350,
+      "map_top_m": 386,
       "stations": null
     },
     {
@@ -28,12 +28,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 660,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 355,
+      "map_top_m": 534,
       "stations": null
     },
     {
@@ -43,12 +43,12 @@
       "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 770,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 353,
+      "map_top_m": 534,
       "stations": null
     },
     {
@@ -56,14 +56,14 @@
       "ref": null,
       "name": "FA Vinkelliften",
       "type": "drag_lift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 890,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 350,
+      "map_top_m": 535,
       "stations": null
     },
     {
@@ -89,7 +89,7 @@
       "name": "L4 Klippet",
       "difficulty": "difficult",
       "colour": "black",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -101,11 +101,11 @@
       "name": "L1 Familjebacken",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 900,
+      "map_bottom_m": 350,
+      "map_top_m": 534
     },
     {
       "id": "slope-l2-stortloppet",
@@ -113,7 +113,7 @@
       "name": "L2 Störtloppet",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -125,7 +125,7 @@
       "name": "L3 Super G",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -137,7 +137,7 @@
       "name": "L5 Beccabacken",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -197,7 +197,7 @@
       "name": "L12 Busbacken",
       "difficulty": "easy",
       "colour": "green",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -209,7 +209,7 @@
       "name": "L13 Barnbacken",
       "difficulty": "easy",
       "colour": "green",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "map_bottom_m": null,
@@ -264,6 +264,14 @@
       "map_top_m": null
     }
   ],
-  "bottom": null,
-  "top": null
+  "bottom": {
+    "lat": 66.15727,
+    "lon": 19.98593,
+    "elevation_m": 350
+  },
+  "top": {
+    "lat": 66.15969,
+    "lon": 20.00413,
+    "elevation_m": 535
+  }
 }

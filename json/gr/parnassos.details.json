@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "parnassos",
   "country": "gr",
-  "fetched_at": "2026-12-08T13:41:35.304174+01:00",
+  "fetched_at": "2026-12-09T09:40:59.384577+01:00",
   "updated_at": null,
   "source": "https://parnassos-ski.gr/",
   "lifts": [
@@ -103,12 +103,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 110,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 1928,
+      "map_top_m": 1939,
       "stations": null
     },
     {
@@ -133,12 +133,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 80,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 1784,
+      "map_top_m": 1797,
       "stations": null
     },
     {
@@ -238,12 +238,12 @@
       "type": "drag_lift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
+      "map_length_m": 70,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
+      "map_bottom_m": 1786,
+      "map_top_m": 1793,
       "stations": null
     }
   ],
@@ -412,9 +412,9 @@
       "colour": null,
       "status": "closed",
       "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 200,
+      "map_bottom_m": 2222,
+      "map_top_m": 2237
     },
     {
       "id": "slope-6",
@@ -573,6 +573,14 @@
       "map_top_m": null
     }
   ],
-  "bottom": null,
-  "top": null
+  "bottom": {
+    "lat": 38.57101,
+    "lon": 22.57951,
+    "elevation_m": 1586
+  },
+  "top": {
+    "lat": 38.54535,
+    "lon": 22.60152,
+    "elevation_m": 2242
+  }
 }

@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "pelion",
   "country": "gr",
-  "fetched_at": "2026-12-08T13:41:35.304233+01:00",
+  "fetched_at": "2026-12-09T09:40:59.384677+01:00",
   "updated_at": null,
   "source": "https://pelionskicentre.gr/",
   "lifts": [
@@ -156,6 +156,14 @@
       "map_top_m": null
     }
   ],
-  "bottom": null,
-  "top": null
+  "bottom": {
+    "lat": 39.39141,
+    "lon": 23.08301,
+    "elevation_m": 1163
+  },
+  "top": {
+    "lat": 39.38345,
+    "lon": 23.08714,
+    "elevation_m": 1461
+  }
 }

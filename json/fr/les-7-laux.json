@@ -15,8 +15,8 @@
     "lon": 5.9954
   },
   "website": "https://www.les7laux.com",
-  "status": "closed",
-  "fetched_at": "2026-12-08T09:40:55.958410+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-09T09:40:59.368015+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -27,13 +27,13 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 22
   },
   "slopes": {
-    "open": 0,
+    "open": 17,
     "total": 51,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 120
   },
   "lifts_by_type": {
@@ -42,7 +42,7 @@
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 3,
       "total": 9
     },
     "drag_lift": {
@@ -52,21 +52,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 9,
       "total": 25,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 6,
       "total": 19,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 2,
       "total": 7,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -76,20 +76,26 @@
   "avalanche": {
     "region_id": "FR-08",
     "region": "Belledonne",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": 2200,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2200,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-07T16:00:00+01:00",
-    "valid_from": "2026-12-07T16:00:00+01:00",
-    "valid_until": "2026-12-08T18:00:00+01:00"
+    "published_at": "2026-12-08T17:00:00+01:00",
+    "valid_from": "2026-12-08T17:00:00+01:00",
+    "valid_until": "2026-12-09T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

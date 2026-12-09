@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "aprica",
   "country": "it",
-  "fetched_at": "2026-12-09T08:21:17.828069+01:00",
+  "fetched_at": "2026-12-09T09:40:59.361268+01:00",
   "updated_at": null,
   "source": "https://www.apricaonline.com/",
   "lifts": [
@@ -246,18 +246,6 @@
       "map_top_m": 2056
     },
     {
-      "id": "slope-collegamento-granvia-del-gallo-magnolta-palabione",
-      "ref": null,
-      "name": "Collegamento \"Granvia del Gallo\" Magnolta-Palabione",
-      "difficulty": "easy",
-      "colour": "blue",
-      "status": "open",
-      "length_m": 2600,
-      "map_length_m": 2170,
-      "map_bottom_m": 1800,
-      "map_top_m": 2057
-    },
-    {
       "id": "slope-puncera",
       "ref": null,
       "name": "Puncera",
@@ -270,18 +258,6 @@
       "map_top_m": 1890
     },
     {
-      "id": "slope-collegamento-granvia-del-gallo-palabione-magnolta",
-      "ref": null,
-      "name": "Collegamento \"Granvia del Gallo\" Palabione-Magnolta",
-      "difficulty": "easy",
-      "colour": "blue",
-      "status": "open",
-      "length_m": 2300,
-      "map_length_m": 2140,
-      "map_bottom_m": 1891,
-      "map_top_m": 2044
-    },
-    {
       "id": "slope-benedetti-superiore",
       "ref": null,
       "name": "Benedetti Superiore",
@@ -289,9 +265,9 @@
       "colour": "black",
       "status": "open",
       "length_m": 1500,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
+      "map_length_m": 3040,
+      "map_bottom_m": 1469,
+      "map_top_m": 2254
     },
     {
       "id": "slope-lago-palabione",
@@ -325,9 +301,9 @@
       "colour": "red",
       "status": "open",
       "length_m": 1000,
-      "map_length_m": 2290,
+      "map_length_m": 2280,
       "map_bottom_m": 1178,
-      "map_top_m": 1658
+      "map_top_m": 1676
     },
     {
       "id": "slope-c-del-palabione-parte-alta",
@@ -337,9 +313,9 @@
       "colour": "red",
       "status": "open",
       "length_m": 1000,
-      "map_length_m": 2280,
+      "map_length_m": 2290,
       "map_bottom_m": 1178,
-      "map_top_m": 1676
+      "map_top_m": 1658
     },
     {
       "id": "slope-variante-dell-orso",
@@ -438,6 +414,18 @@
       "map_top_m": 1246
     },
     {
+      "id": "slope-collegamento-granvia-del-gallo-magnolta-palabione",
+      "ref": null,
+      "name": "Collegamento \"Granvia del Gallo\" Magnolta-Palabione",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "closed",
+      "length_m": 2600,
+      "map_length_m": 2170,
+      "map_bottom_m": 1800,
+      "map_top_m": 2057
+    },
+    {
       "id": "slope-roccolo",
       "ref": null,
       "name": "Roccolo",
@@ -469,8 +457,8 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": 710,
-      "map_bottom_m": 1291,
+      "map_length_m": 560,
+      "map_bottom_m": 1288,
       "map_top_m": 1353
     },
     {
@@ -481,9 +469,21 @@
       "colour": "red",
       "status": "closed",
       "length_m": 1800,
-      "map_length_m": 190,
-      "map_bottom_m": 2015,
-      "map_top_m": 2057
+      "map_length_m": 1130,
+      "map_bottom_m": 2033,
+      "map_top_m": 2255
+    },
+    {
+      "id": "slope-collegamento-granvia-del-gallo-palabione-magnolta",
+      "ref": null,
+      "name": "Collegamento \"Granvia del Gallo\" Palabione-Magnolta",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "closed",
+      "length_m": 2300,
+      "map_length_m": 2140,
+      "map_bottom_m": 1891,
+      "map_top_m": 2044
     },
     {
       "id": "slope-benedetti-inferiore",
@@ -493,9 +493,9 @@
       "colour": "black",
       "status": "closed",
       "length_m": 600,
-      "map_length_m": 3040,
-      "map_bottom_m": 1469,
-      "map_top_m": 2254
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-medici",
@@ -517,8 +517,8 @@
       "colour": "blue",
       "status": "closed",
       "length_m": 700,
-      "map_length_m": 560,
-      "map_bottom_m": 1288,
+      "map_length_m": 710,
+      "map_bottom_m": 1291,
       "map_top_m": 1353
     },
     {

@@ -14,66 +14,66 @@
   },
   "website": "https://monterosaski.eu",
   "ski_region": "valle-d-aosta",
-  "status": "open",
-  "fetched_at": "2026-12-08T13:41:35.290382+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-09T09:40:59.360215+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 30,
-    "valley_cm": 0,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": null,
-    "condition": "compatta",
+    "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 5,
+    "open": 0,
     "total": 7
   },
   "slopes": {
-    "open": 6,
+    "open": 0,
     "total": 15,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 12
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 2,
+      "open": 0,
       "total": 2
     },
     "chairlift": {
-      "open": 1,
+      "open": 0,
       "total": 2
     },
     "drag_lift": {
-      "open": 1,
+      "open": 0,
       "total": 2
     },
     "gondola": {
-      "open": 1,
+      "open": 0,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 3,
+      "open": 0,
       "total": 4,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": 2,
+      "open": 0,
       "total": 8,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
-      "open": 1,
+      "open": 0,
       "total": 3,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-08T08:00:00+01:00",
+  "lifts_updated_at": "2026-12-09T08:00:00+01:00",
   "details": "json/it/champorcher.details.json",
   "season": null,
   "avalanche": {
@@ -89,10 +89,12 @@
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-12-07T17:00:00+01:00",
-    "valid_from": "2026-12-08T00:00:00+01:00",
-    "valid_until": "2026-12-09T00:00:00+01:00"
+    "problems": [
+      "wind_slab"
+    ],
+    "published_at": "2026-12-08T17:00:00+01:00",
+    "valid_from": "2026-12-09T00:00:00+01:00",
+    "valid_until": "2026-12-10T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

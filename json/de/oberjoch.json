@@ -15,7 +15,7 @@
   },
   "website": "https://www.badhindelang.de",
   "status": "closed",
-  "fetched_at": "2026-12-08T09:40:55.966465+01:00",
+  "fetched_at": "2026-12-09T09:40:59.376690+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -62,23 +62,29 @@
   "avalanche": {
     "region_id": "DE-BY-12",
     "region": "Allgäu Alps Central",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": 1600,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 1600,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-07T17:00:00+01:00",
-    "valid_from": "2026-12-07T17:00:00+01:00",
-    "valid_until": "2026-12-08T17:00:00+01:00"
+    "published_at": "2026-12-08T17:00:00+01:00",
+    "valid_from": "2026-12-08T17:00:00+01:00",
+    "valid_until": "2026-12-09T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
