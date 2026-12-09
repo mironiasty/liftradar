@@ -221,7 +221,9 @@ def score(item: dict, feature: dict, kind: str) -> float | None:
         if a and b and not a & b:
             names = min(names, 0.4)
     na, nb = leading_number(item["name"]), leading_number(feature.get("name"))
-    if na and nb and na != nb:
+    if na and nb and na != nb and not theirs:
+        # A number its name starts with, unless OSM gives the line its own: that one is checked above ("6 KSB
+        # Holzalm Berg zu Tal", Hochfügen's slopes 2 and 3, start with the chairlift's seats).
         return None
     mine = core(item["name"])[0]
     if ref and core(feature.get("name"))[0] and mine and mine not in COLOURS and names < 0.3:
@@ -293,17 +295,150 @@ def nearby(features: list[dict], key: str, listed: set[str], neighbours: bool) -
     return [f for f in features if (p := start(f)) and west < p[0] < east and south < p[1] < north and wanted(f)]
 
 
-def best_pairs(items: list[dict], candidates: list, kind: str, key: str, first) -> dict[int, int]:
-    """Item index -> candidate index, best scores first, each once; the resort's own lines win ties."""
+APART_M = 1000  # segments with one name and number further apart than this: two slopes
+
+
+def points_of(f: dict) -> list[list]:
+    return f.get("c") or [p for ring in f.get("poly") or [] for p in ring]
+
+
+def clusters(group: list[dict]) -> list[list[dict]]:
+    """A slope's segments (one name and number) split where they are more than APART_M apart: villages that number
+    their slopes each from 1 (Hochzillertal and Hochfügen, whose 13s OSM gives the same number and no name)."""
+    if len(group) < 2:
+        return [group]
+    boxes = []
+    for f in group:
+        ps = points_of(f)
+        boxes.append((min(p[0] for p in ps), min(p[1] for p in ps), max(p[0] for p in ps), max(p[1] for p in ps)))
+    pad = APART_M / 111_320
+
+    def near(i: int, j: int) -> bool:
+        a, b = boxes[i], boxes[j]
+        k = 1 / math.cos(math.radians(a[1]))
+        if a[0] - pad * k > b[2] or b[0] - pad * k > a[2] or a[1] - pad > b[3] or b[1] - pad > a[3]:
+            return False
+        pj = points_of(group[j])
+        return any(metres(p, q) < APART_M for p in points_of(group[i]) for q in pj)
+
+    parent = list(range(len(group)))
+
+    def root(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for i, j in itertools.combinations(range(len(group)), 2):
+        if root(i) != root(j) and near(i, j):
+            parent[root(i)] = root(j)
+    found: dict[int, list[dict]] = defaultdict(list)
+    for i, f in enumerate(group):
+        found[root(i)].append(f)
+    return list(found.values())
+
+
+ALONG_M = 800  # a slope named after one of its resort's lifts has a segment this close to that lift
+
+
+def lift_places(files: list[dict], lifts: list[dict]) -> dict[str, list[tuple[set[str], list[list]]]]:
+    """After the lifts are linked: each resort's linked lifts, as the words of their names (the details' and OSM's)
+    and their lines."""
+    names = {f"{d['country']}/{d['id']}/{lift['id']}": lift["name"] for d in files for lift in d["lifts"]}
+    found: dict[str, dict] = defaultdict(lambda: {"words": set(), "lines": []})
+    for f in lifts:
+        if (item := f.get("item")) and item in names:
+            place = found[item]
+            for name in (names[item], f.get("name")):
+                if words := set(core(name)[0].split()):
+                    place["words"].add(frozenset(words))
+            place["lines"].append(f["c"])
+    places: dict[str, list] = defaultdict(list)
+    for item, place in found.items():
+        places[item.rsplit("/", 1)[0]].append((place["words"], place["lines"]))
+    return places
+
+
+def to_segment(p: list, a: list, b: list) -> float:
+    """Metres from p to the line from a to b."""
+    k = math.cos(math.radians(p[1]))
+    ax, ay, bx, by = (a[0] - p[0]) * k, a[1] - p[1], (b[0] - p[0]) * k, b[1] - p[1]
+    dx, dy = bx - ax, by - ay
+    t = 0.0 if dx == dy == 0 else max(0.0, min(1.0, -(ax * dx + ay * dy) / (dx * dx + dy * dy)))
+    return math.hypot(ax + t * dx, ay + t * dy) * 111_320
+
+
+def along_lift(places: list[tuple[set, list]], slopes: list[dict]):
+    """`fits` for a resort's slopes: one whose number another of them has too, and whose name has all the words of
+    one of its lifts' names ("13 8er Jet Berg zu Tal", "13 Wedelexpress - Normal"), takes only lines that come within
+    ALONG_M of that lift. A resort whose villages each number their slopes from 1 (Hochzillertal and Hochfügen) has
+    several slopes with one number: the lift they are named after tells them apart. (A slope named from one place to
+    another, "Vorab - Sogn Martin", may run far from the lifts there: those with a number of their own are left
+    alone.)"""
+    numbers: dict[str, int] = defaultdict(int)
+    for slope in slopes:
+        for r in refs_of(slope):
+            numbers[r] += 1
+
+    def lifts_named(item: dict) -> list[list]:
+        if not any(numbers[r] > 1 for r in refs_of(item)):
+            return []
+        words = set(core(item["name"])[0].split())
+        return [
+            line for names, lines in places if any(len("".join(n)) >= 4 and n <= words for n in names) for line in lines
+        ]
+
+    cache: dict[int, list] = {}
+
+    def fits(item: dict, candidate: list[dict]) -> bool:
+        if id(item) not in cache:
+            cache[id(item)] = lifts_named(item)
+        lines = cache[id(item)]
+        if not lines:
+            return True
+        points = [p for f in candidate for p in points_of(f)]
+        return any(to_segment(p, a, b) < ALONG_M for line in lines for a, b in itertools.pairwise(line) for p in points)
+
+    return fits
+
+
+def group_metres(group: list[dict]) -> float:
+    return sum(line_metres(f["c"]) for f in group if f.get("c"))
+
+
+def length_fit(item: dict, group: list[dict]) -> float:
+    """For ties between slopes (two slopes whose names differ only by words `core` leaves out, "Stollenhang" and
+    "Umfahrung Stollenhang"): the group nearer the slope's length, or the longer one when it has none."""
+    metres_ = group_metres(group)
+    if item.get("length_m") and metres_:
+        return -abs(math.log(metres_ / item["length_m"]))
+    return -100 + metres_ / 1e6
+
+
+def main_piece(group: list[dict]) -> dict:
+    """The OSM segments of a slope with one name and number, for `score`: the first, with the difficulty most of
+    their length has (Königsleiten's "52" begins with a red piece and is blue for 3 km)."""
+    by_difficulty: dict = defaultdict(float)
+    for f in group:
+        by_difficulty[f.get("difficulty")] += line_metres(f["c"]) if f.get("c") else 0
+    difficulty = max(by_difficulty, key=lambda d: by_difficulty[d])
+    return group[0] if difficulty == group[0].get("difficulty") else {**group[0], "difficulty": difficulty}
+
+
+def best_pairs(
+    items: list[dict], candidates: list, kind: str, key: str, first, size=lambda item, c: 0, fits=lambda item, c: True
+) -> dict[int, int]:
+    """Item index -> candidate index, best scores first, each once, of those `fits` allows; the resort's own lines win
+    ties, then the pair `size` ranks higher."""
     scored = []
     for a, item in enumerate(items):
         for b, candidate in enumerate(candidates):
             f = first(candidate)
             s = score(item, f, kind)
-            if s is not None:
-                scored.append((s + (0.05 if f.get("lr") == key else 0), a, b))
+            if s is not None and fits(item, candidate):
+                scored.append((s + (0.05 if f.get("lr") == key else 0), size(item, candidate), a, b))
     pairs, used = {}, set()
-    for _, a, b in sorted(scored, reverse=True):
+    for *_, a, b in sorted(scored, reverse=True):
         if a not in pairs and b not in used:
             pairs[a] = b
             used.add(b)
@@ -311,10 +446,17 @@ def best_pairs(items: list[dict], candidates: list, kind: str, key: str, first) 
 
 
 def link_items(
-    items: list[dict], features: list[dict], kind: str, key: str, listed: set[str], neighbours: bool, done: set[int]
+    items: list[dict],
+    features: list[dict],
+    kind: str,
+    key: str,
+    listed: set[str],
+    neighbours: bool,
+    done: set[int],
+    fits=lambda item, candidate: True,
 ) -> None:
     """Link the resort's lifts or slopes (`items`) not linked yet (`done`, their indexes, updated) to the lines
-    nearby. A neighbour's line only takes an item with a known status."""
+    nearby, those `fits` allows. A neighbour's line only takes an item with a known status."""
     todo = [a for a, item in enumerate(items) if a not in done and not (neighbours and item["status"] == "unknown")]
     groups = defaultdict(list)
     for f in nearby(features, key, listed, neighbours):
@@ -324,8 +466,11 @@ def link_items(
         elif f.get("name") or f.get("ref"):
             # Every OSM segment with the slope's name and number.
             groups[(f.get("name"), f.get("ref"), f.get("lr"))].append(f)
-    candidates = list(groups.values())
-    pairs = best_pairs([items[a] for a in todo], candidates, kind, key, lambda c: c[0])
+    candidates = list(groups.values()) if kind == "lifts" else [c for g in groups.values() for c in clusters(g)]
+    if kind == "lifts":
+        pairs = best_pairs([items[a] for a in todo], candidates, kind, key, lambda c: c[0])
+    else:
+        pairs = best_pairs([items[a] for a in todo], candidates, kind, key, main_piece, length_fit, fits)
     for i, b in pairs.items():
         done.add(todo[i])
         for f in candidates[b]:
@@ -357,7 +502,11 @@ def link(details_dir: Path, lifts: list[dict], runs: list[dict]) -> dict:
         for details in files:
             key = f"{details['country']}/{details['id']}"
             link_items(details["lifts"], lifts, "lifts", key, listed, neighbours, done[key][0])
-            link_items(details["slopes"], runs, "slopes", key, listed, neighbours, done[key][1])
+        places = lift_places(files, lifts)
+        for details in files:
+            key = f"{details['country']}/{details['id']}"
+            fits = along_lift(places.get(key, []), details["slopes"])
+            link_items(details["slopes"], runs, "slopes", key, listed, neighbours, done[key][1], fits)
 
     counts = {"lifts": [0, 0], "slopes": [0, 0], "resorts": {}}
     for details in files:
@@ -418,11 +567,27 @@ def route_labels(lines: list[dict]) -> set[tuple[str | None, str]]:
     return {label for label, found in numbers.items() if len(found) >= ROUTE_NUMBERS}
 
 
-def grow(item: dict, key: str, seeds: list[int], lines: list[dict], touching, routes=frozenset()) -> list[int]:
+GAP_M = 400  # pieces of a slope with its number this far apart: one slope, when no other slope has that number
+
+
+def grow(
+    item: dict,
+    key: str,
+    seeds: list[int],
+    lines: list[dict],
+    touching,
+    routes=frozenset(),
+    numbered=None,
+) -> list[int]:
     """A slope's segments: those it's linked to, and the ones joined to them that carry its number, or one of the
     seeds' names, in the same resort. OpenSkiData cuts a piste into pieces named differently (its name, only its
     number, none, several pistes' names), and `link` takes only the pieces with one name and number. The names and
-    refs of ski routes (`routes`, from `route_labels`) join nothing."""
+    refs of ski routes (`routes`, from `route_labels`) join nothing. A segment `link` gave another slope joins only
+    when it carries several numbers, this one's among them (a piece two pistes share): two slopes with one number
+    (Hochzillertal's "12 Topjet - Normal" and "- Schwarz", Hochfügen's own 1 to 14 next to Hochzillertal's) keep
+    their own. `numbered` (a function of a number) gives the segments of the resort's own slope with that number when
+    no other has it: they join across gaps up to GAP_M, where OpenSkiData's pieces don't meet (Gerlos' 31: a piste
+    area between its lines)."""
     resorts = {lines[i].get("lr") for i in seeds}
 
     def own(f: dict, labels: set[str]) -> set[str]:
@@ -435,16 +600,24 @@ def grow(item: dict, key: str, seeds: list[int], lines: list[dict], touching, ro
         if from_relation(f) or f.get("lr") not in resorts:
             return False
         theirs = own(f, piece_refs(f))
-        if f.get("item") and f["item"] != key and not refs & theirs:
+        if f.get("item") and f["item"] != key and (len(theirs) < 2 or not refs & theirs):
             return False  # another slope's, not shared with this one
         if refs and theirs:
             return bool(refs & theirs)
         return bool(names & own(f, piece_names(f)))
 
     have, todo = set(seeds), list(seeds)
+    apart = {j for r in refs_of(item) for j in (numbered(r) if numbered else ())}
     while todo:
-        for j in touching(todo.pop()):
-            if j not in have and fits(lines[j]):
+        while todo:
+            for j in touching(todo.pop()):
+                if j not in have and fits(lines[j]):
+                    have.add(j)
+                    todo.append(j)
+        for j in sorted(apart - have):
+            if fits(lines[j]) and any(
+                metres(p, q) < GAP_M for i in have if lines[i].get("c") for p in lines[i]["c"] for q in lines[j]["c"]
+            ):
                 have.add(j)
                 todo.append(j)
     ways = [i for i in have if not from_relation(lines[i])]
@@ -494,9 +667,24 @@ def item_lines(details_dir: Path, lifts: list[dict], runs: list[dict]) -> dict[s
         if f.get("item"):
             seeds[f["item"]].append(i)
     routes = route_labels(lines)
+    # The numbers only one slope of a resort has, and the segments with each.
+    slopes_with: dict[tuple[str, str], int] = defaultdict(int)
+    for item, slope in items.items():
+        for r in refs_of(slope):
+            slopes_with[(item.rsplit("/", 1)[0], r)] += 1
+    with_number: dict[tuple[str | None, str], list[int]] = defaultdict(list)
+    for i, f in enumerate(lines):
+        for r in piece_refs(f):
+            if (f.get("lr"), r) not in routes:
+                with_number[(f.get("lr"), r)].append(i)
     for item, mine in seeds.items():
         details = items.get(item)
-        segments = grow(details, item, mine, lines, touching, routes) if details else mine
+        resort = item.rsplit("/", 1)[0]
+
+        def numbered(r: str, resort: str = resort) -> list[int]:
+            return with_number.get((resort, r), []) if slopes_with[(resort, r)] == 1 else []
+
+        segments = grow(details, item, mine, lines, touching, routes, numbered) if details else mine
         found["slopes"][item] = [lines[i] for i in segments]
     # The map draws a slope's status on every segment it's measured on, not only those `link` took (a segment two
     # slopes share keeps the one it has, or the first's).

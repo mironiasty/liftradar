@@ -725,7 +725,11 @@ side by side), and one whose nearer end is over 1 km from both never is, whateve
 415 lifts and 43 of LTS's 48 match so (3.12.2026; by name alone 377 and 37), and the misses are mostly lifts whose
 points the fetcher left out as wrong. A resort's
 own lines go to its own list first, and a neighbour's list (SkiWelt's map also shows KitzSki's lifts, without a
-status) gets only those left unlinked, and only its items with a known status. The map
+status) gets only those left unlinked, and only its items with a known status. A slope's OSM segments with one name
+and number are split where they lie over 1 km apart, as villages that number their slopes each from 1 (Hochzillertal
+and Hochfügen) give OpenSkiData several "13"s; where a resort has two slopes with one number, one named after a lift
+("13 8er Jet Berg zu Tal") takes only lines within 800 m of that lift. Between equally good matches, the one whose
+length is nearer the slope's wins. The map
 and resort pages load the details of the resorts in view: open lifts and pistes wide on a light edge, closed ones thin and
 dashed, those without a known status thin and faint, and a green or red dot on each lift station ([Ski map style](#ski-map-style)); the map's options panel then shows a legend. Run it on built tiles
 with `python3 ski-tiles/lift_links.py ../liftradar-data/json ski`.
@@ -733,6 +737,9 @@ with `python3 ski-tiles/lift_links.py ../liftradar-data/json ski`.
 It then measures them, for `lengths.json`: a lift is its OSM lines (its sections) along the slope; a slope its
 linked segments, and those joined to them (ends within 25 m) that carry its number or one of their names in the
 same resort, as OpenSkiData cuts a piste into pieces named differently ("Hochalmkar", only "52", none, "42, 43, 40");
+pieces with a number only that slope of the resort has also join across gaps up to 400 m (Gerlos' 31, whose lines
+a piste area separates), and a piece linked to another slope joins only when it carries several numbers, this one's
+among them (two slopes with one number keep their own);
 runs made from route relations alone are left out, their members being runs too, and so are pistes drawn only as areas.
 A ski route's name and number, which OpenSkiData adds to its pistes' ("The Challenge, Tirol-Runde, 146"), join
 nothing: a name or number on pieces of three or more numbered slopes of the resort is taken for a route's. Many of
