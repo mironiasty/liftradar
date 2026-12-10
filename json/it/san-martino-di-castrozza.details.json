@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "san-martino-di-castrozza",
   "country": "it",
-  "fetched_at": "2026-12-10T09:40:49.678443+01:00",
-  "updated_at": "2026-12-09T11:01:06.993357+01:00",
+  "fetched_at": "2026-12-10T13:41:35.458940+01:00",
+  "updated_at": "2026-12-10T11:00:10.427569+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -65,7 +65,7 @@
       "ref": null,
       "name": "Cima Tognola",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 423,
       "map_length_m": 460,
       "capacity_per_hour": 1200,
@@ -473,7 +473,7 @@
       "ref": null,
       "name": "Valcigolera",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": 1220,
       "map_length_m": 1340,
       "capacity_per_hour": 1500,
@@ -927,18 +927,6 @@
       "map_top_m": 2225
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:9_216282",
-      "ref": null,
-      "name": "Tognola 1",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1040,
-      "map_length_m": 1020,
-      "map_bottom_m": 1411,
-      "map_top_m": 1717
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:9_216283",
       "ref": null,
       "name": "Tognola 1",
@@ -949,6 +937,18 @@
       "map_length_m": 1740,
       "map_bottom_m": 1717,
       "map_top_m": 2142
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:9_216282",
+      "ref": null,
+      "name": "Tognola 1",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1040,
+      "map_length_m": 1020,
+      "map_bottom_m": 1411,
+      "map_top_m": 1717
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:9_216284",

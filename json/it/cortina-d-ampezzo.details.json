@@ -2,34 +2,10 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "cortina-d-ampezzo",
   "country": "it",
-  "fetched_at": "2026-12-10T09:40:49.678270+01:00",
-  "updated_at": "2026-12-10T09:00:16.041948+01:00",
+  "fetched_at": "2026-12-10T13:41:35.458780+01:00",
+  "updated_at": "2026-12-10T13:01:08.002084+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
-    {
-      "id": "urn:odhactivitypoi:dss:lift:1_217",
-      "ref": null,
-      "name": "5 Torri",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": 1272,
-      "map_length_m": 1360,
-      "capacity_per_hour": 2200,
-      "bottom_m": 1876,
-      "top_m": 2254,
-      "map_bottom_m": 1879,
-      "map_top_m": 2255,
-      "stations": {
-        "bottom": {
-          "lat": 46.518684,
-          "lon": 12.037828
-        },
-        "top": {
-          "lat": 46.507845,
-          "lon": 12.046797
-        }
-      }
-    },
     {
       "id": "urn:odhactivitypoi:dss:lift:1_218",
       "ref": null,
@@ -51,6 +27,30 @@
         "top": {
           "lat": 46.501079,
           "lon": 12.041314
+        }
+      }
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:lift:1_217",
+      "ref": null,
+      "name": "5 Torri",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": 1272,
+      "map_length_m": 1360,
+      "capacity_per_hour": 2200,
+      "bottom_m": 1876,
+      "top_m": 2254,
+      "map_bottom_m": 1879,
+      "map_top_m": 2255,
+      "stations": {
+        "bottom": {
+          "lat": 46.518684,
+          "lon": 12.037828
+        },
+        "top": {
+          "lat": 46.507845,
+          "lon": 12.046797
         }
       }
     },
@@ -143,7 +143,7 @@
       "ref": null,
       "name": "Cortina - Col Drusciè",
       "type": "gondola",
-      "status": "closed",
+      "status": "open",
       "length_m": 2105,
       "map_length_m": 2210,
       "capacity_per_hour": 1100,
@@ -470,7 +470,7 @@
       "ref": null,
       "name": "Pian Ra Valles",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": 1156,
       "map_length_m": null,
       "capacity_per_hour": 1530,
@@ -494,7 +494,7 @@
       "ref": null,
       "name": "Pian Ra Valles",
       "type": "cable_car",
-      "status": "closed",
+      "status": "open",
       "length_m": 1156,
       "map_length_m": null,
       "capacity_per_hour": 1530,
@@ -1509,18 +1509,6 @@
       "map_top_m": 1491
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_215911",
-      "ref": null,
-      "name": "Rosà",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 656,
-      "map_length_m": 1470,
-      "map_bottom_m": 1452,
-      "map_top_m": 1661
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_1767515762",
       "ref": null,
       "name": "Rosà",
@@ -1531,6 +1519,18 @@
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_215911",
+      "ref": null,
+      "name": "Rosà",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 656,
+      "map_length_m": 1470,
+      "map_bottom_m": 1452,
+      "map_top_m": 1661
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215912",

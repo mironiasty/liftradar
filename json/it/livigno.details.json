@@ -2,10 +2,25 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "livigno",
   "country": "it",
-  "fetched_at": "2026-12-10T09:40:49.679092+01:00",
+  "fetched_at": "2026-12-10T13:41:35.459531+01:00",
   "updated_at": null,
   "source": "https://www.livigno.eu/",
   "lifts": [
+    {
+      "id": "lift-federia",
+      "ref": null,
+      "name": "FEDERIA",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1130,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2454,
+      "map_top_m": 2746,
+      "stations": null
+    },
     {
       "id": "lift-cassana",
       "ref": null,
@@ -19,6 +34,21 @@
       "top_m": null,
       "map_bottom_m": 1811,
       "map_top_m": 2042,
+      "stations": null
+    },
+    {
+      "id": "lift-baby-lac-salin",
+      "ref": null,
+      "name": "BABY LAC SALIN",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 250,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2698,
+      "map_top_m": 2744,
       "stations": null
     },
     {
@@ -232,6 +262,21 @@
       "stations": null
     },
     {
+      "id": "lift-carosello-3000-ii",
+      "ref": null,
+      "name": "CAROSELLO 3000 II",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1800,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2225,
+      "map_top_m": 2750,
+      "stations": null
+    },
+    {
       "id": "lift-yepi-lift",
       "ref": null,
       "name": "YEPI LIFT",
@@ -244,6 +289,21 @@
       "top_m": null,
       "map_bottom_m": 2215,
       "map_top_m": 2390,
+      "stations": null
+    },
+    {
+      "id": "lift-valfin-m-della-neve",
+      "ref": null,
+      "name": "VALFIN-M.DELLA NEVE",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1520,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2223,
+      "map_top_m": 2705,
       "stations": null
     },
     {
@@ -322,21 +382,6 @@
       "stations": null
     },
     {
-      "id": "lift-federia",
-      "ref": null,
-      "name": "FEDERIA",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1130,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2454,
-      "map_top_m": 2746,
-      "stations": null
-    },
-    {
       "id": "lift-valandrea-vetta",
       "ref": null,
       "name": "VALANDREA-VETTA",
@@ -352,21 +397,6 @@
       "stations": null
     },
     {
-      "id": "lift-baby-lac-salin",
-      "ref": null,
-      "name": "BABY LAC SALIN",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 250,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2698,
-      "map_top_m": 2744,
-      "stations": null
-    },
-    {
       "id": "lift-fontane-vetta",
       "ref": null,
       "name": "FONTANE-VETTA",
@@ -379,36 +409,6 @@
       "top_m": null,
       "map_bottom_m": 2351,
       "map_top_m": 2692,
-      "stations": null
-    },
-    {
-      "id": "lift-carosello-3000-ii",
-      "ref": null,
-      "name": "CAROSELLO 3000 II",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1800,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2225,
-      "map_top_m": 2750,
-      "stations": null
-    },
-    {
-      "id": "lift-valfin-m-della-neve",
-      "ref": null,
-      "name": "VALFIN-M.DELLA NEVE",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1520,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2223,
-      "map_top_m": 2705,
       "stations": null
     },
     {

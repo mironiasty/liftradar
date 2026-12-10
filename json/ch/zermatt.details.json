@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "zermatt",
   "country": "ch",
-  "fetched_at": "2026-12-10T09:40:49.678047+01:00",
-  "updated_at": "2026-12-10T09:40:00+01:00",
+  "fetched_at": "2026-12-10T13:41:35.458577+01:00",
+  "updated_at": "2026-12-10T13:40:00+01:00",
   "source": "https://infosnow.ch/",
   "lifts": [
     {
@@ -116,7 +116,7 @@
       "ref": null,
       "name": "3S • Matterhorn Glacier Ride I",
       "type": "gondola",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 1690,
       "capacity_per_hour": null,
@@ -1020,13 +1020,25 @@
       "id": "slope-6-easy-run",
       "ref": null,
       "name": "6 • Easy run",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": 900,
+      "map_length_m": 2410,
+      "map_bottom_m": 2034,
+      "map_top_m": 2263
+    },
+    {
+      "id": "slope-6-easy-run-2",
+      "ref": null,
+      "name": "6 • Easy run",
       "difficulty": "easy",
       "colour": "blue",
       "status": "open",
       "length_m": 2600,
-      "map_length_m": 2410,
-      "map_bottom_m": 2034,
-      "map_top_m": 2263
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-6a-adlerpiste",
@@ -1159,18 +1171,6 @@
       "map_length_m": 1170,
       "map_bottom_m": 2188,
       "map_top_m": 2275
-    },
-    {
-      "id": "slope-6-easy-run-2",
-      "ref": null,
-      "name": "6 • Easy run",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 900,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
     },
     {
       "id": "slope-8-obere-national",
