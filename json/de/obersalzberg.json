@@ -14,7 +14,7 @@
   },
   "website": "https://www.skigebiet-berchtesgaden.de",
   "status": "no_report",
-  "fetched_at": "2026-12-09T09:40:59.377524+01:00",
+  "fetched_at": "2026-12-10T09:40:49.688456+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -47,23 +47,22 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 1600,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 1600,
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "wind_slab"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -75,7 +74,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.snowplaza.de/",
+        "url": "https://www.skigebiet-berchtesgaden.de/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

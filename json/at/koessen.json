@@ -15,7 +15,7 @@
   },
   "website": "https://skisport.com/hochkoessen/de/",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:43:10.416242+01:00",
+  "fetched_at": "2026-12-10T09:43:47.703544+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -73,26 +73,35 @@
       "total_km": 3
     }
   },
-  "lifts_updated_at": "2026-12-08T17:05:00+01:00",
+  "lifts_updated_at": "2026-12-09T17:15:08+01:00",
   "details": "json/at/koessen.details.json",
   "season": null,
   "avalanche": {
     "region_id": "AT-07-06",
     "region": "Kaiser Mountains - Waidring Alps",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
+        "upper_bound": "treeline",
+        "period": "all_day"
+      },
+      {
+        "level": "considerable",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "problems": [
+      "persistent_weak_layers",
+      "new_snow"
+    ],
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

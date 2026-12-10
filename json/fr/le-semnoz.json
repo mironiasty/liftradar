@@ -14,7 +14,7 @@
   },
   "website": "https://www.semnoz.fr",
   "status": "no_report",
-  "fetched_at": "2026-12-09T09:40:59.370638+01:00",
+  "fetched_at": "2026-12-10T09:40:49.684799+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,13 +26,13 @@
   },
   "lifts": {
     "open": 0,
-    "total": 12
+    "total": 9
   },
   "slopes": {
     "open": null,
-    "total": 18,
+    "total": null,
     "open_km": null,
-    "total_km": 15
+    "total_km": 16
   },
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
@@ -45,34 +45,16 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 1800,
-        "period": "later"
-      },
-      {
-        "level": "low",
-        "lower_bound": 1800,
-        "upper_bound": null,
-        "period": "earlier"
-      },
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 1800,
-        "period": "later"
-      },
-      {
         "level": "moderate",
-        "lower_bound": 1800,
+        "lower_bound": null,
         "upper_bound": null,
-        "period": "later"
+        "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T16:00:00+01:00",
-    "valid_from": "2026-12-08T16:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -84,11 +66,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.semnoz.fr/",
         "attribution_required": null
       },
       {
-        "url": "https://www.semnoz.fr/",
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

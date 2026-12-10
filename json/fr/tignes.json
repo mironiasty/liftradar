@@ -16,7 +16,7 @@
   "website": "https://www.tignes.net",
   "linked_area": "tignes-val-d-isere",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.769023+01:00",
+  "fetched_at": "2026-12-10T09:40:49.682575+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 170,
@@ -44,14 +44,14 @@
     ]
   },
   "lifts": {
-    "open": 19,
+    "open": 18,
     "total": 37
   },
   "slopes": {
     "open": 51,
     "total": 82,
     "open_km": null,
-    "total_km": 150
+    "total_km": 96
   },
   "lifts_by_type": {
     "cable_car": {
@@ -63,7 +63,7 @@
       "total": 5
     },
     "chairlift": {
-      "open": 12,
+      "open": 11,
       "total": 20
     },
     "drag_lift": {
@@ -87,15 +87,15 @@
       "total_km": null
     },
     "intermediate": {
-      "open": 12,
+      "open": 11,
       "total": 21,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 8,
+      "open": 9,
       "total": 18,
-      "open_km": 5.4,
+      "open_km": 6.6,
       "total_km": 19
     }
   },
@@ -105,26 +105,26 @@
   "avalanche": {
     "region_id": "FR-06",
     "region": "Haute-Tarentaise",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "all_day"
+        "upper_bound": null,
+        "period": "earlier"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2200,
+        "level": "considerable",
+        "lower_bound": null,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T16:00:00+01:00",
-    "valid_from": "2026-12-08T16:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -140,7 +140,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

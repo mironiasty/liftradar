@@ -14,7 +14,7 @@
   },
   "website": "https://www.lesmosses.ch",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.358468+01:00",
+  "fetched_at": "2026-12-10T09:40:49.677520+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -57,7 +57,7 @@
     "open": 0,
     "total": 24,
     "open_km": 0.0,
-    "total_km": 40
+    "total_km": 26
   },
   "lifts_by_type": {
     "carpet": {
@@ -89,28 +89,28 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-09T08:08:00+01:00",
+  "lifts_updated_at": "2026-12-10T08:38:00+01:00",
   "details": "json/ch/les-mosses.details.json",
   "season": null,
   "avalanche": {
     "region_id": "CH-1113",
     "region": "Aigle - Leysin",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "no_distinct_avalanche_problem"
+      "new_snow"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T08:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -126,7 +126,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

@@ -15,7 +15,7 @@
   },
   "website": "https://www.albiez-montrond.fr",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.367522+01:00",
+  "fetched_at": "2026-12-10T09:40:49.682854+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -25,7 +25,10 @@
     "condition": null,
     "stations": []
   },
-  "lifts": null,
+  "lifts": {
+    "open": 0,
+    "total": 8
+  },
   "slopes": {
     "open": null,
     "total": null,
@@ -39,26 +42,26 @@
   "avalanche": {
     "region_id": "FR-09",
     "region": "Maurienne",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "all_day"
+        "upper_bound": null,
+        "period": "earlier"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2200,
+        "level": "considerable",
+        "lower_bound": null,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T16:00:00+01:00",
-    "valid_from": "2026-12-08T16:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -15,8 +15,8 @@
   },
   "website": "https://www.nauders.com",
   "ski_region": "suedtirol-skiarena",
-  "status": "closed",
-  "fetched_at": "2026-12-09T09:43:12.431444+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-10T09:43:49.682001+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -27,88 +27,88 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 9,
     "total": 15
   },
   "slopes": {
-    "open": 0,
-    "total": 36,
-    "open_km": 0.0,
+    "open": 17,
+    "total": 32,
+    "open_km": null,
     "total_km": 75
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 2,
       "total": 3
     },
     "chairlift": {
-      "open": 0,
+      "open": 4,
       "total": 7
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 4
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
-    "easy": {
-      "open": 0,
-      "total": 8,
-      "open_km": 0.0,
-      "total_km": null
-    },
-    "intermediate": {
-      "open": 0,
-      "total": 13,
-      "open_km": 0.0,
-      "total_km": null
-    },
-    "difficult": {
+    "ski_route": {
       "open": 0,
       "total": 5,
       "open_km": 0.0,
       "total_km": null
     },
-    "ski_route": {
-      "open": 0,
-      "total": 10,
-      "open_km": 0.0,
+    "easy": {
+      "open": 7,
+      "total": 8,
+      "open_km": null,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 9,
+      "total": 14,
+      "open_km": null,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 1,
+      "total": 5,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": null,
+  "lifts_updated_at": "2026-12-10T09:44:40+01:00",
   "details": "json/at/nauders.details.json",
   "season": null,
   "avalanche": {
     "region_id": "AT-07-19",
     "region": "Glockturm Group",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2400,
+        "level": "considerable",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "new_snow"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

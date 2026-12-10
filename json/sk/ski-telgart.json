@@ -14,25 +14,34 @@
     "lon": 20.1877
   },
   "website": "https://skitelgart.sk",
-  "status": "no_report",
-  "fetched_at": "2026-12-09T09:40:59.373694+01:00",
-  "status_from": "2026-12-06T19:50:08.493976+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-10T09:40:49.686582+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "Ski Telgárt",
+        "elevation_m": null,
+        "depth_cm": 50,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      }
+    ]
   },
   "lifts": {
     "open": 0,
-    "total": 8
+    "total": 9
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 9,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 7
   },
   "lifts_by_type": null,
@@ -48,7 +57,12 @@
         "attribution_required": null
       }
     ],
-    "resort_info": []
+    "resort_info": [
+      {
+        "url": "https://www.telgartresort.sk/",
+        "attribution_required": null
+      }
+    ]
   },
   "errors": []
 }

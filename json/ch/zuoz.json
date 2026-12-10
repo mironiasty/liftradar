@@ -15,7 +15,7 @@
   "website": "https://www.zuozski.ch",
   "ski_region": "engadin-st-moritz",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.359416+01:00",
+  "fetched_at": "2026-12-10T09:40:49.678069+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -28,7 +28,15 @@
         "name": "Porta d'Es-cha (SLF)",
         "elevation_m": 2727,
         "depth_cm": 39,
-        "fresh_cm": 0,
+        "fresh_cm": 2,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Zuoz (SLF)",
+        "elevation_m": 1710,
+        "depth_cm": 19,
+        "fresh_cm": 3,
         "temperature_c": null,
         "condition": null
       }
@@ -42,7 +50,7 @@
     "open": 0,
     "total": 12,
     "open_km": 0.0,
-    "total_km": 15
+    "total_km": 14
   },
   "lifts_by_type": {
     "carpet": {
@@ -83,23 +91,23 @@
   "avalanche": {
     "region_id": "CH-7113",
     "region": "Zuoz",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "new_snow",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T08:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -115,7 +123,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.ssszuoz.ch/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

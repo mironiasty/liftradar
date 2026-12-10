@@ -16,7 +16,7 @@
   },
   "website": "https://www.alpedhuez.com",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.770453+01:00",
+  "fetched_at": "2026-12-10T09:40:49.683852+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 175,
@@ -63,7 +63,7 @@
         "depth_cm": 15,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Dure"
+        "condition": "Douce"
       },
       {
         "name": "Vaujany – Montfrais",
@@ -84,18 +84,18 @@
     ]
   },
   "lifts": {
-    "open": 38,
+    "open": 33,
     "total": 44
   },
   "slopes": {
-    "open": 50,
+    "open": 42,
     "total": 60,
     "open_km": null,
     "total_km": 250
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 3,
+      "open": 2,
       "total": 3
     },
     "carpet": {
@@ -103,33 +103,33 @@
       "total": 10
     },
     "chairlift": {
-      "open": 10,
+      "open": 8,
       "total": 13
     },
     "drag_lift": {
-      "open": 6,
+      "open": 5,
       "total": 7
     },
     "gondola": {
-      "open": 11,
+      "open": 10,
       "total": 11
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 32,
+      "open": 29,
       "total": 40,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 13,
+      "open": 9,
       "total": 15,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 5,
+      "open": 4,
       "total": 5,
       "open_km": null,
       "total_km": null
@@ -148,26 +148,26 @@
   "avalanche": {
     "region_id": "FR-12",
     "region": "Grandes-Rousses",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "all_day"
+        "upper_bound": null,
+        "period": "earlier"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2200,
+        "level": "considerable",
+        "lower_bound": null,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -183,11 +183,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://skipass.alpedhuez.com/",
         "attribution_required": null
       },
       {
-        "url": "https://skipass.alpedhuez.com/",
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

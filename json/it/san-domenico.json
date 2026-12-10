@@ -15,7 +15,7 @@
   },
   "website": "https://www.san-domenico.com/",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.361817+01:00",
+  "fetched_at": "2026-12-10T09:40:49.679699+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -67,19 +67,25 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "low",
         "lower_bound": null,
+        "upper_bound": 2200,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2200,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-09T00:00:00+01:00",
-    "valid_until": "2026-12-10T00:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T00:00:00+01:00",
+    "valid_until": "2026-12-11T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -96,10 +102,6 @@
     "resort_info": [
       {
         "url": "https://www.visitossola.it/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://www.skiinfo.fr/",
         "attribution_required": null
       }
     ]

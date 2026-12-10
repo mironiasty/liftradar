@@ -15,15 +15,15 @@
   },
   "website": "https://www.glacier3000.ch",
   "ski_region": "gstaad",
-  "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.762657+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-10T09:40:49.677218+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 65,
-    "valley_cm": 65,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
-    "last_snowfall": "2026-11-27",
-    "condition": "powder",
+    "last_snowfall": "2026-12-10",
+    "condition": null,
     "stations": [
       {
         "name": "in place",
@@ -37,53 +37,53 @@
         "name": "In the ski area above",
         "elevation_m": null,
         "depth_cm": 65,
-        "fresh_cm": null,
+        "fresh_cm": 13,
         "temperature_c": null,
         "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 8,
+    "open": 0,
     "total": 11
   },
   "slopes": {
-    "open": 7,
+    "open": 0,
     "total": 17,
-    "open_km": 15.2,
+    "open_km": 0.0,
     "total_km": 32
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 2,
+      "open": 0,
       "total": 3
     },
     "chairlift": {
-      "open": 3,
+      "open": 0,
       "total": 3
     },
     "drag_lift": {
-      "open": 3,
+      "open": 0,
       "total": 5
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 3,
+      "open": 0,
       "total": 6,
-      "open_km": 4.4,
+      "open_km": 0.0,
       "total_km": 10
     },
     "intermediate": {
-      "open": 3,
+      "open": 0,
       "total": 4,
-      "open_km": 3.8,
+      "open_km": 0.0,
       "total_km": 6
     },
     "difficult": {
-      "open": 1,
+      "open": 0,
       "total": 4,
-      "open_km": 7.0,
+      "open_km": 0.0,
       "total_km": 10
     },
     "ski_route": {
@@ -93,7 +93,7 @@
       "total_km": 6
     }
   },
-  "lifts_updated_at": "2026-12-09T12:52:00+01:00",
+  "lifts_updated_at": "2026-12-10T08:55:00+01:00",
   "details": "json/ch/glacier-3000.details.json",
   "season": {
     "opens": {
@@ -110,22 +110,22 @@
   "avalanche": {
     "region_id": "CH-1114",
     "region": "Bex - Villars",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "no_distinct_avalanche_problem"
+      "new_snow"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T08:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -16,28 +16,28 @@
   },
   "website": "https://www.aletscharena.ch",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.763746+01:00",
+  "fetched_at": "2026-12-10T09:40:49.678177+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 57,
-    "valley_cm": 53,
-    "fresh_cm": 0,
+    "mountain_cm": 62,
+    "valley_cm": 57,
+    "fresh_cm": 9,
     "last_snowfall": null,
     "condition": null,
     "stations": [
       {
         "name": "Flesch (SLF)",
         "elevation_m": 2500,
-        "depth_cm": 57,
-        "fresh_cm": 0,
+        "depth_cm": 62,
+        "fresh_cm": 9,
         "temperature_c": null,
         "condition": null
       },
       {
         "name": "Kühboden (SLF)",
         "elevation_m": 2210,
-        "depth_cm": 53,
-        "fresh_cm": 0,
+        "depth_cm": 57,
+        "fresh_cm": 5,
         "temperature_c": null,
         "condition": null
       }
@@ -81,22 +81,22 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 29,
+      "open": 28,
       "total": 55,
       "open_km": null,
-      "total_km": 42
+      "total_km": null
     },
     "intermediate": {
-      "open": 10,
+      "open": 11,
       "total": 48,
       "open_km": null,
-      "total_km": 50
+      "total_km": null
     },
     "difficult": {
       "open": 1,
       "total": 4,
       "open_km": null,
-      "total_km": 12
+      "total_km": null
     },
     "ski_route": {
       "open": 0,
@@ -111,29 +111,29 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-09T13:40:00+01:00",
+  "lifts_updated_at": "2026-12-10T09:40:00+01:00",
   "details": "json/ch/aletsch-arena.details.json",
   "season": null,
   "avalanche": {
     "region_id": "CH-4214",
     "region": "Riederalp",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "new_snow",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T08:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -150,10 +150,6 @@
     "resort_info": [
       {
         "url": "https://www.valais.ch/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://www.skiresort.com/",
         "attribution_required": null
       }
     ]

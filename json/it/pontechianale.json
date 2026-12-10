@@ -14,7 +14,7 @@
   },
   "website": "https://pontechianalesci.it/",
   "status": "no_report",
-  "fetched_at": "2026-12-09T09:40:59.362836+01:00",
+  "fetched_at": "2026-12-10T09:40:49.680151+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -30,12 +30,31 @@
   },
   "slopes": {
     "open": null,
-    "total": 11,
+    "total": 8,
     "open_km": null,
     "total_km": 15
   },
   "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": null,
+      "total": 1,
+      "open_km": null,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": null,
+      "total": 5,
+      "open_km": null,
+      "total_km": null
+    },
+    "difficult": {
+      "open": null,
+      "total": 2,
+      "open_km": null,
+      "total_km": null
+    }
+  },
   "lifts_updated_at": null,
   "season": null,
   "avalanche": {
@@ -51,10 +70,12 @@
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-09T00:00:00+01:00",
-    "valid_until": "2026-12-10T00:00:00+01:00"
+    "problems": [
+      "wind_slab"
+    ],
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T00:00:00+01:00",
+    "valid_until": "2026-12-11T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -70,7 +91,7 @@
         "attribution_required": null
       },
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://pontechianalesci.it/",
         "attribution_required": null
       }
     ]

@@ -15,7 +15,7 @@
   },
   "website": "https://station.autrans-meaudre.fr",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.368081+01:00",
+  "fetched_at": "2026-12-10T09:40:49.683220+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -27,13 +27,13 @@
   },
   "lifts": {
     "open": 0,
-    "total": 18
+    "total": 20
   },
   "slopes": {
-    "open": 0,
-    "total": 40,
+    "open": null,
+    "total": null,
     "open_km": null,
-    "total_km": 38
+    "total_km": 24
   },
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
@@ -49,20 +49,38 @@
   "avalanche": {
     "region_id": "FR-14",
     "region": "Vercors",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": 1800,
+        "period": "later"
+      },
+      {
+        "level": "low",
+        "lower_bound": 1800,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "earlier"
+      },
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 1800,
+        "period": "later"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 1800,
+        "upper_bound": null,
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -78,11 +96,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
-        "attribution_required": null
-      },
-      {
-        "url": "https://www.skiresort.com/",
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

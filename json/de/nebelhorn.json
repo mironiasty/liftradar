@@ -14,7 +14,7 @@
   "website": "https://www.ok-bergbahnen.com",
   "ski_region": "oberstdorf-kleinwalsertal",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.376584+01:00",
+  "fetched_at": "2026-12-10T09:40:49.687906+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -25,7 +25,12 @@
     "stations": []
   },
   "lifts": null,
-  "slopes": null,
+  "slopes": {
+    "open": 0,
+    "total": 7,
+    "open_km": null,
+    "total_km": null
+  },
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
   "lifts_updated_at": null,
@@ -33,18 +38,18 @@
   "avalanche": {
     "region_id": "DE-BY-12",
     "region": "Allgäu Alps Central",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 1600,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "moderate",
-        "lower_bound": 1600,
+        "level": "considerable",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
@@ -53,9 +58,9 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

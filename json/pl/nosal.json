@@ -14,7 +14,7 @@
   },
   "website": "https://nosal.pl",
   "status": "no_report",
-  "fetched_at": "2026-12-09T09:40:59.366317+01:00",
+  "fetched_at": "2026-12-10T09:40:49.682184+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -30,7 +30,7 @@
   },
   "slopes": {
     "open": null,
-    "total": null,
+    "total": 6,
     "open_km": null,
     "total_km": 2
   },
@@ -52,12 +52,13 @@
       }
     ],
     "problems": [
+      "wind_slab",
       "persistent_weak_layers",
-      "wind_slab"
+      "no_distinct_avalanche_problem"
     ],
-    "published_at": "2026-12-08T18:00:00+01:00",
-    "valid_from": "2026-12-08T18:00:00+01:00",
-    "valid_until": "2026-12-09T20:00:00+01:00"
+    "published_at": "2026-12-09T17:39:00+01:00",
+    "valid_from": "2026-12-09T17:39:00+01:00",
+    "valid_until": "2026-12-10T20:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -69,7 +70,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://nosal.pl/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

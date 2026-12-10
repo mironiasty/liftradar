@@ -14,7 +14,7 @@
   },
   "website": "https://www.harpefossen.no",
   "status": "closed",
-  "fetched_at": "2026-12-09T13:41:32.777208+01:00",
+  "fetched_at": "2026-12-10T09:40:49.689283+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -32,7 +32,7 @@
     "open": 0,
     "total": 14,
     "open_km": 0.0,
-    "total_km": 16
+    "total_km": 10
   },
   "lifts_by_type": {
     "other": {
@@ -83,22 +83,22 @@
   "avalanche": {
     "region_id": "NO-3027",
     "region": "Indre Fjordane",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "new_snow"
+      "wind_slab"
     ],
-    "published_at": "2026-12-08T15:27:01+01:00",
-    "valid_from": "2026-12-09T00:00:00+01:00",
-    "valid_until": "2026-12-09T23:59:59+01:00"
+    "published_at": "2026-12-09T15:31:59+01:00",
+    "valid_from": "2026-12-10T00:00:00+01:00",
+    "valid_until": "2026-12-10T23:59:59+01:00"
   },
   "sources": [],
   "source_details": {
@@ -114,7 +114,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.harpefossen.no/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

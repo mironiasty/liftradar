@@ -15,7 +15,7 @@
   "website": "https://www.skiresort.cz/skiarealy/velka-upa/",
   "ski_region": "skiresort-cerna-hora-pec",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.365387+01:00",
+  "fetched_at": "2026-12-10T09:40:49.681573+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -72,20 +72,24 @@
   "avalanche": {
     "region_id": "CZ-04",
     "region": "Krkonoše",
-    "danger_level": null,
-    "danger": null,
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
-        "level": "no_rating",
+        "level": "low",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-12-09T07:41:00+01:00",
-    "valid_from": "2026-12-09T07:41:00+01:00",
-    "valid_until": "2026-12-10T07:41:00+01:00"
+    "problems": [
+      "new_snow",
+      "wind_slab",
+      "wet_snow"
+    ],
+    "published_at": "2026-12-10T07:11:00+01:00",
+    "valid_from": "2026-12-10T07:11:00+01:00",
+    "valid_until": "2026-12-11T07:11:00+01:00"
   },
   "sources": [],
   "source_details": {

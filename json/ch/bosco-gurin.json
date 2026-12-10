@@ -14,28 +14,28 @@
   },
   "website": "https://www.bosco-gurin.ch",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.349672+01:00",
+  "fetched_at": "2026-12-10T09:40:49.670144+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
     "fresh_cm": null,
-    "last_snowfall": "2026-11-25",
+    "last_snowfall": null,
     "condition": null,
     "stations": [
       {
-        "name": "In the ski area above",
-        "elevation_m": null,
-        "depth_cm": 15,
-        "fresh_cm": null,
+        "name": "Hendar Furggu (SLF)",
+        "elevation_m": 2299,
+        "depth_cm": 14,
+        "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
       },
       {
-        "name": "in place",
-        "elevation_m": null,
-        "depth_cm": 5,
-        "fresh_cm": null,
+        "name": "Bosco Gurin (SLF)",
+        "elevation_m": 1525,
+        "depth_cm": 9,
+        "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
       }
@@ -86,7 +86,6 @@
     }
   },
   "lifts_updated_at": "2026-11-25T14:46:00+01:00",
-  "details": "json/ch/bosco-gurin.details.json",
   "season": null,
   "avalanche": {
     "region_id": "CH-6114",
@@ -102,12 +101,12 @@
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T08:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -117,7 +116,7 @@
         "attribution_required": true
       },
       {
-        "url": "https://www.slf.ch/",
+        "url": "https://www.slf.ch/en/services-and-products/slf-data-service",
         "attribution_required": null
       }
     ],

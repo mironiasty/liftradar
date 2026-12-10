@@ -13,12 +13,12 @@
     "lon": 7.186
   },
   "website": "https://www.vicheres.ch",
-  "status": "open",
-  "fetched_at": "2026-12-09T08:21:17.826439+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-10T09:40:49.677974+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 10,
-    "valley_cm": 55,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": "2026-11-25",
     "condition": null,
@@ -42,68 +42,67 @@
     ]
   },
   "lifts": {
-    "open": 4,
+    "open": 0,
     "total": 5
   },
   "slopes": {
-    "open": 11,
+    "open": 0,
     "total": 13,
-    "open_km": 14.1,
+    "open_km": 0.0,
     "total_km": 16
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "drag_lift": {
-      "open": 3,
+      "open": 0,
       "total": 4
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 5,
+      "open": 0,
       "total": 6,
-      "open_km": 7.8,
+      "open_km": 0.0,
       "total_km": 9
     },
     "intermediate": {
-      "open": 5,
+      "open": 0,
       "total": 5,
-      "open_km": 5.1,
+      "open_km": 0.0,
       "total_km": 6
     },
     "difficult": {
-      "open": 1,
+      "open": 0,
       "total": 2,
-      "open_km": 1.2,
+      "open_km": 0.0,
       "total_km": 3
     }
   },
-  "lifts_updated_at": "2026-12-09T05:54:00+01:00",
+  "lifts_updated_at": "2026-12-09T17:56:00+01:00",
   "details": "json/ch/vicheres-liddes.details.json",
   "season": null,
   "avalanche": {
     "region_id": "CH-4113",
     "region": "Val d'Entremont - Val Ferret",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "new_snow"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T08:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -15,7 +15,7 @@
   },
   "website": "https://www.comune.crissolo.cn.it/pagine/9/Monviso",
   "status": "no_report",
-  "fetched_at": "2026-12-09T09:40:59.362581+01:00",
+  "fetched_at": "2026-12-10T09:40:49.679994+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -31,7 +31,7 @@
   },
   "slopes": {
     "open": null,
-    "total": 7,
+    "total": null,
     "open_km": null,
     "total_km": 18
   },
@@ -52,10 +52,12 @@
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-09T00:00:00+01:00",
-    "valid_until": "2026-12-10T00:00:00+01:00"
+    "problems": [
+      "wind_slab"
+    ],
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T00:00:00+01:00",
+    "valid_until": "2026-12-11T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -67,11 +69,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.visitcuneese.it/",
         "attribution_required": null
       },
       {
-        "url": "https://www.visitcuneese.it/",
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

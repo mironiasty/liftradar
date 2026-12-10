@@ -16,7 +16,7 @@
   },
   "website": "https://zugspitze.de",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.376541+01:00",
+  "fetched_at": "2026-12-10T09:40:49.687876+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -90,18 +90,18 @@
   "avalanche": {
     "region_id": "DE-BY-30",
     "region": "Werdenfels Alps",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 1600,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "moderate",
-        "lower_bound": 1600,
+        "level": "considerable",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
@@ -110,9 +110,9 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

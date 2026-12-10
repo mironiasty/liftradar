@@ -15,7 +15,7 @@
   },
   "website": "https://fnugg.no/steilia/",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.380155+01:00",
+  "fetched_at": "2026-12-10T09:40:49.690139+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -33,7 +33,7 @@
     "open": 0,
     "total": 5,
     "open_km": 0.0,
-    "total_km": 3
+    "total_km": null
   },
   "lifts_by_type": {
     "other": {
@@ -60,11 +60,11 @@
   "avalanche": {
     "region_id": "NO-3013",
     "region": "Indre Troms",
-    "danger_level": 3,
-    "danger": "considerable",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "considerable",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
@@ -73,9 +73,9 @@
     "problems": [
       "wind_slab"
     ],
-    "published_at": "2026-12-08T15:27:01+01:00",
-    "valid_from": "2026-12-09T00:00:00+01:00",
-    "valid_until": "2026-12-09T23:59:59+01:00"
+    "published_at": "2026-12-09T15:31:59+01:00",
+    "valid_from": "2026-12-10T00:00:00+01:00",
+    "valid_until": "2026-12-10T23:59:59+01:00"
   },
   "sources": [],
   "source_details": {
@@ -89,12 +89,7 @@
         "attribution_required": null
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.skiresort.com/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

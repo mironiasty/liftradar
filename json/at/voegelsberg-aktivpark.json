@@ -14,7 +14,7 @@
   },
   "website": "http://voegelsberg.at",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:43:18.923606+01:00",
+  "fetched_at": "2026-12-10T09:43:57.199966+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -36,34 +36,34 @@
   },
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
-  "lifts_updated_at": "2026-12-08T17:04:00+01:00",
+  "lifts_updated_at": "2026-12-09T17:08:00+01:00",
   "season": null,
   "avalanche": {
     "region_id": "AT-07-15",
     "region": "Tuxer Alps West",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2400,
+        "level": "considerable",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "new_snow"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

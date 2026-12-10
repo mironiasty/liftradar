@@ -15,7 +15,7 @@
   "website": "https://www.jungfrau.ch/de-ch/jungfrau-ski-region/",
   "ski_region": "jungfrau-ski-region",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.359544+01:00",
+  "fetched_at": "2026-12-10T09:40:49.678151+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -27,8 +27,8 @@
       {
         "name": "First",
         "elevation_m": 2168,
-        "depth_cm": 40,
-        "fresh_cm": 0,
+        "depth_cm": 50,
+        "fresh_cm": 10,
         "temperature_c": null,
         "condition": null
       },
@@ -92,28 +92,28 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-09T09:35:04+01:00",
+  "lifts_updated_at": "2026-12-10T08:55:06+01:00",
   "details": "json/ch/grindelwald-first.details.json",
   "season": null,
   "avalanche": {
     "region_id": "CH-1242",
     "region": "Grindelwald",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "no_distinct_avalanche_problem"
+      "new_snow"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T08:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

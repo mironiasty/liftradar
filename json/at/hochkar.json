@@ -14,8 +14,8 @@
   },
   "website": "https://www.hochkar.com",
   "status": "open",
-  "fetched_at": "2026-12-10T08:21:27.949575+01:00",
-  "status_from": "2026-12-09T13:41:32.753283+01:00",
+  "fetched_at": "2026-12-10T09:40:49.669658+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -25,22 +25,22 @@
     "stations": []
   },
   "lifts": {
-    "open": 5,
+    "open": 3,
     "total": 8
   },
   "slopes": {
-    "open": 10,
+    "open": 9,
     "total": 27,
-    "open_km": 7.0,
+    "open_km": 6.5,
     "total_km": 19
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 3,
+      "open": 2,
       "total": 6
     },
     "drag_lift": {
-      "open": 2,
+      "open": 1,
       "total": 2
     }
   },
@@ -58,9 +58,9 @@
       "total_km": 6
     },
     "intermediate": {
-      "open": 4,
+      "open": 3,
       "total": 12,
-      "open_km": 3.1,
+      "open_km": 2.5,
       "total_km": 10
     },
     "difficult": {
@@ -76,12 +76,18 @@
       "total_km": 1
     }
   },
-  "lifts_updated_at": "2026-12-09T10:50:42+01:00",
+  "lifts_updated_at": "2026-12-10T06:58:20+01:00",
+  "details": "json/at/hochkar.details.json",
   "season": null,
   "avalanche": null,
   "sources": [],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://www.intermaps.com/",
+        "attribution_required": true
+      }
+    ],
     "resort_info": [
       {
         "url": "https://www.mostviertel.at/",

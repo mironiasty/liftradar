@@ -12,7 +12,7 @@
   "website": "https://www.sybelles.ski",
   "linked_area": "les-sybelles",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.367365+01:00",
+  "fetched_at": "2026-12-10T09:40:49.682754+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 25,
@@ -47,7 +47,7 @@
     "open": 0,
     "total": 37,
     "open_km": 0.0,
-    "total_km": 120
+    "total_km": 50
   },
   "lifts_by_type": {
     "carpet": {
@@ -95,26 +95,26 @@
   "avalanche": {
     "region_id": "FR-09",
     "region": "Maurienne",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "all_day"
+        "upper_bound": null,
+        "period": "earlier"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2200,
+        "level": "considerable",
+        "lower_bound": null,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T16:00:00+01:00",
-    "valid_from": "2026-12-08T16:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -130,7 +130,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

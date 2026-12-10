@@ -13,13 +13,13 @@
   },
   "website": "https://www.saas-fee.ch",
   "ski_region": "saastal",
-  "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.763233+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-10T09:40:49.677707+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 38,
-    "valley_cm": 19,
-    "fresh_cm": 0,
+    "mountain_cm": null,
+    "valley_cm": null,
+    "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
     "stations": [
@@ -35,37 +35,37 @@
         "name": "Saas Fee (SLF)",
         "elevation_m": 1790,
         "depth_cm": 19,
-        "fresh_cm": 0,
+        "fresh_cm": 1,
         "temperature_c": null,
         "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 8,
+    "open": 0,
     "total": 23
   },
   "slopes": {
-    "open": 12,
+    "open": 0,
     "total": 34,
-    "open_km": 48.8,
+    "open_km": 0.0,
     "total_km": 100
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 1,
+      "open": 0,
       "total": 2
     },
     "drag_lift": {
-      "open": 2,
+      "open": 0,
       "total": 12
     },
     "funicular": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "gondola": {
-      "open": 4,
+      "open": 0,
       "total": 8
     }
   },
@@ -77,15 +77,15 @@
       "total_km": 10
     },
     "easy": {
-      "open": 2,
+      "open": 0,
       "total": 10,
-      "open_km": 13.0,
+      "open_km": 0.0,
       "total_km": 32
     },
     "intermediate": {
-      "open": 10,
+      "open": 0,
       "total": 16,
-      "open_km": 35.8,
+      "open_km": 0.0,
       "total_km": 55
     },
     "difficult": {
@@ -95,7 +95,7 @@
       "total_km": 5
     }
   },
-  "lifts_updated_at": "2026-12-09T12:58:51+01:00",
+  "lifts_updated_at": "2026-12-10T09:05:52+01:00",
   "details": "json/ch/saas-fee.details.json",
   "season": null,
   "avalanche": {
@@ -112,12 +112,12 @@
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T08:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

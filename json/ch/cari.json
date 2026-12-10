@@ -14,7 +14,7 @@
   },
   "website": "https://www.cari.swiss",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.349695+01:00",
+  "fetched_at": "2026-12-10T09:40:49.670162+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -35,7 +35,7 @@
   },
   "lifts": {
     "open": 0,
-    "total": 3
+    "total": 4
   },
   "slopes": {
     "open": 0,
@@ -46,7 +46,7 @@
   "lifts_by_type": {
     "carpet": {
       "open": 0,
-      "total": 1
+      "total": 2
     },
     "chairlift": {
       "open": 0,
@@ -54,15 +54,26 @@
     }
   },
   "slopes_by_difficulty": {
-    "other": {
+    "easy": {
       "open": 0,
-      "total": 11,
+      "total": 3,
       "open_km": 0.0,
-      "total_km": 19
+      "total_km": 6
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 3,
+      "open_km": 0.0,
+      "total_km": 4
+    },
+    "difficult": {
+      "open": 0,
+      "total": 5,
+      "open_km": 0.0,
+      "total_km": 9
     }
   },
-  "lifts_updated_at": "2026-11-25T14:22:45+01:00",
-  "details": "json/ch/cari.details.json",
+  "lifts_updated_at": "2026-11-25T14:23:00+01:00",
   "season": null,
   "avalanche": {
     "region_id": "CH-6115",
@@ -78,22 +89,18 @@
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T08:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://infosnow.ch/",
-        "attribution_required": true
-      },
-      {
-        "url": "https://www.intermaps.com/",
         "attribution_required": true
       },
       {

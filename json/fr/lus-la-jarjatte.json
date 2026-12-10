@@ -14,7 +14,7 @@
   },
   "website": "https://www.lesstationsdeladrome.fr/stations/lus-la-jarjatte/",
   "status": "no_report",
-  "fetched_at": "2026-12-09T09:40:59.368813+01:00",
+  "fetched_at": "2026-12-10T09:40:49.683733+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -30,9 +30,9 @@
   },
   "slopes": {
     "open": null,
-    "total": 6,
+    "total": 5,
     "open_km": null,
-    "total_km": 6
+    "total_km": 7
   },
   "lifts_by_type": null,
   "slopes_by_difficulty": null,
@@ -41,38 +41,26 @@
   "avalanche": {
     "region_id": "FR-18",
     "region": "Dévoluy",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "later"
-      },
-      {
-        "level": "low",
-        "lower_bound": 2200,
         "upper_bound": null,
         "period": "earlier"
       },
       {
-        "level": "low",
+        "level": "considerable",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "later"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2200,
         "upper_bound": null,
         "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T16:00:00+01:00",
-    "valid_from": "2026-12-08T16:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -92,7 +80,7 @@
         "attribution_required": null
       },
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

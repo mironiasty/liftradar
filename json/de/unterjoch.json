@@ -15,7 +15,7 @@
   },
   "website": "https://www.spieserlifte.de",
   "status": "no_report",
-  "fetched_at": "2026-12-09T09:40:59.377382+01:00",
+  "fetched_at": "2026-12-10T09:40:49.688366+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -31,23 +31,42 @@
   },
   "slopes": {
     "open": null,
-    "total": null,
+    "total": 5,
     "open_km": null,
     "total_km": 4
   },
   "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": null,
+      "total": 3,
+      "open_km": null,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": null,
+      "total": 2,
+      "open_km": null,
+      "total_km": null
+    }
+  },
   "lifts_updated_at": null,
   "season": null,
   "avalanche": {
     "region_id": "DE-BY-11",
     "region": "Allgäu Prealps",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": "treeline",
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
@@ -55,9 +74,9 @@
     "problems": [
       "wind_slab"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

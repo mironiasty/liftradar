@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "alpe-lusia-san-pellegrino",
   "country": "it",
-  "fetched_at": "2026-12-10T08:21:27.959722+01:00",
-  "updated_at": "2026-12-09T11:01:06.546995+01:00",
+  "fetched_at": "2026-12-10T09:40:49.678487+01:00",
+  "updated_at": "2026-12-10T09:00:15.746773+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -290,7 +290,7 @@
       "ref": null,
       "name": "Lago Cavia - Col Margherita",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 1976,
       "map_length_m": 2050,
       "capacity_per_hour": 1800,
@@ -314,7 +314,7 @@
       "ref": null,
       "name": "Lago Cavia - Laresei",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 281,
       "map_length_m": 310,
       "capacity_per_hour": 1800,
@@ -434,7 +434,7 @@
       "ref": null,
       "name": "Saline - Laresei",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": 1362,
       "map_length_m": 1430,
       "capacity_per_hour": 2400,
@@ -759,7 +759,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:11_1790664911",
+      "id": "urn:odhactivitypoi:dss:slope:11_1790601952",
       "ref": null,
       "name": "Falcade X-Cross",
       "difficulty": "intermediate",
@@ -771,7 +771,7 @@
       "map_top_m": null
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:11_1790601952",
+      "id": "urn:odhactivitypoi:dss:slope:11_1790664911",
       "ref": null,
       "name": "Falcade X-Cross",
       "difficulty": "intermediate",
@@ -1251,18 +1251,6 @@
       "map_top_m": 2501
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:11_1796568702",
-      "ref": null,
-      "name": "Zirmes",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "open",
-      "length_m": 3000,
-      "map_length_m": 2060,
-      "map_bottom_m": 1854,
-      "map_top_m": 2211
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:11_86610",
       "ref": null,
       "name": "Zirmes",
@@ -1273,6 +1261,18 @@
       "map_length_m": 2660,
       "map_bottom_m": 1853,
       "map_top_m": 2339
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:11_1796568702",
+      "ref": null,
+      "name": "Zirmes",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": 3000,
+      "map_length_m": 2060,
+      "map_bottom_m": 1854,
+      "map_top_m": 2211
     }
   ],
   "bottom": {

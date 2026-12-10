@@ -14,7 +14,7 @@
   },
   "website": "https://www.saintefoy-tarentaise.com",
   "status": "closed",
-  "fetched_at": "2026-12-09T09:40:59.367144+01:00",
+  "fetched_at": "2026-12-10T09:40:49.682604+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -32,7 +32,7 @@
     "open": 0,
     "total": 25,
     "open_km": 0.0,
-    "total_km": 43
+    "total_km": 27
   },
   "lifts_by_type": {
     "carpet": {
@@ -69,26 +69,26 @@
   "avalanche": {
     "region_id": "FR-06",
     "region": "Haute-Tarentaise",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "all_day"
+        "upper_bound": null,
+        "period": "earlier"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2200,
+        "level": "considerable",
+        "lower_bound": null,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T16:00:00+01:00",
-    "valid_from": "2026-12-08T16:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -104,7 +104,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.saintefoy-tarentaise.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

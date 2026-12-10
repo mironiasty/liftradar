@@ -15,7 +15,7 @@
   "website": "https://www.oetztal.com",
   "ski_region": "oetztal",
   "status": "no_report",
-  "fetched_at": "2026-12-09T09:44:20.599018+01:00",
+  "fetched_at": "2026-12-10T09:45:04.546089+01:00",
   "status_from": "2026-11-11T11:32:30.478387+01:00",
   "snow": {
     "mountain_cm": null,
@@ -42,29 +42,29 @@
   "avalanche": {
     "region_id": "AT-07-14-02",
     "region": "Kühtai - Geigen Ridge",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2400,
+        "level": "considerable",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "new_snow"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
