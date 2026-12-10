@@ -1101,7 +1101,8 @@ function nameOverLand({ kind, name, x, y, major, colour }) {
 }
 
 /**
- * What the engine reads each lift's status from (a ball over each station, green or red), as the apps pass it:
+ * What the engine reads each lift's status from (a ball over each station: green, red, or in preparation green
+ * pulsing, its chairs edging back and forth), as the apps pass it:
  * the details files of the resort and of its linked area's members, as text (a resort without one left out), and
  * which of them are closed, whose lifts are all closed and stand still. The files failing leave it without either.
  * @param {string} key
