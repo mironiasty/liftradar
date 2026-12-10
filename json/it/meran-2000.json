@@ -17,7 +17,7 @@
   "website": "https://www.meran2000.com",
   "ski_region": "suedtirol-skiarena",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.764552+01:00",
+  "fetched_at": "2026-12-10T08:21:27.960213+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 20,
@@ -83,20 +83,29 @@
   "avalanche": {
     "region_id": "IT-32-BZ-08-01",
     "region": "Hirzer Range",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": "treeline",
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "problems": [
+      "wind_slab",
+      "persistent_weak_layers"
+    ],
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

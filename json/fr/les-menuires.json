@@ -14,14 +14,14 @@
   "website": "https://www.lesmenuires.com",
   "linked_area": "les-3-vallees",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.768972+01:00",
+  "fetched_at": "2026-12-10T08:21:27.964775+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 54,
     "valley_cm": 10,
     "fresh_cm": null,
     "last_snowfall": "2026-11-27",
-    "condition": "Fraîche",
+    "condition": "Neige damée",
     "stations": [
       {
         "name": "ST MARTIN",
@@ -29,7 +29,7 @@
         "depth_cm": 10,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": "Neige damée"
       },
       {
         "name": "LES MENUIRES",
@@ -37,7 +37,7 @@
         "depth_cm": 16,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": "Neige damée"
       },
       {
         "name": "ALTITUDE",
@@ -45,7 +45,7 @@
         "depth_cm": 54,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": "Neige damée"
       }
     ]
   },
@@ -54,7 +54,7 @@
     "total": 31
   },
   "slopes": {
-    "open": 38,
+    "open": 40,
     "total": 86,
     "open_km": null,
     "total_km": 160
@@ -83,7 +83,7 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 26,
+      "open": 28,
       "total": 53,
       "open_km": null,
       "total_km": null
@@ -114,26 +114,26 @@
   "avalanche": {
     "region_id": "FR-10",
     "region": "Vanoise",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "all_day"
+        "upper_bound": null,
+        "period": "earlier"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2200,
+        "level": "considerable",
+        "lower_bound": null,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T16:00:00+01:00",
-    "valid_from": "2026-12-08T16:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -14,7 +14,7 @@
   "website": "https://www.flaine.com",
   "linked_area": "grand-massif",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.769525+01:00",
+  "fetched_at": "2026-12-10T08:21:27.965339+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 180,
@@ -49,7 +49,7 @@
     "open": 17,
     "total": 60,
     "open_km": null,
-    "total_km": 146
+    "total_km": 92
   },
   "lifts_by_type": {
     "carpet": {
@@ -102,38 +102,26 @@
   "avalanche": {
     "region_id": "FR-01",
     "region": "Chablais",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 1800,
-        "period": "later"
-      },
-      {
-        "level": "low",
-        "lower_bound": 1800,
         "upper_bound": null,
         "period": "earlier"
       },
       {
-        "level": "low",
+        "level": "considerable",
         "lower_bound": null,
-        "upper_bound": 1800,
-        "period": "later"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 1800,
         "upper_bound": null,
         "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T16:00:00+01:00",
-    "valid_from": "2026-12-08T16:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -149,7 +137,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.flaine.com/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

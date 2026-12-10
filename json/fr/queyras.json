@@ -17,8 +17,8 @@
     "lon": 6.8448
   },
   "website": "https://www.queyras-montagne.com",
-  "status": "closed",
-  "fetched_at": "2026-12-09T13:41:32.769877+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-10T08:21:27.965692+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 60,
@@ -94,13 +94,13 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 5,
     "total": 32
   },
   "slopes": {
-    "open": 0,
+    "open": 13,
     "total": 77,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 125
   },
   "lifts_by_type": {
@@ -109,71 +109,60 @@
       "total": 3
     },
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 5
     },
     "drag_lift": {
-      "open": 0,
+      "open": 4,
       "total": 24
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 7,
       "total": 41,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 5,
       "total": 30,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
   "lifts_updated_at": null,
+  "details": "json/fr/queyras.details.json",
   "season": null,
   "avalanche": {
     "region_id": "FR-17",
     "region": "Queyras",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "later"
-      },
-      {
-        "level": "low",
-        "lower_bound": 2200,
         "upper_bound": null,
         "period": "earlier"
       },
       {
-        "level": "low",
+        "level": "considerable",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "later"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2200,
         "upper_bound": null,
         "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T16:00:00+01:00",
-    "valid_from": "2026-12-08T16:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

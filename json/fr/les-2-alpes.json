@@ -14,7 +14,7 @@
   },
   "website": "https://www.les2alpes.com",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.769688+01:00",
+  "fetched_at": "2026-12-10T08:21:27.965505+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -29,7 +29,7 @@
     "total": 44
   },
   "slopes": {
-    "open": 42,
+    "open": 48,
     "total": 112,
     "open_km": null,
     "total_km": 220
@@ -66,25 +66,25 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 32,
+      "open": 34,
       "total": 72,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 9,
+      "open": 10,
       "total": 23,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 1,
+      "open": 3,
       "total": 14,
       "open_km": null,
       "total_km": null
     },
     "other": {
-      "open": 0,
+      "open": 1,
       "total": 3,
       "open_km": null,
       "total_km": null
@@ -96,26 +96,26 @@
   "avalanche": {
     "region_id": "FR-15",
     "region": "Oisans",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "all_day"
+        "upper_bound": null,
+        "period": "earlier"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2200,
+        "level": "considerable",
+        "lower_bound": null,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

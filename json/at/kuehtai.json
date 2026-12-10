@@ -15,7 +15,7 @@
   "website": "https://www.kuehtai.info",
   "ski_region": "oetztal",
   "status": "open",
-  "fetched_at": "2026-12-09T13:43:44.252319+01:00",
+  "fetched_at": "2026-12-10T08:24:05.617269+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 46,
@@ -30,10 +30,10 @@
     "total": 12
   },
   "slopes": {
-    "open": 16,
-    "total": 31,
-    "open_km": 29.0,
-    "total_km": 48
+    "open": 0,
+    "total": 0,
+    "open_km": 28.2,
+    "total_km": 55
   },
   "lifts_by_type": {
     "carpet": {
@@ -53,61 +53,36 @@
       "total": 1
     }
   },
-  "slopes_by_difficulty": {
-    "ski_route": {
-      "open": 0,
-      "total": 2,
-      "open_km": 0.0,
-      "total_km": 2
-    },
-    "easy": {
-      "open": 5,
-      "total": 9,
-      "open_km": 3.0,
-      "total_km": 6
-    },
-    "intermediate": {
-      "open": 10,
-      "total": 14,
-      "open_km": 24.5,
-      "total_km": 33
-    },
-    "difficult": {
-      "open": 1,
-      "total": 6,
-      "open_km": 1.5,
-      "total_km": 8
-    }
-  },
-  "lifts_updated_at": "2026-12-09T13:39:33+01:00",
+  "slopes_by_difficulty": {},
+  "lifts_updated_at": "2026-12-10T08:21:03+01:00",
   "details": "json/at/kuehtai.details.json",
   "season": null,
   "avalanche": {
     "region_id": "AT-07-14-02",
     "region": "Kühtai - Geigen Ridge",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2400,
+        "level": "considerable",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "new_snow"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

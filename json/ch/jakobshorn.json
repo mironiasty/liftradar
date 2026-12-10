@@ -14,28 +14,28 @@
   "website": "https://www.davosklostersmountains.ch",
   "ski_region": "davos-klosters",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.763778+01:00",
+  "fetched_at": "2026-12-10T08:21:27.959392+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 38,
-    "valley_cm": 22,
-    "fresh_cm": 4,
+    "mountain_cm": 43,
+    "valley_cm": 46,
+    "fresh_cm": 25,
     "last_snowfall": null,
     "condition": null,
     "stations": [
       {
         "name": "Luksch Alp (SLF)",
         "elevation_m": 2290,
-        "depth_cm": 38,
-        "fresh_cm": 4,
+        "depth_cm": 43,
+        "fresh_cm": 25,
         "temperature_c": null,
         "condition": null
       },
       {
         "name": "Davos Flüelastr. (SLF)",
         "elevation_m": 1560,
-        "depth_cm": 22,
-        "fresh_cm": 0,
+        "depth_cm": 46,
+        "fresh_cm": 24,
         "temperature_c": null,
         "condition": null
       }
@@ -46,9 +46,9 @@
     "total": 10
   },
   "slopes": {
-    "open": 6,
+    "open": 7,
     "total": 17,
-    "open_km": 20.8,
+    "open_km": 22.3,
     "total_km": 53
   },
   "lifts_by_type": {
@@ -79,9 +79,9 @@
       "total_km": 9
     },
     "difficult": {
-      "open": 2,
+      "open": 3,
       "total": 4,
-      "open_km": 2.4,
+      "open_km": 3.9,
       "total_km": 8
     },
     "other": {
@@ -97,23 +97,23 @@
   "avalanche": {
     "region_id": "CH-5123",
     "region": "Davos",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "new_snow",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T08:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

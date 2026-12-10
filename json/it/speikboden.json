@@ -17,36 +17,36 @@
   "website": "https://www.skiworldahrntal.it",
   "ski_region": "suedtirol-skiarena",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.764499+01:00",
+  "fetched_at": "2026-12-10T08:21:27.960156+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 5,
-    "valley_cm": 35,
-    "fresh_cm": 10,
-    "last_snowfall": "2026-11-25",
+    "mountain_cm": 15,
+    "valley_cm": 55,
+    "fresh_cm": 15,
+    "last_snowfall": "2026-12-10",
     "condition": null,
     "stations": [
       {
         "name": "Valley station Speikboden | 950 m",
         "elevation_m": null,
-        "depth_cm": 5,
-        "fresh_cm": 5,
+        "depth_cm": 15,
+        "fresh_cm": 2,
         "temperature_c": -7.0,
         "condition": null
       },
       {
         "name": "Speikboden Alm | 2.000 m",
         "elevation_m": 2000,
-        "depth_cm": 35,
-        "fresh_cm": 10,
+        "depth_cm": 50,
+        "fresh_cm": 15,
         "temperature_c": -5.0,
         "condition": null
       },
       {
         "name": "Sonnklar | 2.400 m",
         "elevation_m": 2400,
-        "depth_cm": 35,
-        "fresh_cm": 10,
+        "depth_cm": 55,
+        "fresh_cm": 15,
         "temperature_c": -5.0,
         "condition": null
       }
@@ -57,7 +57,7 @@
     "total": 8
   },
   "slopes": {
-    "open": 14,
+    "open": 15,
     "total": 19,
     "open_km": null,
     "total_km": 44
@@ -83,20 +83,29 @@
   "avalanche": {
     "region_id": "IT-32-BZ-10",
     "region": "Pfunderer Mountains East",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": "treeline",
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "problems": [
+      "wind_slab",
+      "persistent_weak_layers"
+    ],
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

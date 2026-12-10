@@ -14,8 +14,8 @@
     "lon": 15.8108
   },
   "website": "https://www.skisellata.it/arioso.asp",
-  "status": "no_report",
-  "fetched_at": "2026-12-09T13:41:32.766587+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-10T08:21:27.962364+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -27,27 +27,47 @@
   },
   "lifts": {
     "open": 0,
-    "total": 7
+    "total": 6
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 9,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 10
   },
   "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 0,
+      "total": 2,
+      "open_km": null,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 5,
+      "open_km": null,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 2,
+      "open_km": null,
+      "total_km": null
+    }
+  },
   "lifts_updated_at": null,
   "season": null,
   "avalanche": null,
   "sources": [],
   "source_details": {
-    "conditions": [],
-    "resort_info": [
+    "conditions": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://www.skisellata.it/",
         "attribution_required": null
-      },
+      }
+    ],
+    "resort_info": [
       {
         "url": "https://www.wonders.it/",
         "attribution_required": null

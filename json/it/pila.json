@@ -15,7 +15,7 @@
   "website": "https://pila.it",
   "ski_region": "valle-d-aosta",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.764174+01:00",
+  "fetched_at": "2026-12-10T08:21:27.959803+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 50,
@@ -74,22 +74,34 @@
   "avalanche": {
     "region_id": "IT-23-AO-04",
     "region": "A - POLLEIN SAINT MARCEL",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "earlier"
+      },
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 2200,
+        "period": "later"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2200,
+        "upper_bound": null,
+        "period": "later"
       }
     ],
     "problems": [
       "wind_slab"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-09T00:00:00+01:00",
-    "valid_until": "2026-12-10T00:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T00:00:00+01:00",
+    "valid_until": "2026-12-11T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

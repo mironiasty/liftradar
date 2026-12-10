@@ -16,7 +16,7 @@
   },
   "website": "https://www.lienzer-bergbahnen.at",
   "status": "open",
-  "fetched_at": "2026-12-09T13:43:45.480027+01:00",
+  "fetched_at": "2026-12-10T08:24:06.835475+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 40,
@@ -76,26 +76,35 @@
       "total_km": 3
     }
   },
-  "lifts_updated_at": "2026-12-09T08:11:40+01:00",
+  "lifts_updated_at": "2026-12-10T08:24:53+01:00",
   "details": "json/at/lienz-zettersfeld-hochstein.details.json",
   "season": null,
   "avalanche": {
     "region_id": "AT-07-27",
     "region": "Deferegger Alps East",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": "treeline",
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "problems": [
+      "wind_slab",
+      "persistent_weak_layers"
+    ],
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

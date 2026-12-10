@@ -18,20 +18,28 @@
   },
   "website": "https://www.chamonix.com",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.769510+01:00",
+  "fetched_at": "2026-12-10T08:21:27.965325+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 300,
     "valley_cm": 20,
-    "fresh_cm": null,
-    "last_snowfall": "2026-11-30",
+    "fresh_cm": 30,
+    "last_snowfall": "2026-12-10",
     "condition": "Fraîche",
     "stations": [
+      {
+        "name": "Chamonix",
+        "elevation_m": 1035,
+        "depth_cm": null,
+        "fresh_cm": 5,
+        "temperature_c": null,
+        "condition": null
+      },
       {
         "name": "Aiguille du Midi",
         "elevation_m": 3842,
         "depth_cm": 300,
-        "fresh_cm": null,
+        "fresh_cm": 30,
         "temperature_c": null,
         "condition": "Fraîche"
       },
@@ -39,7 +47,7 @@
         "name": "Montenvers",
         "elevation_m": 1913,
         "depth_cm": 80,
-        "fresh_cm": null,
+        "fresh_cm": 10,
         "temperature_c": null,
         "condition": "Fraîche"
       },
@@ -47,7 +55,7 @@
         "name": "Brévent",
         "elevation_m": 2525,
         "depth_cm": 180,
-        "fresh_cm": null,
+        "fresh_cm": 15,
         "temperature_c": null,
         "condition": "Fraîche"
       },
@@ -55,15 +63,15 @@
         "name": "Flégère",
         "elevation_m": 2385,
         "depth_cm": 160,
-        "fresh_cm": null,
+        "fresh_cm": 5,
         "temperature_c": null,
-        "condition": "Douce"
+        "condition": "Fraîche"
       },
       {
         "name": "Balme Tour-Vallorcine",
         "elevation_m": 2270,
         "depth_cm": 125,
-        "fresh_cm": null,
+        "fresh_cm": 15,
         "temperature_c": null,
         "condition": "Fraîche"
       },
@@ -71,7 +79,7 @@
         "name": "Les Houches",
         "elevation_m": 1900,
         "depth_cm": 20,
-        "fresh_cm": null,
+        "fresh_cm": 5,
         "temperature_c": null,
         "condition": "Fraîche"
       },
@@ -79,7 +87,7 @@
         "name": "Grands Montets",
         "elevation_m": 2765,
         "depth_cm": 250,
-        "fresh_cm": null,
+        "fresh_cm": 5,
         "temperature_c": null,
         "condition": "Fraîche"
       }
@@ -93,7 +101,7 @@
     "open": 25,
     "total": 63,
     "open_km": null,
-    "total_km": 169
+    "total_km": 139
   },
   "lifts_by_type": {
     "cable_car": {
@@ -151,38 +159,26 @@
   "avalanche": {
     "region_id": "FR-03",
     "region": "Mont-Blanc",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2800,
+        "upper_bound": null,
         "period": "earlier"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2800,
-        "upper_bound": null,
-        "period": "later"
-      },
-      {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": null,
-        "upper_bound": 2800,
-        "period": "later"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2800,
         "upper_bound": null,
         "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T16:00:00+01:00",
-    "valid_from": "2026-12-08T16:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -198,7 +194,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

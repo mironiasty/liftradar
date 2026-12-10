@@ -15,14 +15,14 @@
   },
   "website": "https://www.nassfeld.at",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:36.991951+01:00",
+  "fetched_at": "2026-12-10T08:24:28.832609+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 60,
+    "valley_cm": 15,
     "fresh_cm": null,
-    "last_snowfall": null,
-    "condition": null,
+    "last_snowfall": "2026-11-26",
+    "condition": "griffig",
     "stations": []
   },
   "lifts": {
@@ -30,10 +30,10 @@
     "total": 31
   },
   "slopes": {
-    "open": 20,
+    "open": 21,
     "total": 42,
     "open_km": null,
-    "total_km": null
+    "total_km": 110
   },
   "lifts_by_type": {
     "carpet": {
@@ -61,7 +61,7 @@
       "total_km": null
     },
     "intermediate": {
-      "open": 13,
+      "open": 14,
       "total": 26,
       "open_km": null,
       "total_km": null
@@ -73,7 +73,7 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-09T12:54:13+01:00",
+  "lifts_updated_at": "2026-12-10T08:05:29+01:00",
   "details": "json/at/nassfeld.details.json",
   "season": null,
   "avalanche": null,
@@ -89,7 +89,12 @@
         "attribution_required": true
       }
     ],
-    "resort_info": []
+    "resort_info": [
+      {
+        "url": "https://www.nassfeld.at/",
+        "attribution_required": null
+      }
+    ]
   },
   "errors": []
 }

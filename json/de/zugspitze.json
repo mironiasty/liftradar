@@ -13,8 +13,8 @@
     "lon": 10.9903
   },
   "website": "https://zugspitze.de",
-  "status": "closed",
-  "fetched_at": "2026-12-09T13:41:32.775376+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-10T08:21:27.971556+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -25,18 +25,18 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 5,
     "total": 7
   },
   "slopes": {
-    "open": 0,
+    "open": 3,
     "total": 13,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 20
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 2,
       "total": 2
     },
     "drag_lift": {
@@ -44,46 +44,46 @@
       "total": 2
     },
     "funicular": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "gondola": {
-      "open": 0,
+      "open": 2,
       "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 2,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 7,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-09T12:30:53+01:00",
+  "lifts_updated_at": "2026-12-09T16:07:44+01:00",
   "details": "json/de/zugspitze.details.json",
   "season": null,
   "avalanche": {
     "region_id": "DE-BY-30",
     "region": "Werdenfels Alps",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 1600,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "moderate",
-        "lower_bound": 1600,
+        "level": "considerable",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
@@ -92,9 +92,9 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

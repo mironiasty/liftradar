@@ -17,18 +17,18 @@
   "website": "https://www.ski-optimal.at",
   "ski_region": "zillertal",
   "status": "open",
-  "fetched_at": "2026-12-09T13:43:40.918399+01:00",
+  "fetched_at": "2026-12-10T08:24:03.371543+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 33,
-    "valley_cm": 5,
+    "mountain_cm": 50,
+    "valley_cm": 19,
     "fresh_cm": null,
-    "last_snowfall": "2026-10-24",
+    "last_snowfall": "2026-12-09",
     "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 18,
+    "open": 17,
     "total": 37
   },
   "slopes": {
@@ -51,7 +51,7 @@
       "total": 17
     },
     "gondola": {
-      "open": 4,
+      "open": 3,
       "total": 6
     }
   },
@@ -81,35 +81,35 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-09T10:45:26+01:00",
+  "lifts_updated_at": "2026-12-10T08:09:41+01:00",
   "details": "json/at/hochzillertal-hochfuegen.details.json",
   "season": null,
   "avalanche": {
     "region_id": "AT-07-16",
     "region": "Tuxer Alps East",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2400,
+        "level": "considerable",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "new_snow"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -17,7 +17,7 @@
   "website": "https://www.skipasscortina.com",
   "ski_region": "dolomiti-superski",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.763848+01:00",
+  "fetched_at": "2026-12-10T08:21:27.959463+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -32,7 +32,7 @@
     "total": 35
   },
   "slopes": {
-    "open": 19,
+    "open": 18,
     "total": 89,
     "open_km": null,
     "total_km": 120
@@ -57,7 +57,7 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 10,
+      "open": 9,
       "total": 36,
       "open_km": null,
       "total_km": null
@@ -75,7 +75,7 @@
       "total_km": 13
     }
   },
-  "lifts_updated_at": "2026-12-09T11:20:15.474747+01:00",
+  "lifts_updated_at": "2026-12-09T15:20:43.672444+01:00",
   "details": "json/it/cortina-d-ampezzo.details.json",
   "season": {
     "opens": {
@@ -98,29 +98,23 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": null,
-        "period": "earlier"
-      },
-      {
-        "level": "low",
-        "lower_bound": null,
         "upper_bound": 2300,
-        "period": "later"
+        "period": "all_day"
       },
       {
         "level": "moderate",
         "lower_bound": 2300,
         "upper_bound": null,
-        "period": "later"
+        "period": "all_day"
       }
     ],
     "problems": [
-      "persistent_weak_layers",
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-09T00:00:00+01:00",
-    "valid_until": "2026-12-10T00:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T00:00:00+01:00",
+    "valid_until": "2026-12-11T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

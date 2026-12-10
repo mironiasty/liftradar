@@ -14,7 +14,7 @@
   },
   "website": "https://www.hoernerbahn.de",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.775263+01:00",
+  "fetched_at": "2026-12-10T08:21:27.971447+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -68,18 +68,24 @@
       "total_km": 7
     }
   },
-  "lifts_updated_at": "2026-12-09T13:19:26+01:00",
+  "lifts_updated_at": "2026-12-10T07:11:10+01:00",
   "details": "json/de/bolsterlang.details.json",
   "season": null,
   "avalanche": {
     "region_id": "DE-BY-11",
     "region": "Allgäu Prealps",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": "treeline",
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
@@ -87,9 +93,9 @@
     "problems": [
       "wind_slab"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

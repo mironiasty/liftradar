@@ -16,7 +16,7 @@
   "website": "https://www.vars.com",
   "linked_area": "foret-blanche",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.769799+01:00",
+  "fetched_at": "2026-12-10T08:21:27.965625+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 70,
@@ -51,7 +51,7 @@
     "open": 27,
     "total": 66,
     "open_km": null,
-    "total_km": 100
+    "total_km": 77
   },
   "lifts_by_type": {
     "carpet": {
@@ -100,38 +100,26 @@
   "avalanche": {
     "region_id": "FR-20",
     "region": "Embrunais-Parpaillon",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "later"
-      },
-      {
-        "level": "low",
-        "lower_bound": 2200,
         "upper_bound": null,
         "period": "earlier"
       },
       {
-        "level": "low",
+        "level": "considerable",
         "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "later"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2200,
         "upper_bound": null,
         "period": "later"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-08T16:00:00+01:00",
-    "valid_from": "2026-12-08T16:00:00+01:00",
-    "valid_until": "2026-12-09T18:00:00+01:00"
+    "published_at": "2026-12-09T16:00:00+01:00",
+    "valid_from": "2026-12-09T16:00:00+01:00",
+    "valid_until": "2026-12-10T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -147,7 +135,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

@@ -17,7 +17,7 @@
   "website": "https://www.skiworldahrntal.it",
   "ski_region": "suedtirol-skiarena",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.764477+01:00",
+  "fetched_at": "2026-12-10T08:21:27.960132+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 47,
@@ -57,7 +57,7 @@
     "total": 8
   },
   "slopes": {
-    "open": 19,
+    "open": 22,
     "total": 28,
     "open_km": null,
     "total_km": 42
@@ -80,13 +80,13 @@
       "total_km": null
     },
     "intermediate": {
-      "open": 6,
+      "open": 8,
       "total": 10,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 4,
+      "open": 5,
       "total": 8,
       "open_km": null,
       "total_km": null
@@ -98,18 +98,18 @@
   "avalanche": {
     "region_id": "IT-32-BZ-11",
     "region": "Durreck Range",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2400,
+        "level": "considerable",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
@@ -118,9 +118,9 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

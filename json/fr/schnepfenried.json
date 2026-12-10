@@ -16,7 +16,7 @@
   },
   "website": "https://www.leschnepf.com",
   "status": "no_report",
-  "fetched_at": "2026-12-09T13:41:32.772259+01:00",
+  "fetched_at": "2026-12-10T08:21:27.968210+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -28,16 +28,35 @@
   },
   "lifts": {
     "open": 0,
-    "total": 7
+    "total": 8
   },
   "slopes": {
     "open": null,
-    "total": 21,
+    "total": 17,
     "open_km": null,
-    "total_km": 7
+    "total_km": 8
   },
   "lifts_by_type": null,
-  "slopes_by_difficulty": null,
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": null,
+      "total": 7,
+      "open_km": null,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": null,
+      "total": 5,
+      "open_km": null,
+      "total_km": null
+    },
+    "difficult": {
+      "open": null,
+      "total": 5,
+      "open_km": null,
+      "total_km": null
+    }
+  },
   "lifts_updated_at": null,
   "season": null,
   "avalanche": null,
@@ -46,7 +65,11 @@
     "conditions": [],
     "resort_info": [
       {
-        "url": "https://www.skiinfo.fr/",
+        "url": "https://openskimap.org/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://www.leschnepf.com/",
         "attribution_required": null
       }
     ]

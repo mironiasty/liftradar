@@ -14,18 +14,18 @@
   },
   "website": "https://www.stubaier-gletscher.com",
   "status": "open",
-  "fetched_at": "2026-12-09T13:43:51.782949+01:00",
+  "fetched_at": "2026-12-10T08:24:12.254035+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 80,
     "valley_cm": 20,
     "fresh_cm": null,
-    "last_snowfall": "2026-12-09",
+    "last_snowfall": "2026-12-10",
     "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 17,
+    "open": 13,
     "total": 25
   },
   "slopes": {
@@ -40,15 +40,15 @@
       "total": 3
     },
     "chairlift": {
-      "open": 5,
+      "open": 4,
       "total": 7
     },
     "drag_lift": {
-      "open": 5,
+      "open": 3,
       "total": 10
     },
     "gondola": {
-      "open": 5,
+      "open": 4,
       "total": 5
     }
   },
@@ -78,35 +78,35 @@
       "total_km": 3
     }
   },
-  "lifts_updated_at": "2026-12-09T10:10:10+01:00",
+  "lifts_updated_at": "2026-12-10T07:57:08+01:00",
   "details": "json/at/stubaier-gletscher.details.json",
   "season": null,
   "avalanche": {
     "region_id": "AT-07-22",
     "region": "Stubai Alps Central",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 2400,
+        "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "moderate",
-        "lower_bound": 2400,
+        "level": "considerable",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
-      "persistent_weak_layers"
+      "persistent_weak_layers",
+      "new_snow"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-08T17:00:00+01:00",
-    "valid_until": "2026-12-09T17:00:00+01:00"
+    "published_at": "2026-12-09T17:00:00+01:00",
+    "valid_from": "2026-12-09T17:00:00+01:00",
+    "valid_until": "2026-12-10T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

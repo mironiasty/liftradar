@@ -1,0 +1,165 @@
+{
+  "time": "2026-12-10T08:25:13+01:00",
+  "resorts": [
+    {
+      "id": "niederthai",
+      "country": "at",
+      "status": "no_report",
+      "status_from": "2026-11-11T11:32:30.478387+01:00",
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Niederthai_89'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "serfaus-fiss-ladis",
+      "country": "at",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "live: ValueError: unknown state 'In Vorbereitung'"
+      ]
+    },
+    {
+      "id": "brandnertal",
+      "country": "at",
+      "status": "closed",
+      "status_from": null,
+      "errors": [
+        "map: ReadTimeout: "
+      ]
+    },
+    {
+      "id": "kreischberg",
+      "country": "at",
+      "status": "open",
+      "status_from": "2026-12-09T13:41:32.753044+01:00",
+      "errors": [
+        "map: ReadTimeout: "
+      ]
+    },
+    {
+      "id": "hochficht",
+      "country": "at",
+      "status": "open",
+      "status_from": "2026-12-09T13:41:32.753231+01:00",
+      "errors": [
+        "map: ReadTimeout: "
+      ]
+    },
+    {
+      "id": "hochkar",
+      "country": "at",
+      "status": "open",
+      "status_from": "2026-12-09T13:41:32.753283+01:00",
+      "errors": [
+        "map: ReadTimeout: "
+      ]
+    },
+    {
+      "id": "klippitztoerl",
+      "country": "at",
+      "status": "no_report",
+      "status_from": "2026-12-06T19:50:08.486866+01:00",
+      "errors": [
+        "map: ReadTimeout: "
+      ]
+    },
+    {
+      "id": "tarvisio",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "sella-nevea",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "zoncolan",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "forni-di-sopra",
+      "country": "it",
+      "status": "open",
+      "status_from": "2026-12-08T08:21:28.511554+01:00",
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "sappada",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "piancavallo",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "salla",
+      "country": "fi",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://ski.salla.fi/aukioloajat-talvi/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      ]
+    },
+    {
+      "id": "cerler",
+      "country": "es",
+      "status": "no_report",
+      "status_from": "2026-12-02T09:00:52.691010+01:00",
+      "errors": [
+        "status: ValueError: no 'Estación cerrada': the open report isn't read yet (see docs/todo.md)"
+      ]
+    },
+    {
+      "id": "golte",
+      "country": "si",
+      "status": "no_report",
+      "status_from": "2026-12-06T19:50:08.497315+01:00",
+      "errors": [
+        "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.golte.si/zima/smucanje/proge/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      ]
+    },
+    {
+      "id": "predeal",
+      "country": "ro",
+      "status": "no_report",
+      "status_from": "2026-12-09T08:21:17.840068+01:00",
+      "errors": [
+        "status: ConnectError: All connection attempts failed"
+      ]
+    }
+  ],
+  "warnings": [
+    "vaset: open before its opening day (2026-12-19): closed",
+    "baqueira-beret: status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.baqueira.es/bb-content/headless/spotlio/baqueira'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403; listed with its size only",
+    "turracher-hoehe: open km 22.0 below the map's 22.4: the map's kept",
+    "zillertal-arena: open km 80.3 below the map's 81.9: the map's kept",
+    "bg/uzana: 1 lifts and 1 km, under 2 lifts and 2 km; take it off with scripts/remove_resorts.py"
+  ]
+}

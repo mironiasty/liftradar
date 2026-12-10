@@ -15,7 +15,7 @@
   },
   "website": "https://www.skiareal.cz",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.767277+01:00",
+  "fetched_at": "2026-12-10T08:21:27.963008+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 90,
@@ -26,18 +26,18 @@
     "stations": []
   },
   "lifts": {
-    "open": 6,
+    "open": 7,
     "total": 17
   },
   "slopes": {
-    "open": 8,
+    "open": 10,
     "total": 22,
-    "open_km": 12.6,
+    "open_km": 16.3,
     "total_km": 31
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 4,
+      "open": 5,
       "total": 7
     },
     "drag_lift": {
@@ -53,9 +53,9 @@
       "total_km": 10
     },
     "intermediate": {
-      "open": 3,
+      "open": 5,
       "total": 10,
-      "open_km": 5.2,
+      "open_km": 8.8,
       "total_km": 15
     },
     "difficult": {
@@ -77,20 +77,24 @@
   "avalanche": {
     "region_id": "CZ-04",
     "region": "Krkonoše",
-    "danger_level": null,
-    "danger": null,
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
-        "level": "no_rating",
+        "level": "low",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-12-09T07:41:00+01:00",
-    "valid_from": "2026-12-09T07:41:00+01:00",
-    "valid_until": "2026-12-10T07:41:00+01:00"
+    "problems": [
+      "new_snow",
+      "wind_slab",
+      "wet_snow"
+    ],
+    "published_at": "2026-12-10T07:11:00+01:00",
+    "valid_from": "2026-12-10T07:11:00+01:00",
+    "valid_until": "2026-12-11T07:11:00+01:00"
   },
   "sources": [],
   "source_details": {

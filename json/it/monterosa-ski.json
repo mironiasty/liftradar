@@ -16,7 +16,7 @@
   "website": "https://www.visitmonterosa.com",
   "ski_region": "valle-d-aosta",
   "status": "open",
-  "fetched_at": "2026-12-09T13:41:32.764188+01:00",
+  "fetched_at": "2026-12-10T08:21:27.959818+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 50,
@@ -27,14 +27,14 @@
     "stations": []
   },
   "lifts": {
-    "open": 22,
+    "open": 21,
     "total": 28
   },
   "slopes": {
     "open": 22,
     "total": 63,
     "open_km": null,
-    "total_km": 132
+    "total_km": 72
   },
   "lifts_by_type": {
     "cable_car": {
@@ -46,7 +46,7 @@
       "total": 7
     },
     "chairlift": {
-      "open": 8,
+      "open": 7,
       "total": 11
     },
     "drag_lift": {
@@ -82,28 +82,40 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-09T10:30:00+01:00",
+  "lifts_updated_at": "2026-12-09T05:00:00+01:00",
   "details": "json/it/monterosa-ski.details.json",
   "season": null,
   "avalanche": {
     "region_id": "IT-23-AO-07",
     "region": "B - MEDIA VAL D'AYAS BRUSSON",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
         "upper_bound": null,
-        "period": "all_day"
+        "period": "earlier"
+      },
+      {
+        "level": "low",
+        "lower_bound": null,
+        "upper_bound": 2200,
+        "period": "later"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2200,
+        "upper_bound": null,
+        "period": "later"
       }
     ],
     "problems": [
       "wind_slab"
     ],
-    "published_at": "2026-12-08T17:00:00+01:00",
-    "valid_from": "2026-12-09T00:00:00+01:00",
-    "valid_until": "2026-12-10T00:00:00+01:00"
+    "published_at": "2026-12-10T08:00:00+01:00",
+    "valid_from": "2026-12-10T00:00:00+01:00",
+    "valid_until": "2026-12-11T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -119,7 +131,7 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]

@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "parsenn",
   "country": "ch",
-  "fetched_at": "2026-12-09T13:41:32.763762+01:00",
+  "fetched_at": "2026-12-10T08:21:27.959373+01:00",
   "updated_at": null,
   "source": "https://www.davos.ch/",
   "lifts": [
@@ -67,21 +67,6 @@
       "stations": null
     },
     {
-      "id": "115",
-      "ref": null,
-      "name": "Rapid (Dorftäli) | 6er Sesselbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1990,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2217,
-      "map_top_m": 2650,
-      "stations": null
-    },
-    {
       "id": "109",
       "ref": null,
       "name": "Totalp | 4er Sesselbahn",
@@ -94,21 +79,6 @@
       "top_m": null,
       "map_bottom_m": 2200,
       "map_top_m": 2673,
-      "stations": null
-    },
-    {
-      "id": "117",
-      "ref": null,
-      "name": "Meierhoftälli | 4er Sesselbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1620,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2230,
-      "map_top_m": 2584,
       "stations": null
     },
     {
@@ -154,6 +124,36 @@
       "top_m": null,
       "map_bottom_m": 1564,
       "map_top_m": 2010,
+      "stations": null
+    },
+    {
+      "id": "115",
+      "ref": null,
+      "name": "Rapid (Dorftäli) | 6er Sesselbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1990,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2217,
+      "map_top_m": 2650,
+      "stations": null
+    },
+    {
+      "id": "117",
+      "ref": null,
+      "name": "Meierhoftälli | 4er Sesselbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1620,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2230,
+      "map_top_m": 2584,
       "stations": null
     },
     {
@@ -291,18 +291,6 @@
       "map_top_m": 2650
     },
     {
-      "id": "125",
-      "ref": null,
-      "name": "Meierhofertäli",
-      "difficulty": "easy",
-      "colour": "blue",
-      "status": "open",
-      "length_m": 2000,
-      "map_length_m": 1840,
-      "map_bottom_m": 2230,
-      "map_top_m": 2541
-    },
-    {
       "id": "129",
       "ref": null,
       "name": "Totalp Weissfluhjoch-Parsennhütte",
@@ -421,6 +409,18 @@
       "map_length_m": 1150,
       "map_bottom_m": 2272,
       "map_top_m": 2481
+    },
+    {
+      "id": "125",
+      "ref": null,
+      "name": "Meierhofertäli",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "closed",
+      "length_m": 2000,
+      "map_length_m": 1840,
+      "map_bottom_m": 2230,
+      "map_top_m": 2541
     },
     {
       "id": "201",
@@ -591,18 +591,6 @@
       "map_top_m": 1564
     },
     {
-      "id": "183",
-      "ref": null,
-      "name": "(Saas)",
-      "difficulty": "other",
-      "colour": null,
-      "status": "closed",
-      "length_m": 6020,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "185",
       "ref": null,
       "name": "Schifer - Küblis (Abfahrt - Freeride - Talabfahrt) | 8.4km",
@@ -633,7 +621,7 @@
       "difficulty": "easy",
       "colour": "blue",
       "status": "open",
-      "length_m": 1600,
+      "length_m": 1800,
       "map_length_m": null,
       "map_bottom_m": null,
       "map_top_m": null

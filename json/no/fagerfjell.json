@@ -15,7 +15,7 @@
   },
   "website": "https://www.fagerfjell.no/",
   "status": "closed",
-  "fetched_at": "2026-12-09T13:41:32.778091+01:00",
+  "fetched_at": "2026-12-10T08:21:27.974319+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -33,7 +33,7 @@
     "open": 0,
     "total": 6,
     "open_km": 0.0,
-    "total_km": 4
+    "total_km": 3
   },
   "lifts_by_type": {
     "drag_lift": {
@@ -48,19 +48,30 @@
   "slopes_by_difficulty": {
     "easy": {
       "open": 0,
-      "total": 4,
+      "total": 3,
       "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
       "open": 0,
-      "total": 2,
+      "total": 3,
       "open_km": 0.0,
       "total_km": null
     }
   },
   "lifts_updated_at": "2026-04-13T09:49:31+02:00",
-  "season": null,
+  "season": {
+    "opens": {
+      "date": "2026-12-26",
+      "source": null,
+      "checked": null
+    },
+    "closes": {
+      "date": "2027-04-10",
+      "source": null,
+      "checked": null
+    }
+  },
   "avalanche": null,
   "sources": [],
   "source_details": {
@@ -72,7 +83,11 @@
     ],
     "resort_info": [
       {
-        "url": "https://www.skiresort.com/",
+        "url": "https://www.fagerfjell.no/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://openskimap.org/",
         "attribution_required": null
       }
     ]
