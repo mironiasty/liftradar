@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "eu.liftradar/liftradar",
+  "title": "LiftRadar",
+  "description": "Which ski resorts in Europe are open today: lifts, slopes, snow, avalanche danger and history",
+  "version": "1.0.0",
+  "websiteUrl": "https://liftradar.eu/api#mcp",
+  "repository": { "url": "https://github.com/mironiasty/liftradar", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://liftradar.eu/mcp" }]
+}

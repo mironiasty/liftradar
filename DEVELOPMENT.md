@@ -610,6 +610,12 @@ It reads the data with the same types as the pages, so `npm run check` fails whe
 what it finds (`npm run check` runs it, or `node --test worker/mcp.test.js`): a tool's change goes there too.
 After a fetcher change, check its tools too; `api.html` documents it ("MCP").
 
+`server.json` describes it for the [official MCP registry](https://registry.modelcontextprotocol.io) (a remote
+server, `eu.liftradar/liftradar`), which MCP clients' catalogues read. It's published by hand with
+[`mcp-publisher`](https://modelcontextprotocol.io/registry/quickstart), signed in for the domain by a DNS TXT record
+on liftradar.eu (`mcp-publisher login dns`); after a change to the tools that's worth announcing, raise its
+`version` and publish again (`mcp-publisher publish`). The private key stays out of the repo.
+
 To try it locally, on a build as in [Running locally](#running-locally):
 
 ```sh
