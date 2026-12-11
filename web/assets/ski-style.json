@@ -12,6 +12,7 @@
       "piste-blue": "#1f6fd1",
       "piste-red": "#d62828",
       "piste-black": "#111",
+      "black-edge": "rgba(255, 255, 255, 0)",
       "piste-other": "#777",
       "off-piste": "#ef8a00",
       "nordic": "#7a5cc7",
@@ -32,7 +33,8 @@
       "piste-green": "#2e9e3f",
       "piste-blue": "#1f6fd1",
       "piste-red": "#d62828",
-      "piste-black": "#eee",
+      "piste-black": "#111",
+      "black-edge": "#cbd5e1",
       "piste-other": "#777",
       "off-piste": "#ef8a00",
       "nordic": "#7a5cc7",
@@ -105,6 +107,13 @@
       "@offPiste",
       "@off-piste",
       ["let", "difficulty", ["coalesce", ["get", "difficulty"], ""], "@pisteColor"]
+    ],
+    "blackRun": [
+      "all",
+      ["!", "@unlisted"],
+      "@downhill",
+      ["!", "@offPiste"],
+      ["match", ["coalesce", ["get", "difficulty"], ""], ["advanced", "expert"], true, false]
     ],
     "runDashed": ["any", "@offPiste", ["!", "@downhill"], "@tunnel", "@closed"],
     "runBase": ["*", "@fade", ["case", "@downhill", 0.9, 0.7], ["case", "@tunnel", 0.55, 1]],
@@ -187,6 +196,15 @@
       "filter": ["all", "@isLine", ["==", "@look", "open"]],
       "layout": { "line-cap": "round", "line-join": "round" },
       "paint": { "line-color": "@casing", "line-opacity": "@runBase", "line-width": ["+", "@runWidth", 3] }
+    },
+    {
+      "id": "ski-runs-black-edge",
+      "type": "line",
+      "source": "ski-runs",
+      "minzoom": 11,
+      "filter": ["all", "@isLine", "@blackRun"],
+      "layout": { "line-cap": "round", "line-join": "round" },
+      "paint": { "line-color": "@black-edge", "line-opacity": "@runOpacity", "line-width": ["+", "@runWidth", 2] }
     },
     {
       "id": "ski-runs",
