@@ -14,8 +14,8 @@
     "lon": 9.7993
   },
   "website": "https://www.sondrioevalmalenco.it/",
-  "status": "no_report",
-  "fetched_at": "2026-12-10T13:41:35.460045+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-11T08:21:35.930046+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,18 +26,51 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
-    "total": 9
+    "open": 7,
+    "total": 8
   },
   "slopes": {
-    "open": null,
-    "total": 16,
+    "open": 12,
+    "total": 18,
     "open_km": null,
     "total_km": 50
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": null,
+  "lifts_by_type": {
+    "cable_car": {
+      "open": 1,
+      "total": 1
+    },
+    "chairlift": {
+      "open": 5,
+      "total": 6
+    },
+    "funicular": {
+      "open": 1,
+      "total": 1
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 7,
+      "total": 8,
+      "open_km": null,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 5,
+      "total": 7,
+      "open_km": null,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 3,
+      "open_km": null,
+      "total_km": null
+    }
+  },
+  "lifts_updated_at": "2026-12-10T17:42:00+01:00",
+  "details": "json/it/valmalenco.details.json",
   "season": null,
   "avalanche": {
     "region_id": "IT-25-SO-02",
@@ -62,13 +95,17 @@
       "persistent_weak_layers",
       "wind_slab"
     ],
-    "published_at": "2026-12-10T08:00:00+01:00",
-    "valid_from": "2026-12-10T00:00:00+01:00",
-    "valid_until": "2026-12-11T00:00:00+01:00"
+    "published_at": "2026-12-10T17:00:00+01:00",
+    "valid_from": "2026-12-11T00:00:00+01:00",
+    "valid_until": "2026-12-12T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {
     "conditions": [
+      {
+        "url": "https://valmalencoskiresort.com/",
+        "attribution_required": null
+      },
       {
         "url": "https://bollettini.aineva.it/",
         "attribution_required": null

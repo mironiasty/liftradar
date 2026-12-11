@@ -14,25 +14,25 @@
     "lon": 6.4166
   },
   "website": "https://www.vossresort.no/",
-  "status": "closed",
-  "fetched_at": "2026-12-10T13:41:35.469305+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-11T08:21:35.947608+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 60,
+    "valley_cm": 45,
+    "fresh_cm": 15,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "Faste og fine forhold",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 6,
     "total": 10
   },
   "slopes": {
-    "open": 0,
+    "open": 7,
     "total": 24,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 40
   },
   "lifts_by_type": {
@@ -41,41 +41,41 @@
       "total": 1
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "other": {
-      "open": 0,
+      "open": 5,
       "total": 8
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 6,
       "total": 18,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "other": {
       "open": 0,
       "total": 1,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-09T11:58:59+01:00",
+  "lifts_updated_at": "2026-12-11T06:44:06+01:00",
   "details": "json/no/voss.details.json",
   "season": {
     "opens": {
@@ -92,11 +92,11 @@
   "avalanche": {
     "region_id": "NO-3031",
     "region": "Voss",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 1,
+    "danger": "low",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "low",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
@@ -105,9 +105,9 @@
     "problems": [
       "new_snow"
     ],
-    "published_at": "2026-12-09T15:32:00+01:00",
-    "valid_from": "2026-12-10T00:00:00+01:00",
-    "valid_until": "2026-12-10T23:59:59+01:00"
+    "published_at": "2026-12-10T15:31:18+01:00",
+    "valid_from": "2026-12-11T00:00:00+01:00",
+    "valid_until": "2026-12-11T23:59:59+01:00"
   },
   "sources": [],
   "source_details": {

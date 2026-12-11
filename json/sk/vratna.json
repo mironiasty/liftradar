@@ -18,7 +18,7 @@
   },
   "website": "https://www.vratna.sk",
   "status": "open",
-  "fetched_at": "2026-12-10T13:41:35.466830+01:00",
+  "fetched_at": "2026-12-11T08:21:35.943043+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -29,11 +29,11 @@
     "stations": []
   },
   "lifts": {
-    "open": 1,
+    "open": 7,
     "total": 14
   },
   "slopes": {
-    "open": 2,
+    "open": 5,
     "total": 15,
     "open_km": null,
     "total_km": 14
@@ -45,23 +45,30 @@
   "avalanche": {
     "region_id": "SK-07",
     "region": "Krivánska Malá Fatra",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": "treeline",
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
       "wind_slab",
+      "new_snow",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-09T17:00:00+01:00",
-    "valid_from": "2026-12-10T00:00:00+01:00",
-    "valid_until": "2026-12-11T00:00:00+01:00"
+    "published_at": "2026-12-10T17:00:00+01:00",
+    "valid_from": "2026-12-11T00:00:00+01:00",
+    "valid_until": "2026-12-12T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

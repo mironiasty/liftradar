@@ -16,7 +16,7 @@
   "website": "https://www.visitmonterosa.com",
   "ski_region": "valle-d-aosta",
   "status": "open",
-  "fetched_at": "2026-12-10T13:41:35.459052+01:00",
+  "fetched_at": "2026-12-11T08:21:35.928449+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 50,
@@ -27,18 +27,18 @@
     "stations": []
   },
   "lifts": {
-    "open": 21,
+    "open": 15,
     "total": 28
   },
   "slopes": {
-    "open": 22,
+    "open": 11,
     "total": 63,
     "open_km": null,
     "total_km": 72
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 2,
+      "open": 1,
       "total": 3
     },
     "carpet": {
@@ -46,7 +46,7 @@
       "total": 7
     },
     "chairlift": {
-      "open": 7,
+      "open": 4,
       "total": 11
     },
     "drag_lift": {
@@ -58,31 +58,31 @@
       "total": 1
     },
     "gondola": {
-      "open": 5,
+      "open": 3,
       "total": 5
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 10,
+      "open": 6,
       "total": 17,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 9,
+      "open": 4,
       "total": 37,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 3,
+      "open": 1,
       "total": 9,
       "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-10T10:00:00+01:00",
+  "lifts_updated_at": "2026-12-10T17:00:00+01:00",
   "details": "json/it/monterosa-ski.details.json",
   "season": null,
   "avalanche": {
@@ -94,28 +94,22 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": null,
-        "period": "earlier"
-      },
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "later"
+        "upper_bound": 2400,
+        "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2200,
+        "lower_bound": 2400,
         "upper_bound": null,
-        "period": "later"
+        "period": "all_day"
       }
     ],
     "problems": [
       "wind_slab"
     ],
-    "published_at": "2026-12-10T08:00:00+01:00",
-    "valid_from": "2026-12-10T00:00:00+01:00",
-    "valid_until": "2026-12-11T00:00:00+01:00"
+    "published_at": "2026-12-10T17:00:00+01:00",
+    "valid_from": "2026-12-11T00:00:00+01:00",
+    "valid_until": "2026-12-12T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

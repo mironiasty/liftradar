@@ -14,15 +14,15 @@
   },
   "website": "https://www.lescarroz.com",
   "linked_area": "grand-massif",
-  "status": "closed",
-  "fetched_at": "2026-12-10T13:41:35.463379+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-11T08:21:35.936413+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 90,
+    "valley_cm": 0,
     "fresh_cm": null,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "Douce",
     "stations": [
       {
         "name": "VILLAGE",
@@ -51,50 +51,50 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 11,
     "total": 16
   },
   "slopes": {
-    "open": 0,
+    "open": 22,
     "total": 28,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 34
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 5,
       "total": 5
     },
     "chairlift": {
-      "open": 0,
+      "open": 3,
       "total": 4
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 6
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 16,
       "total": 17,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 6,
       "total": 7,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 4,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -117,20 +117,20 @@
       {
         "level": "moderate",
         "lower_bound": null,
-        "upper_bound": null,
-        "period": "earlier"
+        "upper_bound": 1800,
+        "period": "all_day"
       },
       {
         "level": "considerable",
-        "lower_bound": null,
+        "lower_bound": 1800,
         "upper_bound": null,
-        "period": "later"
+        "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-09T16:00:00+01:00",
-    "valid_from": "2026-12-09T16:00:00+01:00",
-    "valid_until": "2026-12-10T18:00:00+01:00"
+    "published_at": "2026-12-10T16:00:00+01:00",
+    "valid_from": "2026-12-10T16:00:00+01:00",
+    "valid_until": "2026-12-11T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

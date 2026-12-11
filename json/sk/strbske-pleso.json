@@ -15,7 +15,7 @@
   "website": "https://www.vt.sk",
   "ski_region": "tatry-mountain-resorts",
   "status": "open",
-  "fetched_at": "2026-12-10T13:41:35.466677+01:00",
+  "fetched_at": "2026-12-11T08:21:35.942765+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 50,
@@ -69,23 +69,30 @@
   "avalanche": {
     "region_id": "SK-02",
     "region": "Vysoké Tatry - západ",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": "treeline",
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
       "wind_slab",
+      "new_snow",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-09T17:00:00+01:00",
-    "valid_from": "2026-12-10T00:00:00+01:00",
-    "valid_until": "2026-12-11T00:00:00+01:00"
+    "published_at": "2026-12-10T17:00:00+01:00",
+    "valid_from": "2026-12-11T00:00:00+01:00",
+    "valid_until": "2026-12-12T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

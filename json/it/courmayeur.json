@@ -16,7 +16,7 @@
   "website": "https://www.courmayeur-montblanc.com",
   "ski_region": "valle-d-aosta",
   "status": "open",
-  "fetched_at": "2026-12-10T13:41:35.459016+01:00",
+  "fetched_at": "2026-12-11T08:21:35.928371+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 100,
@@ -27,12 +27,12 @@
     "stations": []
   },
   "lifts": {
-    "open": 15,
-    "total": 18
+    "open": 17,
+    "total": 20
   },
   "slopes": {
-    "open": 28,
-    "total": 45,
+    "open": 25,
+    "total": 39,
     "open_km": null,
     "total_km": 43
   },
@@ -42,8 +42,8 @@
       "total": 4
     },
     "carpet": {
-      "open": 1,
-      "total": 1
+      "open": 3,
+      "total": 3
     },
     "chairlift": {
       "open": 7,
@@ -61,24 +61,24 @@
   "slopes_by_difficulty": {
     "easy": {
       "open": 10,
-      "total": 13,
+      "total": 11,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 15,
-      "total": 26,
+      "open": 12,
+      "total": 23,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 3,
-      "total": 6,
+      "total": 5,
       "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-10T08:00:00+01:00",
+  "lifts_updated_at": "2026-12-11T08:23:00+01:00",
   "details": "json/it/courmayeur.details.json",
   "season": null,
   "avalanche": {
@@ -88,43 +88,35 @@
     "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2200,
-        "period": "earlier"
-      },
-      {
-        "level": "moderate",
-        "lower_bound": 2200,
-        "upper_bound": null,
-        "period": "earlier"
-      },
-      {
         "level": "moderate",
         "lower_bound": null,
         "upper_bound": 2200,
-        "period": "later"
+        "period": "all_day"
       },
       {
         "level": "considerable",
         "lower_bound": 2200,
         "upper_bound": null,
-        "period": "later"
+        "period": "all_day"
       }
     ],
     "problems": [
       "wind_slab",
       "new_snow"
     ],
-    "published_at": "2026-12-10T08:00:00+01:00",
-    "valid_from": "2026-12-10T00:00:00+01:00",
-    "valid_until": "2026-12-11T00:00:00+01:00"
+    "published_at": "2026-12-10T17:00:00+01:00",
+    "valid_from": "2026-12-11T00:00:00+01:00",
+    "valid_until": "2026-12-12T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://www.lovevda.it/",
+        "attribution_required": null
+      },
+      {
+        "url": "https://www.courmayeur-montblanc.com/",
         "attribution_required": null
       },
       {

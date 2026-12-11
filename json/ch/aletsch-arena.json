@@ -16,39 +16,31 @@
   },
   "website": "https://www.aletscharena.ch",
   "status": "open",
-  "fetched_at": "2026-12-10T13:41:35.458696+01:00",
+  "fetched_at": "2026-12-11T08:21:35.927853+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 62,
-    "valley_cm": 57,
-    "fresh_cm": 9,
+    "mountain_cm": 74,
+    "valley_cm": null,
+    "fresh_cm": 30,
     "last_snowfall": null,
     "condition": null,
     "stations": [
       {
         "name": "Flesch (SLF)",
         "elevation_m": 2500,
-        "depth_cm": 62,
-        "fresh_cm": 9,
-        "temperature_c": null,
-        "condition": null
-      },
-      {
-        "name": "Kühboden (SLF)",
-        "elevation_m": 2210,
-        "depth_cm": 57,
-        "fresh_cm": 5,
+        "depth_cm": 74,
+        "fresh_cm": 30,
         "temperature_c": null,
         "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 15,
+    "open": 13,
     "total": 35
   },
   "slopes": {
-    "open": 40,
+    "open": 21,
     "total": 118,
     "open_km": null,
     "total_km": 104
@@ -63,7 +55,7 @@
       "total": 1
     },
     "chairlift": {
-      "open": 4,
+      "open": 3,
       "total": 8
     },
     "drag_lift": {
@@ -75,25 +67,25 @@
       "total": 1
     },
     "gondola": {
-      "open": 4,
+      "open": 3,
       "total": 5
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 28,
+      "open": 15,
       "total": 55,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 11,
+      "open": 6,
       "total": 48,
       "open_km": null,
       "total_km": null
     },
     "difficult": {
-      "open": 1,
+      "open": 0,
       "total": 4,
       "open_km": null,
       "total_km": null
@@ -111,17 +103,17 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-10T13:40:00+01:00",
+  "lifts_updated_at": "2026-12-11T08:18:00+01:00",
   "details": "json/ch/aletsch-arena.details.json",
   "season": null,
   "avalanche": {
     "region_id": "CH-4214",
     "region": "Riederalp",
-    "danger_level": 3,
-    "danger": "considerable",
+    "danger_level": 4,
+    "danger": "high",
     "ratings": [
       {
-        "level": "considerable",
+        "level": "high",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
@@ -131,9 +123,9 @@
       "new_snow",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-10T08:00:00+01:00",
-    "valid_from": "2026-12-10T08:00:00+01:00",
-    "valid_until": "2026-12-10T17:00:00+01:00"
+    "published_at": "2026-12-11T08:00:00+01:00",
+    "valid_from": "2026-12-11T08:00:00+01:00",
+    "valid_until": "2026-12-11T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

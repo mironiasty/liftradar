@@ -2,10 +2,25 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "hochkoenig",
   "country": "at",
-  "fetched_at": "2026-12-10T13:41:39.729825+01:00",
+  "fetched_at": "2026-12-11T08:21:41.041657+01:00",
   "updated_at": null,
   "source": "https://www.skiamade.com/",
   "lifts": [
+    {
+      "id": "lift-natrunlift",
+      "ref": null,
+      "name": "Natrunlift",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 560,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 801,
+      "map_top_m": 952,
+      "stations": null
+    },
     {
       "id": "lift-sonnbergbahn",
       "ref": null,
@@ -124,21 +139,6 @@
       "top_m": null,
       "map_bottom_m": 805,
       "map_top_m": 1162,
-      "stations": null
-    },
-    {
-      "id": "lift-natrunlift",
-      "ref": null,
-      "name": "Natrunlift",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 560,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 801,
-      "map_top_m": 952,
       "stations": null
     },
     {
@@ -461,7 +461,7 @@
       "ref": null,
       "name": "Arthurhauslift (Mitterberg-Hochkeil,Mühlbach)",
       "type": "drag_lift",
-      "status": "closed",
+      "status": "open",
       "length_m": null,
       "map_length_m": 330,
       "capacity_per_hour": null,
@@ -559,6 +559,18 @@
       "map_length_m": 1860,
       "map_bottom_m": 806,
       "map_top_m": 1101
+    },
+    {
+      "id": "slope-natrunschleppliftabfahrt",
+      "ref": null,
+      "name": "Natrunschleppliftabfahrt",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 910,
+      "map_bottom_m": 801,
+      "map_top_m": 939
     },
     {
       "id": "slope-sonnbergabfahrt",
@@ -679,18 +691,6 @@
       "map_length_m": 2040,
       "map_bottom_m": 858,
       "map_top_m": 1163
-    },
-    {
-      "id": "slope-natrunschleppliftabfahrt",
-      "ref": null,
-      "name": "Natrunschleppliftabfahrt",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 910,
-      "map_bottom_m": 801,
-      "map_top_m": 939
     },
     {
       "id": "slope-steile-viererabfahrt",
@@ -1161,6 +1161,18 @@
       "map_top_m": 1743
     },
     {
+      "id": "slope-hochkeilpiste-mitterberg-hochkeil-muhlbach",
+      "ref": null,
+      "name": "Hochkeilpiste (Mitterberg-Hochkeil,Mühlbach)",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1440,
+      "map_bottom_m": 1528,
+      "map_top_m": 1748
+    },
+    {
       "id": "slope-skiweg-zum-ortszemtrum",
       "ref": null,
       "name": "Skiweg zum Ortszemtrum",
@@ -1231,18 +1243,6 @@
       "map_length_m": 200,
       "map_bottom_m": 1515,
       "map_top_m": 1538
-    },
-    {
-      "id": "slope-hochkeilpiste-mitterberg-hochkeil-muhlbach",
-      "ref": null,
-      "name": "Hochkeilpiste (Mitterberg-Hochkeil,Mühlbach)",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1440,
-      "map_bottom_m": 1528,
-      "map_top_m": 1748
     },
     {
       "id": "slope-rosswiesabfahrt-mitterberg-hochkeil-muhlbach",

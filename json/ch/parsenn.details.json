@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "parsenn",
   "country": "ch",
-  "fetched_at": "2026-12-10T13:41:35.458708+01:00",
+  "fetched_at": "2026-12-11T08:21:35.927873+01:00",
   "updated_at": null,
   "source": "https://www.davos.ch/",
   "lifts": [
@@ -41,7 +41,7 @@
       "ref": null,
       "name": "Parsennhütte – Weissfluhjoch | Pendelbahn",
       "type": "cable_car",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": null,
       "capacity_per_hour": null,
@@ -56,7 +56,7 @@
       "ref": null,
       "name": "Furka-Zipper | 6er Sesselbahn",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1620,
       "capacity_per_hour": null,
@@ -64,21 +64,6 @@
       "top_m": null,
       "map_bottom_m": 2050,
       "map_top_m": 2436,
-      "stations": null
-    },
-    {
-      "id": "115",
-      "ref": null,
-      "name": "Rapid (Dorftäli) | 6er Sesselbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1990,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2217,
-      "map_top_m": 2650,
       "stations": null
     },
     {
@@ -124,6 +109,21 @@
       "top_m": null,
       "map_bottom_m": 1564,
       "map_top_m": 2010,
+      "stations": null
+    },
+    {
+      "id": "115",
+      "ref": null,
+      "name": "Rapid (Dorftäli) | 6er Sesselbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1990,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2217,
+      "map_top_m": 2650,
       "stations": null
     },
     {
@@ -206,7 +206,7 @@
       "ref": null,
       "name": "Klosters – Gotschnaboden | 1. Sektion Pendelbahn",
       "type": "cable_car",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1960,
       "capacity_per_hour": null,
@@ -221,7 +221,7 @@
       "ref": null,
       "name": "Gotschnaboden – Gotschnagrat | 2. Sektion Pendelbahn",
       "type": "cable_car",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 990,
       "capacity_per_hour": null,
@@ -236,7 +236,7 @@
       "ref": null,
       "name": "Gruobenalp | 4er Sesselbahn",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1090,
       "capacity_per_hour": null,
@@ -291,15 +291,39 @@
       "map_top_m": 2650
     },
     {
+      "id": "189",
+      "ref": null,
+      "name": "Höhenweg - Davos | Talabfahrt",
+      "difficulty": "difficult",
+      "colour": "black",
+      "status": "open",
+      "length_m": 3260,
+      "map_length_m": 2430,
+      "map_bottom_m": 1575,
+      "map_top_m": 2215
+    },
+    {
       "id": "129",
       "ref": null,
       "name": "Totalp Weissfluhjoch-Parsennhütte",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 4500,
       "map_length_m": 2700,
       "map_bottom_m": 2202,
+      "map_top_m": 2634
+    },
+    {
+      "id": "133",
+      "ref": null,
+      "name": "Weissfluhjoch - Kreuzweg",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": 3600,
+      "map_length_m": 1910,
+      "map_bottom_m": 2345,
       "map_top_m": 2634
     },
     {
@@ -308,11 +332,23 @@
       "name": "Furka - Rechts",
       "difficulty": "intermediate",
       "colour": "red",
-      "status": "open",
+      "status": "closed",
       "length_m": 1650,
       "map_length_m": 940,
       "map_bottom_m": 2210,
       "map_top_m": 2436
+    },
+    {
+      "id": "143",
+      "ref": null,
+      "name": "Kreuzweg - Klosters | Talabfahrt",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": 8000,
+      "map_length_m": 7520,
+      "map_bottom_m": 1338,
+      "map_top_m": 2337
     },
     {
       "id": "123",
@@ -361,18 +397,6 @@
       "map_length_m": 2320,
       "map_bottom_m": 2215,
       "map_top_m": 2650
-    },
-    {
-      "id": "189",
-      "ref": null,
-      "name": "Höhenweg - Davos | Talabfahrt",
-      "difficulty": "difficult",
-      "colour": "black",
-      "status": "closed",
-      "length_m": 3260,
-      "map_length_m": 2430,
-      "map_bottom_m": 1575,
-      "map_top_m": 2215
     },
     {
       "id": "193",
@@ -459,18 +483,6 @@
       "map_top_m": 2056
     },
     {
-      "id": "133",
-      "ref": null,
-      "name": "Weissfluhjoch - Kreuzweg",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 3600,
-      "map_length_m": 1910,
-      "map_bottom_m": 2345,
-      "map_top_m": 2634
-    },
-    {
       "id": "135",
       "ref": null,
       "name": "Furka - Kreuzweg",
@@ -493,18 +505,6 @@
       "map_length_m": 1140,
       "map_bottom_m": 2203,
       "map_top_m": 2417
-    },
-    {
-      "id": "143",
-      "ref": null,
-      "name": "Kreuzweg - Klosters | Talabfahrt",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 8000,
-      "map_length_m": 7520,
-      "map_bottom_m": 1338,
-      "map_top_m": 2337
     },
     {
       "id": "145",
@@ -632,7 +632,7 @@
       "name": "Parsennhütte - Gruobenalp",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": 1000,
       "map_length_m": 1170,
       "map_bottom_m": 2074,
