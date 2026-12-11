@@ -15,13 +15,13 @@
   },
   "website": "https://www.wetterstein-bahnen.at",
   "status": "closed",
-  "fetched_at": "2026-12-10T13:43:29.735053+01:00",
+  "fetched_at": "2026-12-11T09:45:21.946992+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
     "fresh_cm": null,
-    "last_snowfall": "2026-11-30",
+    "last_snowfall": "2026-12-11",
     "condition": null,
     "stations": []
   },
@@ -75,7 +75,7 @@
       "total_km": 4
     }
   },
-  "lifts_updated_at": "2026-12-10T13:26:31+01:00",
+  "lifts_updated_at": "2026-12-11T09:34:43+01:00",
   "details": "json/at/ehrwalder-wettersteinbahnen.details.json",
   "season": {
     "opens": {
@@ -92,17 +92,17 @@
   "avalanche": {
     "region_id": "AT-07-03",
     "region": "Mieming Mountains",
-    "danger_level": 3,
-    "danger": "considerable",
+    "danger_level": 4,
+    "danger": "high",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "considerable",
+        "level": "high",
         "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
@@ -112,9 +112,9 @@
       "persistent_weak_layers",
       "new_snow"
     ],
-    "published_at": "2026-12-09T17:00:00+01:00",
-    "valid_from": "2026-12-09T17:00:00+01:00",
-    "valid_until": "2026-12-10T17:00:00+01:00"
+    "published_at": "2026-12-11T08:00:00+01:00",
+    "valid_from": "2026-12-10T17:00:00+01:00",
+    "valid_until": "2026-12-11T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

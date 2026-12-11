@@ -15,8 +15,8 @@
     "lon": 11.399
   },
   "website": "https://nordkette.com",
-  "status": "open",
-  "fetched_at": "2026-12-10T13:43:40.324570+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-11T09:45:36.439756+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -27,56 +27,56 @@
     "stations": []
   },
   "lifts": {
-    "open": 5,
+    "open": 0,
     "total": 6
   },
   "slopes": {
-    "open": 1,
+    "open": 0,
     "total": 8,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 11
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 2,
+      "open": 0,
       "total": 2
     },
     "carpet": {
-      "open": 1,
+      "open": 0,
       "total": 1
     },
     "chairlift": {
-      "open": 1,
+      "open": 0,
       "total": 2
     },
     "funicular": {
-      "open": 1,
+      "open": 0,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 1,
+      "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
       "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "ski_route": {
       "open": 0,
       "total": 5,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
@@ -93,17 +93,17 @@
   "avalanche": {
     "region_id": "AT-07-04-01",
     "region": "Karwendel Mountains West",
-    "danger_level": 3,
-    "danger": "considerable",
+    "danger_level": 4,
+    "danger": "high",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "considerable",
+        "level": "high",
         "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
@@ -113,9 +113,9 @@
       "persistent_weak_layers",
       "new_snow"
     ],
-    "published_at": "2026-12-09T17:00:00+01:00",
-    "valid_from": "2026-12-09T17:00:00+01:00",
-    "valid_until": "2026-12-10T17:00:00+01:00"
+    "published_at": "2026-12-11T08:00:00+01:00",
+    "valid_from": "2026-12-10T17:00:00+01:00",
+    "valid_until": "2026-12-11T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

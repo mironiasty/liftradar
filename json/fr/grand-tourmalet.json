@@ -15,7 +15,7 @@
   },
   "website": "https://www.tourmaletpicdumidi.com",
   "status": "closed",
-  "fetched_at": "2026-12-10T13:41:35.463718+01:00",
+  "fetched_at": "2026-12-11T09:40:58.623455+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 20,
@@ -106,20 +106,26 @@
   "avalanche": {
     "region_id": "FR-66",
     "region": "Haute-Bigorre",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": 2300,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2300,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-09T16:00:00+01:00",
-    "valid_from": "2026-12-09T16:00:00+01:00",
-    "valid_until": "2026-12-10T18:00:00+01:00"
+    "published_at": "2026-12-10T17:00:00+01:00",
+    "valid_from": "2026-12-10T17:00:00+01:00",
+    "valid_until": "2026-12-11T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -15,7 +15,7 @@
   },
   "website": "https://skipark.sk",
   "status": "closed",
-  "fetched_at": "2026-12-10T09:40:49.686541+01:00",
+  "fetched_at": "2026-12-11T09:40:58.629013+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -75,23 +75,30 @@
   "avalanche": {
     "region_id": "SK-06",
     "region": "Veľká Fatra",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": "treeline",
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
       "wind_slab",
+      "new_snow",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-09T17:00:00+01:00",
-    "valid_from": "2026-12-10T00:00:00+01:00",
-    "valid_until": "2026-12-11T00:00:00+01:00"
+    "published_at": "2026-12-10T17:00:00+01:00",
+    "valid_from": "2026-12-11T00:00:00+01:00",
+    "valid_until": "2026-12-12T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

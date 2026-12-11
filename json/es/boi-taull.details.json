@@ -2,25 +2,10 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "boi-taull",
   "country": "es",
-  "fetched_at": "2026-12-11T08:21:35.952067+01:00",
+  "fetched_at": "2026-12-11T09:40:58.637633+01:00",
   "updated_at": null,
   "source": "https://pirineu365.cat/",
   "lifts": [
-    {
-      "id": "lift-cinta-neret",
-      "ref": null,
-      "name": "Cinta Neret",
-      "type": "carpet",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
     {
       "id": "lift-cinta-irgo",
       "ref": null,
@@ -52,18 +37,18 @@
       "stations": null
     },
     {
-      "id": "lift-telecadira-resort-express",
+      "id": "lift-cinta-neret",
       "ref": null,
-      "name": "Telecadira Resort Express",
-      "type": "chairlift",
+      "name": "Cinta Neret",
+      "type": "carpet",
       "status": "open",
       "length_m": null,
-      "map_length_m": 2260,
+      "map_length_m": null,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 2038,
-      "map_top_m": 2537,
+      "map_bottom_m": null,
+      "map_top_m": null,
       "stations": null
     },
     {
@@ -124,6 +109,21 @@
       "top_m": null,
       "map_bottom_m": 2042,
       "map_top_m": 2267,
+      "stations": null
+    },
+    {
+      "id": "lift-telecadira-resort-express",
+      "ref": null,
+      "name": "Telecadira Resort Express",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 2260,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2038,
+      "map_top_m": 2537,
       "stations": null
     },
     {
@@ -284,7 +284,7 @@
       "name": "Regalèssia",
       "difficulty": "easy",
       "colour": "blue",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
       "map_length_m": 1760,
       "map_bottom_m": 2187,

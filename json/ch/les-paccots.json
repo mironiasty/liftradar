@@ -14,20 +14,20 @@
   },
   "website": "https://www.les-paccots.ch",
   "status": "closed",
-  "fetched_at": "2026-12-10T09:40:49.677533+01:00",
+  "fetched_at": "2026-12-11T09:40:58.611723+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
     "fresh_cm": null,
-    "last_snowfall": null,
+    "last_snowfall": "2026-02-20",
     "condition": null,
     "stations": [
       {
         "name": "Chenau (SLF)",
         "elevation_m": 1708,
-        "depth_cm": 36,
-        "fresh_cm": 4,
+        "depth_cm": 42,
+        "fresh_cm": 17,
         "temperature_c": null,
         "condition": null
       }
@@ -69,10 +69,11 @@
       "total_km": 3
     }
   },
-  "lifts_updated_at": "2026-11-18T11:47:00+01:00",
+  "lifts_updated_at": "2026-12-11T04:03:00+01:00",
+  "details": "json/ch/les-paccots.details.json",
   "season": {
     "opens": {
-      "date": "2026-12-21",
+      "date": "2026-12-01",
       "source": null,
       "checked": null
     },
@@ -85,11 +86,11 @@
   "avalanche": {
     "region_id": "CH-1111",
     "region": "Vaud Prealps",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
@@ -99,9 +100,9 @@
       "new_snow",
       "wet_snow"
     ],
-    "published_at": "2026-12-10T08:00:00+01:00",
-    "valid_from": "2026-12-10T08:00:00+01:00",
-    "valid_until": "2026-12-10T17:00:00+01:00"
+    "published_at": "2026-12-11T08:00:00+01:00",
+    "valid_from": "2026-12-11T08:00:00+01:00",
+    "valid_until": "2026-12-11T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

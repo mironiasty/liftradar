@@ -15,46 +15,46 @@
   "website": "https://www.matterhornparadise.ch",
   "linked_area": "matterhorn-ski-paradise",
   "status": "open",
-  "fetched_at": "2026-12-10T13:41:35.458577+01:00",
+  "fetched_at": "2026-12-11T09:40:58.612529+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 50,
-    "valley_cm": 6,
-    "fresh_cm": 14,
+    "mountain_cm": 64,
+    "valley_cm": 17,
+    "fresh_cm": 27,
     "last_snowfall": null,
     "condition": null,
     "stations": [
       {
         "name": "Triftchumme (SLF)",
         "elevation_m": 2752,
-        "depth_cm": 50,
-        "fresh_cm": 14,
+        "depth_cm": 64,
+        "fresh_cm": 27,
         "temperature_c": null,
         "condition": null
       },
       {
         "name": "Zermatt (SLF)",
         "elevation_m": 1600,
-        "depth_cm": 6,
-        "fresh_cm": 1,
+        "depth_cm": 17,
+        "fresh_cm": 12,
         "temperature_c": null,
         "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 19,
+    "open": 14,
     "total": 36
   },
   "slopes": {
-    "open": 19,
+    "open": 9,
     "total": 88,
     "open_km": null,
     "total_km": 200
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 2,
+      "open": 1,
       "total": 6
     },
     "chairlift": {
@@ -70,7 +70,7 @@
       "total": 2
     },
     "gondola": {
-      "open": 6,
+      "open": 2,
       "total": 9
     },
     "other": {
@@ -86,7 +86,7 @@
       "total_km": null
     },
     "intermediate": {
-      "open": 14,
+      "open": 4,
       "total": 51,
       "open_km": null,
       "total_km": null
@@ -104,29 +104,29 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-10T13:40:00+01:00",
+  "lifts_updated_at": "2026-12-11T09:45:00+01:00",
   "details": "json/ch/zermatt.details.json",
   "season": null,
   "avalanche": {
     "region_id": "CH-4222",
     "region": "Zermatt",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
+      "new_snow",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-10T08:00:00+01:00",
-    "valid_from": "2026-12-10T08:00:00+01:00",
-    "valid_until": "2026-12-10T17:00:00+01:00"
+    "published_at": "2026-12-11T08:00:00+01:00",
+    "valid_from": "2026-12-11T08:00:00+01:00",
+    "valid_until": "2026-12-11T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

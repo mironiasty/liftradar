@@ -2,38 +2,23 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "ski-arlberg",
   "country": "at",
-  "fetched_at": "2026-12-11T08:21:35.916107+01:00",
+  "fetched_at": "2026-12-11T09:40:58.601977+01:00",
   "updated_at": null,
   "source": "https://www.skiarlberg.at/",
   "lifts": [
     {
-      "id": "lift-albonabahn-i",
+      "id": "lift-fangbahn",
       "ref": null,
-      "name": "Albonabahn I",
-      "type": "gondola",
+      "name": "Fangbahn",
+      "type": "chairlift",
       "status": "open",
       "length_m": null,
-      "map_length_m": 1140,
+      "map_length_m": 750,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1403,
-      "map_top_m": 1844,
-      "stations": null
-    },
-    {
-      "id": "lift-galzigbahn",
-      "ref": null,
-      "name": "Galzigbahn",
-      "type": "gondola",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 2590,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1306,
-      "map_top_m": 2079,
+      "map_bottom_m": 1313,
+      "map_top_m": 1574,
       "stations": null
     },
     {
@@ -52,18 +37,18 @@
       "stations": null
     },
     {
-      "id": "lift-kapallbahn",
+      "id": "lift-kindlisfeldlift",
       "ref": null,
-      "name": "Kapallbahn",
-      "type": "chairlift",
+      "name": "Kindlisfeldlift",
+      "type": "drag_lift",
       "status": "open",
       "length_m": null,
-      "map_length_m": 1290,
+      "map_length_m": 250,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1840,
-      "map_top_m": 2326,
+      "map_bottom_m": 1314,
+      "map_top_m": 1362,
       "stations": null
     },
     {
@@ -127,66 +112,6 @@
       "stations": null
     },
     {
-      "id": "lift-osthangbahn",
-      "ref": null,
-      "name": "Osthangbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1250,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1850,
-      "map_top_m": 2174,
-      "stations": null
-    },
-    {
-      "id": "lift-rauzlift",
-      "ref": null,
-      "name": "Rauzlift",
-      "type": "drag_lift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 110,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1635,
-      "map_top_m": 1661,
-      "stations": null
-    },
-    {
-      "id": "lift-st-christophbahn",
-      "ref": null,
-      "name": "St. Christophbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1110,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1777,
-      "map_top_m": 2178,
-      "stations": null
-    },
-    {
-      "id": "lift-tanzbodenbahn",
-      "ref": null,
-      "name": "Tanzbödenbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 720,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1972,
-      "map_top_m": 2175,
-      "stations": null
-    },
-    {
       "id": "lift-ubungslift-gampen-ii",
       "ref": null,
       "name": "Übungslift Gampen II",
@@ -217,18 +142,18 @@
       "stations": null
     },
     {
-      "id": "lift-zammermoosbahn",
+      "id": "lift-albonabahn-i",
       "ref": null,
-      "name": "Zammermoosbahn",
-      "type": "chairlift",
-      "status": "open",
+      "name": "Albonabahn I",
+      "type": "gondola",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": 1630,
+      "map_length_m": 1140,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1677,
-      "map_top_m": 2178,
+      "map_bottom_m": 1403,
+      "map_top_m": 1844,
       "stations": null
     },
     {
@@ -292,18 +217,18 @@
       "stations": null
     },
     {
-      "id": "lift-fangbahn",
+      "id": "lift-galzigbahn",
       "ref": null,
-      "name": "Fangbahn",
-      "type": "chairlift",
+      "name": "Galzigbahn",
+      "type": "gondola",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 750,
+      "map_length_m": 2590,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1313,
-      "map_top_m": 1574,
+      "map_bottom_m": 1306,
+      "map_top_m": 2079,
       "stations": null
     },
     {
@@ -322,18 +247,18 @@
       "stations": null
     },
     {
-      "id": "lift-kindlisfeldlift",
+      "id": "lift-kapallbahn",
       "ref": null,
-      "name": "Kindlisfeldlift",
-      "type": "drag_lift",
+      "name": "Kapallbahn",
+      "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 250,
+      "map_length_m": 1290,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1314,
-      "map_top_m": 1362,
+      "map_bottom_m": 1840,
+      "map_top_m": 2326,
       "stations": null
     },
     {
@@ -394,6 +319,36 @@
       "top_m": null,
       "map_bottom_m": 1302,
       "map_top_m": 1312,
+      "stations": null
+    },
+    {
+      "id": "lift-osthangbahn",
+      "ref": null,
+      "name": "Osthangbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1250,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1850,
+      "map_top_m": 2174,
+      "stations": null
+    },
+    {
+      "id": "lift-rauzlift",
+      "ref": null,
+      "name": "Rauzlift",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 110,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1635,
+      "map_top_m": 1661,
       "stations": null
     },
     {
@@ -487,6 +442,36 @@
       "stations": null
     },
     {
+      "id": "lift-st-christophbahn",
+      "ref": null,
+      "name": "St. Christophbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1110,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1777,
+      "map_top_m": 2178,
+      "stations": null
+    },
+    {
+      "id": "lift-tanzbodenbahn",
+      "ref": null,
+      "name": "Tanzbödenbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 720,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1972,
+      "map_top_m": 2175,
+      "stations": null
+    },
+    {
       "id": "lift-ubungslift-gampen-i",
       "ref": null,
       "name": "Übungslift Gampen I",
@@ -577,18 +562,18 @@
       "stations": null
     },
     {
-      "id": "lift-auenfeldjet",
+      "id": "lift-zammermoosbahn",
       "ref": null,
-      "name": "Auenfeldjet",
-      "type": "gondola",
-      "status": "open",
+      "name": "Zammermoosbahn",
+      "type": "chairlift",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": 2130,
+      "map_length_m": 1630,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1658,
-      "map_top_m": 1783,
+      "map_bottom_m": 1677,
+      "map_top_m": 2178,
       "stations": null
     },
     {
@@ -607,21 +592,6 @@
       "stations": null
     },
     {
-      "id": "lift-flexenbahn",
-      "ref": null,
-      "name": "Flexenbahn",
-      "type": "gondola",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1830,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1644,
-      "map_top_m": 2239,
-      "stations": null
-    },
-    {
       "id": "lift-hexenbodenbahn",
       "ref": null,
       "name": "Hexenbodenbahn",
@@ -637,21 +607,6 @@
       "stations": null
     },
     {
-      "id": "lift-kriegerhornbahn",
-      "ref": null,
-      "name": "Kriegerhornbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1170,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1796,
-      "map_top_m": 2164,
-      "stations": null
-    },
-    {
       "id": "lift-petersbodenbahn",
       "ref": null,
       "name": "Petersbodenbahn",
@@ -664,21 +619,6 @@
       "top_m": null,
       "map_bottom_m": 1641,
       "map_top_m": 1924,
-      "stations": null
-    },
-    {
-      "id": "lift-rotschrofenbahn",
-      "ref": null,
-      "name": "Rotschrofenbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1260,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1840,
-      "map_top_m": 2126,
       "stations": null
     },
     {
@@ -757,36 +697,6 @@
       "stations": null
     },
     {
-      "id": "lift-trittalpbahn",
-      "ref": null,
-      "name": "Trittalpbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 920,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1874,
-      "map_top_m": 2162,
-      "stations": null
-    },
-    {
-      "id": "lift-trittkopfbahn-i",
-      "ref": null,
-      "name": "Trittkopfbahn I",
-      "type": "gondola",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 2040,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1715,
-      "map_top_m": 2220,
-      "stations": null
-    },
-    {
       "id": "lift-ubungshangbahn",
       "ref": null,
       "name": "Übungshangbahn",
@@ -847,18 +757,18 @@
       "stations": null
     },
     {
-      "id": "lift-zugerbergbahn",
+      "id": "lift-auenfeldjet",
       "ref": null,
-      "name": "Zugerbergbahn",
+      "name": "Auenfeldjet",
       "type": "gondola",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": 1480,
+      "map_length_m": 2130,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1485,
-      "map_top_m": 2096,
+      "map_bottom_m": 1658,
+      "map_top_m": 1783,
       "stations": null
     },
     {
@@ -892,6 +802,21 @@
       "stations": null
     },
     {
+      "id": "lift-flexenbahn",
+      "ref": null,
+      "name": "Flexenbahn",
+      "type": "gondola",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1830,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1644,
+      "map_top_m": 2239,
+      "stations": null
+    },
+    {
       "id": "lift-hasensprungbahn",
       "ref": null,
       "name": "Hasensprungbahn",
@@ -922,6 +847,21 @@
       "stations": null
     },
     {
+      "id": "lift-kriegerhornbahn",
+      "ref": null,
+      "name": "Kriegerhornbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1170,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1796,
+      "map_top_m": 2164,
+      "stations": null
+    },
+    {
       "id": "lift-madlochbahn",
       "ref": null,
       "name": "Madlochbahn",
@@ -949,6 +889,21 @@
       "top_m": null,
       "map_bottom_m": 2146,
       "map_top_m": 2436,
+      "stations": null
+    },
+    {
+      "id": "lift-rotschrofenbahn",
+      "ref": null,
+      "name": "Rotschrofenbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1260,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1840,
+      "map_top_m": 2126,
       "stations": null
     },
     {
@@ -1027,6 +982,36 @@
       "stations": null
     },
     {
+      "id": "lift-trittalpbahn",
+      "ref": null,
+      "name": "Trittalpbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 920,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1874,
+      "map_top_m": 2162,
+      "stations": null
+    },
+    {
+      "id": "lift-trittkopfbahn-i",
+      "ref": null,
+      "name": "Trittkopfbahn I",
+      "type": "gondola",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 2040,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1715,
+      "map_top_m": 2220,
+      "stations": null
+    },
+    {
       "id": "lift-trittkopfbahn-ii",
       "ref": null,
       "name": "Trittkopfbahn II",
@@ -1039,6 +1024,21 @@
       "top_m": null,
       "map_bottom_m": 2207,
       "map_top_m": 2415,
+      "stations": null
+    },
+    {
+      "id": "lift-zugerbergbahn",
+      "ref": null,
+      "name": "Zugerbergbahn",
+      "type": "gondola",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1480,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1485,
+      "map_top_m": 2096,
       "stations": null
     },
     {
@@ -1072,21 +1072,6 @@
       "stations": null
     },
     {
-      "id": "lift-hochalpbahn",
-      "ref": null,
-      "name": "Hochalpbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 770,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1910,
-      "map_top_m": 2039,
-      "stations": null
-    },
-    {
       "id": "lift-jageralp-express",
       "ref": null,
       "name": "Jägeralp-Express",
@@ -1099,21 +1084,6 @@
       "top_m": null,
       "map_bottom_m": 1584,
       "map_top_m": 2034,
-      "stations": null
-    },
-    {
-      "id": "lift-karhornbahn",
-      "ref": null,
-      "name": "Karhornbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 590,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1925,
-      "map_top_m": 2051,
       "stations": null
     },
     {
@@ -1132,48 +1102,18 @@
       "stations": null
     },
     {
-      "id": "lift-salober-jet",
+      "id": "lift-kuchlbahn",
       "ref": null,
-      "name": "Salober-Jet",
+      "name": "Kuchlbahn",
       "type": "chairlift",
       "status": "open",
       "length_m": null,
-      "map_length_m": 1220,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1654,
-      "map_top_m": 2040,
-      "stations": null
-    },
-    {
-      "id": "lift-sonnen-jet",
-      "ref": null,
-      "name": "Sonnen-Jet",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1460,
+      "map_length_m": 310,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
       "map_bottom_m": 1646,
-      "map_top_m": 2037,
-      "stations": null
-    },
-    {
-      "id": "lift-steffisalp-express",
-      "ref": null,
-      "name": "Steffisalp-Express",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1390,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1513,
-      "map_top_m": 1884,
+      "map_top_m": 1716,
       "stations": null
     },
     {
@@ -1192,18 +1132,33 @@
       "stations": null
     },
     {
-      "id": "lift-wartherhorn-express",
+      "id": "lift-hochalpbahn",
       "ref": null,
-      "name": "Wartherhorn-Express",
+      "name": "Hochalpbahn",
       "type": "chairlift",
-      "status": "open",
+      "status": "closed",
       "length_m": null,
-      "map_length_m": 1050,
+      "map_length_m": 770,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1757,
-      "map_top_m": 2040,
+      "map_bottom_m": 1910,
+      "map_top_m": 2039,
+      "stations": null
+    },
+    {
+      "id": "lift-karhornbahn",
+      "ref": null,
+      "name": "Karhornbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 590,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1925,
+      "map_top_m": 2051,
       "stations": null
     },
     {
@@ -1222,18 +1177,18 @@
       "stations": null
     },
     {
-      "id": "lift-kuchlbahn",
+      "id": "lift-salober-jet",
       "ref": null,
-      "name": "Kuchlbahn",
+      "name": "Salober-Jet",
       "type": "chairlift",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 310,
+      "map_length_m": 1220,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1646,
-      "map_top_m": 1716,
+      "map_bottom_m": 1654,
+      "map_top_m": 2040,
       "stations": null
     },
     {
@@ -1267,6 +1222,21 @@
       "stations": null
     },
     {
+      "id": "lift-sonnen-jet",
+      "ref": null,
+      "name": "Sonnen-Jet",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1460,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1646,
+      "map_top_m": 2037,
+      "stations": null
+    },
+    {
       "id": "lift-sonnencruiser",
       "ref": null,
       "name": "Sonnencruiser",
@@ -1279,6 +1249,36 @@
       "top_m": null,
       "map_bottom_m": 1713,
       "map_top_m": 1987,
+      "stations": null
+    },
+    {
+      "id": "lift-steffisalp-express",
+      "ref": null,
+      "name": "Steffisalp-Express",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1390,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1513,
+      "map_top_m": 1884,
+      "stations": null
+    },
+    {
+      "id": "lift-wartherhorn-express",
+      "ref": null,
+      "name": "Wartherhorn-Express",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1050,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1757,
+      "map_top_m": 2040,
       "stations": null
     }
   ],
@@ -1306,18 +1306,6 @@
       "map_length_m": 660,
       "map_bottom_m": 1356,
       "map_top_m": 1577
-    },
-    {
-      "id": "slope-43-fasch",
-      "ref": null,
-      "name": "43 Fasch",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 2209,
-      "map_length_m": 2060,
-      "map_bottom_m": 1854,
-      "map_top_m": 2326
     },
     {
       "id": "slope-50-zammermoos-st-anton",
@@ -1390,30 +1378,6 @@
       "map_length_m": 2980,
       "map_bottom_m": 1772,
       "map_top_m": 2168
-    },
-    {
-      "id": "slope-102-rauztobel",
-      "ref": null,
-      "name": "102 Rauztobel",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 2530,
-      "map_length_m": 2790,
-      "map_bottom_m": 1386,
-      "map_top_m": 1710
-    },
-    {
-      "id": "slope-piste-rauzlift",
-      "ref": null,
-      "name": "Piste Rauzlift",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
     },
     {
       "id": "slope-piste-kindlisfeldlift",
@@ -1788,6 +1752,18 @@
       "map_top_m": 2231
     },
     {
+      "id": "slope-43-fasch",
+      "ref": null,
+      "name": "43 Fasch",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 2209,
+      "map_length_m": 2060,
+      "map_bottom_m": 1854,
+      "map_top_m": 2326
+    },
+    {
       "id": "slope-44-gstans",
       "ref": null,
       "name": "44 Gstans",
@@ -2112,6 +2088,18 @@
       "map_top_m": 2275
     },
     {
+      "id": "slope-102-rauztobel",
+      "ref": null,
+      "name": "102 Rauztobel",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 2530,
+      "map_length_m": 2790,
+      "map_bottom_m": 1386,
+      "map_top_m": 1710
+    },
+    {
       "id": "slope-103-mittelstationrauz-stuben",
       "ref": null,
       "name": "103 Mittelstation–Rauz-Stuben",
@@ -2208,6 +2196,18 @@
       "map_top_m": 1521
     },
     {
+      "id": "slope-piste-rauzlift",
+      "ref": null,
+      "name": "Piste Rauzlift",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-piste-fun-slope",
       "ref": null,
       "name": "Piste Fun Slope",
@@ -2290,18 +2290,6 @@
       "map_length_m": 1900,
       "map_bottom_m": 1806,
       "map_top_m": 2242
-    },
-    {
-      "id": "slope-127-trittalp",
-      "ref": null,
-      "name": "127 Trittalp",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 402,
-      "map_length_m": 410,
-      "map_bottom_m": 1874,
-      "map_top_m": 1950
     },
     {
       "id": "slope-128-ubungshang",
@@ -2400,18 +2388,6 @@
       "map_top_m": 1519
     },
     {
-      "id": "slope-240-mohnenmahder",
-      "ref": null,
-      "name": "240 Mohnenmähder",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "open",
-      "length_m": 1350,
-      "map_length_m": 1250,
-      "map_bottom_m": 1868,
-      "map_top_m": 2116
-    },
-    {
       "id": "slope-243-weibermahd",
       "ref": null,
       "name": "243 Weibermahd",
@@ -2470,6 +2446,18 @@
       "map_length_m": 1550,
       "map_bottom_m": 2080,
       "map_top_m": 2242
+    },
+    {
+      "id": "slope-127-trittalp",
+      "ref": null,
+      "name": "127 Trittalp",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 402,
+      "map_length_m": 410,
+      "map_bottom_m": 1874,
+      "map_top_m": 1950
     },
     {
       "id": "slope-129-tobelmahder",
@@ -3144,6 +3132,18 @@
       "map_top_m": 2015
     },
     {
+      "id": "slope-240-mohnenmahder",
+      "ref": null,
+      "name": "240 Mohnenmähder",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1350,
+      "map_length_m": 1250,
+      "map_bottom_m": 1868,
+      "map_top_m": 2116
+    },
+    {
       "id": "slope-241-bergeralpe",
       "ref": null,
       "name": "241 Bergeralpe",
@@ -3178,42 +3178,6 @@
       "map_length_m": 2040,
       "map_bottom_m": 1715,
       "map_top_m": 2157
-    },
-    {
-      "id": "slope-252-fluhli",
-      "ref": null,
-      "name": "252 Flühli",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "open",
-      "length_m": 850,
-      "map_length_m": 890,
-      "map_bottom_m": 1796,
-      "map_top_m": 2037
-    },
-    {
-      "id": "slope-254-schoniplatz",
-      "ref": null,
-      "name": "254 Schöniplätz",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 3100,
-      "map_length_m": 3630,
-      "map_bottom_m": 1654,
-      "map_top_m": 2037
-    },
-    {
-      "id": "slope-258-auenfeld-anschluss-lech-zurs",
-      "ref": null,
-      "name": "258 Auenfeld (Anschluss Lech Zürs)",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "open",
-      "length_m": 3200,
-      "map_length_m": 2420,
-      "map_bottom_m": 1648,
-      "map_top_m": 1992
     },
     {
       "id": "slope-261-kuchl-korb",
@@ -3384,6 +3348,18 @@
       "map_top_m": 2037
     },
     {
+      "id": "slope-252-fluhli",
+      "ref": null,
+      "name": "252 Flühli",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "closed",
+      "length_m": 850,
+      "map_length_m": 890,
+      "map_bottom_m": 1796,
+      "map_top_m": 2037
+    },
+    {
       "id": "slope-253-ochsakopf",
       "ref": null,
       "name": "253 Ochsakopf",
@@ -3394,6 +3370,18 @@
       "map_length_m": 1320,
       "map_bottom_m": 1696,
       "map_top_m": 1986
+    },
+    {
+      "id": "slope-254-schoniplatz",
+      "ref": null,
+      "name": "254 Schöniplätz",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 3100,
+      "map_length_m": 3630,
+      "map_bottom_m": 1654,
+      "map_top_m": 2037
     },
     {
       "id": "slope-255-korbersee",
@@ -3418,6 +3406,18 @@
       "map_length_m": 1000,
       "map_bottom_m": 1692,
       "map_top_m": 1807
+    },
+    {
+      "id": "slope-258-auenfeld-anschluss-lech-zurs",
+      "ref": null,
+      "name": "258 Auenfeld (Anschluss Lech Zürs)",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": 3200,
+      "map_length_m": 2420,
+      "map_bottom_m": 1648,
+      "map_top_m": 1992
     },
     {
       "id": "slope-259-sunnamahd",

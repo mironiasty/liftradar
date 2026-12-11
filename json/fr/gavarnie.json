@@ -14,12 +14,12 @@
     "lon": -0.0094
   },
   "website": "https://www.ski-gavarnie.com",
-  "status": "open",
-  "fetched_at": "2026-12-10T13:41:35.463807+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-11T09:40:58.623607+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 0,
-    "valley_cm": 0,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
@@ -43,42 +43,42 @@
     ]
   },
   "lifts": {
-    "open": 8,
+    "open": 0,
     "total": 8
   },
   "slopes": {
-    "open": 26,
+    "open": 0,
     "total": 26,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 33
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 2,
+      "open": 0,
       "total": 2
     },
     "drag_lift": {
-      "open": 6,
+      "open": 0,
       "total": 6
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 14,
+      "open": 0,
       "total": 14,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "intermediate": {
-      "open": 7,
+      "open": 0,
       "total": 7,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "difficult": {
-      "open": 5,
+      "open": 0,
       "total": 5,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     }
   },
@@ -88,20 +88,26 @@
   "avalanche": {
     "region_id": "FR-66",
     "region": "Haute-Bigorre",
-    "danger_level": 1,
-    "danger": "low",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
         "level": "low",
         "lower_bound": null,
+        "upper_bound": 2300,
+        "period": "all_day"
+      },
+      {
+        "level": "moderate",
+        "lower_bound": 2300,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-09T16:00:00+01:00",
-    "valid_from": "2026-12-09T16:00:00+01:00",
-    "valid_until": "2026-12-10T18:00:00+01:00"
+    "published_at": "2026-12-10T17:00:00+01:00",
+    "valid_from": "2026-12-10T17:00:00+01:00",
+    "valid_until": "2026-12-11T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

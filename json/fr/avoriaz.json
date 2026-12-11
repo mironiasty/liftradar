@@ -15,8 +15,8 @@
   "website": "https://www.avoriaz.com",
   "linked_area": "portes-du-soleil",
   "status": "closed",
-  "fetched_at": "2026-12-10T13:41:35.464153+01:00",
-  "status_from": null,
+  "fetched_at": "2026-12-11T09:40:58.624182+01:00",
+  "status_from": "2026-12-10T13:41:35.464153+01:00",
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -70,7 +70,6 @@
     }
   },
   "lifts_updated_at": "2026-12-10T13:41:52+01:00",
-  "details": "json/fr/avoriaz.details.json",
   "season": null,
   "avalanche": {
     "region_id": "FR-01",
@@ -81,28 +80,24 @@
       {
         "level": "moderate",
         "lower_bound": null,
-        "upper_bound": null,
-        "period": "earlier"
+        "upper_bound": 1800,
+        "period": "all_day"
       },
       {
         "level": "considerable",
-        "lower_bound": null,
+        "lower_bound": 1800,
         "upper_bound": null,
-        "period": "later"
+        "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-09T16:00:00+01:00",
-    "valid_from": "2026-12-09T16:00:00+01:00",
-    "valid_until": "2026-12-10T18:00:00+01:00"
+    "published_at": "2026-12-10T16:00:00+01:00",
+    "valid_from": "2026-12-10T16:00:00+01:00",
+    "valid_until": "2026-12-11T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {
     "conditions": [
-      {
-        "url": "https://www.intermaps.com/",
-        "attribution_required": true
-      },
       {
         "url": "https://meteofrance.com/",
         "attribution_required": null
