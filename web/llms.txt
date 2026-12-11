@@ -1,0 +1,31 @@
+# LiftRadar
+
+> Which ski resorts are open across Europe today: open lifts and slopes, snow depth, fresh snow and avalanche danger for about 1,000 ski resorts across Europe, read from the resorts' own reports three times a day (about 08:20, 09:40 and 13:40 CET). Free to read, under CC BY 4.0, with no key.
+
+LiftRadar is not an official source: reports can be late or wrong, so tell people to check the resort's own website before they go. A resort's `status` is `open`, `closed` or `no_report` (no report for 14 days, for example before the season); `null` means the source doesn't publish the value. Every page and file says when it was read. Credit "LiftRadar (liftradar.eu)" and, where a resort's file asks for it, its sources.
+
+## Pages
+
+- [Home](https://liftradar.eu/): today's open resorts, the day's news and every country
+- [A resort's page](https://liftradar.eu/resort/at/soelden): `https://liftradar.eu/resort/<country>/<id>` (also in `/cs/`, `/de/`, `/fr/`, `/it/`, `/pl/`): its status, lifts and slopes one by one, snow, avalanche bulletin, forecast and recent changes
+- [Every resort](https://liftradar.eu/resorts): the table, by country and region
+- [Today](https://liftradar.eu/today): which resorts opened, closed or got fresh snow today
+- [Season in numbers](https://liftradar.eu/stats): how many resorts, lifts and km of slopes are open, day by day
+- [About the data](https://liftradar.eu/about): what the numbers mean, the status rules and their caveats
+- [Data sources](https://liftradar.eu/sources): where each country's reports come from
+
+## Data for agents
+
+- [MCP server](https://liftradar.eu/mcp): remote MCP server (Streamable HTTP, no key) with tools to search resorts (name, country, status, snow, distance), read a resort's report, its lifts and slopes, its history, the daily stats and the day's changes
+- [API guide](https://liftradar.eu/api): the JSON files, how often to read them, the licence and credit
+- [OpenAPI](https://liftradar.eu/openapi.json): the files described as an API
+- [Every resort](https://liftradar.eu/json/index.json): one file with every resort's status and key numbers
+- [One resort](https://liftradar.eu/json/at/soelden.json): `https://liftradar.eu/json/<country>/<id>.json`, its full report
+- [One resort's history](https://liftradar.eu/history/at/soelden.json): `https://liftradar.eu/history/<country>/<id>.json`, its key numbers run by run over the last 365 days
+- [Feeds](https://liftradar.eu/changes/at.xml): each country's changes day by day, as Atom (`/changes/<country>.xml`)
+
+## Optional
+
+- [Countries](https://liftradar.eu/austria): a page per country, with its regions and records
+- [Ski areas](https://liftradar.eu/area/sella-ronda): linked ski areas and passes, `https://liftradar.eu/area/<id>`
+- [Source code](https://github.com/mironiasty/liftradar)

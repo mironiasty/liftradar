@@ -51,6 +51,12 @@ h1 {
   color: var(--muted);
   font-size: 0.9rem;
 }
+/* The status in one sentence (summary() in resort.js), under the status row. */
+.resort-head .lede {
+  margin: 10px 0 0;
+  max-width: 60ch;
+  font-size: 0.95rem;
+}
 /* The star as a pill: its outline in the accent as compareLink()'s arrows, gold once it's a favourite or under the pointer. */
 .title button.fav.pill {
   padding: 0 15px 0 12px;

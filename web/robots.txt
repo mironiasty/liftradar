@@ -1,3 +1,14 @@
+# Every crawler may read the whole site and its data (CC BY 4.0), AI assistants' too. Named here so the
+# intent is plain: the search and on-demand crawlers of AI assistants, which cite the pages in their answers.
+# A summary for them: https://liftradar.eu/llms.txt (and the MCP server, https://liftradar.eu/mcp).
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: *
 Allow: /
 

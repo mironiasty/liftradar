@@ -1219,3 +1219,13 @@ button.fav:focus-visible {
   gap: 6px 16px;
   margin: 10px 0 0;
 }
+/* Text for screen readers and for what reads the page as text (search engines, AI assistants), not shown: a status
+   dot's name, which the colour alone doesn't say. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

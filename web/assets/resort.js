@@ -7,7 +7,7 @@ import { historyPath, loadGroups, loadIndex, resortKey, resortPath } from "./dat
 import { closeOnOutside, el } from "./dom.js";
 import { favoriteButton } from "./favorites.js";
 import { pair, present } from "./format.js";
-import { countryName, DATE_LOCALE, LANG, t, viennaTime } from "./i18n.js";
+import { countryName, DATE_LOCALE, dateFormat, LANG, t, viennaTime } from "./i18n.js";
 import { areaPage, backLink, countryPagePath, moveTo, resortOnMap, resortPage } from "./pages.js";
 import { breakdown, label, listsDrawn, stations } from "./resort-lists.js";
 import { mapItemsReady, resortMap } from "./resort-map.js";
@@ -172,6 +172,58 @@ function seasonCard(r) {
   );
 }
 
+// The resort's status in one sentence, with when it was read: what a reader (or an AI assistant quoting the page)
+// takes away from the header, without the tiles. Drawn at build time too, so it's in the page's HTML.
+/** @param {Resort} r @param {string} checked */
+function summary(r, checked) {
+  const status = statusKey(r);
+  const number = new Intl.NumberFormat(LANG, { maximumFractionDigits: 1 });
+  const { lifts, slopes, snow } = r;
+  const facts =
+    status === "open"
+      ? [
+          present(lifts?.open) && lifts?.total
+            ? t("{open} of {total} lifts", { open: lifts.open, total: lifts.total })
+            : null,
+          present(slopes?.open_km) && slopes?.total_km
+            ? t("{open} of {total} km of slopes", {
+                open: number.format(slopes.open_km),
+                total: number.format(slopes.total_km),
+              })
+            : present(slopes?.open) && slopes?.total
+              ? t("{open} of {total} slopes", { open: slopes.open, total: slopes.total })
+              : null,
+          snow?.mountain_cm ? t("{cm} cm of snow on the mountain", { cm: snow.mountain_cm }) : null,
+          snow?.fresh_cm ? t("{cm} cm of fresh snow", { cm: snow.fresh_cm }) : null,
+        ].filter((f) => f !== null)
+      : [];
+  const values = { time: "\u0001", name: r.name, facts: new Intl.ListFormat(LANG).format(facts) };
+  const text =
+    status === "open"
+      ? facts.length
+        ? t("As of {time}, {name} is open: {facts}.", values)
+        : t("As of {time}, {name} is open.", values)
+      : status === "closed"
+        ? t("As of {time}, {name} is closed.", values)
+        : t("As of {time}, {name} has no current report.", values);
+  // The time in words, in the page's language (English as in Britain), with its time zone.
+  const time = el(
+    "time",
+    { datetime: checked },
+    dateFormat(LANG === "en" ? "en-GB" : LANG, {
+      timeZone: "Europe/Vienna",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZoneName: "short",
+    }).format(new Date(checked)),
+  );
+  const [before, after = ""] = text.split("\u0001");
+  return el("p", { class: "lede" }, before, time, after);
+}
+
 /** @param {Resort} r */
 function header(r) {
   const status = statusKey(r);
@@ -244,6 +296,7 @@ function header(r) {
           el("span", {}, ...where),
           when,
         ),
+        summary(r, checked),
         fnuggCredit(r),
       ),
     ),
@@ -380,13 +433,12 @@ async function groupCards(r, container) {
     ).map((key) => {
       const [country, resortId] = key.split("/");
       const known = resorts.get(key);
-      const dot = el("span", { class: "dot", style: `--c:${STATUS_COLORS[known ? statusKey(known) : "no_report"]}` });
-      if (known) {
-        dot.title = STATUS_LABELS[statusKey(known)];
-        // Named for screen readers: the colour alone doesn't say it.
-        dot.setAttribute("role", "img");
-        dot.setAttribute("aria-label", STATUS_LABELS[statusKey(known)]);
-      }
+      const dot = el("span", {
+        class: "dot",
+        style: `--c:${STATUS_COLORS[known ? statusKey(known) : "no_report"]}`,
+        "aria-hidden": "true",
+      });
+      if (known) dot.title = STATUS_LABELS[statusKey(known)];
       const flag =
         country === main
           ? ""
@@ -396,6 +448,8 @@ async function groupCards(r, container) {
         "li",
         {},
         dot,
+        // The status in words for screen readers and what reads the page as text: the colour alone doesn't say it.
+        known ? el("span", { class: "sr-only" }, `${STATUS_LABELS[statusKey(known)]}: `) : "",
         el(
           "div",
           {},
