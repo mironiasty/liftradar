@@ -276,8 +276,28 @@ is installed or updated, and then opens those links in the app without asking. A
 `scripts/sitemap.mjs` writes `sitemap.xml` on deploy, from the site as it goes out: every page in every language,
 each resort's own page (`/resort/<country>/<id>`; not its 3D map, whose canonical address is the resort's page), and each group's
 own page (`/area/<id>`), each day's page of the Today page (`/changes/<day>`), at the addresses without `.html`, the
-resort and area pages only where the build wrote them.
+resort and area pages only where the build wrote them. A resort's page has a `lastmod`: the day of the last run whose
+status or numbers (open lifts, slopes, km, snow) differ from the run before, from its `history/` file, not the time
+of every run, which would make it worthless to search engines.
 Translations with `noindex` (still partly in English) are left out, and so are the resort and area pages built from them. `robots.txt` points to it; Cloudflare adds its own lines to it.
+
+## AI assistants
+
+The site is meant to be read and cited by AI assistants (ChatGPT, Gemini, Perplexity, Claude) as by search engines:
+what it does for them:
+
+- `robots.txt` lets every crawler read everything, and names the AI assistants' search and on-demand crawlers
+  (`OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`) so the
+  intent is plain. Cloudflare's AI Crawl Control (Bot Preference Sync) may add its own lines.
+- `llms.txt` (written by hand: keep its addresses in step with the site's) sums up the site, the data and the MCP
+  server for agents.
+- A resort's page says its status in one sentence with when it was read (`summary()` in `resort.js`, the `.lede`
+  under the status row, in a `<time datetime>`), names each lift's, slope's and group member's status as hidden
+  text (`.sr-only`) beside its coloured dot, and links its JSON file in `<head>` (`rel="alternate"`,
+  `type="application/json"`). Its JSON-LD has a `WebPage` with `dateModified` (when the report was read) besides the
+  `SkiResort`.
+- The home page's JSON-LD has the `Organization` (with its GitHub and app store links as `sameAs`) and the `Dataset`
+  with `dateModified` (the index's `generated_at`, set by `scripts/home.mjs`); `api.html` has a `WebAPI`.
 
 ## Social preview
 
@@ -470,7 +490,8 @@ word `resort` isn't translated): `scripts/resorts.mjs` builds them on deploy, af
 `json/`. Each has its own head: the title and description (the resort, its region and country, its status and
 today's numbers, when it was checked), its canonical address, language alternates and `x-default`, a `<base>` (the
 page's relative links as from its language's folder), the language menu's links to the resort in each language, and
-JSON-LD (`SkiResort`, with the resort's `aliases` as its `alternateName`, and breadcrumbs).
+JSON-LD (`SkiResort`, with the resort's `aliases` as its `alternateName`, the `WebPage` with `dateModified`, and
+breadcrumbs), and a link to its JSON file (see [AI assistants](#ai-assistants)).
 
 The page itself is drawn by its own module (`assets/resort.js` and what it imports, bundled, see [Scripts](#scripts)), run in Node on a DOM of the page
 ([linkedom](https://github.com/WebReflection/linkedom), only in the build: the pages load no npm package), with

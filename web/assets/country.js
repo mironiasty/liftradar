@@ -314,12 +314,9 @@ function regionsCard(code, resorts) {
         el(
           "li",
           {},
-          el("span", {
-            class: "dot",
-            style: `--c:${STATUS_COLORS[statusKey(r)]}`,
-            role: "img",
-            "aria-label": STATUS_LABELS[statusKey(r)],
-          }),
+          el("span", { class: "dot", style: `--c:${STATUS_COLORS[statusKey(r)]}`, "aria-hidden": "true" }),
+          // The status in words for screen readers and what reads the page as text: the colour alone doesn't say it.
+          el("span", { class: "sr-only" }, `${STATUS_LABELS[statusKey(r)]}: `),
           el("div", {}, el("div", { class: "name" }, resortLink(r)), memberSummary(r)),
         ),
       ),

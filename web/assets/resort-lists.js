@@ -153,20 +153,20 @@ function byStatus(list) {
   return list.toSorted((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
 }
 
-// The status as a dot alone, its name on hover (and for screen readers); in preparation, a blinking green.
+// The status as a dot alone, its name on hover, and as hidden text for screen readers and for what reads the page
+// as text (an AI assistant gets "open", not a coloured dot); in preparation, a blinking green.
 /** @param {string} status */
 function itemState(status) {
   const [name, colour] = ITEM_STATUS[status] ?? ITEM_STATUS.unknown;
   return el(
     "td",
-    { class: "state" },
+    { class: "state", title: name },
     el("span", {
       class: status === "preparation" ? "dot preparing" : "dot",
       style: `--c:${colour}`,
-      role: "img",
-      "aria-label": name,
-      title: name,
+      "aria-hidden": "true",
     }),
+    el("span", { class: "sr-only" }, name),
   );
 }
 

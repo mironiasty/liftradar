@@ -25,7 +25,13 @@ import { drawer, reader } from "./prerender.mjs";
 export async function homePage(html, language, read) {
   const draw = drawer(html, read);
   const result = await draw(`${language === "en" ? "" : `/${language}`}/`);
-  return result ? builtPage(html, result) : null;
+  if (!result) return null;
+  // The data's update time in the Dataset's JSON-LD, for search engines and AI assistants that weigh how fresh it is.
+  const updated = read("json/index.json")?.generated_at;
+  const dated = updated
+    ? html.replace('"@type": "Dataset", ', `"@type": "Dataset", "dateModified": ${JSON.stringify(updated)}, `)
+    : html;
+  return builtPage(dated, result);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

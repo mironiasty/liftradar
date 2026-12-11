@@ -98,6 +98,8 @@ export async function resortPage(
 
   // The country's page in this language, when it has one.
   const countryPath = COUNTRY_PATHS().find((p) => p.code === r.country && p.language === language)?.path;
+  // When the report shown was read, as the page's "Checked" (reportTimes() in status.js).
+  const checked = r.status_from ?? r.fetched_at;
   const structured = {
     "@context": "https://schema.org",
     "@graph": [
@@ -117,6 +119,19 @@ export async function resortPage(
           addressCountry: r.country.toUpperCase(),
           ...(r.region ? { addressRegion: r.region } : {}),
         },
+      },
+      // The page itself: when its numbers were read (dateModified), for search engines and AI assistants that weigh
+      // how fresh an answer is, and the resort it's about.
+      {
+        "@type": "WebPage",
+        "@id": url(language),
+        url: url(language),
+        name: title,
+        description,
+        inLanguage: language,
+        ...(checked ? { dateModified: checked } : {}),
+        about: { "@id": `${url(language)}#resort` },
+        isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, name: "LiftRadar", url: `${SITE}/` },
       },
       {
         "@type": "BreadcrumbList",
@@ -141,6 +156,8 @@ export async function resortPage(
     // Before lang.js, which sends a visitor to their language's version by them.
     ...ALL().map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`),
     `<link rel="alternate" hreflang="x-default" href="${url("en")}">`,
+    // The resort's data file, for agents and scripts that would rather read the numbers than the page.
+    `<link rel="alternate" type="application/json" href="${SITE}/json/${r.country}/${r.id}.json">`,
     `<script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script>`,
   ].join("\n");
 
