@@ -14,8 +14,8 @@
   },
   "website": "https://www.klippitz.at",
   "status": "open",
-  "fetched_at": "2026-12-11T09:40:58.601876+01:00",
-  "status_from": "2026-12-10T09:40:49.669711+01:00",
+  "fetched_at": "2026-12-11T13:41:27.319479+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -69,11 +69,17 @@
     }
   },
   "lifts_updated_at": "2026-12-04T13:22:57+01:00",
+  "details": "json/at/klippitztoerl.details.json",
   "season": null,
   "avalanche": null,
   "sources": [],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://www.intermaps.com/",
+        "attribution_required": true
+      }
+    ],
     "resort_info": [
       {
         "url": "https://www.kaernten.at/",

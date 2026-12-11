@@ -15,27 +15,59 @@
   },
   "website": "https://www.skilife.ski",
   "ski_region": "valle-d-aosta",
-  "status": "closed",
-  "fetched_at": "2026-12-11T09:40:58.613367+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-11T13:41:27.330794+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 0,
+    "valley_cm": 0,
     "fresh_cm": null,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "compatta",
     "stations": []
   },
-  "lifts": null,
+  "lifts": {
+    "open": 4,
+    "total": 5
+  },
   "slopes": {
-    "open": null,
-    "total": null,
+    "open": 2,
+    "total": 10,
     "open_km": null,
     "total_km": 10
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": "2026-12-11T07:40:00+01:00",
+  "lifts_by_type": {
+    "carpet": {
+      "open": 4,
+      "total": 4
+    },
+    "chairlift": {
+      "open": 0,
+      "total": 1
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 2,
+      "total": 4,
+      "open_km": null,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 4,
+      "open_km": null,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 2,
+      "open_km": null,
+      "total_km": null
+    }
+  },
+  "lifts_updated_at": "2026-12-11T08:10:00+01:00",
+  "details": "json/it/rhemes-notre-dame.details.json",
   "season": null,
   "avalanche": {
     "region_id": "IT-23-AO-21",

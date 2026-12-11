@@ -14,8 +14,8 @@
   },
   "website": "https://www.weissensee.com",
   "status": "closed",
-  "fetched_at": "2026-12-11T09:40:58.601954+01:00",
-  "status_from": "2026-12-10T13:41:35.449472+01:00",
+  "fetched_at": "2026-12-11T13:41:27.319520+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -68,12 +68,18 @@
       "total_km": 1
     }
   },
-  "lifts_updated_at": "2026-12-10T11:14:03+01:00",
+  "lifts_updated_at": "2026-12-10T15:10:45+01:00",
+  "details": "json/at/weissensee.details.json",
   "season": null,
   "avalanche": null,
   "sources": [],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://www.intermaps.com/",
+        "attribution_required": true
+      }
+    ],
     "resort_info": []
   },
   "errors": []

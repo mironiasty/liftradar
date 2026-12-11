@@ -15,7 +15,7 @@
   },
   "website": "https://www.serfaus-fiss-ladis.at",
   "status": "open",
-  "fetched_at": "2026-12-11T09:45:39.324546+01:00",
+  "fetched_at": "2026-12-11T13:43:18.974593+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,18 +26,61 @@
     "stations": []
   },
   "lifts": {
-    "open": 39,
-    "total": 68
+    "open": 23,
+    "total": 38
   },
   "slopes": {
-    "open": 25,
-    "total": 103,
-    "open_km": 62.1,
+    "open": 39,
+    "total": 104,
+    "open_km": 75.3,
     "total_km": 214
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": "2026-12-11T08:52:00+01:00",
+  "lifts_by_type": {
+    "chairlift": {
+      "open": 8,
+      "total": 16
+    },
+    "drag_lift": {
+      "open": 6,
+      "total": 10
+    },
+    "gondola": {
+      "open": 8,
+      "total": 11
+    },
+    "metro": {
+      "open": 1,
+      "total": 1
+    }
+  },
+  "slopes_by_difficulty": {
+    "easy": {
+      "open": 16,
+      "total": 20,
+      "open_km": null,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 21,
+      "total": 53,
+      "open_km": null,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 2,
+      "total": 19,
+      "open_km": null,
+      "total_km": null
+    },
+    "ski_route": {
+      "open": 0,
+      "total": 12,
+      "open_km": null,
+      "total_km": null
+    }
+  },
+  "lifts_updated_at": null,
+  "details": "json/at/serfaus-fiss-ladis.details.json",
   "season": null,
   "avalanche": {
     "region_id": "AT-07-13",
@@ -74,16 +117,15 @@
         "attribution_required": null
       },
       {
+        "url": "https://www.serfaus-fiss-ladis.at/",
+        "attribution_required": null
+      },
+      {
         "url": "https://avalanche.report/",
         "attribution_required": null
       }
     ],
-    "resort_info": [
-      {
-        "url": "https://www.serfaus-fiss-ladis.at/",
-        "attribution_required": null
-      }
-    ]
+    "resort_info": []
   },
   "errors": []
 }

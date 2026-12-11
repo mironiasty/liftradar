@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "parsenn",
   "country": "ch",
-  "fetched_at": "2026-12-11T09:40:58.612749+01:00",
+  "fetched_at": "2026-12-11T13:41:27.330375+01:00",
   "updated_at": null,
   "source": "https://www.davos.ch/",
   "lifts": [
@@ -37,9 +37,9 @@
       "stations": null
     },
     {
-      "id": "103",
+      "id": "101",
       "ref": null,
-      "name": "Parsennhütte – Weissfluhjoch | Pendelbahn",
+      "name": "Weissfluhjoch – Weissfluhgipfel | Pendelbahn",
       "type": "cable_car",
       "status": "closed",
       "length_m": null,
@@ -52,24 +52,9 @@
       "stations": null
     },
     {
-      "id": "89",
+      "id": "103",
       "ref": null,
-      "name": "Furka-Zipper | 6er Sesselbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1620,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2050,
-      "map_top_m": 2436,
-      "stations": null
-    },
-    {
-      "id": "101",
-      "ref": null,
-      "name": "Weissfluhjoch – Weissfluhgipfel | Pendelbahn",
+      "name": "Parsennhütte – Weissfluhjoch | Pendelbahn",
       "type": "cable_car",
       "status": "closed",
       "length_m": null,
@@ -109,6 +94,21 @@
       "top_m": null,
       "map_bottom_m": 1564,
       "map_top_m": 2010,
+      "stations": null
+    },
+    {
+      "id": "89",
+      "ref": null,
+      "name": "Furka-Zipper | 6er Sesselbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1620,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2050,
+      "map_top_m": 2436,
       "stations": null
     },
     {
@@ -303,54 +303,6 @@
       "map_top_m": 2215
     },
     {
-      "id": "129",
-      "ref": null,
-      "name": "Totalp Weissfluhjoch-Parsennhütte",
-      "difficulty": "easy",
-      "colour": "blue",
-      "status": "closed",
-      "length_m": 4500,
-      "map_length_m": 2700,
-      "map_bottom_m": 2202,
-      "map_top_m": 2634
-    },
-    {
-      "id": "133",
-      "ref": null,
-      "name": "Weissfluhjoch - Kreuzweg",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 3600,
-      "map_length_m": 1910,
-      "map_bottom_m": 2345,
-      "map_top_m": 2634
-    },
-    {
-      "id": "137",
-      "ref": null,
-      "name": "Furka - Rechts",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 1650,
-      "map_length_m": 940,
-      "map_bottom_m": 2210,
-      "map_top_m": 2436
-    },
-    {
-      "id": "143",
-      "ref": null,
-      "name": "Kreuzweg - Klosters | Talabfahrt",
-      "difficulty": "intermediate",
-      "colour": "red",
-      "status": "closed",
-      "length_m": 8000,
-      "map_length_m": 7520,
-      "map_bottom_m": 1338,
-      "map_top_m": 2337
-    },
-    {
       "id": "123",
       "ref": null,
       "name": "Gipfel Nord - Kreuzweg",
@@ -471,6 +423,18 @@
       "map_top_m": 2231
     },
     {
+      "id": "129",
+      "ref": null,
+      "name": "Totalp Weissfluhjoch-Parsennhütte",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "closed",
+      "length_m": 4500,
+      "map_length_m": 2700,
+      "map_bottom_m": 2202,
+      "map_top_m": 2634
+    },
+    {
       "id": "131",
       "ref": null,
       "name": "Gruobenalp - Wolfgang | Talabfahrt",
@@ -481,6 +445,18 @@
       "map_length_m": 3340,
       "map_bottom_m": 1633,
       "map_top_m": 2056
+    },
+    {
+      "id": "133",
+      "ref": null,
+      "name": "Weissfluhjoch - Kreuzweg",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": 3600,
+      "map_length_m": 1910,
+      "map_bottom_m": 2345,
+      "map_top_m": 2634
     },
     {
       "id": "135",
@@ -495,6 +471,18 @@
       "map_top_m": 2435
     },
     {
+      "id": "137",
+      "ref": null,
+      "name": "Furka - Rechts",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": 1650,
+      "map_length_m": 940,
+      "map_bottom_m": 2210,
+      "map_top_m": 2436
+    },
+    {
       "id": "141",
       "ref": null,
       "name": "Furka - Links",
@@ -505,6 +493,18 @@
       "map_length_m": 1140,
       "map_bottom_m": 2203,
       "map_top_m": 2417
+    },
+    {
+      "id": "143",
+      "ref": null,
+      "name": "Kreuzweg - Klosters | Talabfahrt",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": 8000,
+      "map_length_m": 7520,
+      "map_bottom_m": 1338,
+      "map_top_m": 2337
     },
     {
       "id": "145",
@@ -603,6 +603,18 @@
       "map_top_m": 1563
     },
     {
+      "id": "175",
+      "ref": null,
+      "name": "Gotschnaboden - Klosters (Abfahrt - Freeride) | 3.1km",
+      "difficulty": "other",
+      "colour": "yellow",
+      "status": "open",
+      "length_m": 3100,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "159",
       "ref": null,
       "name": "Gruobenalp",
@@ -697,18 +709,6 @@
       "map_length_m": 2270,
       "map_bottom_m": 1930,
       "map_top_m": 2275
-    },
-    {
-      "id": "175",
-      "ref": null,
-      "name": "Gotschnaboden - Klosters (Abfahrt - Freeride) | 3.1km",
-      "difficulty": "other",
-      "colour": "yellow",
-      "status": "closed",
-      "length_m": 3100,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
     },
     {
       "id": "177",

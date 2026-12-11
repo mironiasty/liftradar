@@ -18,15 +18,48 @@
   "website": "https://www.gitschberg-jochtal.com",
   "ski_region": "dolomiti-superski",
   "status": "open",
-  "fetched_at": "2026-12-11T08:21:35.928289+01:00",
+  "fetched_at": "2026-12-11T13:41:27.330653+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
-    "last_snowfall": null,
+    "mountain_cm": 10,
+    "valley_cm": 40,
+    "fresh_cm": 10,
+    "last_snowfall": "2026-12-11",
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "Station in the valley Vals/Valles",
+        "elevation_m": null,
+        "depth_cm": 10,
+        "fresh_cm": null,
+        "temperature_c": 1.0,
+        "condition": null
+      },
+      {
+        "name": "Valley station Meransen/Maranza",
+        "elevation_m": null,
+        "depth_cm": 10,
+        "fresh_cm": null,
+        "temperature_c": 2.0,
+        "condition": null
+      },
+      {
+        "name": "Main station up mountain Gitschberg",
+        "elevation_m": null,
+        "depth_cm": 40,
+        "fresh_cm": 10,
+        "temperature_c": 1.0,
+        "condition": null
+      },
+      {
+        "name": "Mountain station",
+        "elevation_m": null,
+        "depth_cm": 40,
+        "fresh_cm": 10,
+        "temperature_c": 4.0,
+        "condition": null
+      }
+    ]
   },
   "lifts": {
     "open": 12,

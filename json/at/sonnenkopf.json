@@ -13,9 +13,9 @@
     "lon": 10.0589
   },
   "website": "https://www.sonnenkopf.com",
-  "status": "no_report",
-  "fetched_at": "2026-12-11T09:40:58.601351+01:00",
-  "status_from": "2026-12-06T19:50:08.486725+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-11T13:41:27.319272+01:00",
+  "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
@@ -29,9 +29,9 @@
     "total": 10
   },
   "slopes": {
-    "open": null,
+    "open": 0,
     "total": 22,
-    "open_km": null,
+    "open_km": 0.0,
     "total_km": 31
   },
   "lifts_by_type": {
@@ -54,36 +54,42 @@
   },
   "slopes_by_difficulty": {
     "ski_route": {
-      "open": null,
+      "open": 0,
       "total": 4,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": null
     },
     "easy": {
-      "open": null,
+      "open": 0,
       "total": 6,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 13
     },
     "intermediate": {
-      "open": null,
+      "open": 0,
       "total": 11,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 16
     },
     "difficult": {
-      "open": null,
+      "open": 0,
       "total": 1,
-      "open_km": null,
+      "open_km": 0.0,
       "total_km": 1
     }
   },
   "lifts_updated_at": "2026-12-02T14:36:41+01:00",
+  "details": "json/at/sonnenkopf.details.json",
   "season": null,
   "avalanche": null,
   "sources": [],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://www.intermaps.com/",
+        "attribution_required": true
+      }
+    ],
     "resort_info": [
       {
         "url": "https://klostertal.at/",

@@ -2,10 +2,25 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "ski-arlberg",
   "country": "at",
-  "fetched_at": "2026-12-11T09:40:58.601977+01:00",
+  "fetched_at": "2026-12-11T13:41:27.319535+01:00",
   "updated_at": null,
   "source": "https://www.skiarlberg.at/",
   "lifts": [
+    {
+      "id": "lift-albonabahn-i",
+      "ref": null,
+      "name": "Albonabahn I",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1140,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1403,
+      "map_top_m": 1844,
+      "stations": null
+    },
     {
       "id": "lift-fangbahn",
       "ref": null,
@@ -19,6 +34,21 @@
       "top_m": null,
       "map_bottom_m": 1313,
       "map_top_m": 1574,
+      "stations": null
+    },
+    {
+      "id": "lift-galzigbahn",
+      "ref": null,
+      "name": "Galzigbahn",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2590,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1306,
+      "map_top_m": 2079,
       "stations": null
     },
     {
@@ -112,18 +142,18 @@
       "stations": null
     },
     {
-      "id": "lift-ubungslift-gampen-ii",
+      "id": "lift-rauzlift",
       "ref": null,
-      "name": "Übungslift Gampen II",
+      "name": "Rauzlift",
       "type": "drag_lift",
       "status": "open",
       "length_m": null,
-      "map_length_m": 200,
+      "map_length_m": 110,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1828,
-      "map_top_m": 1865,
+      "map_bottom_m": 1635,
+      "map_top_m": 1661,
       "stations": null
     },
     {
@@ -139,21 +169,6 @@
       "top_m": null,
       "map_bottom_m": 1764,
       "map_top_m": 1779,
-      "stations": null
-    },
-    {
-      "id": "lift-albonabahn-i",
-      "ref": null,
-      "name": "Albonabahn I",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1140,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1403,
-      "map_top_m": 1844,
       "stations": null
     },
     {
@@ -214,21 +229,6 @@
       "top_m": null,
       "map_bottom_m": 1829,
       "map_top_m": 2326,
-      "stations": null
-    },
-    {
-      "id": "lift-galzigbahn",
-      "ref": null,
-      "name": "Galzigbahn",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2590,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1306,
-      "map_top_m": 2079,
       "stations": null
     },
     {
@@ -334,21 +334,6 @@
       "top_m": null,
       "map_bottom_m": 1850,
       "map_top_m": 2174,
-      "stations": null
-    },
-    {
-      "id": "lift-rauzlift",
-      "ref": null,
-      "name": "Rauzlift",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 110,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1635,
-      "map_top_m": 1661,
       "stations": null
     },
     {
@@ -487,6 +472,21 @@
       "stations": null
     },
     {
+      "id": "lift-ubungslift-gampen-ii",
+      "ref": null,
+      "name": "Übungslift Gampen II",
+      "type": "drag_lift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 200,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1828,
+      "map_top_m": 1865,
+      "stations": null
+    },
+    {
       "id": "lift-valfagehrbahn",
       "ref": null,
       "name": "Valfagehrbahn",
@@ -607,6 +607,36 @@
       "stations": null
     },
     {
+      "id": "lift-hinterwieslift",
+      "ref": null,
+      "name": "Hinterwieslift",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 610,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1476,
+      "map_top_m": 1662,
+      "stations": null
+    },
+    {
+      "id": "lift-kriegerhornbahn",
+      "ref": null,
+      "name": "Kriegerhornbahn",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1170,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1796,
+      "map_top_m": 2164,
+      "stations": null
+    },
+    {
       "id": "lift-petersbodenbahn",
       "ref": null,
       "name": "Petersbodenbahn",
@@ -619,6 +649,21 @@
       "top_m": null,
       "map_bottom_m": 1641,
       "map_top_m": 1924,
+      "stations": null
+    },
+    {
+      "id": "lift-rotschrofenbahn",
+      "ref": null,
+      "name": "Rotschrofenbahn",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1260,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1840,
+      "map_top_m": 2126,
       "stations": null
     },
     {
@@ -694,6 +739,21 @@
       "top_m": null,
       "map_bottom_m": null,
       "map_top_m": null,
+      "stations": null
+    },
+    {
+      "id": "lift-trittalpbahn",
+      "ref": null,
+      "name": "Trittalpbahn",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 920,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1874,
+      "map_top_m": 2162,
       "stations": null
     },
     {
@@ -832,36 +892,6 @@
       "stations": null
     },
     {
-      "id": "lift-hinterwieslift",
-      "ref": null,
-      "name": "Hinterwieslift",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 610,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1476,
-      "map_top_m": 1662,
-      "stations": null
-    },
-    {
-      "id": "lift-kriegerhornbahn",
-      "ref": null,
-      "name": "Kriegerhornbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1170,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1796,
-      "map_top_m": 2164,
-      "stations": null
-    },
-    {
       "id": "lift-madlochbahn",
       "ref": null,
       "name": "Madlochbahn",
@@ -889,21 +919,6 @@
       "top_m": null,
       "map_bottom_m": 2146,
       "map_top_m": 2436,
-      "stations": null
-    },
-    {
-      "id": "lift-rotschrofenbahn",
-      "ref": null,
-      "name": "Rotschrofenbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1260,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1840,
-      "map_top_m": 2126,
       "stations": null
     },
     {
@@ -979,21 +994,6 @@
       "top_m": null,
       "map_bottom_m": 1817,
       "map_top_m": 2304,
-      "stations": null
-    },
-    {
-      "id": "lift-trittalpbahn",
-      "ref": null,
-      "name": "Trittalpbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 920,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1874,
-      "map_top_m": 2162,
       "stations": null
     },
     {
@@ -1117,6 +1117,21 @@
       "stations": null
     },
     {
+      "id": "lift-steffisalp-express",
+      "ref": null,
+      "name": "Steffisalp-Express",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1390,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1513,
+      "map_top_m": 1884,
+      "stations": null
+    },
+    {
       "id": "lift-wannenkopfbahn-ubungslift",
       "ref": null,
       "name": "Wannenkopfbahn (Übungslift)",
@@ -1129,6 +1144,21 @@
       "top_m": null,
       "map_bottom_m": 1514,
       "map_top_m": 1595,
+      "stations": null
+    },
+    {
+      "id": "lift-wartherhorn-express",
+      "ref": null,
+      "name": "Wartherhorn-Express",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1050,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1757,
+      "map_top_m": 2040,
       "stations": null
     },
     {
@@ -1250,36 +1280,6 @@
       "map_bottom_m": 1713,
       "map_top_m": 1987,
       "stations": null
-    },
-    {
-      "id": "lift-steffisalp-express",
-      "ref": null,
-      "name": "Steffisalp-Express",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1390,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1513,
-      "map_top_m": 1884,
-      "stations": null
-    },
-    {
-      "id": "lift-wartherhorn-express",
-      "ref": null,
-      "name": "Wartherhorn-Express",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1050,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1757,
-      "map_top_m": 2040,
-      "stations": null
     }
   ],
   "slopes": [
@@ -1332,52 +1332,28 @@
       "map_top_m": 2082
     },
     {
-      "id": "slope-53-seichboden",
+      "id": "slope-102-rauztobel",
       "ref": null,
-      "name": "53 Seichböden",
+      "name": "102 Rauztobel",
       "difficulty": "easy",
       "colour": null,
       "status": "open",
-      "length_m": 978,
-      "map_length_m": 950,
-      "map_bottom_m": 1972,
-      "map_top_m": 2083
+      "length_m": 2530,
+      "map_length_m": 2790,
+      "map_bottom_m": 1386,
+      "map_top_m": 1710
     },
     {
-      "id": "slope-61-tanzboden",
+      "id": "slope-piste-rauzlift",
       "ref": null,
-      "name": "61 Tanzböden",
+      "name": "Piste Rauzlift",
       "difficulty": "easy",
       "colour": null,
       "status": "open",
-      "length_m": 1434,
-      "map_length_m": 570,
-      "map_bottom_m": 1991,
-      "map_top_m": 2103
-    },
-    {
-      "id": "slope-63-osthang-einfahrt",
-      "ref": null,
-      "name": "63 Osthang Einfahrt",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 2689,
-      "map_length_m": 1340,
-      "map_bottom_m": 1850,
-      "map_top_m": 2174
-    },
-    {
-      "id": "slope-64-st-christoph",
-      "ref": null,
-      "name": "64 St. Christoph",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 3516,
-      "map_length_m": 2980,
-      "map_bottom_m": 1772,
-      "map_top_m": 2168
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-piste-kindlisfeldlift",
@@ -1788,6 +1764,18 @@
       "map_top_m": 1932
     },
     {
+      "id": "slope-53-seichboden",
+      "ref": null,
+      "name": "53 Seichböden",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 978,
+      "map_length_m": 950,
+      "map_bottom_m": 1972,
+      "map_top_m": 2083
+    },
+    {
       "id": "slope-54-oberloch",
       "ref": null,
       "name": "54 Oberloch",
@@ -1872,6 +1860,18 @@
       "map_top_m": 2088
     },
     {
+      "id": "slope-61-tanzboden",
+      "ref": null,
+      "name": "61 Tanzböden",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1434,
+      "map_length_m": 570,
+      "map_bottom_m": 1991,
+      "map_top_m": 2103
+    },
+    {
       "id": "slope-62-tanzboden-direkte",
       "ref": null,
       "name": "62 Tanzböden Direkte",
@@ -1882,6 +1882,30 @@
       "map_length_m": 440,
       "map_bottom_m": 2020,
       "map_top_m": 2132
+    },
+    {
+      "id": "slope-63-osthang-einfahrt",
+      "ref": null,
+      "name": "63 Osthang Einfahrt",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 2689,
+      "map_length_m": 1340,
+      "map_bottom_m": 1850,
+      "map_top_m": 2174
+    },
+    {
+      "id": "slope-64-st-christoph",
+      "ref": null,
+      "name": "64 St. Christoph",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 3516,
+      "map_length_m": 2980,
+      "map_bottom_m": 1772,
+      "map_top_m": 2168
     },
     {
       "id": "slope-65-maiensee",
@@ -2088,18 +2112,6 @@
       "map_top_m": 2275
     },
     {
-      "id": "slope-102-rauztobel",
-      "ref": null,
-      "name": "102 Rauztobel",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 2530,
-      "map_length_m": 2790,
-      "map_bottom_m": 1386,
-      "map_top_m": 1710
-    },
-    {
       "id": "slope-103-mittelstationrauz-stuben",
       "ref": null,
       "name": "103 Mittelstation–Rauz-Stuben",
@@ -2196,18 +2208,6 @@
       "map_top_m": 1521
     },
     {
-      "id": "slope-piste-rauzlift",
-      "ref": null,
-      "name": "Piste Rauzlift",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "slope-piste-fun-slope",
       "ref": null,
       "name": "Piste Fun Slope",
@@ -2292,6 +2292,18 @@
       "map_top_m": 2242
     },
     {
+      "id": "slope-127-trittalp",
+      "ref": null,
+      "name": "127 Trittalp",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 402,
+      "map_length_m": 410,
+      "map_bottom_m": 1874,
+      "map_top_m": 1950
+    },
+    {
       "id": "slope-128-ubungshang",
       "ref": null,
       "name": "128 Übungshang",
@@ -2352,16 +2364,16 @@
       "map_top_m": 1918
     },
     {
-      "id": "slope-203-osthang",
+      "id": "slope-207-hinterwies-rud-alpe",
       "ref": null,
-      "name": "203 Osthang",
-      "difficulty": "ski_route",
+      "name": "207 Hinterwies-Rud Alpe",
+      "difficulty": "easy",
       "colour": null,
       "status": "open",
-      "length_m": 1257,
-      "map_length_m": 940,
-      "map_bottom_m": 1821,
-      "map_top_m": 2124
+      "length_m": 1441,
+      "map_length_m": 1210,
+      "map_bottom_m": 1476,
+      "map_top_m": 1663
     },
     {
       "id": "slope-208-waldabfahrt-oberlech",
@@ -2376,6 +2388,18 @@
       "map_top_m": 1797
     },
     {
+      "id": "slope-209-slalomhang",
+      "ref": null,
+      "name": "209 Slalomhang",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": 700,
+      "map_length_m": 930,
+      "map_bottom_m": 1684,
+      "map_top_m": 1834
+    },
+    {
       "id": "slope-218-fluhen",
       "ref": null,
       "name": "218 Flühen",
@@ -2386,6 +2410,18 @@
       "map_length_m": 920,
       "map_bottom_m": 1444,
       "map_top_m": 1519
+    },
+    {
+      "id": "slope-240-mohnenmahder",
+      "ref": null,
+      "name": "240 Mohnenmähder",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": 1350,
+      "map_length_m": 1250,
+      "map_bottom_m": 1868,
+      "map_top_m": 2116
     },
     {
       "id": "slope-243-weibermahd",
@@ -2446,18 +2482,6 @@
       "map_length_m": 1550,
       "map_bottom_m": 2080,
       "map_top_m": 2242
-    },
-    {
-      "id": "slope-127-trittalp",
-      "ref": null,
-      "name": "127 Trittalp",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 402,
-      "map_length_m": 410,
-      "map_bottom_m": 1874,
-      "map_top_m": 1950
     },
     {
       "id": "slope-129-tobelmahder",
@@ -2844,6 +2868,18 @@
       "map_top_m": 2165
     },
     {
+      "id": "slope-203-osthang",
+      "ref": null,
+      "name": "203 Osthang",
+      "difficulty": "ski_route",
+      "colour": null,
+      "status": "closed",
+      "length_m": 1257,
+      "map_length_m": 940,
+      "map_bottom_m": 1821,
+      "map_top_m": 2124
+    },
+    {
       "id": "slope-204-nordhang",
       "ref": null,
       "name": "204 Nordhang",
@@ -2854,30 +2890,6 @@
       "map_length_m": 480,
       "map_bottom_m": 2062,
       "map_top_m": 2166
-    },
-    {
-      "id": "slope-207-hinterwies-rud-alpe",
-      "ref": null,
-      "name": "207 Hinterwies-Rud Alpe",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1441,
-      "map_length_m": 1210,
-      "map_bottom_m": 1476,
-      "map_top_m": 1663
-    },
-    {
-      "id": "slope-209-slalomhang",
-      "ref": null,
-      "name": "209 Slalomhang",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 700,
-      "map_length_m": 930,
-      "map_bottom_m": 1684,
-      "map_top_m": 1834
     },
     {
       "id": "slope-210-grubenalpe-oberlech-lech",
@@ -3130,18 +3142,6 @@
       "map_length_m": 480,
       "map_bottom_m": 1861,
       "map_top_m": 2015
-    },
-    {
-      "id": "slope-240-mohnenmahder",
-      "ref": null,
-      "name": "240 Mohnenmähder",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1350,
-      "map_length_m": 1250,
-      "map_bottom_m": 1868,
-      "map_top_m": 2116
     },
     {
       "id": "slope-241-bergeralpe",
