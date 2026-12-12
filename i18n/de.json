@@ -516,22 +516,17 @@
   "Top": "Berg",
   "Bottom": "Tal",
   "Today": "Heute",
-  "Snowfall": "Neuschnee",
-  "Strongest gusts": "Stärkste Böen",
   "wind {speed} km/h": "Wind {speed} km/h",
   "freezing level {height} m": "Nullgradgrenze {height} m",
   "Freezing level 9:00–17:00: {range} m": "Nullgradgrenze 9:00–17:00: {range} m",
   "lowest in the night after: {height} m": "am niedrigsten in der Nacht danach: {height} m",
-  "More than a week ahead: less certain": "Mehr als eine Woche entfernt: weniger sicher",
-  "at {time}": "um {time}",
-  "Snow in 7 days": "Schnee in 7 Tagen",
   "Weather forecast": "Wetterprognose",
   "A model forecast for the resort, not its own report. Updated {time}.": "Eine Modellprognose für das Skigebiet, nicht sein eigener Bericht. Aktualisiert {time}.",
   "Weather data by Open-Meteo.com": "Wetterdaten von Open-Meteo.com",
   "Weather": "Wetter",
   "about-weather": {
-    "text": "Die Seiten der Skigebiete zeigen eine 14-Tage-Prognose von <a href=\"https://open-meteo.com/\">Open-Meteo</a>, dreimal täglich nach den neuen Läufen der Wettermodelle gelesen, getrennt von den Berichten: die Prognose eines Wettermodells für Berg und Tal des Skigebiets, oder nur für seinen Ort, wenn diese nicht bekannt sind. Sie ist nicht der Bericht des Skigebiets. Auch die aktuellen Werte stammen vom Modell, für die laufende Stunde, mit der Nullgradgrenze, wo das Modell eine angibt (nicht in Norwegen, Schweden und Finnland); jeder Tag zeigt die höchste Nullgradgrenze zwischen 9:00 und 17:00. Die Tage gelten in der Zeitzone des Skigebiets, und die mehr als eine Woche entfernten sind weniger sicher.",
-    "en": "ee2ca0c5"
+    "text": "Die Seiten der Skigebiete zeigen eine 14-Tage-Prognose von <a href=\"https://open-meteo.com/\">Open-Meteo</a>, dreimal täglich nach den neuen Läufen der Wettermodelle gelesen, getrennt von den Berichten: die Prognose eines Wettermodells für Berg und Tal des Skigebiets, oder nur für seinen Ort, wenn diese nicht bekannt sind. Sie ist nicht der Bericht des Skigebiets. Auch die aktuellen Werte stammen vom Modell, für die laufende Stunde, mit der Nullgradgrenze, wo das Modell eine angibt (nicht in Norwegen, Schweden und Finnland); jeder Tag zeigt die höchste Nullgradgrenze zwischen 9:00 und 17:00. Die Tage gelten in der Zeitzone des Skigebiets, und die mehr als eine Woche entfernten sind weniger sicher. Böen über 60 km/h sind hervorgehoben: Lifte am Berg können dann stillstehen.",
+    "en": "80f3fecc"
   },
   "Could not load the ski area ({message}).": "Skigebietsverbund konnte nicht geladen werden ({message}).",
   "No ski area given.": "Kein Skigebietsverbund angegeben.",
@@ -1124,5 +1119,48 @@
   "As of {time}, {name} has no current report.": "Stand {time}: Für {name} gibt es keinen aktuellen Bericht.",
   "{open} of {total} km of slopes": "{open} von {total} km Pisten",
   "{cm} cm of snow on the mountain": "{cm} cm Schnee am Berg",
-  "{cm} cm of fresh snow": "{cm} cm Neuschnee"
+  "{cm} cm of fresh snow": "{cm} cm Neuschnee",
+  "By type": "Nach Typ",
+  "By difficulty": "Nach Schwierigkeit",
+  "{n} lifts|size": {
+    "one": "{n} Lift",
+    "other": "{n} Lifte"
+  },
+  "{n} slopes|size": {
+    "one": "{n} Piste",
+    "other": "{n} Pisten"
+  },
+  "Closed now": "Derzeit geschlossen",
+  "as the resort announced it": "laut Ankündigung des Skigebiets",
+  "{change} since yesterday": "{change} seit gestern",
+  "{change} lifts|change": {
+    "one": "{change} Lift",
+    "other": "{change} Lifte"
+  },
+  "{change} slopes|change": {
+    "one": "{change} Piste",
+    "other": "{change} Pisten"
+  },
+  "Since yesterday: {changes}": "Seit gestern: {changes}",
+  "Resort website": "Website des Skigebiets",
+  "Forecast: {cm} cm of new snow in 7 days": "Prognose: {cm} cm Neuschnee in 7 Tagen",
+  "Forecast: no new snow in 7 days": "Prognose: kein Neuschnee in 7 Tagen",
+  "Weather|forecast": "Wetter",
+  "Temperature": "Temperatur",
+  "max / min": "max. / min.",
+  "Snow|forecast": "Schnee",
+  "Wind gusts": "Windböen",
+  "Freezing level|row": "Nullgradgrenze",
+  "by day": "tagsüber",
+  "gusts up to {speed}": "Böen bis {speed}",
+  "0° at {height}": "0° auf {height}",
+  "today": "heute",
+  "Most snow:": "Am meisten Schnee:",
+  "No snow in the forecast for the week.": "Für diese Woche ist kein Schnee vorhergesagt.",
+  "Strong wind (gusts above {speed} km/h):": "Starker Wind (Böen über {speed} km/h):",
+  "lifts at the top may stop": "Lifte am Berg können stillstehen",
+  "The week after: less certain": "Die Woche danach: weniger sicher",
+  "The next {n} days": "Die nächsten {n} Tage",
+  "Now · forecast for {time}": "Jetzt · Prognose für {time}",
+  "New snow in 7 days": "Neuschnee in 7 Tagen"
 }

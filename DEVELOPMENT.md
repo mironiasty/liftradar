@@ -497,7 +497,7 @@ The page itself is drawn by its own module (`assets/resort.js` and what it impor
 ([linkedom](https://github.com/WebReflection/linkedom), only in the build: the pages load no npm package), with
 `window.PRERENDER` set and `fetch` reading the data's files. Everything but the map and the charts is in the HTML
 (the lifts and slopes by type, their full lists from the details file, the forecast, the stations, the avalanche
-bulletin, the change history, the groups, or the resorts nearby for a resort in no group, which only these pages have), so the page shows at
+bulletin, the change history, the change since yesterday (from the history: the run nearest to 24 hours before), the groups, or the resorts nearby for a resort in no group, which only these pages have), so the page shows at
 once, before its scripts run and without fetching the data, and link previews have it too. The page carries the files it was drawn from (the resort, its
 details and forecast, `<script type="application/json" id="resort-data">`): in the browser `resort.js` draws it again
 from them, the same, rather than reading them again, with what only works there (the map, the charts, the

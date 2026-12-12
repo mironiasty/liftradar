@@ -541,22 +541,17 @@
   "Top": "Nahoře",
   "Bottom": "Dole",
   "Today": "Dnes",
-  "Snowfall": "Sněžení",
-  "Strongest gusts": "Nejsilnější nárazy",
   "wind {speed} km/h": "vítr {speed} km/h",
   "freezing level {height} m": "nulová izoterma {height} m",
   "Freezing level 9:00–17:00: {range} m": "Nulová izoterma 9:00–17:00: {range} m",
   "lowest in the night after: {height} m": "nejnižší v následující noci: {height} m",
-  "More than a week ahead: less certain": "Víc než týden dopředu: méně jisté",
-  "at {time}": "v {time}",
-  "Snow in 7 days": "Sníh za 7 dní",
   "Weather forecast": "Předpověď počasí",
   "A model forecast for the resort, not its own report. Updated {time}.": "Předpověď meteorologického modelu pro středisko, ne jeho vlastní hlášení. Aktualizace: {time}.",
   "Weather data by Open-Meteo.com": "Data o počasí: Open-Meteo.com",
   "Weather": "Počasí",
   "about-weather": {
-    "text": "Stránky středisek ukazují 14denní předpověď z <a href=\"https://open-meteo.com/\">Open-Meteo</a>, stahovanou třikrát denně po nových bězích meteorologických modelů, odděleně od hlášení: předpověď modelu pro horní a dolní část střediska, nebo, když je neznáme, pro samotnou jeho polohu. Není to hlášení střediska. Aktuální podmínky také pocházejí z modelu, pro aktuální hodinu, s nulovou izotermou tam, kde ji model uvádí (ne v Norsku, Švédsku a Finsku); u každého dne je nejvyšší nulová izoterma mezi 9:00 a 17:00. Dny se počítají v časovém pásmu střediska a ty, které jsou víc než týden dopředu, jsou méně jisté.",
-    "en": "ee2ca0c5"
+    "text": "Stránky středisek ukazují 14denní předpověď z <a href=\"https://open-meteo.com/\">Open-Meteo</a>, stahovanou třikrát denně po nových bězích meteorologických modelů, odděleně od hlášení: předpověď modelu pro horní a dolní část střediska, nebo, když je neznáme, pro samotnou jeho polohu. Není to hlášení střediska. Aktuální podmínky také pocházejí z modelu, pro aktuální hodinu, s nulovou izotermou tam, kde ji model uvádí (ne v Norsku, Švédsku a Finsku); u každého dne je nejvyšší nulová izoterma mezi 9:00 a 17:00. Dny se počítají v časovém pásmu střediska a ty, které jsou víc než týden dopředu, jsou méně jisté. Nárazy větru nad 60 km/h jsou zvýrazněné: vleky nahoře se při nich mohou zastavit.",
+    "en": "80f3fecc"
   },
   "Could not load the ski area ({message}).": "Lyžařskou oblast se nepodařilo načíst ({message}).",
   "No ski area given.": "Nebyla zadána lyžařská oblast.",
@@ -1177,5 +1172,56 @@
   "As of {time}, {name} has no current report.": "Stav {time}: středisko {name} nemá aktuální hlášení.",
   "{open} of {total} km of slopes": "{open} z {total} km sjezdovek",
   "{cm} cm of snow on the mountain": "{cm} cm sněhu nahoře",
-  "{cm} cm of fresh snow": "{cm} cm nového sněhu"
+  "{cm} cm of fresh snow": "{cm} cm nového sněhu",
+  "By type": "Podle typu",
+  "By difficulty": "Podle obtížnosti",
+  "{n} lifts|size": {
+    "one": "{n} vlek",
+    "few": "{n} vleky",
+    "many": "{n} vleku",
+    "other": "{n} vleků"
+  },
+  "{n} slopes|size": {
+    "one": "{n} sjezdovka",
+    "few": "{n} sjezdovky",
+    "many": "{n} sjezdovky",
+    "other": "{n} sjezdovek"
+  },
+  "Closed now": "Středisko je teď zavřené",
+  "as the resort announced it": "podle oznámení střediska",
+  "{change} since yesterday": "{change} od včera",
+  "{change} lifts|change": {
+    "one": "{change} vlek",
+    "few": "{change} vleky",
+    "many": "{change} vleku",
+    "other": "{change} vleků"
+  },
+  "{change} slopes|change": {
+    "one": "{change} sjezdovka",
+    "few": "{change} sjezdovky",
+    "many": "{change} sjezdovky",
+    "other": "{change} sjezdovek"
+  },
+  "Since yesterday: {changes}": "Od včera: {changes}",
+  "Resort website": "Web střediska",
+  "Forecast: {cm} cm of new snow in 7 days": "Předpověď: {cm} cm nového sněhu za 7 dní",
+  "Forecast: no new snow in 7 days": "Předpověď: žádný nový sníh za 7 dní",
+  "Weather|forecast": "Počasí",
+  "Temperature": "Teplota",
+  "max / min": "max. / min.",
+  "Snow|forecast": "Sníh",
+  "Wind gusts": "Nárazy větru",
+  "Freezing level|row": "Nulová izoterma",
+  "by day": "přes den",
+  "gusts up to {speed}": "nárazy až {speed}",
+  "0° at {height}": "0° ve {height}",
+  "today": "dnes",
+  "Most snow:": "Nejvíc sněhu:",
+  "No snow in the forecast for the week.": "Předpověď na tento týden sníh nečeká.",
+  "Strong wind (gusts above {speed} km/h):": "Silný vítr (nárazy nad {speed} km/h):",
+  "lifts at the top may stop": "vleky nahoře se mohou zastavit",
+  "The week after: less certain": "Další týden: méně jistá předpověď",
+  "The next {n} days": "Dalších {n} dní",
+  "Now · forecast for {time}": "Teď · předpověď na {time}",
+  "New snow in 7 days": "Nový sníh za 7 dní"
 }

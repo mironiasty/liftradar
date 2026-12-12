@@ -82,12 +82,16 @@ function daysFromToday(point) {
 // Days after the first week: a forecast that far ahead is less certain, and shown so.
 const SURE_DAYS = 7;
 
-// The day's freezing level, 9:00 to 17:00 (null in a file from before 6.12.2026, and in Norway, Sweden and Finland).
+// Gusts above this blow at the top: lifts there may stop. Marked in the forecast.
+const WINDY_KMH = 60;
+
+// The day's freezing level, 9:00 to 17:00 (null in a file from before 6.12.2026, and in Norway, Sweden and Finland):
+// its highest, with the range and the night's lowest in its title.
 /** @param {WeatherDay} d */
 function dayFreezing(d) {
   const low = d.freezing_level_day_min_m ?? null;
   const high = d.freezing_level_day_max_m ?? null;
-  if (high === null || low === null) return el("div", { class: "freezing meta" }, "–");
+  if (high === null || low === null) return { text: "–", title: "" };
   const night = d.freezing_level_night_min_m ?? null;
   const title = [
     t("Freezing level 9:00–17:00: {range} m", { range: low === high ? `${high}` : `${low}–${high}` }),
@@ -95,67 +99,213 @@ function dayFreezing(d) {
   ]
     .filter(Boolean)
     .join(", ");
-  return el("div", { class: "freezing meta", title }, el("span", { class: "zero" }, "0°"), ` ${high} m`);
+  return { text: `${high} m`, title };
+}
+
+// A day of the forecast as the table and the list show it.
+/** @param {WeatherDay} d @param {string | undefined} today */
+function dayFacts(d, today) {
+  const snow = d.snowfall_cm ?? 0;
+  const gusts = d.wind_gusts_max_kmh;
+  return {
+    d,
+    today: d.date === today,
+    weekday: d.date === today ? t("Today") : capitalized(forecastDate(d.date, { weekday: "short" })),
+    date: forecastDate(d.date, { day: "numeric", month: "numeric" }),
+    snow,
+    // Under half a centimetre: some, though not a whole one (and not in the week's total).
+    amount: snow >= 0.5 ? `${Math.round(snow)} cm` : snow > 0 ? "<1 cm" : null,
+    gusts: gusts !== null ? `${Math.round(gusts)} km/h` : "–",
+    windy: gusts !== null && gusts > WINDY_KMH,
+    freezing: dayFreezing(d),
+  };
+}
+
+// The days' snowfall as a bar, on one scale for the days shown together, so a bar shows how much more one day brings.
+/** @param {number} snow @param {number} most @param {"height" | "width"} side */
+const snowBar = (snow, most, side) =>
+  el("span", {
+    class: `bar${snow < 0.5 ? " trace" : ""}`,
+    style: snow >= 0.5 ? `${side}:${Math.max(10, (100 * snow) / most)}%` : snow > 0 ? `${side}:3px` : `${side}:0`,
+  });
+
+// The days as a table, a column a day and a row for each value, with its name: wide screens.
+/** @param {ReturnType<typeof dayFacts>[]} days @param {number} most */
+function dayTable(days, most) {
+  const cell = (/** @type {ReturnType<typeof dayFacts>} */ f, /** @type {any[]} */ ...content) =>
+    el("td", f.today ? { class: "today" } : {}, ...content);
+  const row = (
+    /** @type {string} */ name,
+    /** @type {string} */ note,
+    /** @type {(f: ReturnType<typeof dayFacts>) => HTMLElement} */ make,
+  ) => el("tr", {}, el("th", { scope: "row" }, name, note ? el("small", {}, note) : ""), ...days.map(make));
+  return el(
+    "table",
+    { class: "fc-table" },
+    el(
+      "thead",
+      {},
+      el(
+        "tr",
+        {},
+        el("td", {}),
+        ...days.map((f) =>
+          el("th", { scope: "col", class: f.today ? "today" : "" }, el("b", {}, f.weekday), el("small", {}, f.date)),
+        ),
+      ),
+    ),
+    el(
+      "tbody",
+      {},
+      el(
+        "tr",
+        { class: "icons" },
+        el("th", { scope: "row" }, el("span", { class: "sr-only" }, t("Weather|forecast"))),
+        ...days.map((f) =>
+          cell(f, weatherIcon(f.d.weather_code, 30), el("small", {}, weatherKind(f.d.weather_code)?.name ?? "")),
+        ),
+      ),
+      row(t("Temperature"), t("max / min"), (f) =>
+        cell(
+          f,
+          el("b", {}, degrees(f.d.temperature_max_c)),
+          " ",
+          el("span", { class: "min" }, degrees(f.d.temperature_min_c)),
+        ),
+      ),
+      row(t("Snow|forecast"), "", (f) =>
+        cell(
+          f,
+          el(
+            "div",
+            { class: `snowfall${f.amount ? " some" : ""}` },
+            snowBar(f.snow, most, "height"),
+            el("span", { class: "amount" }, f.amount ?? "–"),
+          ),
+        ),
+      ),
+      row(t("Wind gusts"), "", (f) => cell(f, el("span", f.windy ? { class: "windy" } : {}, f.gusts))),
+      row(t("Freezing level|row"), t("by day"), (f) =>
+        cell(f, el("span", f.freezing.title ? { title: f.freezing.title } : {}, f.freezing.text)),
+      ),
+    ),
+  );
+}
+
+// The days as a list, a row a day: narrow screens, where seven columns don't fit.
+/** @param {ReturnType<typeof dayFacts>[]} days @param {number} most */
+function dayList(days, most) {
+  return el(
+    "ul",
+    { class: "fc-list" },
+    ...days.map((f) =>
+      el(
+        "li",
+        f.today ? { class: "today" } : {},
+        el("div", { class: "fl-day" }, el("b", {}, f.weekday), el("small", {}, f.date)),
+        weatherIcon(f.d.weather_code, 30),
+        el(
+          "div",
+          { class: "fl-temp" },
+          el("b", {}, degrees(f.d.temperature_max_c)),
+          " ",
+          el("span", { class: "min" }, degrees(f.d.temperature_min_c)),
+        ),
+        el(
+          "div",
+          { class: `fl-snow${f.amount ? " some" : ""}` },
+          ...(f.amount
+            ? [snowBar(f.snow, most, "width"), el("b", {}, f.amount)]
+            : [el("span", { class: "meta" }, t("no snow"))]),
+        ),
+        el(
+          "div",
+          { class: "fl-meta meta" },
+          el("span", f.windy ? { class: "windy" } : {}, t("gusts up to {speed}", { speed: f.gusts })),
+          " · ",
+          el(
+            "span",
+            f.freezing.title ? { title: f.freezing.title } : {},
+            t("0° at {height}", { height: f.freezing.text }),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+// The week in a sentence or two: the day with the most snow, and the windy days.
+/** @param {ReturnType<typeof dayFacts>[]} week */
+function weekSummary(week) {
+  const when = (/** @type {ReturnType<typeof dayFacts>} */ f) =>
+    f.today ? t("today") : `${f.weekday.toLowerCase()} ${f.date}`;
+  const snowiest = week.reduce((a, b) => (b.snow > a.snow ? b : a), week[0]);
+  const windy = week.filter((f) => f.windy);
+  return el(
+    "p",
+    { class: "fc-sum" },
+    ...(snowiest && snowiest.snow >= 0.5
+      ? [t("Most snow:"), " ", el("b", {}, `${when(snowiest)}, ${snowiest.amount}`)]
+      : [t("No snow in the forecast for the week.")]),
+    ...(windy.length
+      ? [
+          el("br", {}),
+          t("Strong wind (gusts above {speed} km/h):", { speed: WINDY_KMH }),
+          " ",
+          el("b", {}, new Intl.ListFormat(LANG).format(windy.map(when))),
+          ` – ${t("lifts at the top may stop")}`,
+        ]
+      : []),
+  );
 }
 
 /** @param {WeatherPoint} point */
 function forecastDays(point) {
   const { today, days } = daysFromToday(point);
-  // The days' snowfall on one scale, so a bar shows how much more one day brings than another.
-  const most = Math.max(1, ...days.map((d) => d.snowfall_cm ?? 0));
-  return el(
-    "div",
-    { class: "days" },
-    ...days.map((d, i) => {
-      const snow = d.snowfall_cm ?? 0;
-      const far = i >= SURE_DAYS;
-      return el(
-        "div",
-        far
-          ? { class: "day far", title: t("More than a week ahead: less certain") }
-          : { class: `day${d.date === today ? " today" : ""}` },
-        el(
-          "div",
-          { class: "weekday" },
-          d.date === today ? t("Today") : capitalized(forecastDate(d.date, { weekday: "short" })),
-        ),
-        el("div", { class: "date meta" }, forecastDate(d.date, { day: "numeric", month: "numeric" })),
-        weatherIcon(d.weather_code),
-        el(
-          "div",
-          { class: "temps" },
-          el("b", {}, degrees(d.temperature_max_c)),
-          " ",
-          el("span", {}, degrees(d.temperature_min_c)),
-        ),
-        el(
-          "div",
-          { class: `snowfall${snow >= 0.5 ? " some" : snow > 0 ? " trace" : ""}`, title: t("Snowfall") },
-          el("span", {
-            class: "bar",
-            style: snow >= 0.5 ? `height:${Math.max(8, (100 * snow) / most)}%` : snow > 0 ? "height:3px" : "height:0",
-          }),
-          // Under half a centimetre: some, though not a whole one (and not in the week's total).
-          el("span", { class: "amount" }, snow >= 0.5 ? `${Math.round(snow)} cm` : snow > 0 ? "<1 cm" : "–"),
-        ),
-        el(
-          "div",
-          { class: "gusts meta", title: t("Strongest gusts") },
-          d.wind_gusts_max_kmh !== null ? `${Math.round(d.wind_gusts_max_kmh)} km/h` : "–",
-        ),
-        dayFreezing(d),
-      );
-    }),
-  );
+  const facts = days.map((d) => dayFacts(d, today));
+  const week = facts.slice(0, SURE_DAYS);
+  const later = facts.slice(SURE_DAYS);
+  /** @param {ReturnType<typeof dayFacts>[]} shown */
+  const block = (shown) => {
+    const most = Math.max(1, ...shown.map((f) => f.snow));
+    return [dayTable(shown, most), dayList(shown, most)];
+  };
+  const parts = [weekSummary(week), ...block(week)];
+  if (later.length) {
+    const more = el(
+      "div",
+      { class: "fc-later", id: "forecast-later", hidden: "" },
+      el("h3", {}, t("The week after: less certain")),
+      ...block(later),
+    );
+    const button = el(
+      "button",
+      { type: "button", class: "pill fc-more", "aria-expanded": "false", "aria-controls": "forecast-later" },
+      t("The next {n} days", { n: later.length }),
+      el("span", { "aria-hidden": "true" }, " ▾"),
+    );
+    button.addEventListener("click", () => {
+      more.hidden = !more.hidden;
+      button.setAttribute("aria-expanded", String(!more.hidden));
+    });
+    parts.push(button, more);
+  }
+  return el("div", { class: "fc" }, ...parts);
+}
+
+// The new snow the forecast gives for the first week: the days' amounts as shown, added up (a day under half a
+// centimetre shows none).
+/** @param {WeatherPoint} point */
+export function weekSnow(point) {
+  return daysFromToday(point)
+    .days.slice(0, SURE_DAYS)
+    .reduce((sum, d) => sum + ((d.snowfall_cm ?? 0) >= 0.5 ? Math.round(d.snowfall_cm ?? 0) : 0), 0);
 }
 
 /** @param {WeatherPoint} point */
 function forecastNow(point) {
   const now = currentHour(point);
-  // The days' amounts as shown, added up: a day under half a centimetre shows none.
-  const week = daysFromToday(point)
-    .days.slice(0, SURE_DAYS)
-    .reduce((sum, d) => sum + ((d.snowfall_cm ?? 0) >= 0.5 ? Math.round(d.snowfall_cm ?? 0) : 0), 0);
+  const week = weekSnow(point);
   return el(
     "div",
     { class: "now" },
@@ -163,6 +313,8 @@ function forecastNow(point) {
     el(
       "div",
       {},
+      // The hour's forecast, not a measurement: said so, with its hour.
+      now ? el("div", { class: "label" }, t("Now · forecast for {time}", { time: now.time.slice(11, 16) })) : "",
       el("div", { class: "now-temp" }, degrees(now?.temperature_c)),
       el(
         "div",
@@ -174,7 +326,6 @@ function forecastNow(point) {
           now && "freezing_level_m" in now && present(now.freezing_level_m)
             ? t("freezing level {height} m", { height: now.freezing_level_m })
             : null,
-          now ? t("at {time}", { time: now.time.slice(11, 16) }) : null,
         ]
           .filter(Boolean)
           .join(" · "),
@@ -183,20 +334,15 @@ function forecastNow(point) {
     el(
       "div",
       { class: "week" },
-      el("div", { class: "label" }, t("Snow in 7 days")),
-      el(
-        "div",
-        { class: `week-snow${week >= 0.5 ? " fresh" : ""}` },
-        week >= 0.5 ? `${Math.round(week)}` : "0",
-        el("small", {}, " cm"),
-      ),
+      el("div", { class: "label" }, t("New snow in 7 days")),
+      el("div", { class: `week-snow${week ? " fresh" : ""}` }, String(week), el("small", {}, " cm")),
     ),
   );
 }
 
 // The card, filled once the file is in (or from the file given: the page built for the resort has it); removed when
 // the resort has none (no location, or no forecast for a day).
-/** @param {Resort} r @param {HTMLElement} card @param {ResortWeather | null} [given] */
+/** @param {Resort} r @param {HTMLElement} card @param {ResortWeather | null} [given] @returns {Promise<ResortWeather>} */
 export async function weatherCard(r, card, given = null) {
   /** @type {ResortWeather} */
   let w;
@@ -246,4 +392,5 @@ export async function weatherCard(r, card, given = null) {
     ),
   );
   card.hidden = false;
+  return w;
 }

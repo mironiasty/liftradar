@@ -4,7 +4,7 @@
 
 // Black slopes' colour: black in both themes, as on the slope maps (resort.css edges the squares in dark mode).
 
-import { capitalized, pair, present } from "./format.js";
+import { capitalized, number, pair, present } from "./format.js";
 import { t } from "./i18n.js";
 export const SLOPE_BLACK = "#111";
 
@@ -50,7 +50,9 @@ export function liftsAndSlopes(r) {
   const parts = [];
   if (lifts?.total) parts.push(t("{n} lifts", { n: open ? pair(lifts.open, lifts.total) : lifts.total }));
   if (slopes?.total_km) {
-    parts.push(open ? pair(slopes.open_km, slopes.total_km, " km") : t("{km} km of slopes", { km: slopes.total_km }));
+    parts.push(
+      open ? pair(slopes.open_km, slopes.total_km, " km") : t("{km} km of slopes", { km: number(slopes.total_km) }),
+    );
   } else if (slopes?.total) {
     parts.push(t("{n} slopes", { n: open ? pair(slopes.open, slopes.total) : slopes.total }));
   }

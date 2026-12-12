@@ -79,7 +79,7 @@ export function stations(list) {
   );
   return el(
     "section",
-    { class: "card" },
+    { class: "card stations" },
     el("h2", {}, t("Measuring points")),
     el(
       "div",

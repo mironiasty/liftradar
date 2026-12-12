@@ -6,13 +6,13 @@ import { chart } from "./chart.js";
 import { historyPath, loadGroups, loadIndex, resortKey, resortPath } from "./data.js";
 import { closeOnOutside, el } from "./dom.js";
 import { favoriteButton } from "./favorites.js";
-import { pair, present } from "./format.js";
+import { number, pair, present } from "./format.js";
 import { countryName, DATE_LOCALE, dateFormat, LANG, t, viennaTime } from "./i18n.js";
 import { areaPage, backLink, countryPagePath, moveTo, resortOnMap, resortPage } from "./pages.js";
 import { breakdown, label, listsDrawn, stations } from "./resort-lists.js";
 import { mapItemsReady, resortMap } from "./resort-map.js";
 import { liftsCard, timelineCard } from "./resort-timeline.js";
-import { weatherCard } from "./resort-weather.js";
+import { weatherCard, weekSnow } from "./resort-weather.js";
 import {
   dangerName,
   mainCountry,
@@ -58,13 +58,43 @@ function requested() {
 
 const cm = (v) => (present(v) ? [String(v), el("small", {}, " cm")] : "–");
 
+// Where the mountain's and the valley's depths were measured: the fetcher takes them from the highest and the lowest
+// station with a depth (summarize_stations in the fetcher's report.py); null when a station has no elevation.
+/** @param {Resort["snow"]} snow */
+function snowElevations(snow) {
+  const measured = (snow.stations ?? []).filter((s) => present(s.depth_cm));
+  if (!measured.length || !measured.every((s) => present(s.elevation_m))) return { top: null, bottom: null };
+  const heights = measured.map((s) => /** @type {number} */ (s.elevation_m));
+  return { top: Math.max(...heights), bottom: measured.length > 1 ? Math.min(...heights) : null };
+}
+/** @param {string} label @param {number | null} m */
+const withElevation = (label, m) =>
+  present(m) ? el("span", {}, label, el("span", { class: "elev" }, ` · ${m} m`)) : label;
+
+// The lifts' and slopes' tiles lead to their counts by type and difficulty (the breakdown card, id="breakdown"): the
+// whole tile is the link, this its text. By the page's own address: the page's <base> is its language's folder.
+/** @param {Resort} r @param {string} text */
+const toBreakdown = (r, text) =>
+  el(
+    "a",
+    { class: "tile-link", href: `${resortPage(r)}#breakdown` },
+    text,
+    el("span", { "aria-hidden": "true" }, " ↓"),
+  );
+
+// Filled with the change since yesterday once the history is in (sinceYesterday()).
+/** @param {"lifts" | "slopes"} key */
+const deltaSlot = (key) => el("span", { class: "delta", "data-delta": key });
+
 /** @param {Resort} r */
 function tiles(r) {
+  if (r.status === "closed") return closedSummary(r);
   const { snow, lifts, slopes, avalanche } = r;
   // Bars and shares only for open resorts: elsewhere open counts are 0 or not reported.
   const active = statusKey(r) === "open";
   const share = (open, total) =>
     active && present(open) && total ? t("{share}% open", { share: Math.round((100 * open) / total) }) : null;
+  const elevations = snowElevations(snow);
   const lastSnowfall = snow.last_snowfall
     ? t("Last snowfall {date}", { date: viennaTime(snow.last_snowfall, { dateStyle: "medium" }) })
     : null;
@@ -86,30 +116,39 @@ function tiles(r) {
     el(
       "div",
       { class: "tiles key" },
-      tile(
-        t("Lifts"),
-        pair(lifts?.open, lifts?.total),
-        active && lifts?.total ? meter(lifts.open, lifts.total) : null,
-        share(lifts?.open, lifts?.total),
+      linked(
+        tile(
+          t("Lifts"),
+          pair(lifts?.open, lifts?.total),
+          active && lifts?.total ? meter(lifts.open, lifts.total) : null,
+          noteWith(share(lifts?.open, lifts?.total), active ? deltaSlot("lifts") : null),
+        ),
+        r.lifts_by_type ? toBreakdown(r, t("By type")) : null,
       ),
-      tile(
-        t("Slopes"),
-        present(slopes?.open) || present(slopes?.total)
-          ? pair(slopes?.open, slopes?.total)
-          : pair(slopes?.open_km, slopes?.total_km, " km"),
-        active && slopes?.total ? meter(slopes.open, slopes.total) : null,
-        present(slopes?.open) || present(slopes?.total)
-          ? present(slopes?.total_km)
-            ? pair(slopes?.open_km, slopes?.total_km, " km")
-            : null
-          : null,
+      linked(
+        tile(
+          t("Slopes"),
+          present(slopes?.open) || present(slopes?.total)
+            ? pair(slopes?.open, slopes?.total)
+            : pair(slopes?.open_km, slopes?.total_km, " km"),
+          active && slopes?.total ? meter(slopes.open, slopes.total) : null,
+          noteWith(
+            present(slopes?.open) || present(slopes?.total)
+              ? present(slopes?.total_km)
+                ? pair(slopes?.open_km, slopes?.total_km, " km")
+                : null
+              : null,
+            active ? deltaSlot("slopes") : null,
+          ),
+        ),
+        r.slopes_by_difficulty ? toBreakdown(r, t("By difficulty")) : null,
       ),
     ),
     el(
       "div",
       { class: "tiles" },
-      tile(t("Mountain"), cm(snow.mountain_cm), snow.condition),
-      tile(t("Valley"), cm(snow.valley_cm)),
+      tile(withElevation(t("Mountain"), elevations.top), cm(snow.mountain_cm), snow.condition),
+      tile(withElevation(t("Valley"), elevations.bottom), cm(snow.valley_cm)),
       tile(
         t("Fresh snow"),
         snow.fresh_cm ? el("span", { class: "fresh" }, `+${snow.fresh_cm}`, el("small", {}, " cm")) : cm(snow.fresh_cm),
@@ -118,6 +157,121 @@ function tiles(r) {
       tile(t("Avalanche danger"), danger, avalanche?.region),
     ),
   );
+}
+
+// A tile's note with the change since yesterday after it (empty until the history is in).
+/** @param {string | null} text @param {HTMLElement | null} slot */
+function noteWith(text, slot) {
+  if (!slot) return text;
+  return el("div", { class: "note" }, text ?? "", slot);
+}
+/** @param {HTMLElement} tile @param {HTMLElement | null} link */
+function linked(tile, link) {
+  if (!link) return tile;
+  tile.classList.add("linked");
+  tile.prepend(link);
+  return tile;
+}
+
+// A closed resort: rather than tiles of dashes and zeros (no depths are shown for it, its counts are 0), what's
+// known: how large it is, when it opens if it said, the avalanche danger, and the new snow forecast for the week
+// (filled once the forecast is in: data-part="closed-snow").
+/** @param {Resort} r */
+function closedSummary(r) {
+  const { lifts, slopes, avalanche, season } = r;
+  const size = [
+    lifts?.total ? t("{n} lifts|size", { n: lifts.total }) : null,
+    slopes?.total ? t("{n} slopes|size", { n: slopes.total }) : null,
+    slopes?.total_km ? t("{km} km of slopes", { km: number(slopes.total_km) }) : null,
+  ].filter((part) => part !== null);
+  const today = new Date().toISOString().slice(0, 10);
+  const opens = season?.opens && season.opens.date > today ? season.opens.date : null;
+  return el(
+    "section",
+    { class: "card summary closed-now" },
+    el("h2", {}, t("Closed now")),
+    size.length ? el("p", { class: "size" }, size.join(" · ")) : "",
+    opens
+      ? el(
+          "p",
+          {},
+          t("Opens {date}", { date: viennaTime(opens, { dateStyle: "medium" }) }),
+          " ",
+          el("span", { class: "meta" }, t("as the resort announced it")),
+        )
+      : "",
+    avalanche?.danger_level
+      ? el(
+          "p",
+          {},
+          `${t("Avalanche danger")}: `,
+          el("span", { class: `badge lvl${avalanche.danger_level}` }, String(avalanche.danger_level)),
+          ` ${dangerName(avalanche.danger)}`,
+        )
+      : "",
+    el("p", { "data-part": "closed-snow", hidden: "" }),
+  );
+}
+
+// The change since the run a day before (the one nearest to 24 hours before the latest, within 6 hours): opened lifts
+// and slopes, and km. Only while the resort is open and its counts were read this run; null without a change.
+const DAY_MS = 864e5;
+/** @param {Resort} r @param {ResortHistory["runs"]} runs */
+function sinceYesterday(r, runs) {
+  if (statusKey(r) !== "open" || r.status_from || !runs.time.length) return null;
+  const target = Date.parse(r.fetched_at) - DAY_MS;
+  let best = -1;
+  for (const [i, time] of runs.time.entries()) {
+    const off = Math.abs(Date.parse(time) - target);
+    if (off <= DAY_MS / 4 && (best < 0 || off < Math.abs(Date.parse(runs.time[best]) - target))) best = i;
+  }
+  if (best < 0 || runs.status[best] === "no_report") return null;
+  /** @param {number | null | undefined} now @param {number | null | undefined} then */
+  const diff = (now, then) => (present(now) && present(then) ? Math.round((now - then) * 10) / 10 : null);
+  const change = {
+    lifts: diff(r.lifts?.open, runs.lifts_open[best]),
+    slopes: diff(r.slopes?.open, runs.slopes_open[best]),
+    km: diff(r.slopes?.open_km, runs.slopes_open_km?.[best]),
+  };
+  return change.lifts || change.slopes || change.km ? change : null;
+}
+/** @param {number} n */
+const signed = (n) => (n > 0 ? `+${number(n)}` : `−${number(-n)}`);
+
+// The change since yesterday: a line under the status sentence, and a note in the lifts' and slopes' tiles.
+/** @param {Resort} r @param {ResortHistory["runs"]} runs */
+function showChange(r, runs) {
+  const change = sinceYesterday(r, runs);
+  const line = /** @type {HTMLElement | null} */ (page.querySelector("[data-part='change']"));
+  for (const slot of page.querySelectorAll("[data-delta]")) slot.replaceChildren();
+  if (!change) {
+    if (line) line.hidden = true;
+    return;
+  }
+  for (const slot of page.querySelectorAll("[data-delta]")) {
+    const n = change[/** @type {"lifts" | "slopes"} */ (slot.getAttribute("data-delta"))];
+    if (n)
+      slot.replaceChildren(
+        " · ",
+        el("b", { class: n > 0 ? "up" : "down" }, t("{change} since yesterday", { change: signed(n) })),
+      );
+  }
+  if (!line) return;
+  const parts = [
+    change.lifts ? t("{change} lifts|change", { change: signed(change.lifts), n: Math.abs(change.lifts) }) : null,
+    change.slopes ? t("{change} slopes|change", { change: signed(change.slopes), n: Math.abs(change.slopes) }) : null,
+  ].filter((part) => part !== null);
+  const km = change.km ? `${signed(change.km)} km` : null;
+  const text = parts.length
+    ? new Intl.ListFormat(LANG).format(parts) + (km ? ` (${km})` : "")
+    : /** @type {string} */ (km);
+  const up = (change.lifts ?? 0) + (change.slopes ?? 0) + (change.km ?? 0) > 0;
+  line.className = `change ${up ? "up" : "down"}`;
+  line.replaceChildren(
+    el("span", { "aria-hidden": "true" }, up ? "▲ " : "▼ "),
+    t("Since yesterday: {changes}", { changes: text }),
+  );
+  line.hidden = false;
 }
 
 // Why numbers are missing, from the README's "Status".
@@ -278,7 +432,20 @@ function header(r) {
           "div",
           { class: "title" },
           el("h1", {}, r.name),
-          el("div", { class: "actions" }, favoriteButton(r, true), compareLink(r)),
+          el(
+            "div",
+            { class: "actions" },
+            r.website
+              ? el(
+                  "a",
+                  { class: "pill website", href: r.website, rel: "noopener" },
+                  t("Resort website"),
+                  el("span", { "aria-hidden": "true" }, " ↗"),
+                )
+              : "",
+            favoriteButton(r, true),
+            compareLink(r),
+          ),
         ),
         // The other names it's searched by: a search for "Planai" that found Schladming says why.
         r.aliases?.length
@@ -297,6 +464,7 @@ function header(r) {
           when,
         ),
         summary(r, checked),
+        el("p", { class: "change", "data-part": "change", hidden: "" }),
         fnuggCredit(r),
       ),
     ),
@@ -570,6 +738,29 @@ async function nearbyCard(r, container) {
 }
 const NEARBY = 8;
 
+// The counts of a closed resort's lifts and slopes, behind their title: a <details> in the card.
+/** @param {HTMLElement} card */
+function foldCounts(card) {
+  const fold = el("details", { class: "fold" }, el("summary", {}, t("Lifts and slopes")));
+  const inner = el("div", { class: "breakdown" }, ...card.childNodes);
+  fold.append(inner);
+  card.className = "card counts-fold";
+  card.replaceChildren(fold);
+}
+
+// A closed resort's card: the new snow the forecast gives for the week, at the top of the resort.
+/** @param {ResortWeather | undefined} w */
+function closedSnow(w) {
+  const line = /** @type {HTMLElement | null} */ (page.querySelector("[data-part='closed-snow']"));
+  if (!line || !w?.points.length) return;
+  const top = [...w.points].sort((a, b) => b.elevation_m - a.elevation_m)[0];
+  const cm = weekSnow(top);
+  line.replaceChildren(
+    cm ? t("Forecast: {cm} cm of new snow in 7 days", { cm }) : t("Forecast: no new snow in 7 days"),
+  );
+  line.hidden = false;
+}
+
 /**
  * Draws the resort into the page. details and weather: the files the page was built with, rather than read; built:
  * the page has been drawn already, at build time (resorts.mjs), and its cards that need more files than those (the
@@ -599,12 +790,18 @@ async function render(r, { details = null, weather = null, built = false } = {})
   const timelineBox = kept?.timeline ?? el("section", { class: "card", "data-part": "timeline", hidden: "" });
   // Filled by liftsCard once the lift history is in, where there is one.
   const liftsBox = kept?.lifts ?? el("section", { class: "card", "data-part": "lift-season", hidden: "" });
+  const [counts, ...lists] = breakdown(r, details);
+  if (counts) {
+    counts.id = "breakdown";
+    // A closed resort's counts are all 0: what lifts and slopes it has, folded.
+    if (r.status === "closed") foldCounts(counts);
+  }
   const main = el(
     "div",
     { class: "stack" },
     tiles(r),
-    ...breakdown(r, details),
     weatherBox,
+    ...(counts ? [counts, ...lists] : []),
     ...[stations(r.snow.stations), avalanche(r.avalanche)].filter(Boolean),
     el(
       "section",
@@ -633,16 +830,6 @@ async function render(r, { details = null, weather = null, built = false } = {})
         ),
         ...(kept ? kept.side : [groupsBox, ...(PRERENDERING ? [nearbyBox] : [])]),
         ...[seasonCard(r)].filter((card) => card !== null),
-        ...(r.website
-          ? [
-              el(
-                "section",
-                { class: "card" },
-                el("h2", {}, t("Official website")),
-                el("a", { class: "external", href: r.website, rel: "noopener" }, r.website),
-              ),
-            ]
-          : []),
         ...[sources(r)].filter((card) => card !== null),
         data(r),
       ),
@@ -656,11 +843,14 @@ async function render(r, { details = null, weather = null, built = false } = {})
     });
   }
   const tasks = [
-    weatherCard(r, weatherBox, weather).catch(() => weatherBox.remove()),
+    weatherCard(r, weatherBox, weather)
+      .then((w) => closedSnow(w))
+      .catch(() => weatherBox.remove()),
     Promise.all([loadHistory(r), loadLiftHistory(r).catch(() => null)])
       .then(([runs, lifts]) => {
         if (!PRERENDERING) historyChart(runs, historyBox, collected);
         timelineCard(runs, timelineBox, lifts);
+        showChange(r, runs);
         // In the browser only: a cell per lift and day is too much for every page's HTML by the spring.
         if (!PRERENDERING) liftsCard(lifts, runs, liftsBox);
       })

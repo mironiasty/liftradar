@@ -517,22 +517,17 @@
   "Top": "Sommet",
   "Bottom": "Bas",
   "Today": "Aujourd'hui",
-  "Snowfall": "Chute de neige",
-  "Strongest gusts": "Rafales les plus fortes",
   "wind {speed} km/h": "vent {speed} km/h",
   "freezing level {height} m": "isotherme 0 °C à {height} m",
   "Freezing level 9:00–17:00: {range} m": "Isotherme 0 °C 9:00–17:00 : {range} m",
   "lowest in the night after: {height} m": "la plus basse la nuit suivante : {height} m",
-  "More than a week ahead: less certain": "À plus d'une semaine : moins sûr",
-  "at {time}": "à {time}",
-  "Snow in 7 days": "Neige sur 7 jours",
   "Weather forecast": "Prévisions météo",
   "A model forecast for the resort, not its own report. Updated {time}.": "Une prévision de modèle pour la station, pas son propre bulletin. Mise à jour {time}.",
   "Weather data by Open-Meteo.com": "Données météo : Open-Meteo.com",
   "Weather": "Météo",
   "about-weather": {
-    "text": "Les pages des stations montrent une prévision sur 14 jours d'<a href=\"https://open-meteo.com/\">Open-Meteo</a>, lue trois fois par jour après les nouveaux calculs des modèles météo, à part des bulletins : la prévision d'un modèle météo pour le haut et le bas de la station, ou pour sa seule position quand ils ne sont pas connus. Ce n'est pas le bulletin de la station. Les conditions actuelles viennent aussi du modèle, pour l'heure en cours, avec l'isotherme 0 °C là où le modèle en donne une (pas en Norvège, en Suède ni en Finlande) ; chaque jour montre l'isotherme 0 °C la plus haute entre 9:00 et 17:00. Les jours sont dans le fuseau horaire de la station, et ceux à plus d'une semaine sont moins sûrs.",
-    "en": "ee2ca0c5"
+    "text": "Les pages des stations montrent une prévision sur 14 jours d'<a href=\"https://open-meteo.com/\">Open-Meteo</a>, lue trois fois par jour après les nouveaux calculs des modèles météo, à part des bulletins : la prévision d'un modèle météo pour le haut et le bas de la station, ou pour sa seule position quand ils ne sont pas connus. Ce n'est pas le bulletin de la station. Les conditions actuelles viennent aussi du modèle, pour l'heure en cours, avec l'isotherme 0 °C là où le modèle en donne une (pas en Norvège, en Suède ni en Finlande) ; chaque jour montre l'isotherme 0 °C la plus haute entre 9:00 et 17:00. Les jours sont dans le fuseau horaire de la station, et ceux à plus d'une semaine sont moins sûrs. Les rafales au-delà de 60 km/h sont signalées : les remontées en altitude peuvent alors s'arrêter.",
+    "en": "80f3fecc"
   },
   "Could not load the ski area ({message}).": "Impossible de charger le domaine ({message}).",
   "No ski area given.": "Aucun domaine indiqué.",
@@ -1125,5 +1120,48 @@
   "As of {time}, {name} has no current report.": "Au {time}, la station {name} n'a pas de bulletin récent.",
   "{open} of {total} km of slopes": "{open} km de pistes sur {total}",
   "{cm} cm of snow on the mountain": "{cm} cm de neige en haut",
-  "{cm} cm of fresh snow": "{cm} cm de neige fraîche"
+  "{cm} cm of fresh snow": "{cm} cm de neige fraîche",
+  "By type": "Par type",
+  "By difficulty": "Par difficulté",
+  "{n} lifts|size": {
+    "one": "{n} remontée",
+    "other": "{n} remontées"
+  },
+  "{n} slopes|size": {
+    "one": "{n} piste",
+    "other": "{n} pistes"
+  },
+  "Closed now": "La station est fermée",
+  "as the resort announced it": "selon l'annonce de la station",
+  "{change} since yesterday": "{change} depuis hier",
+  "{change} lifts|change": {
+    "one": "{change} remontée",
+    "other": "{change} remontées"
+  },
+  "{change} slopes|change": {
+    "one": "{change} piste",
+    "other": "{change} pistes"
+  },
+  "Since yesterday: {changes}": "Depuis hier : {changes}",
+  "Resort website": "Site de la station",
+  "Forecast: {cm} cm of new snow in 7 days": "Prévision : {cm} cm de neige fraîche en 7 jours",
+  "Forecast: no new snow in 7 days": "Prévision : pas de neige fraîche en 7 jours",
+  "Weather|forecast": "Météo",
+  "Temperature": "Température",
+  "max / min": "max. / min.",
+  "Snow|forecast": "Neige",
+  "Wind gusts": "Rafales",
+  "Freezing level|row": "Isotherme 0°",
+  "by day": "en journée",
+  "gusts up to {speed}": "rafales jusqu'à {speed}",
+  "0° at {height}": "0° à {height}",
+  "today": "aujourd'hui",
+  "Most snow:": "Le plus de neige :",
+  "No snow in the forecast for the week.": "Pas de neige prévue cette semaine.",
+  "Strong wind (gusts above {speed} km/h):": "Vent fort (rafales au-delà de {speed} km/h) :",
+  "lifts at the top may stop": "les remontées en altitude peuvent s'arrêter",
+  "The week after: less certain": "La semaine suivante : moins sûr",
+  "The next {n} days": "Les {n} jours suivants",
+  "Now · forecast for {time}": "Maintenant · prévision pour {time}",
+  "New snow in 7 days": "Neige fraîche en 7 jours"
 }

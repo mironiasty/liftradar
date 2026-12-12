@@ -32,9 +32,26 @@ export const matchedAlias = (r, query) =>
 export const present = (v) => v !== null && v !== undefined;
 export const dash = (value, unit = "") => (value === null || value === undefined ? "–" : `${value}${unit}`);
 
+// A number as the page's language writes it: "105,7" on a Polish page, "105.7" on an English one (at most one
+// decimal, as the data has, and no thousands separator: "1234 m"). The page's language from its <html lang>, read
+// when called, so that format.js still needs no page: elsewhere (Node) it's English.
+/** @type {Map<string, Intl.NumberFormat>} */
+const NUMBER_FORMATS = new Map();
+/** @param {number} v */
+export function number(v) {
+  const lang = globalThis.document?.documentElement?.lang || "en";
+  let format = NUMBER_FORMATS.get(lang);
+  if (!format) {
+    format = new Intl.NumberFormat(lang, { maximumFractionDigits: 1, useGrouping: false });
+    NUMBER_FORMATS.set(lang, format);
+  }
+  return format.format(v);
+}
+
 export function pair(a, b, unit = "") {
   const missing = (v) => v === null || v === undefined;
-  return missing(a) && missing(b) ? "–" : `${dash(a)}/${dash(b)}${unit}`;
+  const shown = (v) => (missing(v) ? "–" : typeof v === "number" ? number(v) : String(v));
+  return missing(a) && missing(b) ? "–" : `${shown(a)}/${shown(b)}${unit}`;
 }
 
 export const capitalized = (text) => text[0].toUpperCase() + text.slice(1);
