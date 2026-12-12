@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "ski-arlberg",
   "country": "at",
-  "fetched_at": "2026-12-12T12:33:19.706661+01:00",
+  "fetched_at": "2026-12-12T13:41:31.329007+01:00",
   "updated_at": null,
   "source": "https://www.intermaps.com/",
   "lifts": [
@@ -184,6 +184,21 @@
       "top_m": null,
       "map_bottom_m": 1635,
       "map_top_m": 1661,
+      "stations": null
+    },
+    {
+      "id": "lift-schongrabenlift",
+      "ref": null,
+      "name": "Schöngrabenlift",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 830,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2091,
+      "map_top_m": 2329,
       "stations": null
     },
     {
@@ -484,21 +499,6 @@
       "top_m": null,
       "map_bottom_m": 2032,
       "map_top_m": 2636,
-      "stations": null
-    },
-    {
-      "id": "lift-schongrabenlift",
-      "ref": null,
-      "name": "Schöngrabenlift",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 830,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2091,
-      "map_top_m": 2329,
       "stations": null
     },
     {
@@ -937,21 +937,6 @@
       "stations": null
     },
     {
-      "id": "lift-zugerbergbahn",
-      "ref": null,
-      "name": "Zugerbergbahn",
-      "type": "gondola",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 1480,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1485,
-      "map_top_m": 2096,
-      "stations": null
-    },
-    {
       "id": "lift-zurserseebahn",
       "ref": null,
       "name": "Zürserseebahn",
@@ -1054,6 +1039,21 @@
       "top_m": null,
       "map_bottom_m": 1817,
       "map_top_m": 2304,
+      "stations": null
+    },
+    {
+      "id": "lift-zugerbergbahn",
+      "ref": null,
+      "name": "Zugerbergbahn",
+      "type": "gondola",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 1480,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1485,
+      "map_top_m": 2096,
       "stations": null
     },
     {
@@ -1366,6 +1366,78 @@
       "map_length_m": 950,
       "map_bottom_m": 1972,
       "map_top_m": 2083
+    },
+    {
+      "id": "slope-55-steissbachtal",
+      "ref": null,
+      "name": "55 Steissbachtal",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 1174,
+      "map_length_m": 2200,
+      "map_bottom_m": 1691,
+      "map_top_m": 2088
+    },
+    {
+      "id": "slope-56-steissbachtal-zufahrt",
+      "ref": null,
+      "name": "56 Steissbachtal Zufahrt",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 1150,
+      "map_length_m": 390,
+      "map_bottom_m": 2039,
+      "map_top_m": 2059
+    },
+    {
+      "id": "slope-57-steissbachtal-arlenrain",
+      "ref": null,
+      "name": "57 Steissbachtal Arlenrain",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": 847,
+      "map_length_m": 950,
+      "map_bottom_m": 1935,
+      "map_top_m": 2080
+    },
+    {
+      "id": "slope-58-arlensattel",
+      "ref": null,
+      "name": "58 Arlensattel",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "open",
+      "length_m": 966,
+      "map_length_m": 500,
+      "map_bottom_m": 2059,
+      "map_top_m": 2178
+    },
+    {
+      "id": "slope-59-schwarze-wand",
+      "ref": null,
+      "name": "59 Schwarze Wand",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 1124,
+      "map_length_m": 1000,
+      "map_bottom_m": 2058,
+      "map_top_m": 2168
+    },
+    {
+      "id": "slope-60-skiweg-tanzboden",
+      "ref": null,
+      "name": "60 Skiweg Tanzböden",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 1409,
+      "map_length_m": 1300,
+      "map_bottom_m": 1972,
+      "map_top_m": 2088
     },
     {
       "id": "slope-61-tanzboden",
@@ -1834,78 +1906,6 @@
       "map_length_m": 650,
       "map_bottom_m": 1882,
       "map_top_m": 2026
-    },
-    {
-      "id": "slope-55-steissbachtal",
-      "ref": null,
-      "name": "55 Steissbachtal",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1174,
-      "map_length_m": 2200,
-      "map_bottom_m": 1691,
-      "map_top_m": 2088
-    },
-    {
-      "id": "slope-56-steissbachtal-zufahrt",
-      "ref": null,
-      "name": "56 Steissbachtal Zufahrt",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1150,
-      "map_length_m": 390,
-      "map_bottom_m": 2039,
-      "map_top_m": 2059
-    },
-    {
-      "id": "slope-57-steissbachtal-arlenrain",
-      "ref": null,
-      "name": "57 Steissbachtal Arlenrain",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": 847,
-      "map_length_m": 950,
-      "map_bottom_m": 1935,
-      "map_top_m": 2080
-    },
-    {
-      "id": "slope-58-arlensattel",
-      "ref": null,
-      "name": "58 Arlensattel",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "closed",
-      "length_m": 966,
-      "map_length_m": 500,
-      "map_bottom_m": 2059,
-      "map_top_m": 2178
-    },
-    {
-      "id": "slope-59-schwarze-wand",
-      "ref": null,
-      "name": "59 Schwarze Wand",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1124,
-      "map_length_m": 1000,
-      "map_bottom_m": 2058,
-      "map_top_m": 2168
-    },
-    {
-      "id": "slope-60-skiweg-tanzboden",
-      "ref": null,
-      "name": "60 Skiweg Tanzböden",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 1409,
-      "map_length_m": 1300,
-      "map_bottom_m": 1972,
-      "map_top_m": 2088
     },
     {
       "id": "slope-62-tanzboden-direkte",
@@ -2400,6 +2400,18 @@
       "map_top_m": 2124
     },
     {
+      "id": "slope-204-nordhang",
+      "ref": null,
+      "name": "204 Nordhang",
+      "difficulty": "ski_route",
+      "colour": null,
+      "status": "open",
+      "length_m": 696,
+      "map_length_m": 480,
+      "map_bottom_m": 2062,
+      "map_top_m": 2166
+    },
+    {
       "id": "slope-207-hinterwies-rud-alpe",
       "ref": null,
       "name": "207 Hinterwies-Rud Alpe",
@@ -2458,18 +2470,6 @@
       "map_length_m": 1110,
       "map_bottom_m": 1860,
       "map_top_m": 2045
-    },
-    {
-      "id": "slope-239-zur-hasensprungbahn",
-      "ref": null,
-      "name": "239 zur Hasensprungbahn",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "open",
-      "length_m": 250,
-      "map_length_m": 480,
-      "map_bottom_m": 1861,
-      "map_top_m": 2015
     },
     {
       "id": "slope-240-mohnenmahder",
@@ -2904,18 +2904,6 @@
       "map_top_m": 2165
     },
     {
-      "id": "slope-204-nordhang",
-      "ref": null,
-      "name": "204 Nordhang",
-      "difficulty": "ski_route",
-      "colour": null,
-      "status": "closed",
-      "length_m": 696,
-      "map_length_m": 480,
-      "map_bottom_m": 2062,
-      "map_top_m": 2166
-    },
-    {
       "id": "slope-210-grubenalpe-oberlech-lech",
       "ref": null,
       "name": "210 Grubenalpe-Oberlech-Lech",
@@ -3142,6 +3130,18 @@
       "map_length_m": 810,
       "map_bottom_m": 2037,
       "map_top_m": 2186
+    },
+    {
+      "id": "slope-239-zur-hasensprungbahn",
+      "ref": null,
+      "name": "239 zur Hasensprungbahn",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 250,
+      "map_length_m": 480,
+      "map_bottom_m": 1861,
+      "map_top_m": 2015
     },
     {
       "id": "slope-241-bergeralpe",
@@ -3408,6 +3408,18 @@
       "map_top_m": 2040
     },
     {
+      "id": "slope-302-walserstutz",
+      "ref": null,
+      "name": "302 Walserstutz",
+      "difficulty": "ski_route",
+      "colour": null,
+      "status": "open",
+      "length_m": 300,
+      "map_length_m": 380,
+      "map_bottom_m": 1719,
+      "map_top_m": 1870
+    },
+    {
       "id": "slope-251-salober",
       "ref": null,
       "name": "251 Salober",
@@ -3622,18 +3634,6 @@
       "map_length_m": 250,
       "map_bottom_m": 1736,
       "map_top_m": 1834
-    },
-    {
-      "id": "slope-302-walserstutz",
-      "ref": null,
-      "name": "302 Walserstutz",
-      "difficulty": "ski_route",
-      "colour": null,
-      "status": "closed",
-      "length_m": 300,
-      "map_length_m": 380,
-      "map_bottom_m": 1719,
-      "map_top_m": 1870
     },
     {
       "id": "slope-303-wolfegg",

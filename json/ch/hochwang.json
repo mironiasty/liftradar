@@ -14,28 +14,36 @@
   },
   "website": "https://arosalenzerheide.swiss",
   "status": "open",
-  "fetched_at": "2026-12-12T12:33:19.715038+01:00",
+  "fetched_at": "2026-12-12T13:41:31.336967+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 84,
-    "valley_cm": 68,
-    "fresh_cm": 31,
-    "last_snowfall": null,
-    "condition": "mainly: spring snow / partially: hard",
+    "mountain_cm": 150,
+    "valley_cm": 30,
+    "fresh_cm": 100,
+    "last_snowfall": "2026-12-12",
+    "condition": "powder",
     "stations": [
       {
-        "name": "Hanengretji (SLF)",
-        "elevation_m": 2455,
-        "depth_cm": 84,
-        "fresh_cm": 31,
+        "name": "Valley station Fatschél",
+        "elevation_m": 1540,
+        "depth_cm": 30,
+        "fresh_cm": 20,
         "temperature_c": null,
         "condition": null
       },
       {
-        "name": "Arosa (SLF)",
-        "elevation_m": 1845,
-        "depth_cm": 68,
-        "fresh_cm": 22,
+        "name": "Middle station Triemel",
+        "elevation_m": 1850,
+        "depth_cm": 120,
+        "fresh_cm": 100,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Top station Goldgruoba",
+        "elevation_m": 2300,
+        "depth_cm": 150,
+        "fresh_cm": 100,
         "temperature_c": null,
         "condition": null
       }
@@ -81,7 +89,7 @@
       "total_km": 2
     }
   },
-  "lifts_updated_at": "2026-12-12T11:50:00+01:00",
+  "lifts_updated_at": "2026-12-12T13:42:00+01:00",
   "details": "json/ch/hochwang.details.json",
   "season": null,
   "avalanche": {
@@ -113,7 +121,7 @@
         "attribution_required": true
       },
       {
-        "url": "https://www.slf.ch/en/services-and-products/slf-data-service",
+        "url": "https://www.slf.ch/",
         "attribution_required": null
       }
     ],

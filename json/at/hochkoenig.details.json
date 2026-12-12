@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "hochkoenig",
   "country": "at",
-  "fetched_at": "2026-12-12T12:33:24.016869+01:00",
+  "fetched_at": "2026-12-12T13:41:35.485437+01:00",
   "updated_at": null,
   "source": "https://www.skiamade.com/",
   "lifts": [
@@ -352,6 +352,21 @@
       "stations": null
     },
     {
+      "id": "lift-l-wastlhohelift-wastlhohe-dienten",
+      "ref": null,
+      "name": "L Wastlhöhelift (Wastlhöhe,Dienten)",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 990,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1580,
+      "map_top_m": 1729,
+      "stations": null
+    },
+    {
       "id": "lift-m-burglalmbahn",
       "ref": null,
       "name": "M Bürglalmbahn",
@@ -394,21 +409,6 @@
       "top_m": null,
       "map_bottom_m": 1071,
       "map_top_m": 1618,
-      "stations": null
-    },
-    {
-      "id": "lift-l-wastlhohelift-wastlhohe-dienten",
-      "ref": null,
-      "name": "L Wastlhöhelift (Wastlhöhe,Dienten)",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 990,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1580,
-      "map_top_m": 1729,
       "stations": null
     },
     {
@@ -969,6 +969,18 @@
       "map_top_m": 1596
     },
     {
+      "id": "slope-13-familienabfahrt-zachhofalm-dienten",
+      "ref": null,
+      "name": "13 Familienabfahrt Zachhofalm (Dienten)",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2180,
+      "map_bottom_m": 1278,
+      "map_top_m": 1732
+    },
+    {
       "id": "slope-13a-trassenabfahrt-zachhofalm-dienten",
       "ref": null,
       "name": "13a Trassenabfahrt Zachhofalm (Dienten)",
@@ -1029,6 +1041,18 @@
       "map_top_m": 1630
     },
     {
+      "id": "slope-skiweg-zachhof-babylift-dorf-dienten",
+      "ref": null,
+      "name": "Skiweg Zachhof-Babylift-Dorf (Dienten)",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 280,
+      "map_bottom_m": 1132,
+      "map_top_m": 1180
+    },
+    {
       "id": "slope-abfahrt-zachhof-babylift-dienten",
       "ref": null,
       "name": "Abfahrt Zachhof-Babylift (Dienten)",
@@ -1075,30 +1099,6 @@
       "map_length_m": 3860,
       "map_bottom_m": 1464,
       "map_top_m": 1732
-    },
-    {
-      "id": "slope-13-familienabfahrt-zachhofalm-dienten",
-      "ref": null,
-      "name": "13 Familienabfahrt Zachhofalm (Dienten)",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2180,
-      "map_bottom_m": 1278,
-      "map_top_m": 1732
-    },
-    {
-      "id": "slope-skiweg-zachhof-babylift-dorf-dienten",
-      "ref": null,
-      "name": "Skiweg Zachhof-Babylift-Dorf (Dienten)",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 280,
-      "map_bottom_m": 1132,
-      "map_top_m": 1180
     },
     {
       "id": "slope-1-karbachalmabfahrt-muhlbach-schneeberg",
