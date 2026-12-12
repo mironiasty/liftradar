@@ -198,8 +198,14 @@
   "Linked resorts": "Stations reliées",
   "Ski region": "Région de ski",
   "Other resorts in the region": "Autres stations de la région",
-  "{n} lifts": "{n} remontées",
-  "{n} slopes": "{n} pistes",
+  "{n} lifts": {
+    "one": "{n} remontée",
+    "other": "{n} remontées"
+  },
+  "{n} slopes": {
+    "one": "{n} piste",
+    "other": "{n} pistes"
+  },
   "{km} km of slopes": "{km} km de pistes",
   "No history ({message}).": "Pas d'historique ({message}).",
   "Could not load the resort ({message}).": "Impossible de charger la station ({message}).",

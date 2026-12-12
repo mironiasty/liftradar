@@ -5,11 +5,29 @@
 // translations of this script's strings in window.STRINGS; the English pages have none.
 export const LANG = document.documentElement.lang;
 const STRINGS = window.STRINGS ?? {};
+// English has no dictionary: its text is the key, written for many. For a count that can be 1, its singular, used
+// when {n} is 1 ("1 lift", not "1 lifts"). Other languages give their plural forms in theirs.
+/** @type {Record<string, string>} */
+const ENGLISH_ONE = {
+  "{n} lifts": "{n} lift",
+  "{n} slopes": "{n} slope",
+  "{n} lifts|size": "{n} lift",
+  "{n} slopes|size": "{n} slope",
+  "{change} lifts|change": "{change} lift",
+  "{change} slopes|change": "{change} slope",
+  "{n} resorts": "{n} resort",
+  "{n} resorts tracked": "{n} resort tracked",
+  "Show {n} resorts": "Show {n} resort",
+  "{n} regions": "{n} region",
+  "{n} seats": "{n} seat",
+  "{n} websites": "{n} website",
+  "{n} more changes today →": "{n} more change today →",
+};
 // The translation of text, which must be a literal for translate.mjs to find it, with its {names} filled in.
 // Text after a | is left out in English: it tells apart words that are the same there, but not when translated.
 // A plural translation is an object by Intl.PluralRules category, chosen by {n}.
 export function t(text, values = {}) {
-  const found = STRINGS[text] ?? text.split("|")[0];
+  const found = STRINGS[text] ?? ((values.n === 1 && ENGLISH_ONE[text]) || text.split("|")[0]);
   const chosen =
     typeof found === "string" ? found : (found[new Intl.PluralRules(LANG).select(values.n)] ?? found.other);
   return chosen.replace(/\{(\w+)\}/g, (_, name) => values[name]);

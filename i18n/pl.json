@@ -201,8 +201,18 @@
   "Linked resorts": "Połączone ośrodki",
   "Ski region": "Region narciarski",
   "Other resorts in the region": "Inne ośrodki w regionie",
-  "{n} lifts": "{n} wyciągów",
-  "{n} slopes": "{n} tras",
+  "{n} lifts": {
+    "one": "{n} wyciąg",
+    "few": "{n} wyciągi",
+    "many": "{n} wyciągów",
+    "other": "{n} wyciągów"
+  },
+  "{n} slopes": {
+    "one": "{n} trasa",
+    "few": "{n} trasy",
+    "many": "{n} tras",
+    "other": "{n} tras"
+  },
   "{km} km of slopes": "{km} km tras",
   "No history ({message}).": "Brak historii ({message}).",
   "Could not load the resort ({message}).": "Nie udało się wczytać ośrodka ({message}).",
@@ -1164,13 +1174,13 @@
     "one": "{n} wyciąg",
     "few": "{n} wyciągi",
     "many": "{n} wyciągów",
-    "other": "{n} wyciągu"
+    "other": "{n} wyciągów"
   },
   "{n} slopes|size": {
     "one": "{n} trasa",
     "few": "{n} trasy",
     "many": "{n} tras",
-    "other": "{n} trasy"
+    "other": "{n} tras"
   },
   "Closed now": "Ośrodek jest teraz zamknięty",
   "as the resort announced it": "według zapowiedzi ośrodka",
@@ -1179,13 +1189,13 @@
     "one": "{change} wyciąg",
     "few": "{change} wyciągi",
     "many": "{change} wyciągów",
-    "other": "{change} wyciągu"
+    "other": "{change} wyciągów"
   },
   "{change} slopes|change": {
     "one": "{change} trasa",
     "few": "{change} trasy",
     "many": "{change} tras",
-    "other": "{change} trasy"
+    "other": "{change} tras"
   },
   "Since yesterday: {changes}": "Od wczoraj: {changes}",
   "Resort website": "Strona ośrodka",

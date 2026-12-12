@@ -430,7 +430,8 @@ is in the source's language). What can be translated:
 - In the HTML, an element marked `data-i18n` (its inner HTML is the key, or the name it's given), and
   `aria-label`, `placeholder`, `title` and `alt`.
 - In the scripts, `t("…")`, with a literal string, `{names}` for values, and an object of plural forms in the
-  dictionary. Text after a `|` isn't shown in English: it tells apart words that need two translations.
+  dictionary. English has no dictionary, so a count that can be 1 has its singular in `ENGLISH_ONE` in
+  `assets/i18n.js` ("1 lift"), used when `{n}` is 1; a count given as text ("9/22") takes the plural form `other`. Text after a `|` isn't shown in English: it tells apart words that need two translations.
 - `<div lang="en">` marks what stays English for now (the source lists in `sources.html`).
 
 Always edit the English; never the generated pages. Each marked block's English text is its key in the
