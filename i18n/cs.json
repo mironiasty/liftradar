@@ -55,6 +55,16 @@
   "very high": "velmi vysoké",
   "no snow": "bez sněhu",
   "no rating": "bez hodnocení",
+  "fresh snow|snow type": "čerstvý sníh",
+  "powder|snow type": "prašan",
+  "packed snow|snow type": "upravený sníh",
+  "hard snow|snow type": "tvrdý sníh",
+  "wet snow|snow type": "mokrý sníh",
+  "spring snow|snow type": "jarní sníh",
+  "artificial snow|snow type": "technický sníh",
+  "variable conditions|snow type": "proměnlivé podmínky",
+  "crust|snow type": "krusta",
+  "wind-blown snow|snow type": "navátý sníh",
   "Snow and lift data provided by ": "Data o sněhu a vlecích poskytuje ",
   "Updated {time}": "Aktualizace: {time}",
   "{share}% open": "{share} % otevřeno",
@@ -335,8 +345,8 @@
   "Lift by lift, where the source lists its lifts, since 21 November 2026: a lift is open on a day when any of the day's reads had it open.": "Vlek po vleku, tam kde zdroj uvádí seznam vleků, od 21. listopadu 2026: vlek je v daný den otevřený, když ho kterékoli načtení toho dne ukázalo jako otevřený.",
   "<code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>: it's <code>open</code>, <code>closed</code> or <code>no_report</code>.": "<code>null</code> znamená, že zdroj danou hodnotu nezveřejňuje. <code>status</code> nikdy není <code>null</code>: je to <code>open</code>, <code>closed</code> nebo <code>no_report</code>.",
   "api-no-report": {
-    "text": "U <code>no_report</code> má <code>lifts.open</code> hodnotu 0 a <code>slopes.open</code> je <code>null</code>. U <code>closed</code> jsou výšky sněhu a <code>condition</code> <code>null</code>; <code>last_snowfall</code> a měření ze stanic zůstávají.",
-    "en": "c3e00c08"
+    "text": "U <code>no_report</code> má <code>lifts.open</code> hodnotu 0 a <code>slopes.open</code> je <code>null</code>. U <code>closed</code> jsou výšky sněhu, <code>condition</code> a <code>condition_type</code> <code>null</code>; <code>last_snowfall</code> a měření ze stanic zůstávají.",
+    "en": "ed4a6d7f"
   },
   "api-times": {
     "text": "<code>fetched_at</code> je čas načtení hlášení a <code>lifts_updated_at</code> čas hlášení uvedený střediskem, nebo <code>null</code>, pokud ho zdroj nemá. <code>status_from</code> se nastaví, když poslední načtení nedokázalo hlášení přečíst, a udává čas načtení, ze kterého hodnoty pocházejí.",
@@ -907,7 +917,11 @@
   "The resort's official website": "Oficiální web střediska",
   "The date it last snowed": "Datum posledního sněžení",
   "The snow conditions, in the source's words": "Sněhové podmínky slovy zdroje",
-  "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> and <code>condition</code>": "Měřicí stanice: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> a <code>condition</code>",
+  "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code>, <code>condition</code> and <code>condition_type</code>": "Měřicí stanice: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code>, <code>condition</code> a <code>condition_type</code>",
+  "api-condition-type": {
+    "text": "Typ sněhu, který podmínky popisují, stejný ve všech jazycích: <code>fresh</code>, <code>powder</code>, <code>packed</code>, <code>hard</code>, <code>wet</code>, <code>spring</code>, <code>artificial</code>, <code>variable</code>, <code>crust</code>, <code>windblown</code>, <code>no_snow</code>; <code>null</code>, když žádný nepopisují",
+    "en": "4301984a"
+  },
   "api-lifts-by-type": {
     "text": "Otevřené a celkem podle typu: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>metro</code>, <code>other</code>",
     "en": "a2421c7a"

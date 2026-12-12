@@ -6,7 +6,7 @@ import { dash, pair, present } from "./format.js";
 import { t } from "./i18n.js";
 import { LIFT_TYPE, liftIcon } from "./lifts.js";
 import { mapItems } from "./resort-map.js";
-import { SLOPE_BLACK } from "./status.js";
+import { SLOPE_BLACK, snowCondition } from "./status.js";
 import { liftLoader, meter } from "./widgets.js";
 /** @import { MapItems } from "./resort-map.js" */
 
@@ -74,7 +74,7 @@ export function stations(list) {
       el("td", { class: "num" }, dash(s.depth_cm, " cm")),
       el("td", { class: "num" }, dash(s.fresh_cm, " cm")),
       el("td", { class: "num" }, dash(s.temperature_c, " °C")),
-      el("td", {}, dash(s.condition)),
+      el("td", s.condition ? { title: s.condition } : {}, dash(snowCondition(s))),
     ),
   );
   return el(

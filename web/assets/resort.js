@@ -20,6 +20,7 @@ import {
   reportTimes,
   STATUS_COLORS,
   STATUS_LABELS,
+  snowCondition,
   statusKey,
 } from "./status.js";
 import { compareLink, fnuggCredit, liftLoader, memberSummary, meter, sourceItem, tile } from "./widgets.js";
@@ -57,6 +58,11 @@ function requested() {
 }
 
 const cm = (v) => (present(v) ? [String(v), el("small", {}, " cm")] : "–");
+
+// The snow's condition in the page's language, with the source's own words on hover.
+/** @param {Resort["snow"]} snow */
+const conditionNote = (snow) =>
+  snow.condition ? el("div", { class: "note", title: snow.condition }, snowCondition(snow) ?? "") : null;
 
 /** @param {Resort} r */
 function tiles(r) {
@@ -108,7 +114,7 @@ function tiles(r) {
     el(
       "div",
       { class: "tiles" },
-      tile(t("Mountain"), cm(snow.mountain_cm), snow.condition),
+      tile(t("Mountain"), cm(snow.mountain_cm), conditionNote(snow)),
       tile(t("Valley"), cm(snow.valley_cm)),
       tile(
         t("Fresh snow"),

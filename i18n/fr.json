@@ -55,6 +55,16 @@
   "very high": "très fort",
   "no snow": "pas de neige",
   "no rating": "pas d'évaluation",
+  "fresh snow|snow type": "neige fraîche",
+  "powder|snow type": "poudreuse",
+  "packed snow|snow type": "neige damée",
+  "hard snow|snow type": "neige dure",
+  "wet snow|snow type": "neige humide",
+  "spring snow|snow type": "neige de printemps",
+  "artificial snow|snow type": "neige de culture",
+  "variable conditions|snow type": "conditions variables",
+  "crust|snow type": "neige croûtée",
+  "wind-blown snow|snow type": "neige soufflée",
   "Snow and lift data provided by ": "Données de neige et de remontées fournies par ",
   "Updated {time}": "Mis à jour : {time}",
   "{share}% open": "{share} % ouvert",
@@ -313,8 +323,8 @@
   "Lift by lift, where the source lists its lifts, since 21 November 2026: a lift is open on a day when any of the day's reads had it open.": "Remontée par remontée, là où la source liste ses remontées, depuis le 21 novembre 2026 : une remontée est ouverte un jour si l'un des relevés du jour la montrait ouverte.",
   "<code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>: it's <code>open</code>, <code>closed</code> or <code>no_report</code>.": "<code>null</code> signifie que la source ne publie pas la valeur. <code>status</code> n'est jamais <code>null</code> : c'est <code>open</code>, <code>closed</code> ou <code>no_report</code>.",
   "api-no-report": {
-    "text": "Avec <code>no_report</code>, <code>lifts.open</code> vaut 0 et <code>slopes.open</code> vaut <code>null</code>. Avec <code>closed</code>, les hauteurs de neige et <code>condition</code> valent <code>null</code> ; <code>last_snowfall</code> et les mesures des stations restent.",
-    "en": "c3e00c08"
+    "text": "Avec <code>no_report</code>, <code>lifts.open</code> vaut 0 et <code>slopes.open</code> vaut <code>null</code>. Avec <code>closed</code>, les hauteurs de neige, <code>condition</code> et <code>condition_type</code> valent <code>null</code> ; <code>last_snowfall</code> et les mesures des stations restent.",
+    "en": "ed4a6d7f"
   },
   "api-times": {
     "text": "<code>fetched_at</code> est le moment où nous avons lu le bulletin et <code>lifts_updated_at</code> l'heure du bulletin de la station, <code>null</code> si sa source n'en a pas. <code>status_from</code> est défini quand le dernier passage n'a pas pu lire le bulletin, et donne l'heure du passage dont viennent les valeurs.",
@@ -861,7 +871,11 @@
   "The resort's official website": "Le site officiel de la station",
   "The date it last snowed": "La date de la dernière chute de neige",
   "The snow conditions, in the source's words": "Les conditions de neige, dans les mots de la source",
-  "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> and <code>condition</code>": "Les stations de mesure : <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> et <code>condition</code>",
+  "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code>, <code>condition</code> and <code>condition_type</code>": "Les stations de mesure : <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code>, <code>condition</code> et <code>condition_type</code>",
+  "api-condition-type": {
+    "text": "Le type de neige que l’état nomme, le même dans toutes les langues : <code>fresh</code>, <code>powder</code>, <code>packed</code>, <code>hard</code>, <code>wet</code>, <code>spring</code>, <code>artificial</code>, <code>variable</code>, <code>crust</code>, <code>windblown</code>, <code>no_snow</code> ; <code>null</code> quand il n’en nomme aucun",
+    "en": "4301984a"
+  },
   "api-lifts-by-type": {
     "text": "Ouvertes et au total par type : <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>metro</code>, <code>other</code>",
     "en": "a2421c7a"

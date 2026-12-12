@@ -167,7 +167,7 @@
     <li data-i18n><code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>:
       it's <code>open</code>, <code>closed</code> or <code>no_report</code>.</li>
     <li data-i18n="api-no-report">With <code>no_report</code>, <code>lifts.open</code> is 0 and <code>slopes.open</code> is <code>null</code>. With
-      <code>closed</code>, the snow depths and <code>condition</code> are <code>null</code>;
+      <code>closed</code>, the snow depths, <code>condition</code> and <code>condition_type</code> are <code>null</code>;
       <code>last_snowfall</code> and station measurements stay.</li>
   </ul>
   <h3 id="runs" data-i18n>Runs and times</h3>
@@ -248,7 +248,8 @@
       <tr><td><code>website</code></td><td data-i18n>The resort's official website</td></tr>
       <tr><td><code>snow.last_snowfall</code></td><td data-i18n>The date it last snowed</td></tr>
       <tr><td><code>snow.condition</code></td><td data-i18n>The snow conditions, in the source's words</td></tr>
-      <tr><td><code>snow.stations[]</code></td><td data-i18n>The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> and <code>condition</code></td></tr>
+      <tr><td><code>snow.condition_type</code></td><td data-i18n="api-condition-type">The type of snow the condition names, the same in every language: <code>fresh</code>, <code>powder</code>, <code>packed</code>, <code>hard</code>, <code>wet</code>, <code>spring</code>, <code>artificial</code>, <code>variable</code>, <code>crust</code>, <code>windblown</code>, <code>no_snow</code>; <code>null</code> when it names none</td></tr>
+      <tr><td><code>snow.stations[]</code></td><td data-i18n>The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code>, <code>condition</code> and <code>condition_type</code></td></tr>
       <tr><td><code>lifts_by_type</code></td><td data-i18n="api-lifts-by-type">Open and total by type: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>metro</code>, <code>other</code></td></tr>
       <tr><td><code>slopes_by_difficulty</code></td><td data-i18n>Open and total by difficulty: <code>easy</code>, <code>intermediate</code>, <code>difficult</code>, <code>ski_route</code>, <code>other</code></td></tr>
       <tr><td><code>avalanche</code></td><td data-i18n="api-avalanche">The bulletin of its warning region: <code>danger_level</code>, the day's highest
@@ -279,6 +280,7 @@
     "fresh_cm": null,
     "last_snowfall": "2026-11-26",
     "condition": "grippy/hard powder",
+    "condition_type": "packed",
     "stations": [
       {
         "name": "Gefrorene Wand",
@@ -286,7 +288,8 @@
         "depth_cm": 65,
         "fresh_cm": null,
         "temperature_c": -1.9,
-        "condition": "grippy/hard powder"
+        "condition": "grippy/hard powder",
+        "condition_type": "packed"
       }
     ]
   },

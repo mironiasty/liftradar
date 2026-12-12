@@ -22,6 +22,25 @@ const DANGER_NAMES = {
 };
 export const dangerName = (level) => DANGER_NAMES[level] ?? level.replaceAll("_", " ");
 
+// The snow's condition in the reader's language, by the type of snow it names (`condition_type`); as the source
+// wrote it (`condition`, in its language) without a type, or with one the site doesn't know yet.
+/** @type {Record<string, string>} */
+const SNOW_TYPES = {
+  fresh: t("fresh snow|snow type"),
+  powder: t("powder|snow type"),
+  packed: t("packed snow|snow type"),
+  hard: t("hard snow|snow type"),
+  wet: t("wet snow|snow type"),
+  spring: t("spring snow|snow type"),
+  artificial: t("artificial snow|snow type"),
+  variable: t("variable conditions|snow type"),
+  crust: t("crust|snow type"),
+  windblown: t("wind-blown snow|snow type"),
+  no_snow: t("no snow"),
+};
+/** @param {{ condition: string | null, condition_type?: string | null }} snow @returns {string | null} */
+export const snowCondition = (snow) => (snow.condition_type && SNOW_TYPES[snow.condition_type]) || snow.condition;
+
 // Same as the table and the map.
 export const STATUS_COLORS = { open: "var(--open)", closed: "var(--closed)", no_report: "var(--none)" };
 // A status the site doesn't know (one the fetcher adds before the pages do) is shown as no report, rather than

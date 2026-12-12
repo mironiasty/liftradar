@@ -37,12 +37,20 @@ export type ValleyCm = (number | null)
 export type FreshCm = (number | null)
 export type LastSnowfall = (string | null)
 export type Condition = (string | null)
+/**
+ * The type of snow `condition` names, the same in every language: fresh, powder, packed (groomed, grippy), hard (icy too), wet, spring, artificial, variable, crust, windblown or no_snow. Null without a condition, or when the text names no type of snow or isn't known yet.
+ */
+export type ConditionType = (("fresh" | "powder" | "packed" | "hard" | "wet" | "spring" | "artificial" | "variable" | "crust" | "windblown" | "no_snow") | null)
 export type Name1 = string
 export type ElevationM = (number | null)
 export type DepthCm = (number | null)
 export type FreshCm1 = (number | null)
 export type TemperatureC = (number | null)
 export type Condition1 = (string | null)
+/**
+ * The type of snow `condition` names, the same in every language: fresh, powder, packed (groomed, grippy), hard (icy too), wet, spring, artificial, variable, crust, windblown or no_snow. Null without a condition, or when the text names no type of snow or isn't known yet.
+ */
+export type ConditionType1 = (("fresh" | "powder" | "packed" | "hard" | "wet" | "spring" | "artificial" | "variable" | "crust" | "windblown" | "no_snow") | null)
 export type Stations = Station[]
 export type Open = number
 export type Total = number
@@ -148,6 +156,7 @@ valley_cm: ValleyCm
 fresh_cm: FreshCm
 last_snowfall: LastSnowfall
 condition: Condition
+condition_type: ConditionType
 stations: Stations
 }
 /**
@@ -160,6 +169,7 @@ depth_cm: DepthCm
 fresh_cm: FreshCm1
 temperature_c: TemperatureC
 condition: Condition1
+condition_type: ConditionType1
 }
 export interface Counts {
 open: Open

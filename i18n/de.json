@@ -55,6 +55,16 @@
   "very high": "sehr groß",
   "no snow": "kein Schnee",
   "no rating": "keine Einstufung",
+  "fresh snow|snow type": "Neuschnee",
+  "powder|snow type": "Pulverschnee",
+  "packed snow|snow type": "griffiger Schnee",
+  "hard snow|snow type": "harter Schnee",
+  "wet snow|snow type": "nasser Schnee",
+  "spring snow|snow type": "Firn",
+  "artificial snow|snow type": "Kunstschnee",
+  "variable conditions|snow type": "wechselnde Bedingungen",
+  "crust|snow type": "Harsch",
+  "wind-blown snow|snow type": "Triebschnee",
   "Snow and lift data provided by ": "Schnee- und Liftdaten von ",
   "Updated {time}": "Aktualisiert {time}",
   "{share}% open": "{share}% offen",
@@ -312,8 +322,8 @@
   "Lift by lift, where the source lists its lifts, since 21 November 2026: a lift is open on a day when any of the day's reads had it open.": "Lift für Lift, wo die Quelle ihre Lifte auflistet, seit dem 21. November 2026: Ein Lift ist an einem Tag offen, wenn ihn einer der Abrufe des Tages offen zeigte.",
   "<code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>: it's <code>open</code>, <code>closed</code> or <code>no_report</code>.": "<code>null</code> bedeutet, dass die Quelle den Wert nicht veröffentlicht. <code>status</code> ist nie <code>null</code>: Es ist <code>open</code>, <code>closed</code> oder <code>no_report</code>.",
   "api-no-report": {
-    "text": "Bei <code>no_report</code> ist <code>lifts.open</code> 0 und <code>slopes.open</code> <code>null</code>. Bei <code>closed</code> sind die Schneehöhen und <code>condition</code> <code>null</code>; <code>last_snowfall</code> und Messwerte der Stationen bleiben.",
-    "en": "c3e00c08"
+    "text": "Bei <code>no_report</code> ist <code>lifts.open</code> 0 und <code>slopes.open</code> <code>null</code>. Bei <code>closed</code> sind die Schneehöhen, <code>condition</code> und <code>condition_type</code> <code>null</code>; <code>last_snowfall</code> und Messwerte der Stationen bleiben.",
+    "en": "ed4a6d7f"
   },
   "api-times": {
     "text": "<code>fetched_at</code> ist der Zeitpunkt, zu dem wir den Bericht gelesen haben, und <code>lifts_updated_at</code> die eigene Berichtszeit des Skigebiets, <code>null</code>, wenn seine Quelle keine hat. <code>status_from</code> ist gesetzt, wenn der letzte Durchlauf den Bericht nicht lesen konnte, und gibt die Zeit des Durchlaufs an, aus dem die Werte stammen.",
@@ -860,7 +870,11 @@
   "The resort's official website": "Die offizielle Website des Skigebiets",
   "The date it last snowed": "Das Datum des letzten Schneefalls",
   "The snow conditions, in the source's words": "Die Schneeverhältnisse, in den Worten der Quelle",
-  "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> and <code>condition</code>": "Die Messstationen: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> und <code>condition</code>",
+  "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code>, <code>condition</code> and <code>condition_type</code>": "Die Messstationen: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code>, <code>condition</code> und <code>condition_type</code>",
+  "api-condition-type": {
+    "text": "Die Schneeart, die der Zustand nennt, in jeder Sprache gleich: <code>fresh</code>, <code>powder</code>, <code>packed</code>, <code>hard</code>, <code>wet</code>, <code>spring</code>, <code>artificial</code>, <code>variable</code>, <code>crust</code>, <code>windblown</code>, <code>no_snow</code>; <code>null</code>, wenn er keine nennt",
+    "en": "4301984a"
+  },
   "api-lifts-by-type": {
     "text": "Geöffnet und insgesamt nach Typ: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>metro</code>, <code>other</code>",
     "en": "a2421c7a"

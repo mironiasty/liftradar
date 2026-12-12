@@ -55,6 +55,16 @@
   "very high": "bardzo wysoki",
   "no snow": "brak śniegu",
   "no rating": "brak oceny",
+  "fresh snow|snow type": "świeży śnieg",
+  "powder|snow type": "puch",
+  "packed snow|snow type": "ubity śnieg",
+  "hard snow|snow type": "twardy śnieg",
+  "wet snow|snow type": "mokry śnieg",
+  "spring snow|snow type": "wiosenny śnieg",
+  "artificial snow|snow type": "sztuczny śnieg",
+  "variable conditions|snow type": "zmienne warunki",
+  "crust|snow type": "szreń",
+  "wind-blown snow|snow type": "śnieg nawiany przez wiatr",
   "Snow and lift data provided by ": "Dane o śniegu i wyciągach pochodzą z ",
   "Updated {time}": "Aktualizacja: {time}",
   "{share}% open": "{share}% otwartych",
@@ -320,8 +330,8 @@
   "Lift by lift, where the source lists its lifts, since 21 November 2026: a lift is open on a day when any of the day's reads had it open.": "Wyciąg po wyciągu, tam gdzie źródło podaje listę wyciągów, od 21 listopada 2026: wyciąg jest otwarty danego dnia, gdy którykolwiek z odczytów tego dnia pokazał go jako otwarty.",
   "<code>null</code> means the source doesn't publish the value. <code>status</code> is never <code>null</code>: it's <code>open</code>, <code>closed</code> or <code>no_report</code>.": "<code>null</code> oznacza, że źródło nie publikuje danej wartości. <code>status</code> nigdy nie jest <code>null</code>: to <code>open</code>, <code>closed</code> lub <code>no_report</code>.",
   "api-no-report": {
-    "text": "Przy <code>no_report</code> pole <code>lifts.open</code> ma wartość 0, a <code>slopes.open</code> to <code>null</code>. Przy <code>closed</code> grubości śniegu i <code>condition</code> to <code>null</code>; <code>last_snowfall</code> i pomiary ze stacji pozostają.",
-    "en": "c3e00c08"
+    "text": "Przy <code>no_report</code> pole <code>lifts.open</code> ma wartość 0, a <code>slopes.open</code> to <code>null</code>. Przy <code>closed</code> grubości śniegu, <code>condition</code> i <code>condition_type</code> to <code>null</code>; <code>last_snowfall</code> i pomiary ze stacji pozostają.",
+    "en": "ed4a6d7f"
   },
   "api-times": {
     "text": "<code>fetched_at</code> to czas odczytania raportu, a <code>lifts_updated_at</code> to czas raportu podany przez ośrodek lub <code>null</code>, jeśli źródło go nie ma. <code>status_from</code> jest ustawiane, gdy ostatnie pobranie nie mogło odczytać raportu, i podaje czas pobrania, z którego pochodzą wartości.",
@@ -892,7 +902,11 @@
   "The resort's official website": "Oficjalna strona ośrodka",
   "The date it last snowed": "Data ostatnich opadów śniegu",
   "The snow conditions, in the source's words": "Warunki śniegowe słowami źródła",
-  "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> and <code>condition</code>": "Stacje pomiarowe: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code> i <code>condition</code>",
+  "The measuring stations: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code>, <code>condition</code> and <code>condition_type</code>": "Stacje pomiarowe: <code>name</code>, <code>elevation_m</code>, <code>depth_cm</code>, <code>fresh_cm</code>, <code>temperature_c</code>, <code>condition</code> i <code>condition_type</code>",
+  "api-condition-type": {
+    "text": "Rodzaj śniegu, który nazywa opis warunków, taki sam w każdym języku: <code>fresh</code>, <code>powder</code>, <code>packed</code>, <code>hard</code>, <code>wet</code>, <code>spring</code>, <code>artificial</code>, <code>variable</code>, <code>crust</code>, <code>windblown</code>, <code>no_snow</code>; <code>null</code>, gdy nie nazywa żadnego",
+    "en": "4301984a"
+  },
   "api-lifts-by-type": {
     "text": "Otwarte i wszystkie według typu: <code>gondola</code>, <code>cable_car</code>, <code>chairlift</code>, <code>drag_lift</code>, <code>carpet</code>, <code>funicular</code>, <code>metro</code>, <code>other</code>",
     "en": "a2421c7a"
