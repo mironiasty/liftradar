@@ -2,11 +2,55 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "gourette",
   "country": "fr",
-  "fetched_at": "2026-12-11T13:41:27.335702+01:00",
+  "fetched_at": "2026-12-12T12:33:19.722999+01:00",
   "updated_at": null,
-  "source": null,
-  "lifts": null,
-  "slopes": null,
+  "source": "https://www.lumiplan.com/",
+  "lifts": [
+    {
+      "id": "lift-bezou",
+      "ref": null,
+      "name": "Bezou",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": null
+    },
+    {
+      "id": "lift-lievre",
+      "ref": null,
+      "name": "Lievre",
+      "type": "carpet",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": null
+    }
+  ],
+  "slopes": [
+    {
+      "id": "slope-les-iris",
+      "ref": null,
+      "name": "Les Iris",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    }
+  ],
   "bottom": {
     "lat": 42.9616,
     "lon": -0.33842,

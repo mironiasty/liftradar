@@ -14,13 +14,13 @@
   },
   "website": "https://www.jungfrau.ch/de-ch/jungfrau-ski-region/",
   "ski_region": "jungfrau-ski-region",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.330338+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.716098+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 88,
+    "valley_cm": 0,
+    "fresh_cm": 51,
     "last_snowfall": null,
     "condition": null,
     "stations": [
@@ -43,18 +43,18 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 2,
     "total": 7
   },
   "slopes": {
-    "open": 0,
+    "open": 2,
     "total": 29,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 56
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 3
     },
     "drag_lift": {
@@ -62,21 +62,21 @@
       "total": 3
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 13,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 8,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
@@ -88,11 +88,11 @@
     "other": {
       "open": 0,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-11T11:25:06+01:00",
+  "lifts_updated_at": "2026-12-12T09:45:17+01:00",
   "details": "json/ch/grindelwald-first.details.json",
   "season": null,
   "avalanche": {
@@ -111,9 +111,9 @@
     "problems": [
       "new_snow"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-11T08:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-12T08:00:00+01:00",
+    "valid_from": "2026-12-12T08:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "schladming",
   "country": "at",
-  "fetched_at": "2026-12-11T13:41:27.319568+01:00",
+  "fetched_at": "2026-12-12T12:33:19.706710+01:00",
   "updated_at": null,
   "source": "https://www.schladming-dachstein.at/",
   "lifts": [
@@ -397,21 +397,6 @@
       "stations": null
     },
     {
-      "id": "lift-gipfelbahn",
-      "ref": null,
-      "name": "Gipfelbahn",
-      "type": "chairlift",
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 530,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1823,
-      "map_top_m": 2004,
-      "stations": null
-    },
-    {
       "id": "lift-alm-6er",
       "ref": null,
       "name": "Alm 6er",
@@ -532,6 +517,21 @@
       "stations": null
     },
     {
+      "id": "lift-gipfelbahn",
+      "ref": null,
+      "name": "Gipfelbahn",
+      "type": "chairlift",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 530,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1823,
+      "map_top_m": 2004,
+      "stations": null
+    },
+    {
       "id": "lift-ubungslift",
       "ref": null,
       "name": "Übungslift",
@@ -604,6 +604,36 @@
       "top_m": null,
       "map_bottom_m": 1315,
       "map_top_m": 1386,
+      "stations": null
+    },
+    {
+      "id": "lift-muldenlift-i",
+      "ref": null,
+      "name": "Muldenlift I",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1090,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1386,
+      "map_top_m": 1669,
+      "stations": null
+    },
+    {
+      "id": "lift-muldenlift-ii",
+      "ref": null,
+      "name": "Muldenlift II",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1090,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1386,
+      "map_top_m": 1669,
       "stations": null
     },
     {
@@ -709,36 +739,6 @@
       "top_m": null,
       "map_bottom_m": 1366,
       "map_top_m": 1414,
-      "stations": null
-    },
-    {
-      "id": "lift-muldenlift-i",
-      "ref": null,
-      "name": "Muldenlift I",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1090,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1386,
-      "map_top_m": 1669,
-      "stations": null
-    },
-    {
-      "id": "lift-muldenlift-ii",
-      "ref": null,
-      "name": "Muldenlift II",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1090,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1386,
-      "map_top_m": 1669,
       "stations": null
     }
   ],
@@ -1380,18 +1380,6 @@
       "map_top_m": 1861
     },
     {
-      "id": "slope-7-panorama-abfahrt",
-      "ref": null,
-      "name": "7 Panorama-Abfahrt",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 590,
-      "map_bottom_m": 1823,
-      "map_top_m": 2004
-    },
-    {
       "id": "slope-8-kaiblingalm-abfahrt",
       "ref": null,
       "name": "8 Kaiblingalm-Abfahrt",
@@ -1402,18 +1390,6 @@
       "map_length_m": 1370,
       "map_bottom_m": 1602,
       "map_top_m": 1945
-    },
-    {
-      "id": "slope-9a-osthang",
-      "ref": null,
-      "name": "9A Osthang",
-      "difficulty": "difficult",
-      "colour": null,
-      "status": "open",
-      "length_m": null,
-      "map_length_m": 690,
-      "map_bottom_m": 1796,
-      "map_top_m": 2000
     },
     {
       "id": "slope-skiweg-prenner-fis",
@@ -1486,6 +1462,30 @@
       "map_length_m": 2870,
       "map_bottom_m": 724,
       "map_top_m": 1416
+    },
+    {
+      "id": "slope-7-panorama-abfahrt",
+      "ref": null,
+      "name": "7 Panorama-Abfahrt",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 590,
+      "map_bottom_m": 1823,
+      "map_top_m": 2004
+    },
+    {
+      "id": "slope-9a-osthang",
+      "ref": null,
+      "name": "9A Osthang",
+      "difficulty": "difficult",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": 690,
+      "map_bottom_m": 1796,
+      "map_top_m": 2000
     },
     {
       "id": "slope-1-gasselhohe-abfahrt-weltcupstrecke",

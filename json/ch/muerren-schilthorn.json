@@ -16,39 +16,39 @@
   "website": "https://www.schilthorn.ch",
   "ski_region": "jungfrau-ski-region",
   "status": "open",
-  "fetched_at": "2026-12-11T13:41:27.330350+01:00",
+  "fetched_at": "2026-12-12T12:33:19.716116+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 96,
-    "valley_cm": 28,
-    "fresh_cm": 28,
+    "mountain_cm": 111,
+    "valley_cm": 45,
+    "fresh_cm": 17,
     "last_snowfall": null,
     "condition": null,
     "stations": [
       {
         "name": "Schilthorn",
         "elevation_m": 2970,
-        "depth_cm": 96,
-        "fresh_cm": 28,
+        "depth_cm": 111,
+        "fresh_cm": 15,
         "temperature_c": null,
         "condition": null
       },
       {
         "name": "Mürren",
         "elevation_m": 1638,
-        "depth_cm": 28,
-        "fresh_cm": 6,
+        "depth_cm": 45,
+        "fresh_cm": 17,
         "temperature_c": null,
         "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 6,
+    "open": 11,
     "total": 13
   },
   "slopes": {
-    "open": 3,
+    "open": 10,
     "total": 27,
     "open_km": null,
     "total_km": 56
@@ -59,7 +59,7 @@
       "total": 2
     },
     "chairlift": {
-      "open": 1,
+      "open": 6,
       "total": 7
     },
     "drag_lift": {
@@ -73,21 +73,21 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 2,
+      "open": 6,
       "total": 9,
-      "open_km": 5.0,
+      "open_km": 14.7,
       "total_km": 22
     },
     "intermediate": {
-      "open": 1,
+      "open": 3,
       "total": 8,
-      "open_km": 2.3,
+      "open_km": 4.1,
       "total_km": 21
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 9,
-      "open_km": 0.0,
+      "open_km": 1.7,
       "total_km": 11
     },
     "other": {
@@ -97,29 +97,28 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-11T10:10:09+01:00",
+  "lifts_updated_at": "2026-12-12T10:45:14+01:00",
   "details": "json/ch/muerren-schilthorn.details.json",
   "season": null,
   "avalanche": {
     "region_id": "CH-1234",
     "region": "Jungfrau - Schilthorn",
-    "danger_level": 4,
-    "danger": "high",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "high",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "new_snow",
-      "persistent_weak_layers"
+      "new_snow"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-11T08:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-12T08:00:00+01:00",
+    "valid_from": "2026-12-12T08:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

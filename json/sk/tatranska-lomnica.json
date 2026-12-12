@@ -15,39 +15,60 @@
   },
   "website": "https://www.vt.sk",
   "ski_region": "tatry-mountain-resorts",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.338652+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.726804+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 70,
+    "valley_cm": 60,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 1,
     "total": 11
   },
   "slopes": {
-    "open": 0,
+    "open": 9,
     "total": 15,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 15
   },
-  "lifts_by_type": null,
+  "lifts_by_type": {
+    "cable_car": {
+      "open": 0,
+      "total": 1
+    },
+    "carpet": {
+      "open": 0,
+      "total": 1
+    },
+    "chairlift": {
+      "open": 1,
+      "total": 4
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 3
+    },
+    "gondola": {
+      "open": 0,
+      "total": 2
+    }
+  },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 6,
       "total": 8,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 3,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": 2.5,
       "total_km": 6
     },
     "difficult": {
@@ -67,26 +88,20 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": "treeline",
-        "period": "all_day"
-      },
-      {
         "level": "moderate",
-        "lower_bound": "treeline",
+        "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
       "new_snow",
+      "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-10T17:00:00+01:00",
-    "valid_from": "2026-12-11T00:00:00+01:00",
-    "valid_until": "2026-12-12T00:00:00+01:00"
+    "published_at": "2026-12-11T17:00:00+01:00",
+    "valid_from": "2026-12-12T00:00:00+01:00",
+    "valid_until": "2026-12-13T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -14,7 +14,7 @@
   },
   "website": "https://www.bosco-gurin.ch",
   "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.319919+01:00",
+  "fetched_at": "2026-12-12T12:33:19.707150+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -27,14 +27,6 @@
         "name": "Hendar Furggu (SLF)",
         "elevation_m": 2299,
         "depth_cm": 14,
-        "fresh_cm": 8,
-        "temperature_c": null,
-        "condition": null
-      },
-      {
-        "name": "Bosco Gurin (SLF)",
-        "elevation_m": 1525,
-        "depth_cm": 4,
         "fresh_cm": 0,
         "temperature_c": null,
         "condition": null
@@ -70,22 +62,23 @@
       "open": 0,
       "total": 1,
       "open_km": 0.0,
-      "total_km": 2
+      "total_km": null
     },
     "intermediate": {
       "open": 0,
       "total": 9,
       "open_km": 0.0,
-      "total_km": 23
+      "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 3,
       "open_km": 0.0,
-      "total_km": 6
+      "total_km": null
     }
   },
-  "lifts_updated_at": "2026-11-25T14:46:00+01:00",
+  "lifts_updated_at": "2026-12-11T14:34:57+01:00",
+  "details": "json/ch/bosco-gurin.details.json",
   "season": null,
   "avalanche": {
     "region_id": "CH-6114",
@@ -104,15 +97,19 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-11T08:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-12T08:00:00+01:00",
+    "valid_from": "2026-12-12T08:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
     "conditions": [
       {
         "url": "https://infosnow.ch/",
+        "attribution_required": true
+      },
+      {
+        "url": "https://www.intermaps.com/",
         "attribution_required": true
       },
       {

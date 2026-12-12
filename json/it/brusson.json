@@ -15,25 +15,25 @@
   },
   "website": "https://www.lovevda.it/",
   "ski_region": "valle-d-aosta",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.330804+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.716720+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 25,
+    "valley_cm": 10,
     "fresh_cm": null,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "programmata",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 2,
     "total": 5
   },
   "slopes": {
-    "open": 0,
+    "open": 2,
     "total": 9,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 9
   },
   "lifts_by_type": {
@@ -42,29 +42,29 @@
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 3
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-11T08:00:00+01:00",
+  "lifts_updated_at": "2026-12-12T08:00:00+01:00",
   "details": "json/it/brusson.details.json",
   "season": null,
   "avalanche": {
@@ -74,24 +74,19 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2400,
-        "period": "all_day"
-      },
-      {
         "level": "moderate",
-        "lower_bound": 2400,
+        "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-10T17:00:00+01:00",
-    "valid_from": "2026-12-11T00:00:00+01:00",
-    "valid_until": "2026-12-12T00:00:00+01:00"
+    "published_at": "2026-12-11T17:00:00+01:00",
+    "valid_from": "2026-12-12T00:00:00+01:00",
+    "valid_until": "2026-12-13T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

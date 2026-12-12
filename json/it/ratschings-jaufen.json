@@ -16,7 +16,7 @@
   "website": "https://www.ratschings-jaufen.it",
   "ski_region": "suedtirol-skiarena",
   "status": "open",
-  "fetched_at": "2026-12-11T13:41:27.331107+01:00",
+  "fetched_at": "2026-12-12T12:33:19.717074+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 15,
@@ -30,7 +30,7 @@
         "elevation_m": null,
         "depth_cm": 15,
         "fresh_cm": null,
-        "temperature_c": 1.0,
+        "temperature_c": -8.0,
         "condition": null
       },
       {
@@ -38,7 +38,7 @@
         "elevation_m": null,
         "depth_cm": 50,
         "fresh_cm": null,
-        "temperature_c": -2.7,
+        "temperature_c": -9.1,
         "condition": null
       }
     ]
@@ -48,9 +48,9 @@
     "total": 7
   },
   "slopes": {
-    "open": 14,
-    "total": 25,
-    "open_km": null,
+    "open": 0,
+    "total": 24,
+    "open_km": 0.0,
     "total_km": 28
   },
   "lifts_by_type": {
@@ -90,9 +90,9 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-10T17:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-11T17:00:00+01:00",
+    "valid_from": "2026-12-11T17:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -100,6 +100,10 @@
       {
         "url": "https://opendatahub.com/",
         "attribution_required": null
+      },
+      {
+        "url": "https://www.intermaps.com/",
+        "attribution_required": true
       },
       {
         "url": "https://avalanche.report/",

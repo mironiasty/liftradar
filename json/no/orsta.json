@@ -14,25 +14,25 @@
     "lon": 6.2876
   },
   "website": "https://www.orstaskisenter.no/",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.341724+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.730771+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 20,
+    "valley_cm": 0,
+    "fresh_cm": 0,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "Deilig vårsnø",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 1,
     "total": 4
   },
   "slopes": {
-    "open": 0,
+    "open": 3,
     "total": 11,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 10
   },
   "lifts_by_type": {
@@ -41,7 +41,7 @@
       "total": 1
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 2
     },
     "other": {
@@ -51,19 +51,19 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 3,
       "total": 10,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
       "open": 0,
       "total": 1,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-02T20:16:32+01:00",
+  "lifts_updated_at": "2026-12-11T17:01:38+01:00",
   "details": "json/no/orsta.details.json",
   "season": {
     "opens": {
@@ -80,22 +80,22 @@
   "avalanche": {
     "region_id": "NO-3024",
     "region": "Sunnmøre",
-    "danger_level": 3,
-    "danger": "considerable",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "considerable",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab"
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-10T15:31:18+01:00",
-    "valid_from": "2026-12-11T00:00:00+01:00",
-    "valid_until": "2026-12-11T23:59:59+01:00"
+    "published_at": "2026-12-11T15:26:04+01:00",
+    "valid_from": "2026-12-12T00:00:00+01:00",
+    "valid_until": "2026-12-12T23:59:59+01:00"
   },
   "sources": [],
   "source_details": {

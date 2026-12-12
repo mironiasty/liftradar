@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "snow-space-salzburg",
   "country": "at",
-  "fetched_at": "2026-12-11T13:41:30.788957+01:00",
+  "fetched_at": "2026-12-12T12:33:24.017262+01:00",
   "updated_at": null,
   "source": "https://www.skiamade.com/",
   "lifts": [
@@ -682,6 +682,21 @@
       "stations": null
     },
     {
+      "id": "lift-tellerlift-hetzenbichl",
+      "ref": null,
+      "name": "Tellerlift Hetzenbichl",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 290,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 683,
+      "map_top_m": 742,
+      "stations": null
+    },
+    {
       "id": "lift-32-stegbachlift",
       "ref": null,
       "name": "32 Stegbachlift",
@@ -724,21 +739,6 @@
       "top_m": null,
       "map_bottom_m": 667,
       "map_top_m": 884,
-      "stations": null
-    },
-    {
-      "id": "lift-tellerlift-hetzenbichl",
-      "ref": null,
-      "name": "Tellerlift Hetzenbichl",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 290,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 683,
-      "map_top_m": 742,
       "stations": null
     }
   ],
@@ -816,6 +816,18 @@
       "map_top_m": 1372
     },
     {
+      "id": "slope-4a-verbindungsabfahrt-waldgasthof-abfahrt-achterjet",
+      "ref": null,
+      "name": "4a Verbindungsabfahrt (Waldgasthof - Abfahrt Achterjet)",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-5a-zeitmessstrecke",
       "ref": null,
       "name": "5a Zeitmessstrecke",
@@ -838,6 +850,18 @@
       "map_length_m": 2500,
       "map_bottom_m": 1181,
       "map_top_m": 1668
+    },
+    {
+      "id": "slope-6a-abfahrt-spacejet-2",
+      "ref": null,
+      "name": "6a Abfahrt Spacejet 2",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-7-abfahrt-spacejet-3-rechts",
@@ -1344,6 +1368,18 @@
       "map_top_m": 1294
     },
     {
+      "id": "slope-ubungshang-hubangerl-hahnbaum",
+      "ref": null,
+      "name": "Übungshang Hubangerl (Hahnbaum)",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-30-sonntagskogel",
       "ref": null,
       "name": "30 Sonntagskogel",
@@ -1486,18 +1522,6 @@
       "map_length_m": 80,
       "map_bottom_m": 723,
       "map_top_m": 732
-    },
-    {
-      "id": "slope-ubungshang-hubangerl-hahnbaum",
-      "ref": null,
-      "name": "Übungshang Hubangerl (Hahnbaum)",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
     },
     {
       "id": "slope-umfahrung-hahnbaumalm-hahnbaum",

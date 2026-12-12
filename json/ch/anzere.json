@@ -14,13 +14,13 @@
   },
   "website": "https://www.anzere.ch",
   "status": "open",
-  "fetched_at": "2026-12-11T13:41:27.319840+01:00",
+  "fetched_at": "2026-12-12T12:33:19.707053+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 120,
+    "mountain_cm": 130,
     "valley_cm": 10,
-    "fresh_cm": 30,
-    "last_snowfall": "2026-12-11",
+    "fresh_cm": 10,
+    "last_snowfall": "2026-12-12",
     "condition": null,
     "stations": [
       {
@@ -34,19 +34,19 @@
       {
         "name": "Pas de Maimbré",
         "elevation_m": 2362,
-        "depth_cm": 120,
-        "fresh_cm": 30,
+        "depth_cm": 130,
+        "fresh_cm": 10,
         "temperature_c": null,
         "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 4,
+    "open": 6,
     "total": 12
   },
   "slopes": {
-    "open": 6,
+    "open": 12,
     "total": 35,
     "open_km": null,
     "total_km": 58
@@ -61,23 +61,23 @@
       "total": 3
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 4
     },
     "gondola": {
-      "open": 1,
+      "open": 2,
       "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 2,
+      "open": 4,
       "total": 10,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 3,
+      "open": 6,
       "total": 13,
       "open_km": null,
       "total_km": null
@@ -95,13 +95,13 @@
       "total_km": null
     },
     "other": {
-      "open": 0,
+      "open": 1,
       "total": 1,
-      "open_km": 0.0,
+      "open_km": 1.0,
       "total_km": 1
     }
   },
-  "lifts_updated_at": "2026-12-11T09:09:00+01:00",
+  "lifts_updated_at": "2026-12-12T10:03:00+01:00",
   "details": "json/ch/anzere.details.json",
   "season": {
     "opens": {
@@ -118,23 +118,22 @@
   "avalanche": {
     "region_id": "CH-4121",
     "region": "Montana",
-    "danger_level": 4,
-    "danger": "high",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "high",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "new_snow",
-      "persistent_weak_layers"
+      "new_snow"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-11T08:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-12T08:00:00+01:00",
+    "valid_from": "2026-12-12T08:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

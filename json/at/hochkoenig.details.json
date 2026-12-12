@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "hochkoenig",
   "country": "at",
-  "fetched_at": "2026-12-11T13:41:30.788698+01:00",
+  "fetched_at": "2026-12-12T12:33:24.016869+01:00",
   "updated_at": null,
   "source": "https://www.skiamade.com/",
   "lifts": [
@@ -19,6 +19,36 @@
       "top_m": null,
       "map_bottom_m": 801,
       "map_top_m": 952,
+      "stations": null
+    },
+    {
+      "id": "lift-simmerllift",
+      "ref": null,
+      "name": "Simmerllift",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 590,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 812,
+      "map_top_m": 943,
+      "stations": null
+    },
+    {
+      "id": "lift-babylift-natrun",
+      "ref": null,
+      "name": "Babylift Natrun",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 100,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 813,
+      "map_top_m": 826,
       "stations": null
     },
     {
@@ -67,6 +97,36 @@
       "stations": null
     },
     {
+      "id": "lift-karlift",
+      "ref": null,
+      "name": "Karlift",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1080,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1272,
+      "map_top_m": 1588,
+      "stations": null
+    },
+    {
+      "id": "lift-abergalmbahn",
+      "ref": null,
+      "name": "Abergalmbahn",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1750,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1267,
+      "map_top_m": 1891,
+      "stations": null
+    },
+    {
       "id": "lift-schwarzeckalmbahn",
       "ref": null,
       "name": "Schwarzeckalmbahn",
@@ -112,6 +172,21 @@
       "stations": null
     },
     {
+      "id": "lift-faschinglift-i",
+      "ref": null,
+      "name": "Faschinglift I",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 390,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1017,
+      "map_top_m": 1081,
+      "stations": null
+    },
+    {
       "id": "lift-natrunbahn",
       "ref": null,
       "name": "Natrunbahn",
@@ -142,66 +217,6 @@
       "stations": null
     },
     {
-      "id": "lift-simmerllift",
-      "ref": null,
-      "name": "Simmerllift",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 590,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 812,
-      "map_top_m": 943,
-      "stations": null
-    },
-    {
-      "id": "lift-babylift-natrun",
-      "ref": null,
-      "name": "Babylift Natrun",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 100,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 813,
-      "map_top_m": 826,
-      "stations": null
-    },
-    {
-      "id": "lift-karlift",
-      "ref": null,
-      "name": "Karlift",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1080,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1272,
-      "map_top_m": 1588,
-      "stations": null
-    },
-    {
-      "id": "lift-abergalmbahn",
-      "ref": null,
-      "name": "Abergalmbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1750,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1267,
-      "map_top_m": 1891,
-      "stations": null
-    },
-    {
       "id": "lift-ubungslift-hintermoos",
       "ref": null,
       "name": "Übungslift Hintermoos",
@@ -214,21 +229,6 @@
       "top_m": null,
       "map_bottom_m": 925,
       "map_top_m": 963,
-      "stations": null
-    },
-    {
-      "id": "lift-faschinglift-i",
-      "ref": null,
-      "name": "Faschinglift I",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 390,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1017,
-      "map_top_m": 1081,
       "stations": null
     },
     {
@@ -427,6 +427,21 @@
       "stations": null
     },
     {
+      "id": "lift-c-6er-sesselbahn-fellersbach-schneeberg-muhlbach-a",
+      "ref": null,
+      "name": "C 6er Sesselbahn Fellersbach (Schneeberg,Mühlbach)a",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1540,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1329,
+      "map_top_m": 1821,
+      "stations": null
+    },
+    {
       "id": "lift-e-8er-kabinenbahn-kings-cab-schneeberg-muhlbach",
       "ref": null,
       "name": "E 8er Kabinenbahn Kings Cab (Schneeberg, Mühlbach)",
@@ -457,18 +472,18 @@
       "stations": null
     },
     {
-      "id": "lift-c-6er-sesselbahn-fellersbach-schneeberg-muhlbach-a",
+      "id": "lift-rowieslift-mitterberg-hochkeil-muhlbach",
       "ref": null,
-      "name": "C 6er Sesselbahn Fellersbach (Schneeberg,Mühlbach)a",
-      "type": "chairlift",
-      "status": "closed",
+      "name": "Roßwieslift (Mitterberg-Hochkeil,Mühlbach)",
+      "type": "drag_lift",
+      "status": "open",
       "length_m": null,
-      "map_length_m": 1540,
+      "map_length_m": 1050,
       "capacity_per_hour": null,
       "bottom_m": null,
       "top_m": null,
-      "map_bottom_m": 1329,
-      "map_top_m": 1821,
+      "map_bottom_m": 1480,
+      "map_top_m": 1748,
       "stations": null
     },
     {
@@ -499,21 +514,6 @@
       "top_m": null,
       "map_bottom_m": 1515,
       "map_top_m": 1538,
-      "stations": null
-    },
-    {
-      "id": "lift-rowieslift-mitterberg-hochkeil-muhlbach",
-      "ref": null,
-      "name": "Roßwieslift (Mitterberg-Hochkeil,Mühlbach)",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1050,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1480,
-      "map_top_m": 1748,
       "stations": null
     },
     {
@@ -548,6 +548,30 @@
     }
   ],
   "slopes": [
+    {
+      "id": "slope-simmerllift-familienabfahrt",
+      "ref": null,
+      "name": "Simmerllift Familienabfahrt",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1810,
+      "map_bottom_m": 805,
+      "map_top_m": 931
+    },
+    {
+      "id": "slope-skiweg-natrun",
+      "ref": null,
+      "name": "Skiweg Natrun",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2040,
+      "map_bottom_m": 858,
+      "map_top_m": 1163
+    },
     {
       "id": "slope-steilhangabfahrt",
       "ref": null,
@@ -609,6 +633,30 @@
       "map_top_m": 1317
     },
     {
+      "id": "slope-karlift-nr-23-oberer-teil",
+      "ref": null,
+      "name": "Karlift Nr. 23 Oberer Teil",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 860,
+      "map_bottom_m": 1428,
+      "map_top_m": 1585
+    },
+    {
+      "id": "slope-karliftabfahrt-b",
+      "ref": null,
+      "name": "Karliftabfahrt b",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 840,
+      "map_bottom_m": 1371,
+      "map_top_m": 1585
+    },
+    {
       "id": "slope-schwarzeckalmabfahrt",
       "ref": null,
       "name": "Schwarzeckalmabfahrt",
@@ -657,16 +705,28 @@
       "map_top_m": 1313
     },
     {
-      "id": "slope-simmerllift-familienabfahrt",
+      "id": "slope-faschingabfahrt",
       "ref": null,
-      "name": "Simmerllift Familienabfahrt",
+      "name": "Faschingabfahrt",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": null,
-      "map_length_m": 1810,
-      "map_bottom_m": 805,
-      "map_top_m": 931
+      "map_length_m": 810,
+      "map_bottom_m": 1017,
+      "map_top_m": 1081
+    },
+    {
+      "id": "slope-nachtpiste-beim-simmerllift",
+      "ref": null,
+      "name": "Nachtpiste beim Simmerllift",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-nordabfahrt",
@@ -679,18 +739,6 @@
       "map_length_m": 170,
       "map_bottom_m": 1039,
       "map_top_m": 1101
-    },
-    {
-      "id": "slope-skiweg-natrun",
-      "ref": null,
-      "name": "Skiweg Natrun",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2040,
-      "map_bottom_m": 858,
-      "map_top_m": 1163
     },
     {
       "id": "slope-steile-viererabfahrt",
@@ -729,30 +777,6 @@
       "map_top_m": 1889
     },
     {
-      "id": "slope-karlift-nr-23-oberer-teil",
-      "ref": null,
-      "name": "Karlift Nr. 23 Oberer Teil",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 860,
-      "map_bottom_m": 1428,
-      "map_top_m": 1585
-    },
-    {
-      "id": "slope-karliftabfahrt-b",
-      "ref": null,
-      "name": "Karliftabfahrt b",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 840,
-      "map_bottom_m": 1371,
-      "map_top_m": 1585
-    },
-    {
       "id": "slope-karliftabfahrt-a",
       "ref": null,
       "name": "Karliftabfahrt a",
@@ -787,18 +811,6 @@
       "map_length_m": 490,
       "map_bottom_m": 925,
       "map_top_m": 963
-    },
-    {
-      "id": "slope-faschingabfahrt",
-      "ref": null,
-      "name": "Faschingabfahrt",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 810,
-      "map_bottom_m": 1017,
-      "map_top_m": 1081
     },
     {
       "id": "slope-sonnleitenabfahrt",
@@ -925,18 +937,6 @@
       "ref": null,
       "name": "Skiroute Sonnleiten-Hochmais",
       "difficulty": "ski_route",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
-      "id": "slope-nachtpiste-beim-simmerllift",
-      "ref": null,
-      "name": "Nachtpiste beim Simmerllift",
-      "difficulty": "easy",
       "colour": null,
       "status": "closed",
       "length_m": null,
@@ -1173,6 +1173,18 @@
       "map_top_m": 1748
     },
     {
+      "id": "slope-rosswiesabfahrt-mitterberg-hochkeil-muhlbach",
+      "ref": null,
+      "name": "Rosswiesabfahrt (Mitterberg-Hochkeil,Mühlbach)",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 850,
+      "map_bottom_m": 1666,
+      "map_top_m": 1748
+    },
+    {
       "id": "slope-skiweg-zum-ortszemtrum",
       "ref": null,
       "name": "Skiweg zum Ortszemtrum",
@@ -1243,18 +1255,6 @@
       "map_length_m": 200,
       "map_bottom_m": 1515,
       "map_top_m": 1538
-    },
-    {
-      "id": "slope-rosswiesabfahrt-mitterberg-hochkeil-muhlbach",
-      "ref": null,
-      "name": "Rosswiesabfahrt (Mitterberg-Hochkeil,Mühlbach)",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 850,
-      "map_bottom_m": 1666,
-      "map_top_m": 1748
     },
     {
       "id": "slope-saukarabfahrt-mitterberg-hochkeil-muhlbach",

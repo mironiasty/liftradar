@@ -15,20 +15,28 @@
   },
   "website": "https://www.sarn-heinzenberg.ch",
   "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.329911+01:00",
+  "fetched_at": "2026-12-12T12:33:19.715581+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
     "valley_cm": null,
     "fresh_cm": null,
-    "last_snowfall": null,
+    "last_snowfall": "2026-12-11",
     "condition": null,
     "stations": [
       {
-        "name": "Innerglas (SLF)",
-        "elevation_m": 1820,
-        "depth_cm": 33,
-        "fresh_cm": 12,
+        "name": "Schneehöhe im Ort",
+        "elevation_m": 1300,
+        "depth_cm": 15,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Schneehöhe im Pistengebiet oben",
+        "elevation_m": 1700,
+        "depth_cm": 45,
+        "fresh_cm": null,
         "temperature_c": null,
         "condition": null
       }
@@ -78,7 +86,7 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-11T13:26:00+01:00",
+  "lifts_updated_at": "2026-12-12T07:30:00+01:00",
   "details": "json/ch/sarn.details.json",
   "season": {
     "opens": {
@@ -109,9 +117,9 @@
       "new_snow",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-11T08:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-12T08:00:00+01:00",
+    "valid_from": "2026-12-12T08:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {
@@ -121,7 +129,7 @@
         "attribution_required": true
       },
       {
-        "url": "https://www.slf.ch/en/services-and-products/slf-data-service",
+        "url": "https://www.slf.ch/",
         "attribution_required": null
       }
     ],

@@ -15,54 +15,54 @@
   },
   "website": "https://www.flumserberg.ch",
   "status": "open",
-  "fetched_at": "2026-12-11T13:41:27.329384+01:00",
+  "fetched_at": "2026-12-12T12:33:19.714876+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 18,
-    "valley_cm": 60,
-    "fresh_cm": 20,
-    "last_snowfall": "2026-12-11",
-    "condition": "moist",
+    "mountain_cm": 30,
+    "valley_cm": 100,
+    "fresh_cm": 40,
+    "last_snowfall": "2026-12-12",
+    "condition": "mainly: powder / partially: moist",
     "stations": [
       {
         "name": "Tannenheim",
         "elevation_m": null,
-        "depth_cm": 18,
-        "fresh_cm": 5,
+        "depth_cm": 30,
+        "fresh_cm": 10,
         "temperature_c": null,
         "condition": null
       },
       {
         "name": "Tannenboden",
         "elevation_m": null,
-        "depth_cm": 33,
-        "fresh_cm": 12,
+        "depth_cm": 50,
+        "fresh_cm": 20,
         "temperature_c": null,
         "condition": null
       },
       {
         "name": "Maschgenkamm",
         "elevation_m": null,
-        "depth_cm": 60,
-        "fresh_cm": 20,
+        "depth_cm": 100,
+        "fresh_cm": 40,
         "temperature_c": null,
         "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 4,
+    "open": 13,
     "total": 17
   },
   "slopes": {
-    "open": 25,
+    "open": 31,
     "total": 55,
     "open_km": null,
     "total_km": 65
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 1,
+      "open": 7,
       "total": 8
     },
     "drag_lift": {
@@ -70,19 +70,19 @@
       "total": 5
     },
     "gondola": {
-      "open": 1,
+      "open": 4,
       "total": 4
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 6,
+      "open": 7,
       "total": 11,
-      "open_km": 6.2,
+      "open_km": 7.4,
       "total_km": 14
     },
     "intermediate": {
-      "open": 19,
+      "open": 24,
       "total": 32,
       "open_km": null,
       "total_km": null
@@ -100,7 +100,7 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-11T13:42:00+01:00",
+  "lifts_updated_at": "2026-12-12T12:30:00+01:00",
   "details": "json/ch/flumserberg.details.json",
   "season": {
     "opens": {
@@ -117,24 +117,22 @@
   "avalanche": {
     "region_id": "CH-3223",
     "region": "Flumserberg",
-    "danger_level": 4,
-    "danger": "high",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "high",
+        "level": "considerable",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "new_snow",
-      "persistent_weak_layers",
-      "wet_snow"
+      "new_snow"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-11T08:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-12T08:00:00+01:00",
+    "valid_from": "2026-12-12T08:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

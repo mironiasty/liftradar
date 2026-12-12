@@ -13,43 +13,43 @@
     "lon": 7.5342
   },
   "website": "https://www.vercorin.ch",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.330158+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.715864+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
+    "mountain_cm": 60,
     "valley_cm": null,
-    "fresh_cm": null,
-    "last_snowfall": "2026-11-22",
+    "fresh_cm": 35,
+    "last_snowfall": "2026-12-11",
     "condition": null,
     "stations": [
       {
         "name": "In the ski area above",
         "elevation_m": null,
         "depth_cm": 60,
-        "fresh_cm": null,
+        "fresh_cm": 35,
         "temperature_c": null,
         "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 5,
     "total": 9
   },
   "slopes": {
-    "open": 0,
+    "open": 3,
     "total": 14,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 35
   },
   "lifts_by_type": {
     "cable_car": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "chairlift": {
@@ -57,25 +57,25 @@
       "total": 1
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 5
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 2,
       "total": 4,
-      "open_km": 0.0,
+      "open_km": 9.2,
       "total_km": 14
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": 1.8,
       "total_km": 12
     },
     "difficult": {
@@ -87,11 +87,11 @@
     "ski_route": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-11T11:53:00+01:00",
+  "lifts_updated_at": "2026-12-12T08:12:00+01:00",
   "details": "json/ch/vercorin.details.json",
   "season": {
     "opens": {
@@ -122,9 +122,9 @@
       "new_snow",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-11T08:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-12T08:00:00+01:00",
+    "valid_from": "2026-12-12T08:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

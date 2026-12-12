@@ -14,15 +14,15 @@
   },
   "website": "https://www.valloire.net",
   "linked_area": "galibier-thabor",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.335034+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.722131+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 45,
+    "valley_cm": 15,
+    "fresh_cm": 5,
     "last_snowfall": "2026-12-11",
-    "condition": null,
+    "condition": "Fraîche",
     "stations": [
       {
         "name": "Valloire Village (météo)",
@@ -43,44 +43,44 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 12,
     "total": 15
   },
   "slopes": {
-    "open": 0,
+    "open": 23,
     "total": 47,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 66
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 7,
       "total": 7
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 5
     },
     "gondola": {
-      "open": 0,
+      "open": 2,
       "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 15,
       "total": 18,
-      "open_km": 0.0,
+      "open_km": 20.0,
       "total_km": 35
     },
     "intermediate": {
-      "open": 0,
+      "open": 8,
       "total": 21,
-      "open_km": 0.0,
+      "open_km": 10.6,
       "total_km": 23
     },
     "difficult": {
@@ -92,7 +92,7 @@
     "other": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -115,20 +115,20 @@
       {
         "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 1800,
+        "upper_bound": 2000,
         "period": "all_day"
       },
       {
         "level": "considerable",
-        "lower_bound": 1800,
+        "lower_bound": 2000,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-10T16:00:00+01:00",
-    "valid_from": "2026-12-10T16:00:00+01:00",
-    "valid_until": "2026-12-11T18:00:00+01:00"
+    "published_at": "2026-12-11T16:00:00+01:00",
+    "valid_from": "2026-12-11T16:00:00+01:00",
+    "valid_until": "2026-12-12T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

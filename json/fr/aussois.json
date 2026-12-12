@@ -11,21 +11,21 @@
   },
   "website": "https://www.aussois.com",
   "ski_region": "haute-maurienne-vanoise",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.335099+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.722204+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
-    "last_snowfall": "2026-11-26",
-    "condition": null,
+    "mountain_cm": 50,
+    "valley_cm": 5,
+    "fresh_cm": 60,
+    "last_snowfall": "2026-12-12",
+    "condition": "Fraîche",
     "stations": [
       {
         "name": "Fournache",
         "elevation_m": 2700,
         "depth_cm": 50,
-        "fresh_cm": null,
+        "fresh_cm": 60,
         "temperature_c": null,
         "condition": "Fraîche"
       },
@@ -33,51 +33,51 @@
         "name": "Aussois",
         "elevation_m": 1530,
         "depth_cm": 5,
-        "fresh_cm": null,
+        "fresh_cm": 10,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": "De culture"
       },
       {
         "name": "Sommet Grand Jeu",
         "elevation_m": 2190,
         "depth_cm": 50,
-        "fresh_cm": null,
+        "fresh_cm": 60,
         "temperature_c": null,
         "condition": "Fraîche"
       }
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 4,
     "total": 7
   },
   "slopes": {
-    "open": 0,
+    "open": 7,
     "total": 21,
-    "open_km": 0.0,
+    "open_km": 21.7,
     "total_km": 55
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 3,
       "total": 4
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 3
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 5,
       "total": 11,
-      "open_km": 0.0,
+      "open_km": 14.8,
       "total_km": 27
     },
     "intermediate": {
-      "open": 0,
+      "open": 2,
       "total": 7,
-      "open_km": 0.0,
+      "open_km": 6.9,
       "total_km": 20
     },
     "difficult": {
@@ -106,20 +106,20 @@
       {
         "level": "moderate",
         "lower_bound": null,
-        "upper_bound": 1800,
+        "upper_bound": 2000,
         "period": "all_day"
       },
       {
         "level": "considerable",
-        "lower_bound": 1800,
+        "lower_bound": 2000,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-10T16:00:00+01:00",
-    "valid_from": "2026-12-10T16:00:00+01:00",
-    "valid_until": "2026-12-11T18:00:00+01:00"
+    "published_at": "2026-12-11T16:00:00+01:00",
+    "valid_from": "2026-12-11T16:00:00+01:00",
+    "valid_until": "2026-12-12T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

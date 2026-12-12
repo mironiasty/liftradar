@@ -15,30 +15,30 @@
   },
   "website": "https://www.visitcogne.it",
   "ski_region": "valle-d-aosta",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.330831+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.716753+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 43,
+    "valley_cm": 10,
     "fresh_cm": null,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "compatta",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 1,
     "total": 4
   },
   "slopes": {
-    "open": 0,
+    "open": 1,
     "total": 8,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 9
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "chairlift": {
@@ -52,25 +52,25 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
       "open": 0,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 1,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-09T08:20:00+01:00",
+  "lifts_updated_at": "2026-12-12T08:20:00+01:00",
   "details": "json/it/cogne.details.json",
   "season": null,
   "avalanche": {
@@ -80,24 +80,19 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2400,
-        "period": "all_day"
-      },
-      {
         "level": "moderate",
-        "lower_bound": 2400,
+        "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-10T17:00:00+01:00",
-    "valid_from": "2026-12-11T00:00:00+01:00",
-    "valid_until": "2026-12-12T00:00:00+01:00"
+    "published_at": "2026-12-11T17:00:00+01:00",
+    "valid_from": "2026-12-12T00:00:00+01:00",
+    "valid_until": "2026-12-13T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

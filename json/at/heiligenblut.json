@@ -13,8 +13,8 @@
     "lon": 12.8408
   },
   "website": "https://heiligenblut.at",
-  "status": "no_report",
-  "fetched_at": "2026-12-11T13:41:27.319465+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-12T12:33:19.706570+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,22 +26,66 @@
   },
   "lifts": {
     "open": 0,
-    "total": 11
+    "total": 12
   },
   "slopes": {
-    "open": null,
-    "total": 13,
-    "open_km": null,
+    "open": 0,
+    "total": 18,
+    "open_km": 0.0,
     "total_km": 55
   },
-  "lifts_by_type": null,
-  "slopes_by_difficulty": null,
-  "lifts_updated_at": null,
+  "lifts_by_type": {
+    "chairlift": {
+      "open": 0,
+      "total": 1
+    },
+    "drag_lift": {
+      "open": 0,
+      "total": 7
+    },
+    "gondola": {
+      "open": 0,
+      "total": 4
+    }
+  },
+  "slopes_by_difficulty": {
+    "ski_route": {
+      "open": 0,
+      "total": 5,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "easy": {
+      "open": 0,
+      "total": 4,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "intermediate": {
+      "open": 0,
+      "total": 8,
+      "open_km": 0.0,
+      "total_km": null
+    },
+    "difficult": {
+      "open": 0,
+      "total": 1,
+      "open_km": 0.0,
+      "total_km": null
+    }
+  },
+  "lifts_updated_at": "2026-12-11T17:07:41+01:00",
+  "details": "json/at/heiligenblut.details.json",
   "season": null,
   "avalanche": null,
   "sources": [],
   "source_details": {
-    "conditions": [],
+    "conditions": [
+      {
+        "url": "https://www.intermaps.com/",
+        "attribution_required": true
+      }
+    ],
     "resort_info": [
       {
         "url": "https://heiligenblut.at/",

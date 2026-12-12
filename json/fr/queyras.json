@@ -17,15 +17,15 @@
     "lon": 6.8448
   },
   "website": "https://www.queyras-montagne.com",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.335574+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.722826+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 60,
+    "valley_cm": 20,
     "fresh_cm": null,
     "last_snowfall": "2026-11-23",
-    "condition": null,
+    "condition": "Fraîche",
     "stations": [
       {
         "name": "QUEYRAS - Ceillac - Haut des pistes",
@@ -94,13 +94,13 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 32
   },
   "slopes": {
-    "open": 0,
+    "open": 7,
     "total": 77,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 125
   },
   "lifts_by_type": {
@@ -109,31 +109,31 @@
       "total": 3
     },
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 5
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 24
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 4,
       "total": 41,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 3,
       "total": 30,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -160,9 +160,9 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-12-10T16:00:00+01:00",
-    "valid_from": "2026-12-10T16:00:00+01:00",
-    "valid_until": "2026-12-11T18:00:00+01:00"
+    "published_at": "2026-12-11T16:00:00+01:00",
+    "valid_from": "2026-12-11T16:00:00+01:00",
+    "valid_until": "2026-12-12T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -14,54 +14,54 @@
   },
   "website": "https://www.lesangles.com",
   "status": "open",
-  "fetched_at": "2026-12-11T13:41:27.335779+01:00",
+  "fetched_at": "2026-12-12T12:33:19.723097+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 160,
-    "valley_cm": 80,
+    "mountain_cm": 0,
+    "valley_cm": 0,
     "fresh_cm": null,
-    "last_snowfall": "2026-04-02",
-    "condition": "Fraîche",
+    "last_snowfall": null,
+    "condition": null,
     "stations": [
       {
         "name": "Plateau",
         "elevation_m": 2100,
-        "depth_cm": 120,
+        "depth_cm": 0,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": null
       },
       {
         "name": "Les Angles",
         "elevation_m": 1600,
-        "depth_cm": 80,
+        "depth_cm": 0,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": null
       },
       {
         "name": "Roc d Aude",
         "elevation_m": 2325,
-        "depth_cm": 160,
+        "depth_cm": 0,
         "fresh_cm": null,
         "temperature_c": null,
-        "condition": "Fraîche"
+        "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 11,
+    "open": 6,
     "total": 23
   },
   "slopes": {
-    "open": 16,
+    "open": 8,
     "total": 41,
     "open_km": null,
     "total_km": 50
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 1,
       "total": 5
     },
     "chairlift": {
@@ -69,31 +69,31 @@
       "total": 4
     },
     "drag_lift": {
-      "open": 9,
+      "open": 2,
       "total": 13
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 9,
+      "open": 4,
       "total": 23,
       "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 6,
+      "open": 4,
       "total": 14,
-      "open_km": 6.1,
+      "open_km": 3.9,
       "total_km": 14
     },
     "difficult": {
-      "open": 1,
+      "open": 0,
       "total": 4,
-      "open_km": 1.1,
+      "open_km": 0.0,
       "total_km": 3
     }
   },
@@ -109,32 +109,20 @@
       {
         "level": "low",
         "lower_bound": null,
-        "upper_bound": 2000,
-        "period": "later"
-      },
-      {
-        "level": "low",
-        "lower_bound": 2000,
-        "upper_bound": null,
-        "period": "earlier"
-      },
-      {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2000,
-        "period": "later"
+        "upper_bound": 2300,
+        "period": "all_day"
       },
       {
         "level": "moderate",
-        "lower_bound": 2000,
+        "lower_bound": 2300,
         "upper_bound": null,
-        "period": "later"
+        "period": "all_day"
       }
     ],
     "problems": [],
-    "published_at": "2026-12-10T16:00:00+01:00",
-    "valid_from": "2026-12-10T16:00:00+01:00",
-    "valid_until": "2026-12-11T18:00:00+01:00"
+    "published_at": "2026-12-11T15:00:00+01:00",
+    "valid_from": "2026-12-11T15:00:00+01:00",
+    "valid_until": "2026-12-12T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

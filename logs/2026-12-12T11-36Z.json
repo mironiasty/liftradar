@@ -1,0 +1,190 @@
+{
+  "time": "2026-12-12T12:36:41+01:00",
+  "resorts": [
+    {
+      "id": "glungezer",
+      "country": "at",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Glungezer_42'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "nesselwaengle-im-tannheimer-tal",
+      "country": "at",
+      "status": "no_report",
+      "status_from": "2026-12-11T09:45:35.233199+01:00",
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Liftgesellschaft%20Nesselw%C3%A4ngle_2977'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "niederthai",
+      "country": "at",
+      "status": "no_report",
+      "status_from": "2026-11-11T11:32:30.478387+01:00",
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Niederthai_89'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "patscherkofel",
+      "country": "at",
+      "status": "closed",
+      "status_from": "2026-12-11T13:43:17.328534+01:00",
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Patscherkofel_34'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "serfaus-fiss-ladis",
+      "country": "at",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "live: ValueError: unknown state 'In Vorbereitung'"
+      ]
+    },
+    {
+      "id": "umhausen",
+      "country": "at",
+      "status": "closed",
+      "status_from": "2026-12-11T09:45:41.954518+01:00",
+      "errors": [
+        "snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Umhausen_1617'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+      ]
+    },
+    {
+      "id": "tarvisio",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "sella-nevea",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "zoncolan",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "forni-di-sopra",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "sappada",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "piancavallo",
+      "country": "it",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    },
+    {
+      "id": "ovindoli",
+      "country": "it",
+      "status": "no_report",
+      "status_from": "2026-12-10T08:21:27.960765+01:00",
+      "errors": [
+        "status: ValueError: no 'Piste aperte' counter on Ovindoli's page"
+      ]
+    },
+    {
+      "id": "lagorai",
+      "country": "it",
+      "status": "open",
+      "status_from": "2026-12-11T08:21:35.929699+01:00",
+      "errors": [
+        "status: ValueError: no skilagorai-impianti counter on SkiLagorai's page"
+      ]
+    },
+    {
+      "id": "les-orres",
+      "country": "fr",
+      "status": "no_report",
+      "status_from": null,
+      "errors": [
+        "live: ValueError: no 'td.couleur' on the page"
+      ]
+    },
+    {
+      "id": "salla",
+      "country": "fi",
+      "status": "open",
+      "status_from": null,
+      "errors": [
+        "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://ski.salla.fi/aukioloajat-talvi/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      ]
+    },
+    {
+      "id": "cerler",
+      "country": "es",
+      "status": "no_report",
+      "status_from": "2026-12-02T09:00:52.691010+01:00",
+      "errors": [
+        "status: ValueError: no 'Estación cerrada': the open report isn't read yet (see docs/todo.md)"
+      ]
+    },
+    {
+      "id": "golte",
+      "country": "si",
+      "status": "no_report",
+      "status_from": "2026-12-06T19:50:08.497315+01:00",
+      "errors": [
+        "status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.golte.si/zima/smucanje/proge/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      ]
+    },
+    {
+      "id": "predeal",
+      "country": "ro",
+      "status": "no_report",
+      "status_from": "2026-12-09T08:21:17.840068+01:00",
+      "errors": [
+        "status: ConnectTimeout: "
+      ]
+    }
+  ],
+  "warnings": [
+    "vaset: open before its opening day (2026-12-19): closed",
+    "baqueira-beret: status: HTTPStatusError: Client error '403 Forbidden' for url 'https://www.baqueira.es/bb-content/headless/spotlio/baqueira'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403; listed with its size only",
+    "neukirchen-bramberg-wildkogel: open km 63.5 take in a slope of 63500 m: left out",
+    "turracher-hoehe: open km 27.0 below the map's 27.1: the map's kept",
+    "axamer-lizum: snowcard: page Axamer Lizum_36 is gone, Axamer Lizum_2978 read instead: update snowcard_resorts.json",
+    "zillertal-arena: snowcard: page Zell am Ziller - Zillertal Arena_86 is gone, Zell am Ziller_2912 read instead: update snowcard_resorts.json",
+    "gschwandtkopflifte: snowcard: page Gschwandtkopflifte_78 is gone, Gschwandtkopflifte_2986 read instead: update snowcard_resorts.json",
+    "kitzbuehel: snowcard: HTTPStatusError: Client error '404 Not Found' for url 'https://www.snowcard.tirol.at/skigebiet/Mittersill%20-%20Pa%C3%9F%20Thurn%20-%20Kitzb%C3%BChel_2970'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+    "rosshuette-seefeld-in-tirol: snowcard: page Rosshütte - Seefeld in Tirol_2571 is gone, Rosshütte - Seefeld in Tirol_2990 read instead: update snowcard_resorts.json",
+    "schlick-2000: snowcard: page Schlick 2000_56 is gone, Schlick 2000_2989 read instead: update snowcard_resorts.json",
+    "zillertal-arena: snowcard: page Hochkrimml - Zillertal Arena_91 is gone, Hochkrimml_2910 read instead: update snowcard_resorts.json",
+    "bg/uzana: 1 lifts and 1 km, under 2 lifts and 2 km; take it off with scripts/remove_resorts.py"
+  ]
+}

@@ -13,30 +13,39 @@
     "lon": 14.0595
   },
   "website": "https://www.hotel-cerkno.com",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.344621+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.734546+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
+    "mountain_cm": 40,
     "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "Cerkno",
+        "elevation_m": null,
+        "depth_cm": 40,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      }
+    ]
   },
   "lifts": {
-    "open": 0,
+    "open": 2,
     "total": 7
   },
   "slopes": {
-    "open": 0,
+    "open": 2,
     "total": 9,
-    "open_km": 0.0,
+    "open_km": 1.9,
     "total_km": 18
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 2,
       "total": 5
     },
     "drag_lift": {
@@ -46,15 +55,15 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 4,
-      "open_km": 0.0,
+      "open_km": 0.9,
       "total_km": 6
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 4,
-      "open_km": 0.0,
+      "open_km": 1.0,
       "total_km": 4
     },
     "difficult": {
@@ -64,7 +73,8 @@
       "total_km": 1
     }
   },
-  "lifts_updated_at": "2026-09-23T10:35:00+02:00",
+  "lifts_updated_at": "2026-12-12T10:10:00+01:00",
+  "details": "json/si/cerkno.details.json",
   "season": null,
   "avalanche": null,
   "sources": [],

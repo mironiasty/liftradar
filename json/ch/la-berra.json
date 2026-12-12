@@ -13,34 +13,34 @@
     "lon": 7.155
   },
   "website": "https://www.laberra.ch",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.329561+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.715099+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
+    "mountain_cm": 103,
     "valley_cm": null,
-    "fresh_cm": null,
+    "fresh_cm": 17,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "powder",
     "stations": [
       {
         "name": "Fochsen (SLF)",
         "elevation_m": 1707,
-        "depth_cm": 73,
-        "fresh_cm": 18,
+        "depth_cm": 103,
+        "fresh_cm": 17,
         "temperature_c": null,
         "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 2,
     "total": 6
   },
   "slopes": {
-    "open": 0,
+    "open": 1,
     "total": 10,
-    "open_km": 0.0,
+    "open_km": 0.5,
     "total_km": 20
   },
   "lifts_by_type": {
@@ -49,19 +49,19 @@
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 4
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": 0.5,
       "total_km": 9
     },
     "intermediate": {
@@ -71,7 +71,7 @@
       "total_km": 12
     }
   },
-  "lifts_updated_at": "2026-12-11T04:03:00+01:00",
+  "lifts_updated_at": "2026-12-12T08:50:00+01:00",
   "details": "json/ch/la-berra.details.json",
   "season": {
     "opens": {
@@ -88,23 +88,22 @@
   "avalanche": {
     "region_id": "CH-1122",
     "region": "Gruyère",
-    "danger_level": 3,
-    "danger": "considerable",
+    "danger_level": 2,
+    "danger": "moderate",
     "ratings": [
       {
-        "level": "considerable",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "new_snow",
-      "wet_snow"
+      "new_snow"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-11T08:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-12T08:00:00+01:00",
+    "valid_from": "2026-12-12T08:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

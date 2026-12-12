@@ -13,8 +13,8 @@
     "lon": 10.9903
   },
   "website": "https://zugspitze.de",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.340146+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.728706+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -25,18 +25,18 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 5,
     "total": 7
   },
   "slopes": {
-    "open": 0,
+    "open": 3,
     "total": 13,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 20
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 2,
       "total": 2
     },
     "drag_lift": {
@@ -44,29 +44,29 @@
       "total": 2
     },
     "funicular": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "gondola": {
-      "open": 0,
+      "open": 2,
       "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 2,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 7,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-11T13:29:51+01:00",
+  "lifts_updated_at": "2026-12-11T16:14:59+01:00",
   "details": "json/de/zugspitze.details.json",
   "season": null,
   "avalanche": {
@@ -76,14 +76,8 @@
     "danger": "high",
     "ratings": [
       {
-        "level": "considerable",
-        "lower_bound": null,
-        "upper_bound": 1600,
-        "period": "all_day"
-      },
-      {
         "level": "high",
-        "lower_bound": 1600,
+        "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
@@ -93,9 +87,9 @@
       "persistent_weak_layers",
       "gliding_snow"
     ],
-    "published_at": "2026-12-10T17:23:36+01:00",
-    "valid_from": "2026-12-10T17:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-11T17:26:33+01:00",
+    "valid_from": "2026-12-11T17:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -13,20 +13,20 @@
     "lon": 7.8415
   },
   "website": "https://graechen.ch",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.329431+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.714934+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 4,
+    "valley_cm": 40,
     "fresh_cm": null,
-    "last_snowfall": "2026-11-23",
+    "last_snowfall": "2026-12-10",
     "condition": null,
     "stations": [
       {
         "name": "Grächen",
         "elevation_m": null,
-        "depth_cm": 3,
+        "depth_cm": 4,
         "fresh_cm": null,
         "temperature_c": null,
         "condition": null
@@ -50,13 +50,13 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 2,
     "total": 12
   },
   "slopes": {
-    "open": 0,
+    "open": 1,
     "total": 11,
-    "open_km": 0.0,
+    "open_km": 1.2,
     "total_km": 43
   },
   "lifts_by_type": {
@@ -69,11 +69,11 @@
       "total": 4
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 5
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
@@ -85,9 +85,9 @@
       "total_km": 3
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 8,
-      "open_km": 0.0,
+      "open_km": 1.2,
       "total_km": 38
     },
     "ski_route": {
@@ -97,7 +97,7 @@
       "total_km": 3
     }
   },
-  "lifts_updated_at": "2026-12-11T13:30:00+01:00",
+  "lifts_updated_at": "2026-12-12T12:30:00+01:00",
   "details": "json/ch/graechen.details.json",
   "season": null,
   "avalanche": {
@@ -117,9 +117,9 @@
       "new_snow",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-11T08:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-12T08:00:00+01:00",
+    "valid_from": "2026-12-12T08:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -13,25 +13,50 @@
     "lon": 6.6817
   },
   "website": "https://www.sauze.com",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.335616+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.722880+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 0,
+    "valley_cm": 0,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
-    "stations": []
+    "stations": [
+      {
+        "name": "Sauze 1400",
+        "elevation_m": 1400,
+        "depth_cm": 0,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Sauze 1700",
+        "elevation_m": 1700,
+        "depth_cm": 0,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      },
+      {
+        "name": "Col de Fours",
+        "elevation_m": 2400,
+        "depth_cm": 0,
+        "fresh_cm": null,
+        "temperature_c": null,
+        "condition": null
+      }
+    ]
   },
   "lifts": {
-    "open": 0,
+    "open": 2,
     "total": 20
   },
   "slopes": {
-    "open": 0,
+    "open": 2,
     "total": 35,
-    "open_km": 0.0,
+    "open_km": 3.2,
     "total_km": 39
   },
   "lifts_by_type": {
@@ -40,7 +65,7 @@
       "total": 1
     },
     "chairlift": {
-      "open": 0,
+      "open": 2,
       "total": 3
     },
     "drag_lift": {
@@ -50,15 +75,15 @@
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 14,
-      "open_km": 0.0,
+      "open_km": 2.3,
       "total_km": 17
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 17,
-      "open_km": 0.0,
+      "open_km": 0.9,
       "total_km": 19
     },
     "difficult": {
@@ -69,6 +94,7 @@
     }
   },
   "lifts_updated_at": null,
+  "details": "json/fr/le-sauze.details.json",
   "season": {
     "opens": {
       "date": "2026-12-12",
@@ -97,9 +123,9 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-12-10T16:00:00+01:00",
-    "valid_from": "2026-12-10T16:00:00+01:00",
-    "valid_until": "2026-12-11T18:00:00+01:00"
+    "published_at": "2026-12-11T16:00:00+01:00",
+    "valid_from": "2026-12-11T16:00:00+01:00",
+    "valid_until": "2026-12-12T18:00:00+01:00"
   },
   "sources": [],
   "source_details": {

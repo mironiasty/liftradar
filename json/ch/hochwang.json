@@ -13,65 +13,65 @@
     "lon": 9.6534
   },
   "website": "https://arosalenzerheide.swiss",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.329518+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.715038+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 84,
+    "valley_cm": 68,
+    "fresh_cm": 31,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "mainly: spring snow / partially: hard",
     "stations": [
       {
         "name": "Hanengretji (SLF)",
         "elevation_m": 2455,
-        "depth_cm": 58,
-        "fresh_cm": 25,
+        "depth_cm": 84,
+        "fresh_cm": 31,
         "temperature_c": null,
         "condition": null
       },
       {
         "name": "Arosa (SLF)",
         "elevation_m": 1845,
-        "depth_cm": 55,
-        "fresh_cm": 25,
+        "depth_cm": 68,
+        "fresh_cm": 22,
         "temperature_c": null,
         "condition": null
       }
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 4
   },
   "slopes": {
-    "open": 0,
+    "open": 5,
     "total": 10,
-    "open_km": 0.0,
+    "open_km": 10.0,
     "total_km": 19
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "drag_lift": {
-      "open": 0,
+      "open": 2,
       "total": 3
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 3,
       "total": 4,
-      "open_km": 0.0,
+      "open_km": 6.5,
       "total_km": 10
     },
     "intermediate": {
-      "open": 0,
+      "open": 2,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": 3.5,
       "total_km": 8
     },
     "difficult": {
@@ -81,7 +81,7 @@
       "total_km": 2
     }
   },
-  "lifts_updated_at": "2026-12-08T09:34:00+01:00",
+  "lifts_updated_at": "2026-12-12T11:50:00+01:00",
   "details": "json/ch/hochwang.details.json",
   "season": null,
   "avalanche": {
@@ -101,9 +101,9 @@
       "new_snow",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-11T08:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-12T08:00:00+01:00",
+    "valid_from": "2026-12-12T08:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -15,7 +15,7 @@
   "website": "https://www.torgnon.info",
   "ski_region": "valle-d-aosta",
   "status": "open",
-  "fetched_at": "2026-12-11T13:41:27.330756+01:00",
+  "fetched_at": "2026-12-12T12:33:19.716655+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 30,
@@ -26,7 +26,7 @@
     "stations": []
   },
   "lifts": {
-    "open": 6,
+    "open": 5,
     "total": 6
   },
   "slopes": {
@@ -41,7 +41,7 @@
       "total": 1
     },
     "chairlift": {
-      "open": 4,
+      "open": 3,
       "total": 4
     },
     "gondola": {
@@ -69,7 +69,7 @@
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-08T08:00:00+01:00",
+  "lifts_updated_at": "2026-12-12T08:30:00+01:00",
   "details": "json/it/torgnon.details.json",
   "season": {
     "opens": {
@@ -86,24 +86,19 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2400,
-        "period": "all_day"
-      },
-      {
         "level": "moderate",
-        "lower_bound": 2400,
+        "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-10T17:00:00+01:00",
-    "valid_from": "2026-12-11T00:00:00+01:00",
-    "valid_until": "2026-12-12T00:00:00+01:00"
+    "published_at": "2026-12-11T17:00:00+01:00",
+    "valid_from": "2026-12-12T00:00:00+01:00",
+    "valid_until": "2026-12-13T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

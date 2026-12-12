@@ -14,25 +14,25 @@
     "lon": 8.4392
   },
   "website": "https://www.alpin.no",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.341443+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.730395+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 40,
+    "valley_cm": 40,
+    "fresh_cm": 0,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "Faste og fine forhold",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 4,
     "total": 8
   },
   "slopes": {
-    "open": 0,
+    "open": 3,
     "total": 18,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 16
   },
   "lifts_by_type": {
@@ -41,32 +41,44 @@
       "total": 3
     },
     "other": {
-      "open": 0,
+      "open": 4,
       "total": 5
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 3,
       "total": 13,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
       "open": 0,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 3,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-05-26T11:26:51+02:00",
-  "season": null,
+  "lifts_updated_at": "2026-12-12T10:06:04+01:00",
+  "details": "json/no/vradal.details.json",
+  "season": {
+    "opens": {
+      "date": "2026-12-05",
+      "source": null,
+      "checked": null
+    },
+    "closes": {
+      "date": "2027-04-04",
+      "source": null,
+      "checked": null
+    }
+  },
   "avalanche": null,
   "sources": [],
   "source_details": {

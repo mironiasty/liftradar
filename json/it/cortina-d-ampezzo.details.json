@@ -2,8 +2,8 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "cortina-d-ampezzo",
   "country": "it",
-  "fetched_at": "2026-12-11T13:41:27.330452+01:00",
-  "updated_at": "2026-12-10T13:01:08.002084+01:00",
+  "fetched_at": "2026-12-12T12:33:19.716246+01:00",
+  "updated_at": "2026-12-12T09:20:12.976369+01:00",
   "source": "https://opendatahub.com/",
   "lifts": [
     {
@@ -191,7 +191,7 @@
       "ref": null,
       "name": "Donariè",
       "type": "drag_lift",
-      "status": "closed",
+      "status": "open",
       "length_m": 625,
       "map_length_m": 640,
       "capacity_per_hour": 720,
@@ -466,11 +466,11 @@
       }
     },
     {
-      "id": "urn:odhactivitypoi:dss:lift:1_230",
+      "id": "urn:odhactivitypoi:dss:lift:1_1796635792",
       "ref": null,
       "name": "Pian Ra Valles",
-      "type": "chairlift",
-      "status": "open",
+      "type": "cable_car",
+      "status": "closed",
       "length_m": 1156,
       "map_length_m": null,
       "capacity_per_hour": 1530,
@@ -490,11 +490,11 @@
       }
     },
     {
-      "id": "urn:odhactivitypoi:dss:lift:1_1796635792",
+      "id": "urn:odhactivitypoi:dss:lift:1_230",
       "ref": null,
       "name": "Pian Ra Valles",
-      "type": "cable_car",
-      "status": "open",
+      "type": "chairlift",
+      "status": "closed",
       "length_m": 1156,
       "map_length_m": null,
       "capacity_per_hour": 1530,
@@ -707,7 +707,7 @@
       "ref": null,
       "name": "Tambres",
       "type": "chairlift",
-      "status": "closed",
+      "status": "open",
       "length_m": 790,
       "map_length_m": 830,
       "capacity_per_hour": 1800,
@@ -1125,18 +1125,6 @@
       "map_top_m": 2167
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_215872",
-      "ref": null,
-      "name": "Donarié",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 601,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_1703176754",
       "ref": null,
       "name": "Donarié",
@@ -1147,6 +1135,18 @@
       "map_length_m": 660,
       "map_bottom_m": 1046,
       "map_top_m": 1146
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_215872",
+      "ref": null,
+      "name": "Donarié",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": 601,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215873",
@@ -1238,7 +1238,7 @@
       "name": "Limedes",
       "difficulty": "intermediate",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1798,
       "map_length_m": 1720,
       "map_bottom_m": 2051,
@@ -1509,18 +1509,6 @@
       "map_top_m": 1491
     },
     {
-      "id": "urn:odhactivitypoi:dss:slope:1_1767515762",
-      "ref": null,
-      "name": "Rosà",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": 656,
-      "map_length_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null
-    },
-    {
       "id": "urn:odhactivitypoi:dss:slope:1_215911",
       "ref": null,
       "name": "Rosà",
@@ -1531,6 +1519,18 @@
       "map_length_m": 1470,
       "map_bottom_m": 1452,
       "map_top_m": 1661
+    },
+    {
+      "id": "urn:odhactivitypoi:dss:slope:1_1767515762",
+      "ref": null,
+      "name": "Rosà",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "closed",
+      "length_m": 656,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "urn:odhactivitypoi:dss:slope:1_215912",
@@ -1718,7 +1718,7 @@
       "name": "Tambres",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 1524,
       "map_length_m": 2260,
       "map_bottom_m": 1096,
@@ -1730,7 +1730,7 @@
       "name": "Tambres 2",
       "difficulty": "easy",
       "colour": null,
-      "status": "closed",
+      "status": "open",
       "length_m": 280,
       "map_length_m": null,
       "map_bottom_m": null,

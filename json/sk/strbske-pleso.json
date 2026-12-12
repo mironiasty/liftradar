@@ -14,52 +14,39 @@
   },
   "website": "https://www.vt.sk",
   "ski_region": "tatry-mountain-resorts",
-  "status": "open",
-  "fetched_at": "2026-12-11T13:41:27.338672+01:00",
+  "status": "closed",
+  "fetched_at": "2026-12-12T12:33:19.726832+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 50,
-    "valley_cm": 50,
+    "mountain_cm": null,
+    "valley_cm": null,
     "fresh_cm": null,
     "last_snowfall": null,
     "condition": null,
     "stations": []
   },
   "lifts": {
-    "open": 3,
-    "total": 6
+    "open": 0,
+    "total": 7
   },
   "slopes": {
-    "open": 5,
+    "open": 0,
     "total": 12,
-    "open_km": 5.2,
+    "open_km": 0.0,
     "total_km": 8
   },
-  "lifts_by_type": {
-    "carpet": {
-      "open": 0,
-      "total": 1
-    },
-    "chairlift": {
-      "open": 2,
-      "total": 3
-    },
-    "drag_lift": {
-      "open": 1,
-      "total": 2
-    }
-  },
+  "lifts_by_type": null,
   "slopes_by_difficulty": {
     "easy": {
-      "open": 2,
+      "open": 0,
       "total": 7,
-      "open_km": 2.1,
+      "open_km": 0.0,
       "total_km": 4
     },
     "intermediate": {
-      "open": 3,
+      "open": 0,
       "total": 5,
-      "open_km": 3.0,
+      "open_km": 0.0,
       "total_km": 6
     }
   },
@@ -73,26 +60,20 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": "treeline",
-        "period": "all_day"
-      },
-      {
         "level": "moderate",
-        "lower_bound": "treeline",
+        "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
       "new_snow",
+      "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-10T17:00:00+01:00",
-    "valid_from": "2026-12-11T00:00:00+01:00",
-    "valid_until": "2026-12-12T00:00:00+01:00"
+    "published_at": "2026-12-11T17:00:00+01:00",
+    "valid_from": "2026-12-12T00:00:00+01:00",
+    "valid_until": "2026-12-13T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

@@ -15,7 +15,7 @@
   "website": "https://pila.it",
   "ski_region": "valle-d-aosta",
   "status": "open",
-  "fetched_at": "2026-12-11T13:41:27.330734+01:00",
+  "fetched_at": "2026-12-12T12:33:19.716621+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": 50,
@@ -30,7 +30,7 @@
     "total": 15
   },
   "slopes": {
-    "open": 19,
+    "open": 18,
     "total": 38,
     "open_km": null,
     "total_km": 70
@@ -55,13 +55,13 @@
   },
   "slopes_by_difficulty": {
     "other": {
-      "open": 19,
+      "open": 18,
       "total": 38,
       "open_km": null,
       "total_km": null
     }
   },
-  "lifts_updated_at": "2026-12-11T08:00:00+01:00",
+  "lifts_updated_at": "2026-12-12T09:00:00+01:00",
   "details": "json/it/pila.details.json",
   "season": {
     "opens": {
@@ -78,24 +78,19 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": 2400,
-        "period": "all_day"
-      },
-      {
         "level": "moderate",
-        "lower_bound": 2400,
+        "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab"
+      "wind_slab",
+      "persistent_weak_layers"
     ],
-    "published_at": "2026-12-10T17:00:00+01:00",
-    "valid_from": "2026-12-11T00:00:00+01:00",
-    "valid_until": "2026-12-12T00:00:00+01:00"
+    "published_at": "2026-12-11T17:00:00+01:00",
+    "valid_from": "2026-12-12T00:00:00+01:00",
+    "valid_until": "2026-12-13T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

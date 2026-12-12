@@ -13,62 +13,66 @@
     "lon": 1.9558
   },
   "website": "https://pirineu365.cat/lamolina/inici/",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.344118+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.733841+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
+    "mountain_cm": 30,
+    "valley_cm": 20,
     "fresh_cm": null,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "Dura",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 16
   },
   "slopes": {
-    "open": 0,
+    "open": 3,
     "total": 67,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": 71
   },
   "lifts_by_type": {
     "carpet": {
       "open": 0,
-      "total": 2
+      "total": 3
     },
     "chairlift": {
-      "open": 0,
-      "total": 5
+      "open": 2,
+      "total": 6
     },
     "drag_lift": {
       "open": 0,
-      "total": 2
+      "total": 3
+    },
+    "gondola": {
+      "open": 1,
+      "total": 1
     },
     "other": {
       "open": 0,
-      "total": 7
+      "total": 3
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 2,
       "total": 38,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 23,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 6,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -89,9 +93,9 @@
       }
     ],
     "problems": [],
-    "published_at": "2026-12-07T00:00:00+01:00",
-    "valid_from": "2026-12-08T00:00:00+01:00",
-    "valid_until": "2026-12-11T23:59:59.999999+01:00"
+    "published_at": "2026-12-11T00:00:00+01:00",
+    "valid_from": "2026-12-12T00:00:00+01:00",
+    "valid_until": "2026-12-12T23:59:59.999999+01:00"
   },
   "sources": [],
   "source_details": {

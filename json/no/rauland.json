@@ -15,25 +15,25 @@
     "lon": 8.0646
   },
   "website": "https://visitrauland.com/rauland-skisenter/",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.341373+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.730300+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
+    "mountain_cm": 50,
     "valley_cm": null,
-    "fresh_cm": null,
+    "fresh_cm": 6,
     "last_snowfall": null,
-    "condition": null,
+    "condition": "Nysnø og nypreparert",
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 2,
     "total": 12
   },
   "slopes": {
-    "open": 0,
+    "open": 2,
     "total": 28,
-    "open_km": 0.0,
+    "open_km": null,
     "total_km": null
   },
   "lifts_by_type": {
@@ -42,27 +42,27 @@
       "total": 1
     },
     "other": {
-      "open": 0,
+      "open": 2,
       "total": 11
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 15,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 11,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     },
     "difficult": {
       "open": 0,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": null,
       "total_km": null
     }
   },
@@ -93,10 +93,12 @@
         "period": "all_day"
       }
     ],
-    "problems": [],
-    "published_at": "2026-12-10T15:31:19+01:00",
-    "valid_from": "2026-12-11T00:00:00+01:00",
-    "valid_until": "2026-12-11T23:59:59+01:00"
+    "problems": [
+      "wind_slab"
+    ],
+    "published_at": "2026-12-11T15:26:05+01:00",
+    "valid_from": "2026-12-12T00:00:00+01:00",
+    "valid_until": "2026-12-12T23:59:59+01:00"
   },
   "sources": [],
   "source_details": {

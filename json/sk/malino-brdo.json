@@ -14,8 +14,8 @@
     "lon": 19.2725
   },
   "website": "https://skipark.sk",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.338821+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.727019+01:00",
   "status_from": null,
   "snow": {
     "mountain_cm": null,
@@ -26,40 +26,40 @@
     "stations": []
   },
   "lifts": {
-    "open": 0,
+    "open": 3,
     "total": 8
   },
   "slopes": {
-    "open": 0,
+    "open": 2,
     "total": 9,
-    "open_km": 0.0,
+    "open_km": 1.4,
     "total_km": 10
   },
   "lifts_by_type": {
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 6
     },
     "gondola": {
-      "open": 0,
+      "open": 1,
       "total": 1
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 1,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": 0.2,
       "total_km": 1
     },
     "intermediate": {
-      "open": 0,
+      "open": 1,
       "total": 5,
-      "open_km": 0.0,
+      "open_km": 1.2,
       "total_km": 6
     },
     "other": {
@@ -79,26 +79,20 @@
     "danger": "moderate",
     "ratings": [
       {
-        "level": "low",
-        "lower_bound": null,
-        "upper_bound": "treeline",
-        "period": "all_day"
-      },
-      {
         "level": "moderate",
-        "lower_bound": "treeline",
+        "lower_bound": null,
         "upper_bound": null,
         "period": "all_day"
       }
     ],
     "problems": [
-      "wind_slab",
       "new_snow",
+      "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-10T17:00:00+01:00",
-    "valid_from": "2026-12-11T00:00:00+01:00",
-    "valid_until": "2026-12-12T00:00:00+01:00"
+    "published_at": "2026-12-11T17:00:00+01:00",
+    "valid_from": "2026-12-12T00:00:00+01:00",
+    "valid_until": "2026-12-13T00:00:00+01:00"
   },
   "sources": [],
   "source_details": {

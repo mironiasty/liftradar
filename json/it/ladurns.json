@@ -16,28 +16,28 @@
   "website": "https://www.ladurns.it",
   "ski_region": "suedtirol-skiarena",
   "status": "open",
-  "fetched_at": "2026-12-11T13:41:27.331126+01:00",
+  "fetched_at": "2026-12-12T12:33:19.717092+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": 30,
-    "valley_cm": 10,
-    "fresh_cm": 5,
-    "last_snowfall": "2026-12-10",
+    "mountain_cm": 50,
+    "valley_cm": 20,
+    "fresh_cm": 20,
+    "last_snowfall": "2026-12-12",
     "condition": null,
     "stations": [
       {
         "name": "Montain Station Ladurns",
         "elevation_m": null,
-        "depth_cm": 30,
-        "fresh_cm": 5,
+        "depth_cm": 50,
+        "fresh_cm": 20,
         "temperature_c": -3.0,
         "condition": null
       },
       {
         "name": "Vally Station Ladurns",
         "elevation_m": null,
-        "depth_cm": 10,
-        "fresh_cm": 1,
+        "depth_cm": 20,
+        "fresh_cm": 10,
         "temperature_c": -1.0,
         "condition": null
       }
@@ -74,17 +74,17 @@
   "avalanche": {
     "region_id": "IT-32-BZ-04-01",
     "region": "Stubai Alps South",
-    "danger_level": 2,
-    "danger": "moderate",
+    "danger_level": 3,
+    "danger": "considerable",
     "ratings": [
       {
-        "level": "low",
+        "level": "moderate",
         "lower_bound": null,
         "upper_bound": "treeline",
         "period": "all_day"
       },
       {
-        "level": "moderate",
+        "level": "considerable",
         "lower_bound": "treeline",
         "upper_bound": null,
         "period": "all_day"
@@ -94,9 +94,9 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-10T17:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-11T17:00:00+01:00",
+    "valid_from": "2026-12-11T17:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

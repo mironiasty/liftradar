@@ -13,15 +13,15 @@
     "lon": 9.3234
   },
   "website": "https://www.spluegen.ch",
-  "status": "closed",
-  "fetched_at": "2026-12-11T13:41:27.329975+01:00",
+  "status": "open",
+  "fetched_at": "2026-12-12T12:33:19.715662+01:00",
   "status_from": null,
   "snow": {
-    "mountain_cm": null,
-    "valley_cm": null,
-    "fresh_cm": null,
+    "mountain_cm": 26,
+    "valley_cm": 27,
+    "fresh_cm": 4,
     "last_snowfall": "2026-12-11",
-    "condition": null,
+    "condition": "mainly: hard / partially: powder",
     "stations": [
       {
         "name": "In the ski area below",
@@ -42,38 +42,38 @@
     ]
   },
   "lifts": {
-    "open": 0,
+    "open": 6,
     "total": 7
   },
   "slopes": {
-    "open": 0,
+    "open": 4,
     "total": 16,
-    "open_km": 0.0,
+    "open_km": 7.7,
     "total_km": 28
   },
   "lifts_by_type": {
     "carpet": {
-      "open": 0,
+      "open": 2,
       "total": 2
     },
     "chairlift": {
-      "open": 0,
+      "open": 1,
       "total": 2
     },
     "drag_lift": {
-      "open": 0,
+      "open": 1,
       "total": 1
     },
     "gondola": {
-      "open": 0,
+      "open": 2,
       "total": 2
     }
   },
   "slopes_by_difficulty": {
     "easy": {
-      "open": 0,
+      "open": 3,
       "total": 8,
-      "open_km": 0.0,
+      "open_km": 5.8,
       "total_km": 14
     },
     "intermediate": {
@@ -83,9 +83,9 @@
       "total_km": 10
     },
     "difficult": {
-      "open": 0,
+      "open": 1,
       "total": 2,
-      "open_km": 0.0,
+      "open_km": 1.9,
       "total_km": 3
     },
     "ski_route": {
@@ -95,7 +95,7 @@
       "total_km": 1
     }
   },
-  "lifts_updated_at": "2026-12-11T08:11:00+01:00",
+  "lifts_updated_at": "2026-12-12T08:30:00+01:00",
   "details": "json/ch/spluegen.details.json",
   "season": {
     "opens": {
@@ -126,9 +126,9 @@
       "wind_slab",
       "persistent_weak_layers"
     ],
-    "published_at": "2026-12-11T08:00:00+01:00",
-    "valid_from": "2026-12-11T08:00:00+01:00",
-    "valid_until": "2026-12-11T17:00:00+01:00"
+    "published_at": "2026-12-12T08:00:00+01:00",
+    "valid_from": "2026-12-12T08:00:00+01:00",
+    "valid_until": "2026-12-12T17:00:00+01:00"
   },
   "sources": [],
   "source_details": {

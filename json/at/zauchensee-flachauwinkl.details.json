@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "zauchensee-flachauwinkl",
   "country": "at",
-  "fetched_at": "2026-12-11T13:41:30.789736+01:00",
+  "fetched_at": "2026-12-12T12:33:24.018263+01:00",
   "updated_at": null,
   "source": "https://www.skiamade.com/",
   "lifts": [
@@ -97,6 +97,21 @@
       "stations": null
     },
     {
+      "id": "lift-tauernkarbahn",
+      "ref": null,
+      "name": "Tauernkarbahn",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1390,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1365,
+      "map_top_m": 1890,
+      "stations": null
+    },
+    {
       "id": "lift-zauberteppich-kinderland",
       "ref": null,
       "name": "Zauberteppich Kinderland",
@@ -169,21 +184,6 @@
       "top_m": null,
       "map_bottom_m": 1570,
       "map_top_m": 1856,
-      "stations": null
-    },
-    {
-      "id": "lift-tauernkarbahn",
-      "ref": null,
-      "name": "Tauernkarbahn",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1390,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1365,
-      "map_top_m": 1890,
       "stations": null
     },
     {
@@ -261,6 +261,18 @@
       "map_top_m": 2109
     },
     {
+      "id": "slope-tauernkar-familienabfahrt",
+      "ref": null,
+      "name": "Tauernkar Familienabfahrt",
+      "difficulty": "easy",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 3680,
+      "map_bottom_m": 1474,
+      "map_top_m": 1890
+    },
+    {
       "id": "slope-gamskogel-weltcupstrecke-oberer-teil",
       "ref": null,
       "name": "Gamskogel Weltcupstrecke Oberer Teil",
@@ -307,6 +319,18 @@
       "map_length_m": 1810,
       "map_bottom_m": 1474,
       "map_top_m": 1880
+    },
+    {
+      "id": "slope-tauernkar-zwolferhang",
+      "ref": null,
+      "name": "Tauernkar Zwölferhang",
+      "difficulty": "intermediate",
+      "colour": null,
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 390,
+      "map_bottom_m": 1474,
+      "map_top_m": 1588
     },
     {
       "id": "slope-flachauwinkl-highliner-ii-blau",
@@ -381,18 +405,6 @@
       "map_top_m": 1926
     },
     {
-      "id": "slope-tauernkar-familienabfahrt",
-      "ref": null,
-      "name": "Tauernkar Familienabfahrt",
-      "difficulty": "easy",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 3680,
-      "map_bottom_m": 1474,
-      "map_top_m": 1890
-    },
-    {
       "id": "slope-unterberg-steilhang",
       "ref": null,
       "name": "Unterberg Steilhang",
@@ -403,18 +415,6 @@
       "map_length_m": 510,
       "map_bottom_m": 1354,
       "map_top_m": 1546
-    },
-    {
-      "id": "slope-tauernkar-zwolferhang",
-      "ref": null,
-      "name": "Tauernkar Zwölferhang",
-      "difficulty": "intermediate",
-      "colour": null,
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 390,
-      "map_bottom_m": 1474,
-      "map_top_m": 1588
     },
     {
       "id": "slope-tauernkar-abfahrt",

@@ -2,7 +2,7 @@
   "$schema": "https://liftradar.eu/schema/resort-details.schema.json",
   "id": "alpe-d-huez",
   "country": "fr",
-  "fetched_at": "2026-12-11T13:41:27.336092+01:00",
+  "fetched_at": "2026-12-12T12:33:19.723502+01:00",
   "updated_at": null,
   "source": "https://live.aten-altitude.com/",
   "lifts": [
@@ -71,6 +71,21 @@
       "ref": null,
       "name": "Ascenseur de l'Eau d'Olle Express",
       "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": null
+    },
+    {
+      "id": "lift-ascenseur-villard",
+      "ref": null,
+      "name": "Ascenseur villard",
+      "type": "other",
       "status": "open",
       "length_m": null,
       "map_length_m": null,
@@ -277,6 +292,21 @@
       "stations": null
     },
     {
+      "id": "lift-grande-sure",
+      "ref": null,
+      "name": "Grande Sure",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": null
+    },
+    {
       "id": "lift-grenouilles",
       "ref": null,
       "name": "Grenouilles",
@@ -319,6 +349,66 @@
       "top_m": null,
       "map_bottom_m": 1599,
       "map_top_m": 1782,
+      "stations": null
+    },
+    {
+      "id": "lift-jeux",
+      "ref": null,
+      "name": "Jeux",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1330,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1864,
+      "map_top_m": 2092,
+      "stations": null
+    },
+    {
+      "id": "lift-lama",
+      "ref": null,
+      "name": "Lama",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 190,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2028,
+      "map_top_m": 2044,
+      "stations": null
+    },
+    {
+      "id": "lift-lievre-blanc",
+      "ref": null,
+      "name": "Lièvre Blanc",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1510,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 2091,
+      "map_top_m": 2528,
+      "stations": null
+    },
+    {
+      "id": "lift-lombards",
+      "ref": null,
+      "name": "Lombards",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null,
       "stations": null
     },
     {
@@ -547,6 +637,36 @@
       "stations": null
     },
     {
+      "id": "lift-romains",
+      "ref": null,
+      "name": "Romains",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1640,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": 1811,
+      "map_top_m": 2144,
+      "stations": null
+    },
+    {
+      "id": "lift-sagnes",
+      "ref": null,
+      "name": "Sagnes",
+      "type": "drag_lift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": null
+    },
+    {
       "id": "lift-signal",
       "ref": null,
       "name": "Signal",
@@ -559,6 +679,21 @@
       "top_m": null,
       "map_bottom_m": 1861,
       "map_top_m": 2109,
+      "stations": null
+    },
+    {
+      "id": "lift-sures",
+      "ref": null,
+      "name": "Sures",
+      "type": "chairlift",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null,
       "stations": null
     },
     {
@@ -592,6 +727,21 @@
       "stations": null
     },
     {
+      "id": "lift-vaujany-montfrais",
+      "ref": null,
+      "name": "Vaujany-Montfrais",
+      "type": "gondola",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "capacity_per_hour": null,
+      "bottom_m": null,
+      "top_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null,
+      "stations": null
+    },
+    {
       "id": "lift-villarais",
       "ref": null,
       "name": "Villarais",
@@ -607,69 +757,9 @@
       "stations": null
     },
     {
-      "id": "lift-ascenseur-villard",
-      "ref": null,
-      "name": "Ascenseur villard",
-      "type": "other",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-grande-sure",
-      "ref": null,
-      "name": "Grande Sure",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-jeux",
-      "ref": null,
-      "name": "Jeux",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1330,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1864,
-      "map_top_m": 2092,
-      "stations": null
-    },
-    {
       "id": "lift-lac-blanc",
       "ref": null,
       "name": "Lac Blanc",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-lombards",
-      "ref": null,
-      "name": "Lombards",
       "type": "chairlift",
       "status": "closed",
       "length_m": null,
@@ -695,96 +785,6 @@
       "map_bottom_m": 1346,
       "map_top_m": 1360,
       "stations": null
-    },
-    {
-      "id": "lift-romains",
-      "ref": null,
-      "name": "Romains",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1640,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 1811,
-      "map_top_m": 2144,
-      "stations": null
-    },
-    {
-      "id": "lift-sagnes",
-      "ref": null,
-      "name": "Sagnes",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-sures",
-      "ref": null,
-      "name": "Sures",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-vaujany-montfrais",
-      "ref": null,
-      "name": "Vaujany-Montfrais",
-      "type": "gondola",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": null,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": null,
-      "map_top_m": null,
-      "stations": null
-    },
-    {
-      "id": "lift-lama",
-      "ref": null,
-      "name": "Lama",
-      "type": "drag_lift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 190,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2028,
-      "map_top_m": 2044,
-      "stations": null
-    },
-    {
-      "id": "lift-lievre-blanc",
-      "ref": null,
-      "name": "Lièvre Blanc",
-      "type": "chairlift",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1510,
-      "capacity_per_hour": null,
-      "bottom_m": null,
-      "top_m": null,
-      "map_bottom_m": 2091,
-      "map_top_m": 2528,
-      "stations": null
     }
   ],
   "slopes": [
@@ -799,6 +799,18 @@
       "map_length_m": 1340,
       "map_bottom_m": 1873,
       "map_top_m": 2074
+    },
+    {
+      "id": "slope-canetons",
+      "ref": null,
+      "name": "Canetons",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 680,
+      "map_bottom_m": 1326,
+      "map_top_m": 1404
     },
     {
       "id": "slope-carrelet",
@@ -921,6 +933,18 @@
       "map_top_m": 1875
     },
     {
+      "id": "slope-jacques-le-bucheron",
+      "ref": null,
+      "name": "Jacques le bûcheron",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-jeux",
       "ref": null,
       "name": "Jeux",
@@ -931,6 +955,18 @@
       "map_length_m": 1410,
       "map_bottom_m": 1861,
       "map_top_m": 2087
+    },
+    {
+      "id": "slope-lac-blanc",
+      "ref": null,
+      "name": "Lac Blanc",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1140,
+      "map_bottom_m": 1859,
+      "map_top_m": 2008
     },
     {
       "id": "slope-les-moutons",
@@ -969,6 +1005,18 @@
       "map_top_m": 1903
     },
     {
+      "id": "slope-premier",
+      "ref": null,
+      "name": "Premier",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-rif-nel",
       "ref": null,
       "name": "Rif Nel",
@@ -993,30 +1041,6 @@
       "map_top_m": 2150
     },
     {
-      "id": "slope-canetons",
-      "ref": null,
-      "name": "Canetons",
-      "difficulty": "easy",
-      "colour": "green",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 680,
-      "map_bottom_m": 1326,
-      "map_top_m": 1404
-    },
-    {
-      "id": "slope-lac-blanc",
-      "ref": null,
-      "name": "Lac Blanc",
-      "difficulty": "easy",
-      "colour": "green",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1140,
-      "map_bottom_m": 1859,
-      "map_top_m": 2008
-    },
-    {
       "id": "slope-allouettes",
       "ref": null,
       "name": "Allouettes",
@@ -1027,6 +1051,54 @@
       "map_length_m": 460,
       "map_bottom_m": 1864,
       "map_top_m": 1922
+    },
+    {
+      "id": "slope-altiport",
+      "ref": null,
+      "name": "Altiport",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-ascenceur",
+      "ref": null,
+      "name": "Ascenceur",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-clos-du-pre",
+      "ref": null,
+      "name": "Clos du Pré",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-cloudit",
+      "ref": null,
+      "name": "Cloudit",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-eclose",
@@ -1041,9 +1113,45 @@
       "map_top_m": 1822
     },
     {
-      "id": "slope-premier",
+      "id": "slope-erables",
       "ref": null,
-      "name": "Premier",
+      "name": "Erables",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-loup-blanc",
+      "ref": null,
+      "name": "Loup Blanc",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-piste-de-bob",
+      "ref": null,
+      "name": "Piste de Bob",
+      "difficulty": "easy",
+      "colour": "green",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-retour-skieurs",
+      "ref": null,
+      "name": "Retour skieurs",
       "difficulty": "easy",
       "colour": "green",
       "status": "closed",
@@ -1077,6 +1185,18 @@
       "map_top_m": 2081
     },
     {
+      "id": "slope-boulevard-des-lacs",
+      "ref": null,
+      "name": "Boulevard des Lacs",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1730,
+      "map_bottom_m": 2027,
+      "map_top_m": 2152
+    },
+    {
       "id": "slope-boulevard-des-marmottes",
       "ref": null,
       "name": "Boulevard des Marmottes",
@@ -1089,6 +1209,18 @@
       "map_top_m": 2366
     },
     {
+      "id": "slope-cascade",
+      "ref": null,
+      "name": "Cascade",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-chalets",
       "ref": null,
       "name": "Chalets",
@@ -1099,6 +1231,18 @@
       "map_length_m": 1650,
       "map_bottom_m": 1829,
       "map_top_m": 2043
+    },
+    {
+      "id": "slope-col",
+      "ref": null,
+      "name": "Col",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2280,
+      "map_bottom_m": 1593,
+      "map_top_m": 1862
     },
     {
       "id": "slope-couloir",
@@ -1123,6 +1267,18 @@
       "map_length_m": 1160,
       "map_bottom_m": 2735,
       "map_top_m": 3062
+    },
+    {
+      "id": "slope-eteaux",
+      "ref": null,
+      "name": "Eteaux",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-gua",
@@ -1173,6 +1329,42 @@
       "map_top_m": 2105
     },
     {
+      "id": "slope-les-vallons",
+      "ref": null,
+      "name": "Les Vallons",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-lys",
+      "ref": null,
+      "name": "Lys",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-myrtilles",
+      "ref": null,
+      "name": "Myrtilles",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-poutran",
       "ref": null,
       "name": "Poutran",
@@ -1221,18 +1413,6 @@
       "map_top_m": 2103
     },
     {
-      "id": "slope-boulevard-des-lacs",
-      "ref": null,
-      "name": "Boulevard des Lacs",
-      "difficulty": "easy",
-      "colour": "blue",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1730,
-      "map_bottom_m": 2027,
-      "map_top_m": 2152
-    },
-    {
       "id": "slope-champclotury",
       "ref": null,
       "name": "Champclotury",
@@ -1245,18 +1425,6 @@
       "map_top_m": 1876
     },
     {
-      "id": "slope-col",
-      "ref": null,
-      "name": "Col",
-      "difficulty": "easy",
-      "colour": "blue",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 2280,
-      "map_bottom_m": 1593,
-      "map_top_m": 1862
-    },
-    {
       "id": "slope-chevreuils",
       "ref": null,
       "name": "Chevreuils",
@@ -1267,6 +1435,54 @@
       "map_length_m": 1180,
       "map_bottom_m": 1366,
       "map_top_m": 1598
+    },
+    {
+      "id": "slope-etourneaux",
+      "ref": null,
+      "name": "Etourneaux",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-gentianes",
+      "ref": null,
+      "name": "Gentianes",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-village",
+      "ref": null,
+      "name": "Village",
+      "difficulty": "easy",
+      "colour": "blue",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-alpette",
+      "ref": null,
+      "name": "Alpette",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 2120,
+      "map_bottom_m": 1469,
+      "map_top_m": 1932
     },
     {
       "id": "slope-bartavelles",
@@ -1341,6 +1557,18 @@
       "map_top_m": 2533
     },
     {
+      "id": "slope-dome",
+      "ref": null,
+      "name": "Dôme",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1320,
+      "map_bottom_m": 2617,
+      "map_top_m": 2805
+    },
+    {
       "id": "slope-fontfroide",
       "ref": null,
       "name": "Fontfroide",
@@ -1389,6 +1617,30 @@
       "map_top_m": 2533
     },
     {
+      "id": "slope-olympique",
+      "ref": null,
+      "name": "Olympique",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-poutat",
+      "ref": null,
+      "name": "Poutat",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
       "id": "slope-rousses",
       "ref": null,
       "name": "Rousses",
@@ -1413,28 +1665,52 @@
       "map_top_m": 2108
     },
     {
-      "id": "slope-alpette",
+      "id": "slope-chavanus",
       "ref": null,
-      "name": "Alpette",
+      "name": "Chavanus",
       "difficulty": "intermediate",
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 2120,
-      "map_bottom_m": 1469,
-      "map_top_m": 1932
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
-      "id": "slope-dome",
+      "id": "slope-stade-montfrais",
       "ref": null,
-      "name": "Dôme",
+      "name": "Stade Montfrais",
       "difficulty": "intermediate",
       "colour": "red",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 1320,
-      "map_bottom_m": 2617,
-      "map_top_m": 2805
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-olmet",
+      "ref": null,
+      "name": "Olmet",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-rhodos",
+      "ref": null,
+      "name": "Rhodos",
+      "difficulty": "intermediate",
+      "colour": "red",
+      "status": "closed",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     },
     {
       "id": "slope-vaujaniate",
@@ -1449,6 +1725,30 @@
       "map_top_m": 1657
     },
     {
+      "id": "slope-bergeries",
+      "ref": null,
+      "name": "Bergeries",
+      "difficulty": "difficult",
+      "colour": "black",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 500,
+      "map_bottom_m": 2043,
+      "map_top_m": 2150
+    },
+    {
+      "id": "slope-cassini",
+      "ref": null,
+      "name": "Cassini",
+      "difficulty": "difficult",
+      "colour": "black",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1190,
+      "map_bottom_m": 2891,
+      "map_top_m": 3160
+    },
+    {
       "id": "slope-clocher-de-macle",
       "ref": null,
       "name": "Clocher de Macle",
@@ -1459,6 +1759,30 @@
       "map_length_m": 890,
       "map_bottom_m": 2525,
       "map_top_m": 2767
+    },
+    {
+      "id": "slope-cristaux",
+      "ref": null,
+      "name": "Cristaux",
+      "difficulty": "difficult",
+      "colour": "black",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
+    },
+    {
+      "id": "slope-glacier",
+      "ref": null,
+      "name": "Glacier",
+      "difficulty": "difficult",
+      "colour": "black",
+      "status": "open",
+      "length_m": null,
+      "map_length_m": 1000,
+      "map_bottom_m": 2932,
+      "map_top_m": 3190
     },
     {
       "id": "slope-sarenne",
@@ -1473,40 +1797,16 @@
       "map_top_m": 3313
     },
     {
-      "id": "slope-bergeries",
+      "id": "slope-balme",
       "ref": null,
-      "name": "Bergeries",
+      "name": "Balme",
       "difficulty": "difficult",
       "colour": "black",
       "status": "closed",
       "length_m": null,
-      "map_length_m": 500,
-      "map_bottom_m": 2043,
-      "map_top_m": 2150
-    },
-    {
-      "id": "slope-cassini",
-      "ref": null,
-      "name": "Cassini",
-      "difficulty": "difficult",
-      "colour": "black",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1190,
-      "map_bottom_m": 2891,
-      "map_top_m": 3160
-    },
-    {
-      "id": "slope-glacier",
-      "ref": null,
-      "name": "Glacier",
-      "difficulty": "difficult",
-      "colour": "black",
-      "status": "closed",
-      "length_m": null,
-      "map_length_m": 1000,
-      "map_bottom_m": 2932,
-      "map_top_m": 3190
+      "map_length_m": null,
+      "map_bottom_m": null,
+      "map_top_m": null
     }
   ],
   "bottom": {
